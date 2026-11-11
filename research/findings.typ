@@ -1,0 +1,274 @@
+#set document(title: "Equipment fitting: audit findings and data plan")
+#set page(paper: "a4", margin: (x: 2.2cm, y: 2.4cm), numbering: "1")
+#set text(size: 10.5pt, lang: "en")
+#set par(justify: true)
+#set heading(numbering: "1.1")
+#show table.cell.where(y: 0): strong
+#let tbl(..args) = table(stroke: 0.5pt + luma(160), inset: 6pt, ..args)
+
+#align(center)[
+  #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
+
+  #text(fill: luma(90))[Review of the repository at commit `b474d0f`, written 2026-11-11]
+]
+
+= Summary
+
+- The numbers reported in `docs/RESULTS.md` and `docs/PLAN.md` are reproduced by the
+  versioned benchmark files, and the training code has no defect that invalidates training.
+- The multi-seed comparisons are weaker than presented, because the three seeds share
+  almost the same batch order.
+- The plan's own research gates were skipped, and the only reserved test set was spent on
+  the engineering baseline.
+- The papers support the reference-attention direction already taken. They do not support
+  moving to a diffusion pipeline for 64 by 64 sprites at this stage.
+- The binding constraint is data: six training design families, one body, one animation.
+  @plan describes how to use a large image collection to remove that constraint and how to
+  test whether it really is the constraint.
+
+= Scope of this review
+
+#tbl(
+  columns: (auto, 1fr),
+  [Material], [Coverage],
+  [`docs/` (plan, results, protocols)], [Read in full.],
+  [`src/equipment_fitter/`, `configs/`], [Read in full.],
+  [`tests/`], [Run (41 pass); not read line by line.],
+  [`hpc/`], [Batch scripts skimmed; environment setup not reviewed.],
+  [Benchmark JSON in `docs/benchmarks/`], [Headline metrics recomputed.],
+  [Local data in `data/lpc-footwear-expanded/`], [Checked for duplicate frames and foot-region coverage.],
+  [Sprite Sheet Diffusion; Surrey poster], [Read in full (text only, figures not viewed).],
+  [Other eight papers], [Method, training, ablation and limitation passages only.],
+)
+
+Nothing in the repository was changed apart from adding this file.
+
+= What was verified
+
+- *Headline metrics.* The 22.1% and 39.0% foreground-error improvements, the canonical
+  IoU of about 0.76, the stress-test table and the canonical ablation means all match
+  the benchmark JSON.
+- *Tests.* 41 pass locally, matching the documented count.
+- *Foot-region audit.* Recomputed with the current code: 22,764 of 22,764 development
+  target pixels fall inside the region. The same holds for the 4,245 reserved-test pixels.
+- *Colour independence.* In both transfer models, alpha and attention weights cannot see
+  reference RGB, as documented.
+- *Leakage guards.* Test-split rejection, hash-frozen checkpoints and dataset fingerprints
+  behave as described.
+
+= Inconsistencies
+
+== Affecting the science
+
+#tbl(
+  columns: (auto, 1fr, 1fr),
+  [No.], [Finding], [Consequence],
+  [1],
+  [`training.py` seeds each batch with `seed + step`. Seed 43 at step _s_ draws exactly
+   the batch seed 42 draws at step _s_ + 1 (confirmed by experiment).],
+  [Only weight initialisation differs between seeds, so seed spread understates training
+   variance. The `none` versus `feet` ablation (0.1243 versus 0.1254) is within noise.],
+
+  [2],
+  [The plan requires three gates before milestone 6: RGBA reconstruction benchmark,
+   pretrained-component check, independent-reference supervision. None is done.],
+  [Milestone 6 comparisons ran anyway, and the slippers and tabi test set was consumed
+   on the engineering baseline.],
+
+  [3],
+  [`configs/train-overfit.json` (1,000 steps) was never run.],
+  [Step 5 asks for a tiny-set overfitting demonstration before interpreting held-out
+   results. Only the 200-step glove smoke run (train IoU 0.987) stands in for it.],
+
+  [4],
+  [In the north view, frame 4 equals the reference frame for several designs.],
+  [1 of 56 validation targets, 1 of 56 test targets and 4 of 168 training targets are
+   pixel-identical to their reference. Four more training targets duplicate each other.],
+
+  [5],
+  [For canonical models the copy-reference baseline scores the original aligned frame,
+   while the model receives the centred one.],
+  [The baseline is identical to the aligned run's (IoU 0.390) and is not a like-for-like
+   comparison under the canonical contract.],
+
+  [6],
+  [`canonical-roi-audit.json`, `expanded-data-audit.json` and the per-view and per-family
+   tables have no generating code in the repository.],
+  [These results cannot be regenerated from versioned code.],
+)
+
+== Smaller drift
+
+- `reference_stress.py` checks checkpoint hash and dataset fingerprint, but not
+  architecture, seed or step as `heldout.py` does.
+- "Canonical" has two meanings: the plan's first-model section pairs a canonical reference
+  with a reference base frame, while the `canonical_transfer` contract has no reference body.
+- `README.md`, `TRAINING.md` and the `infer` help text still describe aligned references only.
+- `TRAINING.md` omits architecture and attachment from the list of fields checked on resume.
+- The temporal ablation and serving-cost criterion of step 6 are not listed as outstanding.
+
+= Is the training code correct?
+
+Yes, mechanically. The loss ignores RGB under zero alpha and balances foreground against
+background. Reference frames are excluded as targets, and inference never reads target
+equipment. Checkpoint, resume and export behave as documented. The one real flaw is
+finding 1, which weakens the statistics but not the training itself.
+
+= What the papers say about the route
+
+== Support for the current direction
+
+Animate Anyone ablates the choice this project also faced. Spatial attention to the
+reference beats feature concatenation; CLIP-only features fail to transfer details, partly
+because the encoder input is 224 by 224; and ControlNet-style conditioning is unsuitable
+for a reference that is not spatially aligned with the target. Sprite Sheet Diffusion
+reports the same for its IP-Adapter baseline, which produced only stylistically similar
+outputs. This project's own result agrees: the attention-based transfer model beat the
+concatenation U-Net by 22% on development and 39% on the reserved test.
+
+== Evidence against a diffusion pipeline now
+
+- *Fidelity.* Sprite Sheet Diffusion, the closest paper, reaches PSNR 18.8 and SSIM 0.655
+  on unseen characters. The authors report weak results on props, and a gun disappears
+  in one ablation figure. Here the prop is the whole output.
+- *Dependence on pretrained weights.* Animate Anyone shows Stable Diffusion weights are
+  necessary. Sprite Sheet Diffusion found fine-tuning significantly better than training
+  from scratch.
+- *Resolution.* LayerDiffuse and ControlNet state that Stable Diffusion encodes 512 by 512
+  into a 64 by 64 latent. LaDe compresses by 16. A 64 by 64 frame would become an 8 by 8
+  or 4 by 4 latent unless it is upscaled first.
+- *No paper does this task.* None outputs an equipment-only RGBA layer conditioned on an
+  existing body animation.
+
+#tbl(
+  columns: (auto, 1fr),
+  [Paper], [Reported scale],
+  [Animate Anyone], [5K video clips, 4 A100 GPUs, 768 by 768.],
+  [Sprite Sheet Diffusion], [Stage 1 needs more than 30 GB of GPU memory.],
+  [LayerDiffuse], [1M transparent image pairs, about 350 A100 hours.],
+  [IP-Adapter], [About 10M image-text pairs, 8 V100 GPUs.],
+  [LaDe], [11B parameters, 256 H100 GPUs.],
+  [ControlNet], [The exception: does not collapse with 1k images on one RTX 3090 Ti.],
+)
+
+== Conclusion on the route
+
+For the current benchmark, stay in pixel space with reference attention. For the real
+product input, an arbitrary user illustration, the papers do point to a pretrained model:
+Stable Diffusion 1.5 with ReferenceNet-style attention, the body as an aligned condition
+and LayerDiffuse-style transparency, fine-tuned at an upscaled resolution. That route is
+expensive and its fidelity evidence is weak. It should start only after the encoder
+round-trip test in the literature review passes.
+
+= Would another network type help?
+
+Medical segmentation networks (the U-Net family, nnU-Net, FasterNet-style backbones) map
+one image to a per-pixel label. The baseline is already a U-Net. A better backbone might
+sharpen silhouettes slightly, but the observed failures are in transferring a design from
+a reference and in having six training families. Speed is not a constraint either: the
+model trains in about 40 seconds.
+
+The exception is deformable registration, as in VoxelMorph. The network predicts, for
+each target pixel, where to copy from in the reference, plus a visibility mask. With
+nearest-neighbour sampling this copies exact reference pixels, so palette and one-pixel
+details survive by construction, whereas the current attention model blends colours. Its
+limit is that a warp cannot draw parts the reference does not show. This suggestion comes
+from general knowledge, not from the ten papers.
+
+= Plan for a large image collection <plan>
+
+The right use depends on what the images are. The plan starts by finding out, then treats
+each kind differently.
+
+== Stage 0: inventory before any training
+
+Write an `inventory` command that records, per file: path, SHA-256, size, colour mode,
+whether alpha is used, palette size, detected frame grid, source pack and licence. Cluster
+near-duplicates and recolours with a perceptual hash. Manually label a random sample of
+about 200 files into the four kinds below to estimate proportions. Record rights now,
+because the models are meant to serve a public website.
+
+#tbl(
+  columns: (auto, 1fr, 1fr),
+  [Kind], [What it is], [Use],
+  [A], [Layered sprites: body and equipment as separate aligned layers.],
+  [Direct supervision. The most valuable kind.],
+  [B], [Flat spritesheets: animations with equipment baked in.],
+  [Self-supervised pretraining of correspondence. Never evaluation ground truth.],
+  [C], [Standalone item art or icons, not fitted to a body.],
+  [Reference-side data: synthetic fitting pairs and a small reviewed paired test set.],
+  [D], [Everything else, including photographs.],
+  [No direct use. Pretrained models already cover this.],
+)
+
+== Stage 1: fix the measurement first
+
+Scaling data on top of the current flaws would multiply them.
+
++ Replace per-step seeding with one generator seeded once per run.
++ Drop or flag targets identical to their reference.
++ Add the deterministic 2D-warp baseline and the hard-warp model variant.
++ Version the audit scripts that produced the unversioned JSON.
+
+== Stage 2: layered sprites (kind A)
+
+- Import through the existing dataset contract, keeping provenance and credits.
+- Group by design family, and additionally by source pack and artist. Split on the
+  coarsest grouping available, since shared ancestry is the known weakness today.
+- Reserve fresh test sets before training anything, one per axis: unseen designs, unseen
+  body, unseen animation, unseen source. Aim for 20 to 30 families per axis so that
+  per-family statistics mean something. The current tests have two.
+- Code changes needed: `FrameDataset` holds every frame in memory as float32, roughly
+  360 KB per target frame, so about 36 GB at 100,000 frames. Store uint8 and build
+  inputs lazily. Datasets also assume one frame size; attention cost grows quickly with
+  larger frames and must be measured.
+
+== Stage 3: the experiment that tests the data hypothesis
+
+Train the same model on nested subsets of about 6, 25, 100 and 400 families, with fixed
+seeds and one fixed validation set. Plot held-out error against family count.
+
+- If error keeps falling, data was the constraint; continue scaling.
+- If the curve is flat, the architecture is the limit, and the pretrained route becomes
+  justified by evidence.
+
+This turns the main claim of this review into something that can be refuted.
+
+== Stage 4: flat spritesheets (kind B)
+
+Pretrain the correspondence module without labels: given two frames of the same animation,
+reconstruct one by copying pixels from the other. This is the same warp the fitting task
+needs, learned across many bodies and motions. Then fine-tune on kind A and compare with
+and without pretraining on identical seeds and validation data. Automatically decomposed
+layers may be tried as extra training signal only; Text2Layer reports that such masks are
+unreliable, so they must not enter any test set.
+
+== Stage 5: item art (kind C)
+
+- Build synthetic pairs: place an item on a body with a known transform and occlusion,
+  keeping the untouched item as the reference. This trains scale, rotation and placement
+  robustness with exact ground truth, for training only.
+- Build a small real paired set, 50 to 100 designs, through the existing review workflow
+  in `EXTERNAL_REFERENCES.md`. This is the first genuine independent-reference test and
+  is used for evaluation only.
+
+== Order and stop conditions
+
+#tbl(
+  columns: (auto, 1fr, 1fr),
+  [Step], [Work], [Stop or redirect if],
+  [0], [Inventory and rights.], [Few kind A images exist: stages 4 and 5 become the main path.],
+  [1], [Measurement fixes and warp baseline.], [The deterministic warp already matches the models.],
+  [2], [Import kind A, freeze new tests.], [Rights do not permit the intended deployment.],
+  [3], [Family-count learning curve.], [The curve is flat: evaluate the pretrained route.],
+  [4], [Pretraining on kind B.], [No gain over the same model without pretraining.],
+  [5], [Synthetic and real reference pairs.], [The real paired test fails: reference handling needs a pretrained encoder.],
+)
+
+= Open questions
+
+- What the collection actually contains, and in what proportions. Everything after
+  stage 0 depends on this.
+- Whether the rights attached to the images allow training a publicly served model.
+- Which pretrained RGBA encoder, if any, preserves one-pixel detail on real sprites.
+  This is the unrun gate from the literature review.
