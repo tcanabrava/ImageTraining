@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import shutil
 import time
 
 import numpy as np
@@ -17,24 +18,28 @@ def export_input(manifest: Path, sample_id: str, output: Path) -> None:
     sample = next((s for s in document["samples"] if s["id"] == sample_id), None)
     if sample is None:
         raise ValueError(f"Unknown sample id: {sample_id}")
+    export_sample(manifest.parent, sample, document["frame_size"], output)
+
+
+def export_sample(root: Path, sample: dict, size, output: Path) -> None:
+    """Export a sample from an already validated manifest."""
     if output.exists() and any(output.iterdir()):
         raise ValueError("Input export directory must be empty")
     output.mkdir(parents=True, exist_ok=True)
-    base = rgba(asset_path(manifest.parent, sample["base"]))
-    equipment = rgba(asset_path(manifest.parent, sample["equipment"]))
+    base = rgba(asset_path(root, sample["base"]))
     base.save(output / "base.png")
-    size = document["frame_size"]
-    ref, ref_body = reference_pair(manifest.parent, sample, size)
     if "reference" not in sample:
+        ref, ref_body = reference_pair(root, sample, size, base=base)
         ref_body.save(output / "reference-base.png")
+        ref.save(output / "reference.png")
     else:
-        (output / "reference-provenance.json").write_bytes(asset_path(manifest.parent, sample["reference"]["provenance"]).read_bytes())
-    ref.save(output / "reference.png")
+        shutil.copyfile(asset_path(root, sample["reference"]["image"]), output / "reference.png")
+        shutil.copyfile(asset_path(root, sample["reference"]["provenance"]), output / "reference-provenance.json")
     save_json(output / "layout.json", {"frame_size": size, "frames": sample["frames"],
-              "reference_frame": sample["reference_frame"], "sample_id": sample_id,
+              "reference_frame": sample["reference_frame"], "sample_id": sample["id"],
               "source": "Separately authored reference with declared provenance." if "reference" in sample else "Aligned frame reference; not an independent item illustration."})
-    if (manifest.parent / "CREDITS.csv").is_file():
-        (output / "CREDITS.csv").write_bytes((manifest.parent / "CREDITS.csv").read_bytes())
+    if (root / "CREDITS.csv").is_file():
+        shutil.copyfile(root / "CREDITS.csv", output / "CREDITS.csv")
 
 
 @torch.no_grad()

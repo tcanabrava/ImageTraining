@@ -7,8 +7,9 @@ from pathlib import Path
 import torch
 
 from .appearance import exported, metrics
-from .data import asset_path, frame, load_dataset, rgba, save_json
-from .inference import export_input, infer
+from .canonical import center_reference
+from .data import asset_path, frame, load_dataset, rgba, save_json, scored_indices
+from .inference import export_sample, infer
 from .preview import preview_dataset
 from .tensors import image_tensor
 
@@ -23,6 +24,9 @@ def validate_protocol(protocol):
         raise ValueError('Development/test split violation')
     if {s['design_id'] for s in dev['samples']} & {s['design_id'] for s in test['samples']}:
         raise ValueError('Design family overlap with reserved test')
+    if not test_report['target_frames']['test']:
+        raise ValueError('Reserved test has no eligible target frames')
+    external_references = any('reference' in s for s in test['samples'])
     names = set()
     if not protocol['checkpoints']:
         raise ValueError('No frozen checkpoints')
@@ -41,6 +45,12 @@ def validate_protocol(protocol):
             raise ValueError('Frozen checkpoint configuration mismatch')
         if checkpoint['frame_size'] != test['frame_size']:
             raise ValueError('Test frame size mismatch')
+        canonical = entry['architecture'] == 'canonical_transfer'
+        contract = 'canonical-footwear-rgba-v1' if canonical else 'aligned-reference-rgba-v1'
+        if checkpoint.get('format_version') != 1 or checkpoint.get('input_contract') != contract:
+            raise ValueError('Frozen checkpoint input contract mismatch')
+        if external_references and not canonical:
+            raise ValueError('Separately authored test references require canonical checkpoints')
     return test, test_report
 
 
@@ -54,30 +64,34 @@ def evaluate_protocol(protocol_path, output, device='cpu'):
     test_path = Path(protocol['test_manifest'])
     report = {'protocol_sha256': hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
               'dataset': test_report, 'results': [],
-              'scope': 'Frozen checkpoints, reserved designs; aligned reference per view, same body and walk. No training or checkpoint selection.'}
+              'reference_sources': {s['id']: s.get('reference', {}).get('kind', 'frame_derived')
+                                    for s in test['samples']},
+              'target_policy': 'Exclude the designated reference index and reference-identical targets.',
+              'scope': 'Frozen checkpoints evaluated on reserved designs with dataset-declared reference sources.'}
     preview_dataset(test_path, output / 'ground-truth-previews')
     for entry in protocol['checkpoints']:
+        canonical = entry['architecture'] == 'canonical_transfer'
         run = output / entry['name']
         pooled = {name: [] for name in ('model', 'copy_reference', 'empty', 'target')}
         designs, samples = {}, []
         for sample in test['samples']:
             inputs, predictions = run / 'inputs' / sample['id'], run / 'predictions' / sample['id']
-            export_input(test_path, sample['id'], inputs)
+            export_sample(test_path.parent, sample, test['frame_size'], inputs)
             infer(Path(entry['path']), inputs / 'base.png', inputs / 'reference.png',
                   inputs / 'reference-base.png', inputs / 'layout.json', predictions, device, 4, 'binary')
             predicted = rgba(predictions / 'equipment.png')
             target = rgba(asset_path(test_path.parent, sample['equipment']))
-            reference = exported(image_tensor(rgba(inputs / 'reference.png')))
+            reference = image_tensor(rgba(inputs / 'reference.png'))
+            reference = exported(center_reference(reference) if canonical else reference)
             values = {name: [] for name in pooled}
-            for i in range(len(sample['frames'])):
-                if i == sample['reference_frame']:
-                    continue
+            for i in scored_indices(target, sample, test['frame_size']):
                 truth = exported(image_tensor(frame(target, sample, i, test['frame_size'])))
                 values['target'].append(truth)
                 values['model'].append(image_tensor(frame(predicted, sample, i, test['frame_size'])))
                 values['copy_reference'].append(reference)
                 values['empty'].append(torch.zeros_like(truth))
-            designs[sample['id']] = {name: metrics(v, values['target']) for name, v in values.items() if name != 'target'}
+            if values['target']:
+                designs[sample['id']] = {name: metrics(v, values['target']) for name, v in values.items() if name != 'target'}
             for name in pooled:
                 pooled[name].extend(values[name])
             samples.append({**{k: v for k, v in sample.items() if k != 'reference'}, 'base': (inputs / 'base.png').relative_to(run).as_posix(),

@@ -3,9 +3,11 @@ import pytest
 
 from PIL import Image
 
+from equipment_fitter.appearance import analyze
 from equipment_fitter.fixture import create_fixture
 from equipment_fitter.pilot import run_pilot
 from equipment_fitter.preview import preview_dataset
+from equipment_fitter.training import train
 
 
 @pytest.mark.parametrize("architecture", ["unet", "canonical_transfer"])
@@ -30,3 +32,20 @@ def test_offline_pilot_produces_reviewable_artifacts(tmp_path, architecture):
     # Empty predictions are inspectable failures, not a reason to abort the report.
     preview_dataset(output / "prediction-dataset.json", output / "empty-previews", allow_empty=True)
     assert (output / "empty-previews/glove-0.gif").is_file()
+
+
+def test_development_entry_points_reject_reserved_tests(tmp_path):
+    manifest = create_fixture(tmp_path / "data")
+    document = json.loads(manifest.read_text())
+    document["samples"][-1]["split"] = "test"
+    manifest.write_text(json.dumps(document))
+    config = tmp_path / "config.json"
+    config.write_text("{}")
+    output = tmp_path / "run"
+    with pytest.raises(ValueError, match="reserved test"):
+        run_pilot(manifest, config, output, "cpu")
+    with pytest.raises(ValueError, match="reserved test"):
+        train(manifest, config, output, "cpu")
+    with pytest.raises(ValueError, match="reserved test"):
+        analyze(tmp_path / "missing-checkpoint.pt", manifest, output)
+    assert not output.exists()

@@ -22,9 +22,8 @@
   the engineering baseline.
 - The papers support the reference-attention direction already taken. They do not support
   moving to a diffusion pipeline for 64 by 64 sprites at this stage.
-- The binding constraint is data: six training design families, one body, one animation.
-  @plan describes how to use a large image collection to remove that constraint and how to
-  test whether it really is the constraint.
+- Limited data is a plausible constraint: six training design families, one body, one
+  animation. @plan describes how to test the effect of expanding coverage.
 
 = Scope of this review
 
@@ -66,8 +65,8 @@ Nothing in the repository was changed apart from adding this file.
   [1],
   [`training.py` seeds each batch with `seed + step`. Seed 43 at step _s_ draws exactly
    the batch seed 42 draws at step _s_ + 1 (confirmed by experiment).],
-  [Only weight initialisation differs between seeds, so seed spread understates training
-   variance. The `none` versus `feet` ablation (0.1243 versus 0.1254) is within noise.],
+  [Weight initialisation differs, but nearly the entire batch sequence is shared.
+   The reported seed spread gives little evidence about sensitivity to batch order.],
 
   [2],
   [The plan requires three gates before milestone 6: RGBA reconstruction benchmark,
@@ -205,8 +204,8 @@ because the models are meant to serve a public website.
 
 Scaling data on top of the current flaws would multiply them.
 
-+ Replace per-step seeding with one generator seeded once per run.
-+ Drop or flag targets identical to their reference.
++ Use the per-run sampler and the reference-duplicate counts now reported by validation.
++ Score the copy baseline using the same reference input as the model.
 + Add the deterministic 2D-warp baseline and the hard-warp model variant.
 + Version the audit scripts that produced the unversioned JSON.
 
@@ -226,11 +225,13 @@ Scaling data on top of the current flaws would multiply them.
 == Stage 3: the experiment that tests the data hypothesis
 
 Train the same model on nested subsets of about 6, 25, 100 and 400 families, with fixed
-seeds and one fixed validation set. Plot held-out error against family count.
+seeds and one fixed validation set. Predeclare how to match training exposure and
+check convergence across subset sizes. Plot held-out error against family count.
 
-- If error keeps falling, data was the constraint; continue scaling.
-- If the curve is flat, the architecture is the limit, and the pretrained route becomes
-  justified by evidence.
+- If error keeps falling, further data collection is supported for this benchmark.
+- If the curve is flat, check convergence and the diversity of the added families.
+  Compare architectures under the same protocol to test whether model capacity
+  or the input representation explains the plateau.
 
 This turns the main claim of this review into something that can be refuted.
 
@@ -260,7 +261,7 @@ unreliable, so they must not enter any test set.
   [0], [Inventory and rights.], [Few kind A images exist: stages 4 and 5 become the main path.],
   [1], [Measurement fixes and warp baseline.], [The deterministic warp already matches the models.],
   [2], [Import kind A, freeze new tests.], [Rights do not permit the intended deployment.],
-  [3], [Family-count learning curve.], [The curve is flat: evaluate the pretrained route.],
+  [3], [Family-count learning curve.], [The curve is flat: check training exposure and data coverage, then compare architectures.],
   [4], [Pretraining on kind B.], [No gain over the same model without pretraining.],
   [5], [Synthetic and real reference pairs.], [The real paired test fails: reference handling needs a pretrained encoder.],
 )

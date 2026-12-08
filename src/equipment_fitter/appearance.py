@@ -5,7 +5,8 @@ from pathlib import Path
 
 import torch
 
-from .data import asset_path, frame, load_dataset, rgba, save_json, reference_pair
+from .canonical import canonical_conditioning, center_reference
+from .data import asset_path, frame, load_dataset, require_development, rgba, save_json, reference_pair, scored_indices
 from .model import build_model
 from .tensors import conditioning, image_tensor
 from .training import environment, select_device
@@ -50,10 +51,11 @@ def metrics(predictions, targets):
 def analyze(checkpoint_path, manifest, output, requested_device="cpu"):
     if output.exists():
         raise ValueError("Choose a new diagnostic output directory")
+    document, dataset = load_dataset(manifest)
+    require_development(document)
     torch.set_num_threads(4)
     device = select_device(requested_device)
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-    document, dataset = load_dataset(manifest)
     if checkpoint.get("format_version") != 1 or checkpoint.get("input_contract") not in ("aligned-reference-rgba-v1", "canonical-footwear-rgba-v1"):
         raise ValueError("Unsupported checkpoint")
     if checkpoint["dataset_fingerprint"] != dataset["fingerprint"]:
@@ -68,23 +70,24 @@ def analyze(checkpoint_path, manifest, output, requested_device="cpu"):
               "reference_sources": {s["id"]: s.get("reference", {}).get("kind", "frame_derived") for s in document["samples"]},
               "scope": "Dataset-declared reference provenance; no independent verification of authorship. Palette oracle uses targets only to measure a representation bound; never used for predictions."}
     pooled = {}
+    canonical = checkpoint["input_contract"] == "canonical-footwear-rgba-v1"
     for sample in document["samples"]:
         size = document["frame_size"]
         base = rgba(asset_path(manifest.parent, sample["base"]))
         item = rgba(asset_path(manifest.parent, sample["equipment"]))
-        ref_index = sample["reference_frame"]
-        if "reference" in sample and checkpoint["input_contract"] != "canonical-footwear-rgba-v1":
+        if "reference" in sample and not canonical:
             raise ValueError("Separately authored references require canonical checkpoints")
-        ref_image, body_image = reference_pair(manifest.parent, sample, size)
+        indices = scored_indices(item, sample, size)
+        if not indices:
+            continue
+        ref_image, body_image = reference_pair(manifest.parent, sample, size, base=base, equipment=item)
         ref, ref_base = image_tensor(ref_image).to(device), image_tensor(body_image)
+        copy_reference = center_reference(ref) if canonical else ref
         variants = {name: [] for name in ("model", "reference_palette", "copy_reference", "palette_oracle")}
         targets, sensitivity, inversion_errors = [], [], []
-        for i in range(len(sample["frames"])):
-            if i == ref_index:
-                continue
+        for i in indices:
             target_base = image_tensor(frame(base, sample, i, size))
-            if checkpoint["input_contract"] == "canonical-footwear-rgba-v1":
-                from .canonical import canonical_conditioning
+            if canonical:
                 inputs = canonical_conditioning(target_base, ref.cpu(), checkpoint["config"]["attachment"]).to(device)
             else:
                 inputs = conditioning(target_base, ref_base, ref.cpu()).to(device)
@@ -100,7 +103,7 @@ def analyze(checkpoint_path, manifest, output, requested_device="cpu"):
             inversion_errors.append(((changed[:3] - (1 - pred[:3])).abs() * mask).sum().item() / denom.item())
             targets.append(exported(target).cpu())
             for name, value in (("model", pred), ("reference_palette", project_palette(pred, ref)),
-                                ("copy_reference", ref), ("palette_oracle", project_palette(target, ref))):
+                                ("copy_reference", copy_reference), ("palette_oracle", project_palette(target, ref))):
                 variants[name].append(exported(value).cpu())
         result = {"split": sample["split"], "metrics": {k: metrics(v, targets) for k, v in variants.items()},
                   "inverted_reference_mean_rgb_change": sum(sensitivity) / len(sensitivity),

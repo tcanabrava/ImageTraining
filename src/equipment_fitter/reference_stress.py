@@ -8,8 +8,8 @@ from PIL import Image
 import torch
 
 from .appearance import exported, metrics
-from .data import asset_path, frame, load_dataset, rgba, save_json
-from .inference import export_input
+from .data import asset_path, frame, load_dataset, rgba, save_json, scored_indices
+from .inference import export_sample
 from .model import build_model
 from .preview import preview_dataset
 from .tensors import conditioning, image_tensor
@@ -58,8 +58,8 @@ def run(protocol_path, output, requested_device='cpu'):
     samples = [s for s in document['samples'] if s['split'] == 'val']
     if any('reference' in s for s in samples):
         raise ValueError('Registration stress requires frame-derived references')
-    if not samples:
-        raise ValueError('No validation samples')
+    if not dataset['target_frames']['val']:
+        raise ValueError('No eligible validation targets')
     if output.exists():
         raise ValueError('Choose a new output directory')
     for entry in protocol['checkpoints']:
@@ -75,7 +75,7 @@ def run(protocol_path, output, requested_device='cpu'):
     prepared = {}
     for sample in samples:
         source = output / 'references' / sample['id'] / 'source'
-        export_input(manifest, sample['id'], source)
+        export_sample(manifest.parent, sample, document['frame_size'], source)
         ref, ref_base = rgba(source / 'reference.png'), rgba(source / 'reference-base.png')
         for condition in CONDITIONS:
             item, body = transform_reference(ref, ref_base, condition)
@@ -105,17 +105,19 @@ def run(protocol_path, output, requested_device='cpu'):
                 ref, ref_base = image_tensor(item), image_tensor(body)
                 prediction_sheet = Image.new('RGBA', base.size)
                 predictions, targets = [], []
+                indices = set(scored_indices(target_sheet, sample, document['frame_size']))
                 for i, spec in enumerate(sample['frames']):
                     base_frame = image_tensor(frame(base, sample, i, document['frame_size']))
                     prediction = exported(model(conditioning(base_frame, ref_base, ref)[None].to(device)).sigmoid()[0]).cpu()
                     pixels = (prediction.permute(1, 2, 0).numpy() * 255).round().astype('uint8')
                     prediction_sheet.paste(Image.fromarray(pixels), tuple(spec['xy']))
-                    if i != sample['reference_frame']:
+                    if i in indices:
                         predictions.append(prediction)
                         targets.append(exported(image_tensor(frame(target_sheet, sample, i, document['frame_size']))))
                 prediction_sheet.save(run_dir / (sample['id'] + '.png'))
                 base.save(run_dir / (sample['id'] + '-base.png'))
-                designs[sample['id']] = metrics(predictions, targets)
+                if targets:
+                    designs[sample['id']] = metrics(predictions, targets)
                 pooled_predictions.extend(predictions)
                 pooled_targets.extend(targets)
                 preview_samples.append({**sample, 'base': sample['id'] + '-base.png', 'equipment': sample['id'] + '.png'})

@@ -51,6 +51,11 @@ def test_training_resume_and_inference_without_target_sheet(tmp_path, architectu
     train(manifest, config, tmp_path / "uninterrupted", "cpu")
     resumed = torch.load(tmp_path / "resumed/last.pt", weights_only=True)
     uninterrupted = torch.load(tmp_path / "uninterrupted/last.pt", weights_only=True)
+    sampler = torch.Generator().manual_seed(values["seed"])
+    for _ in range(3):
+        torch.randint(6, (values["batch_size"],), generator=sampler)
+    assert torch.equal(uninterrupted["sampler_state"], sampler.get_state())
+    assert torch.equal(resumed["sampler_state"], uninterrupted["sampler_state"])
     for key in resumed["model"]:
         assert torch.equal(resumed["model"][key], uninterrupted["model"][key])
     inputs = tmp_path / "inputs"

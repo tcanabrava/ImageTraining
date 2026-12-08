@@ -41,7 +41,9 @@ def test_multiview_split_isolation_and_reserved_manifest(tmp_path, monkeypatch):
     def fake_import(selection, output, cache):
         config = json.loads(selection.read_text())
         output.mkdir()
-        Image.new('RGBA', (16, 8), (1, 2, 3, 255)).save(output / 'base.png')
+        sheet = Image.new('RGBA', (16, 8), (1, 2, 3, 255))
+        sheet.putpixel((8, 0), (3, 2, 1, 255))
+        sheet.save(output / 'base.png')
         samples = []
         for item in config['equipment']:
             samples.append({'id': item['id'], 'design_id': item['design_id'], 'split': item['split'],

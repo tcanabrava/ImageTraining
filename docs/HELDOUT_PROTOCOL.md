@@ -33,3 +33,8 @@ set. This test does not authorize or validate production deployment.
 Evaluation status: completed as Iris job 6257931. See [results](RESULTS.md).
 The test set is now consumed; the original frozen protocol remains recorded in
 commit `d62dd34` and the saved run protocol/hash.
+
+The current evaluator excludes reference-identical targets and reports each
+sample's reference source. Canonical checkpoints are required when a test
+manifest includes separately authored artwork. To reproduce the historical
+56-frame scores, use the code and protocol revision recorded with that run.

@@ -15,7 +15,7 @@ import numpy as np
 import PIL
 import torch
 
-from .data import save_json
+from .data import load_dataset, require_development, save_json
 from .model import build_model, fitting_loss
 from .tensors import FrameDataset
 
@@ -116,9 +116,13 @@ def evaluate(model, dataset, device, batch_size=8, baseline=None):
             "premultiplied_mae": premult_error / pixels, "frames": len(dataset)}
 
 
-def train(manifest: Path, config_path: Path, output: Path, requested_device: str, resume: Path | None = None):
+def train(manifest: Path, config_path: Path, output: Path, requested_device: str, resume: Path | None = None,
+          *, validated_dataset=None):
     config = TrainConfig(**json.loads(config_path.read_text()))
     config.validate()
+    dataset = validated_dataset if validated_dataset is not None else load_dataset(manifest)
+    document, dataset_report = dataset
+    require_development(document)
     torch.set_num_threads(config.threads)
     random.seed(config.seed)
     np.random.seed(config.seed)
@@ -126,14 +130,15 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     device = select_device(requested_device)
-    training = FrameDataset(manifest, "train", config.architecture, config.attachment)
-    validation = FrameDataset(manifest, "val", config.architecture, config.attachment)
+    training = FrameDataset(manifest, "train", config.architecture, config.attachment, validated_dataset=dataset)
+    validation = FrameDataset(manifest, "val", config.architecture, config.attachment, validated_dataset=dataset)
     if not len(training):
         raise ValueError("Dataset has no training targets")
     if output.exists() and any(output.iterdir()) and resume is None:
         raise ValueError("Run directory is not empty; choose a new output or explicitly resume")
     model = build_model(asdict(config)).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate)
+    sampler = torch.Generator().manual_seed(config.seed)
     start_step = 0
     if resume is not None:
         checkpoint = torch.load(resume, map_location="cpu", weights_only=True)
@@ -146,6 +151,13 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
         for key in ("width", "batch_size", "learning_rate", "seed"):
             if checkpoint["config"][key] != getattr(config, key):
                 raise ValueError(f"Resume config mismatch: {key}")
+        sampler_state = checkpoint.get("sampler_state")
+        if sampler_state is None:
+            if dataset_report["reference_duplicate_frames"]["train"]:
+                raise ValueError("Legacy checkpoint used reference-identical targets; start a new run")
+            sampler = None  # Older checkpoints used a generator seeded per step.
+        else:
+            sampler.set_state(sampler_state)
         model.load_state_dict(checkpoint["model"])
         optimizer.load_state_dict(checkpoint["optimizer"])
         start_step = checkpoint["step"]
@@ -158,9 +170,10 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
     run = {"config": asdict(config), "environment": environment(device), "dataset": training.report,
            "manifest": str(manifest.resolve()), "frame_size": list(training.size),
            "parameters": sum(p.numel() for p in model.parameters()),
-           "resume": str(resume.resolve()) if resume else None, "initial_step": start_step}
+           "resume": str(resume.resolve()) if resume else None, "initial_step": start_step,
+           "sampling": "legacy_per_step" if sampler is None else "per_run_generator"}
     save_json(output / "run.json", run)
-    save_json(output / "dataset.json", json.loads(manifest.read_text()))
+    save_json(output / "dataset.json", document)
     baselines = {name: {split: evaluate(model, data, device, config.batch_size, name)
                        for split, data in (("train", training), ("val", validation))}
                  for name in ("empty", "copy_reference")}
@@ -173,7 +186,8 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
     for step in range(start_step + 1, config.steps + 1):
         model.train()
         tick = time.perf_counter()
-        indices = torch.randint(len(training), (config.batch_size,), generator=torch.Generator().manual_seed(config.seed + step))
+        generator = sampler if sampler is not None else torch.Generator().manual_seed(config.seed + step)
+        indices = torch.randint(len(training), (config.batch_size,), generator=generator)
         inputs, target, _ = batch(training, indices, device)
         optimizer.zero_grad(set_to_none=True)
         loss = fitting_loss(model(inputs), target)
@@ -195,6 +209,7 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
             print(json.dumps(record), flush=True)
             checkpoint = {"format_version": 1, "model": model.state_dict(), "optimizer": optimizer.state_dict(),
                           "step": step, "config": asdict(config), "frame_size": list(training.size),
+                          "sampler_state": sampler.get_state() if sampler is not None else None,
                           "dataset_fingerprint": training.report["fingerprint"],
                           "input_contract": "canonical-footwear-rgba-v1" if config.architecture == "canonical_transfer" else "aligned-reference-rgba-v1"}
             temporary = output / "last.pt.tmp"

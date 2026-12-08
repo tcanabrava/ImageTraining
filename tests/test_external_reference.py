@@ -3,10 +3,10 @@ import json
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, PngImagePlugin
 import torch
 
-from equipment_fitter.data import load_dataset, frame, rgba
+from equipment_fitter.data import load_dataset, frame, rgba, target_fingerprint
 from equipment_fitter.fixture import create_fixture
 from equipment_fitter.inference import export_input
 from equipment_fitter.tensors import FrameDataset
@@ -19,10 +19,15 @@ def prepare(tmp_path):
     # Synthetic test-only reference; not a real independently authored benchmark.
     image = Image.new('RGBA', (32, 32))
     image.paste((10, 90, 200, 255), (8, 10, 13, 17))
-    image.save(path.parent / 'reference.png')
+    pnginfo = PngImagePlugin.PngInfo()
+    pnginfo.add_text('creator', 'test fixture')
+    image.save(path.parent / 'reference.png', pnginfo=pnginfo)
+    sample = doc['samples'][0]
     provenance = {'creator': 'test fixture', 'source': 'synthetic test', 'rights': 'test only',
                   'design_description': 'Test color patch', 'method': 'human_drawn',
                   'image_sha256': hashlib.sha256((path.parent / 'reference.png').read_bytes()).hexdigest(),
+                  'target_design_id': sample['design_id'],
+                  'target_fingerprint': target_fingerprint(path.parent, sample, doc['frame_size']),
                   'pairing_review': {'status': 'accepted', 'reviewer': 'test fixture', 'notes': 'Synthetic software test only'}}
     (path.parent / 'reference.json').write_text(json.dumps(provenance))
     doc['samples'][0]['reference'] = {'kind': 'separately_authored', 'image': 'reference.png', 'provenance': 'reference.json'}
@@ -34,7 +39,9 @@ def test_external_reference_used_fingerprinted_and_exported_without_body(tmp_pat
     path, doc = prepare(tmp_path)
     before = load_dataset(path)[1]['fingerprint']
     dataset = FrameDataset(path, 'train', 'canonical_transfer')
-    assert dataset[0][2][2].max() == 200 / 255
+    inputs, _, copy_reference = dataset[0]
+    assert copy_reference[2].max() == 200 / 255
+    assert torch.equal(inputs[8:12], copy_reference)
     export_input(path, doc['samples'][0]['id'], tmp_path / 'input')
     assert not (tmp_path / 'input/reference-base.png').exists()
     assert (tmp_path / 'input/reference.png').read_bytes() == (path.parent / 'reference.png').read_bytes()
@@ -48,6 +55,24 @@ def test_external_reference_used_fingerprinted_and_exported_without_body(tmp_pat
     config.write_text(json.dumps({'architecture': 'canonical_transfer', 'width': 4, 'steps': 1, 'threads': 1}))
     run_pilot(path, config, tmp_path / 'pilot', 'cpu')
     assert (tmp_path / 'pilot/previews/glove-0.png').exists()
+    assert (tmp_path / 'pilot/inputs/glove-0/reference.png').read_bytes() == (path.parent / 'reference.png').read_bytes()
+
+
+def test_rejects_blank_review_and_changed_pairing_target(tmp_path):
+    path, doc = prepare(tmp_path)
+    meta = path.parent / 'reference.json'
+    info = json.loads(meta.read_text())
+    blank = {**info, 'pairing_review': {**info['pairing_review'], 'notes': '   '}}
+    meta.write_text(json.dumps(blank))
+    with pytest.raises(ValueError, match='accepted pairing'):
+        load_dataset(path)
+    meta.write_text(json.dumps(info))
+    target_path = path.parent / doc['samples'][0]['equipment']
+    image = rgba(target_path)
+    image.putpixel((33, 0), (125, 10, 0, 255))
+    image.save(target_path)
+    with pytest.raises(ValueError, match='current target assets'):
+        load_dataset(path)
 
 
 def test_rejects_pending_pair_and_changed_image(tmp_path):

@@ -30,9 +30,12 @@ Transparent equipment pixels are hidden when composited over the base. Optional
 metadata can record animation name, view, anchors, license, and provenance.
 
 The pilot conditions on the equipment frame at `reference_frame` and the matching
-base frame. Other frames are training/evaluation targets. This intentionally tests
-reference-to-other-pose fitting; it does not yet accept a separate generated item
-illustration. All recolors/variants of one design must share `design_id` and split.
+base frame in aligned models. Frame-derived targets with visible RGBA identical
+to the reference in the same position are excluded from training and scoring.
+Validation reports their counts as `reference_duplicate_frames` by split.
+Animation layouts and previews retain every frame. Canonical models also accept
+reviewed separately authored items. All recolors and variants of one design must
+share `design_id` and split.
 The validator catches inconsistent group assignment, not semantic duplicates; the
 asset selection still needs manual review.
 
@@ -94,10 +97,10 @@ sbatch hpc/compare.sbatch data/lpc-footwear-expanded/development.json 1600
 ```
 
 `dataset.json` includes all splits for data audit. `development.json` includes
-only train/validation; `reserved-test.json` only test. The comparison runner rejects
-manifests containing test samples. Do not use the full manifest for routine
-training/diagnostics. Data inspection is allowed for integrity, but reserved-test
-model scores must wait until the model/protocol are frozen. Preserve all nested
+only train/validation; `reserved-test.json` only test. Training, pilot, and development
+diagnostic commands reject manifests containing test samples. Use the full
+manifest for data integrity inspection and the frozen evaluator for reserved-test
+scores. Preserve all nested
 per-view selections, source hashes, and credit files when transferring data.
 
 The planned expanded comparison uses the same three seeds and batch size, with

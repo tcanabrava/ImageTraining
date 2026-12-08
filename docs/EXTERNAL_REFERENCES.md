@@ -17,7 +17,10 @@ Add an optional `reference` object to a normal dataset sample:
 The image must be nonempty RGBA at the dataset frame size. Provenance must contain
 `creator`, `source` (source URL or full prompt/model details), `rights`,
 `design_description`, `method` (`human_drawn` or `text_to_image`), `image_sha256`,
-and a `pairing_review` with `status: accepted`, `reviewer`, and substantive `notes`.
+`target_design_id`, `target_fingerprint`, and a `pairing_review` with
+`status: accepted`, a nonblank `reviewer`, and substantive `notes`.
+The authoring command fills in the target design and fingerprint from the body,
+equipment sheet, and frame layout. If those change, prepare and review a new pair.
 Target inspection informing a text prompt must be disclosed; do not call that an
 independently invented matching design. Rights records are declarations, not an
 automated licensing determination.
@@ -30,8 +33,8 @@ two drawings actually depict the same item. A review remains necessary.
 
 Training reads the external image instead of cropping equipment targets. Only
 `canonical_transfer` accepts it: no reference body is fabricated from the targets.
-Export preserves original provenance and saves the supplied image, and canonical
-pilot inference centers it without a reference-body file. Inference still receives
+Export copies the supplied image and its provenance byte-for-byte. Canonical
+inference centers the image in memory without a reference-body file. Inference receives
 no target sheets. Prediction manifests omit the external-reference declarations
 because those declarations describe supervision, not predicted assets.
 
@@ -39,7 +42,7 @@ For backwards-compatible evaluation, `reference_frame` remains an excluded targe
 index even with external art. It does not determine the external input image.
 This sacrifices one target frame but keeps comparisons with old runs consistent;
 a future all-target protocol must explicitly change that choice. The copy-reference
-baseline simply copies the supplied image and does not assume it is registered.
+baseline copies the same centered image that canonical inference receives.
 
 ## Preparing review dossiers
 

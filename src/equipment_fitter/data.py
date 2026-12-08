@@ -47,6 +47,7 @@ def load_dataset(path: str | Path, *, require_nonempty_equipment: bool = True) -
     groups, identifiers, files = {}, set(), set()
     images = {}
     counts = {split: 0 for split in ("train", "val", "test")}
+    duplicates = dict.fromkeys(counts, 0)
     for sample in samples:
         identifier = sample.get("id", "")
         if not re.fullmatch(r"[a-zA-Z0-9_-]+", identifier) or identifier in identifiers:
@@ -98,13 +99,16 @@ def load_dataset(path: str | Path, *, require_nonempty_equipment: bool = True) -
         if require_nonempty_equipment and not any(frame(equipment, sample, i, size).getchannel("A").getbbox()
                                                  for i in range(len(frames)) if i != reference):
             raise ValueError(f"{identifier}: all non-reference targets are empty")
-        counts[split] += len(frames) - 1
+        eligible = len(scored_indices(equipment, sample, size))
+        counts[split] += eligible
+        duplicates[split] += len(frames) - 1 - eligible
     digest = hashlib.sha256()
     digest.update(json.dumps(document, sort_keys=True, separators=(",", ":")).encode())
     for file in sorted(files):
         digest.update(file.relative_to(path.parent.resolve()).as_posix().encode())
         digest.update(hashlib.sha256(file.read_bytes()).digest())
     return document, {"samples": len(samples), "designs": len(groups), "target_frames": counts,
+                      "reference_duplicate_frames": duplicates,
                       "fingerprint": digest.hexdigest()}
 
 
@@ -124,6 +128,37 @@ def visible_signature(image):
     return crop.size, background.tobytes()
 
 
+def scored_indices(equipment, sample, size):
+    """Keep distinct target poses while preserving the original animation layout."""
+    reference_index = sample["reference_frame"]
+    indices = [i for i in range(len(sample["frames"])) if i != reference_index]
+    if "reference" in sample:
+        return indices
+
+    def positioned_signature(index):
+        tile = frame(equipment, sample, index, size)
+        return tile.getchannel("A").getbbox(), visible_signature(tile)
+
+    reference = positioned_signature(reference_index)
+    return [i for i in indices if positioned_signature(i) != reference]
+
+
+def target_fingerprint(root, sample, size):
+    """Bind the pairing review to the target assets, identity, and frame layout."""
+    metadata = {key: sample[key] for key in ("id", "design_id", "category", "frames", "reference_frame")}
+    metadata["view"] = sample.get("view")
+    metadata["frame_size"] = list(size)
+    digest = hashlib.sha256(json.dumps(metadata, sort_keys=True, separators=(",", ":")).encode())
+    for key in ("base", "equipment"):
+        digest.update(hashlib.sha256(asset_path(root, sample[key]).read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def require_development(document):
+    if any(sample["split"] == "test" for sample in document["samples"]):
+        raise ValueError("Use a development manifest without reserved test samples")
+
+
 def validate_external_reference(root, sample, size, equipment):
     spec = sample["reference"]
     if spec.get("kind") != "separately_authored":
@@ -141,17 +176,26 @@ def validate_external_reference(root, sample, size, equipment):
     if provenance.get("method") not in ("human_drawn", "text_to_image"):
         raise ValueError("Reference method must declare human_drawn or text_to_image")
     review = provenance.get("pairing_review", {})
-    if review.get("status") != "accepted" or not review.get("reviewer") or not review.get("notes"):
+    if (not isinstance(review, dict) or review.get("status") != "accepted"
+            or any(not isinstance(review.get(key), str) or not review[key].strip()
+                   for key in ("reviewer", "notes"))):
         raise ValueError("External reference requires an accepted pairing review")
+    if (provenance.get("target_design_id") != sample["design_id"]
+            or provenance.get("target_fingerprint") != target_fingerprint(root, sample, size)):
+        raise ValueError("External reference review does not match the current target assets and layout")
     signature = visible_signature(image)
     if any(signature == visible_signature(frame(equipment, sample, i, size)) for i in range(len(sample["frames"]))):
         raise ValueError("External reference duplicates a target frame (possibly translated)")
     return image
 
 
-def reference_pair(root, sample, size):
+def reference_pair(root, sample, size, *, base=None, equipment=None):
     """External artwork never borrows a reference body from the target animation."""
     if "reference" in sample:
         return rgba(asset_path(root, sample["reference"]["image"])), Image.new("RGBA", tuple(size))
-    return (frame(rgba(asset_path(root, sample["equipment"])), sample, sample["reference_frame"], size),
-            frame(rgba(asset_path(root, sample["base"])), sample, sample["reference_frame"], size))
+    if equipment is None:
+        equipment = rgba(asset_path(root, sample["equipment"]))
+    if base is None:
+        base = rgba(asset_path(root, sample["base"]))
+    return (frame(equipment, sample, sample["reference_frame"], size),
+            frame(base, sample, sample["reference_frame"], size))

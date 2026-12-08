@@ -24,7 +24,9 @@ silently falling back to CPU. The 200-step smoke config checks the pipeline;
 `configs/train-overfit.json` runs 1,000 steps for the single-design diagnostic.
 Neither is a convergence guarantee or a GPU-time estimate.
 
-The training sampler draws a seeded batch with replacement each step. The small
+The training sampler draws batches with replacement from a generator seeded once
+per run. Checkpoints store the generator state so a resumed run uses the same
+remaining batches. The small
 pilot is cached in host memory. Batch size therefore need not be smaller than the
 number of frames. The loss combines foreground-balanced alpha BCE, Dice loss,
 visible RGB L1, and balanced premultiplied RGB error. RGB below zero target alpha
@@ -56,9 +58,11 @@ python -m equipment_fitter train \
   --resume runs/glove-smoke/last.pt --output runs/glove-continued --device cuda
 ```
 
-The dataset fingerprint, model width, batch size, learning rate, and seed must
-match. Sampling continues from the stored step. CPU resume equivalence is tested;
-bitwise results across different GPU/software stacks are not promised.
+The dataset fingerprint, architecture, attachment mode, model width, batch size,
+learning rate, and seed must match. Sampling continues from the stored generator
+state. Legacy checkpoints retain their original per-step sampler when the
+training targets are unchanged. Start a new run if the dataset contains training
+targets that now match their reference and are excluded.
 
 ## Standalone inference
 
@@ -103,11 +107,13 @@ PYTHONPATH=src python -m equipment_fitter.appearance \
 On Iris, submit `sbatch hpc/appearance.sbatch CHECKPOINT MANIFEST` from the project
 root. This uses the shared module/venv setup and saves `runs/appearance-JOBID/`.
 
-The diagnostic excludes reference frames and reports per-design and pooled split
+The diagnostic accepts development manifests and excludes reference frames and
+reference-identical targets. It reports per-design and pooled split
 scores after the same binary-alpha threshold and 8-bit quantization as PNG export.
 Target-foreground composite MAE penalizes missing equipment pixels, unlike RGB
 error that ignores predicted visibility. Comparisons include unchanged model
 output, copy-reference, and nearest visible-reference-palette projection in sRGB.
+The copy baseline uses the centered reference for canonical checkpoints.
 Projection preserves predicted alpha and cannot repair missing geometry.
 
 A separate **palette oracle** projects target colors onto the reference palette,

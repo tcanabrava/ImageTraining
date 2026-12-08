@@ -3,12 +3,12 @@ import argparse
 from pathlib import Path
 import shutil
 
-from .data import load_dataset, save_json
+from .data import load_dataset, save_json, target_fingerprint
 from .preview import preview_dataset
 
 
 def prepare(manifest, output):
-    document, report = load_dataset(manifest)
+    document, _ = load_dataset(manifest)
     if output.exists():
         raise ValueError('Choose a new authoring directory')
     if output.resolve().is_relative_to(manifest.parent.resolve()):
@@ -23,7 +23,8 @@ def prepare(manifest, output):
             'creator': '', 'source': '', 'rights': '', 'design_description': '',
             'method': '', 'image_sha256': '',
             'pairing_review': {'status': 'pending', 'reviewer': '', 'notes': ''},
-            'target_design_id': sample['design_id'], 'target_fingerprint': report['fingerprint']})
+            'target_design_id': sample['design_id'],
+            'target_fingerprint': target_fingerprint(manifest.parent, sample, document['frame_size'])})
         samples.append({**sample, 'base': 'targets/' + sample['base'], 'equipment': 'targets/' + sample['equipment'],
                         'reference': {'kind': 'separately_authored', 'image': f'references/{name}.png',
                                       'provenance': f'references/{name}.json'}})

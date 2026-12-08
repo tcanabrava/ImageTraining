@@ -1,7 +1,7 @@
 """Canonical reference ablation: with and without a body-derived footwear ROI."""
 import argparse
 from pathlib import Path
-from .data import load_dataset, save_json
+from .data import load_dataset, require_development, save_json
 from .pilot import run_pilot
 from .appearance import analyze
 
@@ -10,8 +10,7 @@ def compare(manifest, output, device, steps=200):
     if type(steps) is not int or steps < 1:
         raise ValueError("steps must be a positive integer")
     document, _ = load_dataset(manifest)
-    if any(s["split"] == "test" for s in document["samples"]):
-        raise ValueError("Use a development manifest without reserved test samples")
+    require_development(document)
     if output.exists():
         raise ValueError("Choose a new comparison directory")
     output.mkdir(parents=True)
