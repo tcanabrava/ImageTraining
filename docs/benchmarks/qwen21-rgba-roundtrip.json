@@ -1,0 +1,485 @@
+{
+  "environment": {
+    "python": "3.14.10",
+    "python_executable": "/tmp/image-training-qwen21-env/bin/python",
+    "loaded_modules": [],
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+    "cuda_build": "13.4",
+    "device": "cpu",
+    "git_revision": "00fcd3c21e1755fa4546e4479b66e396ef0c1d0c",
+    "git_dirty": true
+  },
+  "diffusers": "0.42.1",
+  "dtype": "torch.float32",
+  "dataset": {
+    "samples": 32,
+    "designs": 7,
+    "target_frames": {
+      "train": 164,
+      "val": 55,
+      "test": 0
+    },
+    "reference_duplicate_frames": {
+      "train": 4,
+      "val": 1,
+      "test": 0
+    },
+    "fingerprint": "2daacc0965ecb1236368b1cc988a08e73f79ebfc866ef9bfff1336b76aa1f75e"
+  },
+  "source": "Qwen-Image-2.1 standalone RGBA VAE",
+  "selection": "First and last nonempty eligible target per validation sample",
+  "preview_columns": [
+    "original",
+    "1x",
+    "2x",
+    "4x"
+  ],
+  "gate": {
+    "alpha_iou_min": 0.95,
+    "boundary_f1_min": 0.9,
+    "foreground_composite_mae_max": 0.047058823529411764
+  },
+  "scales": {
+    "1": {
+      "resolution": [
+        64,
+        64
+      ],
+      "latent_shape": [
+        64,
+        1,
+        4,
+        4
+      ],
+      "metrics": {
+        "frames": 16,
+        "alpha_iou": 0.9538341158059468,
+        "alpha_recall": 0.9862459546925566,
+        "premultiplied_mae": 0.001631035003811121,
+        "target_foreground_composite_mae": 0.08304143286317169,
+        "boundary_f1": 0.9297619047619048,
+        "soft_alpha_mae": 0.007207892835140228,
+        "soft_target_foreground_composite_mae": 0.08240859639683201
+      },
+      "samples": {
+        "plate-boots-north": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0013639962999150157,
+          "target_foreground_composite_mae": 0.05912093847096492,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.006802428513765335,
+          "soft_target_foreground_composite_mae": 0.06085262264944679
+        },
+        "ghillies-north": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.9666666666666667,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0013470817357301712,
+          "target_foreground_composite_mae": 0.09428668844288793,
+          "boundary_f1": 0.966183574879227,
+          "soft_alpha_mae": 0.006964231375604868,
+          "soft_target_foreground_composite_mae": 0.09362589079758217
+        },
+        "plate-boots-west": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.9880239520958084,
+          "alpha_recall": 0.9939759036144579,
+          "premultiplied_mae": 0.0013445286313071847,
+          "target_foreground_composite_mae": 0.06624931120968248,
+          "boundary_f1": 0.9842931937172775,
+          "soft_alpha_mae": 0.006337124854326248,
+          "soft_target_foreground_composite_mae": 0.06582871402602598
+        },
+        "ghillies-west": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.8780487804878049,
+          "alpha_recall": 0.9473684210526315,
+          "premultiplied_mae": 0.0015810099430382252,
+          "target_foreground_composite_mae": 0.10823300010279606,
+          "boundary_f1": 0.8543689320388349,
+          "soft_alpha_mae": 0.007574104238301516,
+          "soft_target_foreground_composite_mae": 0.10286362408197414
+        },
+        "plate-boots-south": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.991701244813278,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.002326516667380929,
+          "target_foreground_composite_mae": 0.07941039336775137,
+          "boundary_f1": 0.975609756097561,
+          "soft_alpha_mae": 0.007617666386067867,
+          "soft_target_foreground_composite_mae": 0.079415096564938
+        },
+        "ghillies-south": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.863013698630137,
+          "alpha_recall": 0.9545454545454546,
+          "premultiplied_mae": 0.002167266560718417,
+          "target_foreground_composite_mae": 0.11781540302315144,
+          "boundary_f1": 0.8487394957983193,
+          "soft_alpha_mae": 0.008620558306574821,
+          "soft_target_foreground_composite_mae": 0.11998585980347913
+        },
+        "plate-boots-east": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.9939759036144579,
+          "alpha_recall": 0.9939759036144579,
+          "premultiplied_mae": 0.001409313641488552,
+          "target_foreground_composite_mae": 0.06954877922333867,
+          "boundary_f1": 0.9894736842105263,
+          "soft_alpha_mae": 0.00625813752412796,
+          "soft_target_foreground_composite_mae": 0.06801440533863971
+        },
+        "ghillies-east": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.8809523809523809,
+          "alpha_recall": 0.9736842105263158,
+          "premultiplied_mae": 0.0015085656195878983,
+          "target_foreground_composite_mae": 0.09751175997550027,
+          "boundary_f1": 0.826530612244898,
+          "soft_alpha_mae": 0.007488894741982222,
+          "soft_target_foreground_composite_mae": 0.09414489924559119
+        }
+      },
+      "passes": false
+    },
+    "2": {
+      "resolution": [
+        128,
+        128
+      ],
+      "latent_shape": [
+        64,
+        1,
+        8,
+        8
+      ],
+      "metrics": {
+        "frames": 16,
+        "alpha_iou": 0.9840383080606544,
+        "alpha_recall": 0.9975728155339806,
+        "premultiplied_mae": 0.0006513807456940413,
+        "target_foreground_composite_mae": 0.03387693962747354,
+        "boundary_f1": 0.9681978798586572,
+        "soft_alpha_mae": 0.005601411685347557,
+        "soft_target_foreground_composite_mae": 0.03578158052479436
+      },
+      "samples": {
+        "plate-boots-north": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0005501940613612533,
+          "target_foreground_composite_mae": 0.023847564818367126,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.005043657962232828,
+          "soft_target_foreground_composite_mae": 0.02447394382806472
+        },
+        "ghillies-north": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0005066317389719188,
+          "target_foreground_composite_mae": 0.03577868143717448,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.005592256784439087,
+          "soft_target_foreground_composite_mae": 0.03672230654749377
+        },
+        "plate-boots-west": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0005677466979250312,
+          "target_foreground_composite_mae": 0.0280179575265172,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.005065678618848324,
+          "soft_target_foreground_composite_mae": 0.02879272598818124
+        },
+        "ghillies-west": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.9743589743589743,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0005693423445336521,
+          "target_foreground_composite_mae": 0.04013301336277298,
+          "boundary_f1": 0.9473684210526315,
+          "soft_alpha_mae": 0.005808632355183363,
+          "soft_target_foreground_composite_mae": 0.04497163895277949
+        },
+        "plate-boots-south": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.001055549131706357,
+          "target_foreground_composite_mae": 0.036180161033215384,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.005621457472443581,
+          "soft_target_foreground_composite_mae": 0.03708121966118593
+        },
+        "ghillies-south": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.9214285714285714,
+          "alpha_recall": 0.9772727272727273,
+          "premultiplied_mae": 0.000838535197544843,
+          "target_foreground_composite_mae": 0.04863339241104896,
+          "boundary_f1": 0.9142857142857143,
+          "soft_alpha_mae": 0.006814874708652496,
+          "soft_target_foreground_composite_mae": 0.054451942443847656
+        },
+        "plate-boots-east": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0005651935352943838,
+          "target_foreground_composite_mae": 0.027891961446248864,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.00499818054959178,
+          "soft_target_foreground_composite_mae": 0.028980946445082086
+        },
+        "ghillies-east": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 0.95,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0005578533746302128,
+          "target_foreground_composite_mae": 0.03764476274189196,
+          "boundary_f1": 0.8921568627450981,
+          "soft_alpha_mae": 0.005866555497050285,
+          "soft_target_foreground_composite_mae": 0.0401175872624269
+        }
+      },
+      "passes": true
+    },
+    "4": {
+      "resolution": [
+        256,
+        256
+      ],
+      "latent_shape": [
+        64,
+        1,
+        16,
+        16
+      ],
+      "metrics": {
+        "frames": 16,
+        "alpha_iou": 1.0,
+        "alpha_recall": 1.0,
+        "premultiplied_mae": 0.00018302568059880286,
+        "target_foreground_composite_mae": 0.009704507541759371,
+        "boundary_f1": 1.0,
+        "soft_alpha_mae": 0.0043795122765004635,
+        "soft_target_foreground_composite_mae": 0.010527157089085255
+      },
+      "samples": {
+        "plate-boots-north": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.00017568554903846234,
+          "target_foreground_composite_mae": 0.0076148993544267385,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0042121438309550285,
+          "soft_target_foreground_composite_mae": 0.007686233184114755
+        },
+        "ghillies-north": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.00014728221867699176,
+          "target_foreground_composite_mae": 0.010401172199468503,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0044060200452804565,
+          "soft_target_foreground_composite_mae": 0.010936068392348015
+        },
+        "plate-boots-west": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.00015526068455073982,
+          "target_foreground_composite_mae": 0.007662021012670065,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.004227462224662304,
+          "soft_target_foreground_composite_mae": 0.007774520590602155
+        },
+        "ghillies-west": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0001552606699988246,
+          "target_foreground_composite_mae": 0.011156977268687467,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0044605927541852,
+          "soft_target_foreground_composite_mae": 0.013342641250431886
+        },
+        "plate-boots-south": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.000292330514639616,
+          "target_foreground_composite_mae": 0.010019964752835708,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.004337086342275143,
+          "soft_target_foreground_composite_mae": 0.01003242636325469
+        },
+        "ghillies-south": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.00023328994575422257,
+          "target_foreground_composite_mae": 0.014478115120319405,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.004691808484494686,
+          "soft_target_foreground_composite_mae": 0.018163448632365527
+        },
+        "plate-boots-east": {
+          "design_id": "lpc-plate-boots",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.00016307958867400885,
+          "target_foreground_composite_mae": 0.008047879460346267,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0042480467818677425,
+          "soft_target_foreground_composite_mae": 0.008287360869258284
+        },
+        "ghillies-east": {
+          "design_id": "lpc-ghillies",
+          "frame_indices": [
+            1,
+            7
+          ],
+          "frames": 2,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.00014201643352862448,
+          "target_foreground_composite_mae": 0.010205250734474227,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.004452933557331562,
+          "soft_target_foreground_composite_mae": 0.011470397313435873
+        }
+      },
+      "passes": true
+    }
+  },
+  "config.json_sha256": "9785d527b278cb8b210e9f48a8028d92a4190968ce7e24c8fc85d9d1b82f6ba2",
+  "diffusion_pytorch_model.safetensors_sha256": "a07a1b7c4ee2966a1b3bdc37de9b4f983d56937e46619f709a80b6e490675417",
+  "elapsed_seconds": 157.5566448699974
+}

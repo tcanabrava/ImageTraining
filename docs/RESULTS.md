@@ -528,3 +528,51 @@ and pending dossier are local under `data/reference-authoring-*`; they remain ou
 Git. This failed pairing is evidence that category-matching text generation alone
 cannot supply reliable same-design supervision. Design-first reference/layer authoring
 and fresh family splits remain necessary before claiming an independent-reference benchmark.
+
+## Qwen-Image-2.1 RGBA codec gate
+
+This experiment isolates the pretrained codec before adapting the generator.
+It uses the first and last eligible nonempty equipment target for each sample in
+the four-view development validation split. All three conditions use the same
+16 frames from plate boots and ghillies. The reserved split is excluded.
+
+The frozen codec encodes each tile with hidden RGB cleared and decodes the
+posterior mode. Compare native 64×64 against nearest-neighbor enlargement to
+128×128 and 256×256. Larger reconstructions return to 64×64 by alpha-aware box
+resampling. The gate requires pooled binary-alpha IoU of at least 0.95,
+exact-position one-pixel boundary F1 of at least 0.90, and binary-export
+target-foreground composite MAE of at most 12/255. The report also includes
+soft-alpha and premultiplied color errors and per-sample scores.
+
+Use the [official VAE files](https://huggingface.co/Qwen/Qwen-Image-2.1/tree/d26bb61231c349cf6b7896fa83353113880e1ba3/vae)
+with the project's training dependencies and Diffusers 0.42.1. Only the VAE
+files are needed. Download them once and use the local copy for the benchmark.
+
+```sh
+hf download Qwen/Qwen-Image-2.1 vae/config.json vae/diffusion_pytorch_model.safetensors \
+  --revision d26bb61231c349cf6b7896fa83353113880e1ba3 --local-dir data/qwen-image-2.1
+PYTHONPATH=src python -m equipment_fitter.rgba_roundtrip \
+  --manifest data/lpc-footwear-expanded/development.json --vae data/qwen-image-2.1/vae \
+  --output runs/qwen21-rgba-roundtrip --device cpu
+```
+
+The report records the codec file hashes, package versions, latent dimensions,
+and per-sample results. The contact sheets show the original followed by the
+three working resolutions.
+
+| Working resolution | Latent grid | Alpha IoU ↑ | Boundary F1 ↑ | Foreground composite MAE ↓ | Pooled gate |
+|---|---:|---:|---:|---:|---|
+| 64×64 | 4×4 | 0.9538 | 0.9298 | 0.0830 | Fail |
+| 128×128 | 8×8 | 0.9840 | 0.9682 | 0.0339 | Pass |
+| 256×256 | 16×16 | 1.0000 | 1.0000 | 0.0097 | Pass |
+
+The 128×128 condition passed in aggregate but missed individual thresholds
+on ghillies in the south and east views. At 256×256 all eight samples recovered
+the exact binary alpha geometry and each met the foreground error threshold.
+Foreground color still changed slightly. Use 256×256 as the starting resolution
+for an adapter experiment. The result measures codec reconstruction on two
+development families. It establishes neither generation nor fitting quality.
+
+The FP32 run took 158 seconds for reconstruction, scoring, and previews on CPU
+with four threads. See the [benchmark JSON](benchmarks/qwen21-rgba-roundtrip.json)
+and local previews under `runs/qwen21-rgba-roundtrip-2026-12-08/`.

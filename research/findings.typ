@@ -40,7 +40,8 @@
   [Other eight papers], [Method, training, ablation and limitation passages only.],
 )
 
-Nothing in the repository was changed apart from adding this file.
+The initial audit at `b474d0f` was read-only. The follow-up verification section
+records the checks performed after the fixes.
 
 = What was verified
 
@@ -112,6 +113,65 @@ Yes, mechanically. The loss ignores RGB under zero alpha and balances foreground
 background. Reference frames are excluded as targets, and inference never reads target
 equipment. Checkpoint, resume and export behave as documented. The one real flaw is
 finding 1, which weakens the statistics but not the training itself.
+
+= Follow-up verification at `00fcd3c`
+
+- *Automated tests.* All 44 tests passed locally. Coverage includes checkpoint
+  resume equivalence, reserved-split rejection in development commands,
+  reference-identical target exclusion, and external-reference export and review
+  validation.
+- *End-to-end CPU smoke test.* A one-update canonical pilot ran on the expanded
+  footwear development manifest and generated previews for all 32 samples.
+  Training and the appearance diagnostic scored 164 training targets and 55
+  validation targets and agreed on copy-reference alpha IoU. The copy baseline
+  now uses the same centered reference as the model.
+- *Dataset audit.* Validation identified four training targets, one validation
+  target, and one reserved-test target with visible RGBA identical to their
+  reference at the same position. The scoring policy excludes those six targets
+  and preserves every frame in animation previews. The reserved split was
+  inspected for duplicate counts only.
+- *Reproducibility.* New runs seed one batch generator per run and persist its
+  state in checkpoints. The published GPU benchmarks remain historical results
+  from the original sampler and target selection.
+- *External references.* Regression tests verify byte-for-byte export of the
+  reviewed image, rejection when the target assets change, and frozen-evaluation
+  preflight for canonical checkpoints. These tests use synthetic fixtures.
+- *Aion CPU verification.* Slurm job `16617598` completed successfully on
+  `aion-0117`. All 44 tests passed in 9.42 seconds with Python 3.11.5,
+  PyTorch 2.3.0, and the cluster's pytest 7.4.3. The canonical pilot reproduced
+  the local target counts, generated 32 previews, and confirmed agreement on
+  copy-reference IoU between training and the appearance diagnostic.
+
+Both smoke runs used CPU and exercised the pipeline and scoring contract.
+Model quality, GPU execution, and performance on real separately authored
+references remain unverified for this commit.
+
+= Qwen-Image-2.1 RGBA codec gate
+
+The frozen Qwen-Image-2.1 codec round-tripped 16 development validation targets
+from plate boots and ghillies in all four views. Each condition used the same
+targets, with nearest-neighbor enlargement and alpha-aware box reduction to
+64 by 64 pixels. Training and reserved-test scoring were outside this experiment.
+
+#tbl(
+  columns: (auto, auto, auto, auto, auto),
+  [Working size], [Alpha IoU], [Boundary F1], [Foreground composite MAE], [Pooled gate],
+  [64 by 64], [0.9538], [0.9298], [0.0830], [Fail],
+  [128 by 128], [0.9840], [0.9682], [0.0339], [Pass],
+  [256 by 256], [1.0000], [1.0000], [0.0097], [Pass],
+)
+
+The pooled criteria were at least 0.95 alpha IoU and 0.90 boundary F1, with
+foreground composite MAE at most 12/255. At 128 by 128, two ghillies views
+missed individual thresholds. At 256 by 256, all eight samples recovered the
+exact binary alpha mask. Small color differences remained. The FP32 CPU run
+took 158 seconds for reconstruction, scoring, and previews.
+
+Use 256 by 256 for the first adapter experiment. Codec reconstruction provides
+a fidelity check before training. Fitting to new poses and independent
+references still requires separate evaluation. The reproducible command and
+per-sample metrics are recorded in `docs/RESULTS.md` and
+`docs/benchmarks/qwen21-rgba-roundtrip.json`.
 
 = What the papers say about the route
 
