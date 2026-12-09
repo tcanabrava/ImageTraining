@@ -576,3 +576,75 @@ development families. It establishes neither generation nor fitting quality.
 The FP32 run took 158 seconds for reconstruction, scoring, and previews on CPU
 with four threads. See the [benchmark JSON](benchmarks/qwen21-rgba-roundtrip.json)
 and local previews under `runs/qwen21-rgba-roundtrip-2026-12-08/`.
+
+### Qwen editing data and one-update smoke
+
+The exporter produced 164 training and 55 validation pairs. It stores the
+target body and centered standalone equipment reference in that order as
+`edit_image`, and the fitted equipment-only layer as `image`. Every tile is
+256×256 RGBA and uses nearest-neighbor enlargement from the source. Training and
+validation metadata are separate. The export carries the source fingerprint,
+provenance declarations, and credits. All references in this pilot are frame-derived.
+
+The actual DiffSynth-Studio dataset operator loaded all 219 rows with both
+conditioning images and the RGBA target intact. The pinned Qwen processor uses
+a minimum conditioning area of 65,536 pixels, which matches 256×256.
+
+```sh
+PYTHONPATH=src python -m equipment_fitter.qwen_edit_data \
+  --manifest data/lpc-footwear-expanded/development.json --output data/qwen21-footwear-edit-256
+```
+
+The one-update launcher uses the first training pair, a rank-8 DiT LoRA,
+gradient checkpointing, and a single supervised update. It verifies a finite
+loss and a checkpoint containing only finite LoRA tensors with an updated
+output projection. It uses a local copy of the same official model revision
+as the codec gate and keeps model loading offline. The training runtime and
+flags come from the [pinned DiffSynth-Studio example](https://github.com/modelscope/DiffSynth-Studio/blob/040ba98b3769726bb0df9f6ad253b901b9362af8/examples/qwen_image_21/model_training/lora/Qwen-Image-2.1.sh).
+
+On a BF16-capable CUDA node, use an environment with that trainer and its
+dependencies installed. Point `--model` at the local Hugging Face snapshot with
+`transformer/`, `text_encoder/`, `vae/`, and `processor/` files from revision
+`d26bb61231c349cf6b7896fa83353113880e1ba3`. Use `--cpu-offload` if needed to
+fit model weights in GPU memory.
+
+```sh
+PYTHONPATH=src python -m equipment_fitter.qwen_lora_smoke \
+  --dataset data/qwen21-footwear-edit-256 --model /path/to/qwen-image-2.1 \
+  --trainer /path/to/DiffSynth-Studio --output runs/qwen21-lora-smoke
+```
+
+The launcher also accepts `--device cpu` for Aion. It runs the pinned trainer
+in FP32, measures elapsed time and peak resident memory for the training
+process, and applies the same one-update checkpoint checks. The elapsed time
+includes loading the model. A separate Aion preflight (job `16634494`)
+passed FP32 attention, backward propagation, and an adapter-weight update
+on a small synthetic layer. It does not estimate full Qwen training time.
+
+Aion job `16640813` completed one verified rank-8 FP32 LoRA update on
+`aion-0354` with 64 Slurm CPUs. The training loop took 76.50 seconds for one
+iteration and the training process took 129.82 seconds including model loading.
+Peak resident memory was 70.75 GiB. The loss was 0.00883655, and the launcher
+verified 448 finite adapter tensors and nonzero updated LoRA weights.
+The SHA-256 of `step-1.safetensors` is
+`cb5b2536436f9a6f7d826e9e771fa554d047b1b8c00d4203f0d4941510ba80eb`.
+This was a one-pair execution check. Fitting quality remains unmeasured.
+
+### Full Aion epoch and paired validation
+
+Aion job `16641132` completed all 164 FP32 rank-8 LoRA updates in 2 hours
+47 minutes. Evaluation jobs `16644870` and `16644871` scored 55 development
+targets with seed 42 and 12 Qwen denoising steps. The score file is
+`eval-16644870/comparison.json` in the same Aion scratch directory as the
+training run. The fitter used the existing seed-42 canonical checkpoint
+without an attachment region.
+
+| Model | Alpha IoU ↑ | Boundary F1 ↑ | Foreground composite MAE ↓ |
+|---|---:|---:|---:|
+| Frozen Qwen | 0.0089 | 0.0257 | 0.2880 |
+| Qwen + LoRA | 0.6794 | 0.6512 | 0.1565 |
+| Canonical fitter | 0.7537 | 0.6760 | 0.1244 |
+
+The adapter reduced foreground error by 45.6% relative to frozen Qwen.
+The canonical fitter performed best on the frame-derived development set.
+Independent single-icon references remain a separate evaluation condition.

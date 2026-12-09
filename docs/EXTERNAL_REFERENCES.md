@@ -87,3 +87,72 @@ Next obtain a coherent design-first reference/layer pair (artist-authored, or a
 reviewed reference followed by separately authored target layers), keep new family
 splits isolated, and freeze a fresh evaluation set. The consumed slippers/tabi
 set remains unavailable as untouched evidence for subsequent model changes.
+
+## Independent footwear evaluation draft
+
+Start with two paired designs, the diagonal-strap shoe and split-cuff boot
+below. Once these can be reviewed and reproduced, use the remaining briefs to
+build a ten-family evaluation set. These are authoring specifications. None
+currently has reviewed artwork or a frozen test entry.
+
+Each design uses the existing 64×64 base body and the same four walk directions
+as the LPC development benchmark. Author one standalone equipment reference
+per direction on a transparent canvas, with no body. A separate fitting pass
+draws equipment-only RGBA layers over the supplied body pose guides using the
+same written spec. The reference author works from the spec and does not see
+the fitted layers. The fitting author uses the spec and clean body guides.
+Reviewers compare the two after both are drawn.
+
+| Design brief | Features to match in review |
+|---|---|
+| Diagonal-strap shoe | Warm brown low shoe, one cream diagonal strap, one dark square buckle. |
+| Split-cuff boot | Slate mid-height boot, a shallow V at the outer cuff, one copper rivet on each side. |
+| Two-loop sandal | Tan sole, charcoal heel loop, one teal forefoot loop, open toe. |
+| Quilted ankle shoe | Dark plum shoe, cream seam across the instep, two charcoal quilt panels on the side. |
+| Split-toe raised sole | Pale gray fabric, dark split at the toe, thick navy outsole, teal heel pull. |
+| Wide-toe rain boot | Mustard ankle boot, wide toe box, dark green outsole, two fine cuff rings. |
+| Laced wrap | Deep red cloth, one cream X over the instep, narrow charcoal sole. |
+| Capped hiking shoe | Muted blue body, round tan toe cap, dark outsole, one red lace crossing. |
+| Layered heel boot | Charcoal upper, plum heel panel, ochre welt and a stepped heel. |
+| Open-heel clog | Ochre closed toe, one inset brown vent on the side, exposed heel, dark sole. |
+
+Review against the written features at native size, then inspect an enlarged
+contact sheet and a whole walk cycle. Check handedness, left and right foot
+placement, visible parts in each direction, transparent background, palette,
+and attachment to the body. Record the creator, source, rights, reference hash,
+target fingerprint, and any feature the reviewer could not confirm. Use the
+existing dossier workflow for actual approval. Pilot two families before freezing
+the sample and frame list. Keep all ten families out of training and leave paired
+evaluation scores sealed until the Qwen and fitter checkpoints are selected.
+
+Generate the two-family authoring kit from the local expanded development data:
+
+```sh
+PYTHONPATH=src python -m equipment_fitter.footwear_authoring \
+  --manifest data/lpc-footwear-expanded/development.json \
+  --output data/independent-footwear-authoring
+```
+
+The kit contains four clean body sheets, eight blank reference canvases, eight
+blank fitted-layer sheets, and pending review records. It retains the original
+body credits. After artwork and review, compute each reference PNG's SHA-256
+and use `equipment_fitter.data.target_fingerprint` with the draft directory,
+sample, and frame size to bind the review to the finished target. Run dataset
+validation before freezing the manifest. The draft's `test` split keeps this
+artwork out of development training.
+
+### Single-icon pilot
+
+The local kit at `data/icon-footwear-authoring/` uses one CC0 inventory icon
+per design across all four walk directions. The designs are the green boot
+by 7Soul1 and dark boots by ETTiNGRiNDER from the
+[CC0 Footgear Icons collection](https://opengameart.org/content/cc0-footgear-icons).
+The kit retains source filenames and checksums in its pending review records.
+
+The eight sheets in `fitted-drafts/` are based on hand-placed landmarks and a
+raster pass constrained to the clean body silhouette. Use them as drawing
+guides. For evaluation, refine the equipment contours and icon-specific details
+on all four views, then review the finished layers against the icons and record
+the target fingerprints. The single-icon task leaves some views underspecified.
+Record the accepted interpretation of unseen details before scoring and report
+this pilot separately from any four-reference benchmark.

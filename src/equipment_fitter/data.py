@@ -112,7 +112,7 @@ def load_dataset(path: str | Path, *, require_nonempty_equipment: bool = True) -
                       "fingerprint": digest.hexdigest()}
 
 
-def save_json(path: Path, value: dict) -> None:
+def save_json(path: Path, value: dict | list) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2) + "\n")
 

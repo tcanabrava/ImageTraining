@@ -173,6 +173,37 @@ references still requires separate evaluation. The reproducible command and
 per-sample metrics are recorded in `docs/RESULTS.md` and
 `docs/benchmarks/qwen21-rgba-roundtrip.json`.
 
+= Qwen-Image-2.1 LoRA training and evaluation
+
+Aion job `16641132` completed one rank-8 FP32 LoRA epoch on 64 CPUs in
+2 hours 47 minutes. All 164 updates had finite loss. The final adapter was
+saved as `step-164.safetensors`.
+
+Evaluation array `16644870` and summary job `16644871` scored all 55 eligible
+development validation targets across eight design-view samples from two
+footwear families. Frozen Qwen and Qwen with the LoRA used the same exported
+inputs, prompts, seed (42), and 12 denoising steps. Outputs were reduced from
+256 by 256 to 64 by 64 pixels for scoring. The existing canonical fitter
+checkpoint (seed 42, no attachment region) was scored on the same targets.
+
+#tbl(
+  columns: (auto, auto, auto, auto),
+  [Model], [Alpha IoU], [Boundary F1], [Foreground composite MAE],
+  [Frozen Qwen], [0.0089], [0.0257], [0.2880],
+  [Qwen + LoRA], [0.6794], [0.6512], [0.1565],
+  [Canonical fitter], [0.7537], [0.6760], [0.1244],
+)
+
+The adapter reduced foreground error by 45.6% relative to frozen Qwen.
+The canonical fitter led on all three metrics, with about 20.5% lower
+foreground error than Qwen with the LoRA. This comparison used frame-derived
+references, one inference seed, one denoising budget, and one LoRA checkpoint.
+It leaves open whether the pretrained model handles independently drawn items
+better. Keep the canonical fitter as the baseline for that comparison.
+
+The full Qwen scores are in `eval-16644870/comparison.json` in the Aion
+scratch run directory `image-training-qwen-cpu.uRHXivQW`.
+
 = What the papers say about the route
 
 == Support for the current direction
