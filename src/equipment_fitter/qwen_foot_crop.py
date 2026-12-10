@@ -55,10 +55,10 @@ def run(dataset, checkpoint, training_args, existing, output, sample, variant="c
         body_path, icon_path = row["edit_image"]
         body = rgba(asset_path(dataset, body_path)).resize(FRAME, Image.Resampling.NEAREST)
         icon = rgba(asset_path(dataset, icon_path))
-        box = (0, 0, *FRAME) if variant == "prompt-only" else foot_crop(body)
+        box = (0, 0, *FRAME) if variant in ("prompt-only", "full-body") else foot_crop(body)
         crop = body.crop(box).resize(WORKING, Image.Resampling.NEAREST)
         prompt = PROMPT
-        if variant == "crop-only":
+        if variant in ("crop-only", "full-body"):
             prompt = ORIGINAL_PROMPT
         elif variant == "prompt-only":
             prompt = PROMPT.replace("The first image is a lower-body crop. ", "")
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     for name in ("dataset", "checkpoint", "training-args", "existing", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--sample", required=True)
-    parser.add_argument("--variant", choices=("crop-and-prompt", "crop-only", "prompt-only"),
+    parser.add_argument("--variant", choices=("crop-and-prompt", "crop-only", "prompt-only", "full-body"),
                         default="crop-and-prompt")
     args = parser.parse_args()
     run(args.dataset, args.checkpoint, args.training_args, args.existing, args.output, args.sample, args.variant)

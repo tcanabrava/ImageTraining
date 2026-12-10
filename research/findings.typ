@@ -279,6 +279,17 @@ The extension covers new frames and views within the same two icon families.
 The fitted artwork still awaits independent review. The complete results are
 in `docs/benchmarks/qwen21-single-icon-foot-extension.json`.
 
+On the 55 established LPC development targets, the same crop and prompt
+reduced IoU from 0.6794 to 0.6544 and increased foreground error from 0.1565
+to 0.1683. All 4,174 target foreground pixels were inside the crop. On a
+matched 14-frame south-view diagnostic, the intervention raised IoU for both
+standalone icons and lowered it for both excluded-frame references. Body
+poses and fitted targets were identical within that comparison. These two
+provisional families support reporting the placement intervention separately
+by reference type. See `research/paper-placement.typ` and the detailed
+`qwen21-development-foot-crop.json` and
+`qwen21-matched-reference-placement.json` reports under `docs/benchmarks/`.
+
 = What the papers say about the route
 
 == Support for the current direction

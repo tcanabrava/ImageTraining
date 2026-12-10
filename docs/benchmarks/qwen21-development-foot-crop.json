@@ -1,0 +1,372 @@
+{
+  "scope": "Frame-derived LPC development validation with existing fitted targets; no reserved test data",
+  "aion_job": "16668601",
+  "baseline_job": 16644870,
+  "all": {
+    "lora": {
+      "frames": 55,
+      "alpha_iou": 0.6793726062374612,
+      "alpha_recall": 0.8924293243890752,
+      "premultiplied_mae": 0.005156830418854952,
+      "target_foreground_composite_mae": 0.15650854886025595,
+      "boundary_f1": 0.6511551155115511,
+      "soft_alpha_mae": 0.009139249101281166,
+      "soft_target_foreground_composite_mae": 0.15378975971040967,
+      "empty_frames": 0
+    },
+    "lora_clipped": {
+      "frames": 55,
+      "alpha_iou": 0.6793726062374612,
+      "alpha_recall": 0.8924293243890752,
+      "premultiplied_mae": 0.005156830418854952,
+      "target_foreground_composite_mae": 0.15650854886025595,
+      "boundary_f1": 0.6511551155115511,
+      "soft_alpha_mae": 0.008837960660457611,
+      "soft_target_foreground_composite_mae": 0.15378975971040967,
+      "empty_frames": 0
+    },
+    "lora_foot_crop": {
+      "frames": 55,
+      "alpha_iou": 0.6544230769230769,
+      "alpha_recall": 0.8152850982271203,
+      "premultiplied_mae": 0.004631598945707083,
+      "target_foreground_composite_mae": 0.16829610354526034,
+      "boundary_f1": 0.6196286472148541,
+      "soft_alpha_mae": 0.008862940594553947,
+      "soft_target_foreground_composite_mae": 0.16325590203429463,
+      "empty_frames": 0
+    }
+  },
+  "samples": {
+    "ghillies-east": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.5422427035330261,
+        "alpha_recall": 0.8781094527363185,
+        "premultiplied_mae": 0.005937381647527218,
+        "target_foreground_composite_mae": 0.16336293639630622,
+        "boundary_f1": 0.5650459921156373,
+        "soft_alpha_mae": 0.011282852850854397,
+        "soft_target_foreground_composite_mae": 0.1572464394134471,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.5422427035330261,
+        "alpha_recall": 0.8781094527363185,
+        "premultiplied_mae": 0.005937381647527218,
+        "target_foreground_composite_mae": 0.16336293639630622,
+        "boundary_f1": 0.5650459921156373,
+        "soft_alpha_mae": 0.010966085828840733,
+        "soft_target_foreground_composite_mae": 0.1572464394134471,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.5462962962962963,
+        "alpha_recall": 0.7338308457711443,
+        "premultiplied_mae": 0.004230266436934471,
+        "target_foreground_composite_mae": 0.18868727549589293,
+        "boundary_f1": 0.5868945868945868,
+        "soft_alpha_mae": 0.009493309073150158,
+        "soft_target_foreground_composite_mae": 0.17568382655407858,
+        "empty_frames": 0
+      }
+    },
+    "ghillies-north": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.5872756933115824,
+        "alpha_recall": 0.8910891089108911,
+        "premultiplied_mae": 0.005124309100210667,
+        "target_foreground_composite_mae": 0.17090857225676181,
+        "boundary_f1": 0.634020618556701,
+        "soft_alpha_mae": 0.009768634103238583,
+        "soft_target_foreground_composite_mae": 0.16923933375393205,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.5872756933115824,
+        "alpha_recall": 0.8910891089108911,
+        "premultiplied_mae": 0.005124309100210667,
+        "target_foreground_composite_mae": 0.17090857225676181,
+        "boundary_f1": 0.634020618556701,
+        "soft_alpha_mae": 0.009474708698689938,
+        "soft_target_foreground_composite_mae": 0.16923933375393205,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.522077922077922,
+        "alpha_recall": 0.995049504950495,
+        "premultiplied_mae": 0.007375190034508705,
+        "target_foreground_composite_mae": 0.1681518051097102,
+        "boundary_f1": 0.6286472148541115,
+        "soft_alpha_mae": 0.012875443324446678,
+        "soft_target_foreground_composite_mae": 0.16716217443887943,
+        "empty_frames": 0
+      }
+    },
+    "ghillies-south": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.6024653312788906,
+        "alpha_recall": 0.8612334801762115,
+        "premultiplied_mae": 0.006382351275533438,
+        "target_foreground_composite_mae": 0.23187641250229443,
+        "boundary_f1": 0.6516613076098606,
+        "soft_alpha_mae": 0.010814267210662365,
+        "soft_target_foreground_composite_mae": 0.23082525894680386,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.6024653312788906,
+        "alpha_recall": 0.8612334801762115,
+        "premultiplied_mae": 0.006382351275533438,
+        "target_foreground_composite_mae": 0.23187641250229443,
+        "boundary_f1": 0.6516613076098606,
+        "soft_alpha_mae": 0.010489293374121189,
+        "soft_target_foreground_composite_mae": 0.23082525894680386,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.6234375,
+        "alpha_recall": 0.8788546255506607,
+        "premultiplied_mae": 0.006105248350650072,
+        "target_foreground_composite_mae": 0.24520170461063692,
+        "boundary_f1": 0.6266195524146054,
+        "soft_alpha_mae": 0.009881062433123589,
+        "soft_target_foreground_composite_mae": 0.23769567996569843,
+        "empty_frames": 0
+      }
+    },
+    "ghillies-west": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.5913461538461539,
+        "alpha_recall": 0.917910447761194,
+        "premultiplied_mae": 0.0062325396575033665,
+        "target_foreground_composite_mae": 0.19136019528010986,
+        "boundary_f1": 0.5571030640668524,
+        "soft_alpha_mae": 0.00976138561964035,
+        "soft_target_foreground_composite_mae": 0.18383705556689212,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.5913461538461539,
+        "alpha_recall": 0.917910447761194,
+        "premultiplied_mae": 0.0062325396575033665,
+        "target_foreground_composite_mae": 0.19136019528010986,
+        "boundary_f1": 0.5571030640668524,
+        "soft_alpha_mae": 0.009446668438613415,
+        "soft_target_foreground_composite_mae": 0.18383705556689212,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.6146245059288538,
+        "alpha_recall": 0.7736318407960199,
+        "premultiplied_mae": 0.004285522736608982,
+        "target_foreground_composite_mae": 0.20534257271989662,
+        "boundary_f1": 0.6189024390243902,
+        "soft_alpha_mae": 0.007732624653726816,
+        "soft_target_foreground_composite_mae": 0.19534607945785395,
+        "empty_frames": 0
+      }
+    },
+    "plate-boots-east": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.7232142857142857,
+        "alpha_recall": 0.8632326820603907,
+        "premultiplied_mae": 0.003759948303923011,
+        "target_foreground_composite_mae": 0.12400423075900126,
+        "boundary_f1": 0.6733238231098431,
+        "soft_alpha_mae": 0.007872544229030609,
+        "soft_target_foreground_composite_mae": 0.1219071184410154,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.7232142857142857,
+        "alpha_recall": 0.8632326820603907,
+        "premultiplied_mae": 0.003759948303923011,
+        "target_foreground_composite_mae": 0.12400423075900126,
+        "boundary_f1": 0.6733238231098431,
+        "soft_alpha_mae": 0.007572052534669638,
+        "soft_target_foreground_composite_mae": 0.1219071184410154,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.6532663316582915,
+        "alpha_recall": 0.6927175843694494,
+        "premultiplied_mae": 0.00327061815187335,
+        "target_foreground_composite_mae": 0.15279490062652643,
+        "boundary_f1": 0.5788617886178862,
+        "soft_alpha_mae": 0.008038176223635674,
+        "soft_target_foreground_composite_mae": 0.14972655599536522,
+        "empty_frames": 0
+      }
+    },
+    "plate-boots-north": {
+      "lora": {
+        "frames": 6,
+        "alpha_iou": 0.7456258411843876,
+        "alpha_recall": 0.9770723104056437,
+        "premultiplied_mae": 0.0053174253553152084,
+        "target_foreground_composite_mae": 0.12818988528691763,
+        "boundary_f1": 0.7221396731054978,
+        "soft_alpha_mae": 0.008936025202274323,
+        "soft_target_foreground_composite_mae": 0.12573186570514586,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 6,
+        "alpha_iou": 0.7456258411843876,
+        "alpha_recall": 0.9770723104056437,
+        "premultiplied_mae": 0.0053174253553152084,
+        "target_foreground_composite_mae": 0.12818988528691763,
+        "boundary_f1": 0.7221396731054978,
+        "soft_alpha_mae": 0.008651354350149632,
+        "soft_target_foreground_composite_mae": 0.12573186570514586,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 6,
+        "alpha_iou": 0.776034236804565,
+        "alpha_recall": 0.9594356261022927,
+        "premultiplied_mae": 0.003939759451895952,
+        "target_foreground_composite_mae": 0.12403084711773406,
+        "boundary_f1": 0.7111801242236024,
+        "soft_alpha_mae": 0.007107204291969538,
+        "soft_target_foreground_composite_mae": 0.11965529740662662,
+        "empty_frames": 0
+      }
+    },
+    "plate-boots-south": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.847045191193511,
+        "alpha_recall": 0.8925518925518926,
+        "premultiplied_mae": 0.004452113062143326,
+        "target_foreground_composite_mae": 0.14296248253157434,
+        "boundary_f1": 0.748792270531401,
+        "soft_alpha_mae": 0.006863975431770086,
+        "soft_target_foreground_composite_mae": 0.14074012715980488,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.847045191193511,
+        "alpha_recall": 0.8925518925518926,
+        "premultiplied_mae": 0.004452113062143326,
+        "target_foreground_composite_mae": 0.14296248253157434,
+        "boundary_f1": 0.748792270531401,
+        "soft_alpha_mae": 0.0065671768970787525,
+        "soft_target_foreground_composite_mae": 0.14074012715980488,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.8199767711962834,
+        "alpha_recall": 0.8620268620268621,
+        "premultiplied_mae": 0.0044436329044401646,
+        "target_foreground_composite_mae": 0.1450836839935961,
+        "boundary_f1": 0.6952264381884945,
+        "soft_alpha_mae": 0.006839767098426819,
+        "soft_target_foreground_composite_mae": 0.1419751388928635,
+        "empty_frames": 0
+      }
+    },
+    "plate-boots-west": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.7200598802395209,
+        "alpha_recall": 0.8543516873889876,
+        "premultiplied_mae": 0.00407151784747839,
+        "target_foreground_composite_mae": 0.13634939515569494,
+        "boundary_f1": 0.6537313432835821,
+        "soft_alpha_mae": 0.007785282097756863,
+        "soft_target_foreground_composite_mae": 0.1357828324330919,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.7200598802395209,
+        "alpha_recall": 0.8543516873889876,
+        "premultiplied_mae": 0.00407151784747839,
+        "target_foreground_composite_mae": 0.13634939515569494,
+        "boundary_f1": 0.6537313432835821,
+        "soft_alpha_mae": 0.007509683258831501,
+        "soft_target_foreground_composite_mae": 0.1357828324330919,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.6085470085470085,
+        "alpha_recall": 0.6323268206039077,
+        "premultiplied_mae": 0.0033037173561751842,
+        "target_foreground_composite_mae": 0.1592194019089513,
+        "boundary_f1": 0.48220064724919093,
+        "soft_alpha_mae": 0.008685114793479443,
+        "soft_target_foreground_composite_mae": 0.1570346396374519,
+        "empty_frames": 0
+      }
+    }
+  },
+  "crop_target_coverage": {
+    "plate-boots-north": {
+      "target_pixels": 567,
+      "outside_crop": 0
+    },
+    "ghillies-north": {
+      "target_pixels": 404,
+      "outside_crop": 0
+    },
+    "plate-boots-west": {
+      "target_pixels": 563,
+      "outside_crop": 0
+    },
+    "ghillies-west": {
+      "target_pixels": 402,
+      "outside_crop": 0
+    },
+    "plate-boots-south": {
+      "target_pixels": 819,
+      "outside_crop": 0
+    },
+    "ghillies-south": {
+      "target_pixels": 454,
+      "outside_crop": 0
+    },
+    "plate-boots-east": {
+      "target_pixels": 563,
+      "outside_crop": 0
+    },
+    "ghillies-east": {
+      "target_pixels": 402,
+      "outside_crop": 0
+    }
+  },
+  "dataset": {
+    "samples": 32,
+    "designs": 7,
+    "target_frames": {
+      "train": 164,
+      "val": 55,
+      "test": 0
+    },
+    "reference_duplicate_frames": {
+      "train": 4,
+      "val": 1,
+      "test": 0
+    },
+    "fingerprint": "2daacc0965ecb1236368b1cc988a08e73f79ebfc866ef9bfff1336b76aa1f75e"
+  },
+  "aggregate_job": 16668602
+}
