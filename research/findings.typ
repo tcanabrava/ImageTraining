@@ -304,6 +304,19 @@ These results show that reference choice affects both architectures on
 these provisional families. See the four-view Qwen and canonical
 matched-reference JSON reports in `docs/benchmarks/`.
 
+== Standalone icon scale
+
+Aion job `16676138` resized each southern-view icon to match the longest
+visible dimension of its excluded-frame reference, retaining aspect ratio.
+The LoRA, full-body input, original prompt, seed, and denoising budget were
+held fixed. Shrinking the green icon from 32 by 26 to 21 by 17 pixels raised
+IoU from zero to 0.5191 and reduced foreground error from 0.2356 to 0.1594.
+The dark icon changed from 20 by 17 to 21 by 18 pixels, and IoU changed from
+0.6208 to 0.6253. Scale contributed to the green boot failure on this slice.
+The crop and placement prompt still gave higher IoU (0.7152). Viewpoint,
+silhouette proportions, and drawing style remain distinct across reference
+types. See `docs/benchmarks/qwen21-single-icon-scale.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

@@ -121,8 +121,26 @@ conditioning, and output writing. Each run used 64 Aion CPU cores, and node
 variation was uncontrolled, so these timings characterize the observed cost
 without isolating the effect of cropping.
 
+== Matching icon scale
+
+We tested whether apparent item size accounted for part of the gap between
+reference sources. Each south-facing icon was resized by nearest neighbor to
+match the longest visible dimension of its excluded walk-frame reference.
+We retained the icon's aspect ratio and kept the full-body input, original
+prompt, adapter, seed, and denoising budget fixed.
+
+Reducing the green icon from 32 by 26 to 21 by 17 pixels raised mask IoU
+from zero to 0.5191 and reduced foreground MAE from 0.2356 to 0.1594.
+The dark icon was resized from 20 by 17 to 21 by 18 pixels, with IoU moving
+from 0.6208 to 0.6253 and foreground MAE from 0.0926 to 0.0904. The intervention
+recovered substantial overlap for the oversized green icon. Its IoU remained
+below the 0.7152 from the crop and placement prompt. This diagnostic covers
+14 south-facing frames from two provisional designs. Resampling changes the
+pixel representation, and scale matching leaves viewpoint, proportions,
+and drawing style distinct.
+
 #text(size: 9pt)[
   Experiment records: Aion jobs 16663724, 16665151, 16667348–16667349,
-  16668601–16668602, 16670427, 16670503, and 16675065–16675066. Detailed scores and the
+  16668601–16668602, 16670427, 16670503, 16675065–16675066, and 16676138. Detailed scores and the
   crop-coverage audit are archived in the repository under `docs/benchmarks/`.
 ]

@@ -1,0 +1,219 @@
+{
+  "aion_job": 16676138,
+  "provenance": {
+    "dataset": {
+      "target_frames": {
+        "train": 0,
+        "val": 14,
+        "test": 0
+      },
+      "scope": "Matched-icon-scale diagnostic. Scale uses the excluded reference frame, never a scored target frame."
+    },
+    "visible_sizes": {
+      "7soul-green-boot-south": {
+        "original_icon": [
+          32,
+          26
+        ],
+        "excluded_frame_bounds": [
+          21,
+          7
+        ],
+        "resized_icon": [
+          21,
+          17
+        ]
+      },
+      "ettingrinder-dark-boots-south": {
+        "original_icon": [
+          20,
+          17
+        ],
+        "excluded_frame_bounds": [
+          21,
+          9
+        ],
+        "resized_icon": [
+          21,
+          18
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "scope": "Diagnostic on a known failure slice with unreviewed targets",
+      "variant": "full-body",
+      "prompt": "Fit the equipment from the second image to the pose and facing direction of the character in the first image. Keep the equipment design and pixel-art colors. Output only the fitted equipment on a transparent background.",
+      "sample": "7soul-green-boot-south",
+      "seed": 42,
+      "denoising_steps": 12,
+      "crop_boxes": {
+        "1": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "2": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "3": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "4": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "5": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "6": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "7": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "scores": {
+        "lora": {
+          "frames": 7,
+          "alpha_iou": 0.0,
+          "alpha_recall": 0.0,
+          "premultiplied_mae": 0.0473904088139534,
+          "target_foreground_composite_mae": 0.23564048815684713,
+          "boundary_f1": 0.0,
+          "soft_alpha_mae": 0.15457043051719666,
+          "soft_target_foreground_composite_mae": 0.23504361357152334,
+          "empty_frames": 0
+        },
+        "lora_clipped": {
+          "frames": 7,
+          "alpha_iou": 0.0,
+          "alpha_recall": 0.0,
+          "premultiplied_mae": 0.009835653007030487,
+          "target_foreground_composite_mae": 0.23564048815684713,
+          "boundary_f1": 0.0,
+          "soft_alpha_mae": 0.038296978920698166,
+          "soft_target_foreground_composite_mae": 0.23504361357152334,
+          "empty_frames": 3
+        },
+        "full-body": {
+          "frames": 7,
+          "alpha_iou": 0.5191256830601093,
+          "alpha_recall": 0.9681528662420382,
+          "premultiplied_mae": 0.0121605284512043,
+          "target_foreground_composite_mae": 0.1594354908937102,
+          "boundary_f1": 0.5548011639185257,
+          "soft_alpha_mae": 0.02592732198536396,
+          "soft_target_foreground_composite_mae": 0.15655099014314622,
+          "empty_frames": 0
+        }
+      }
+    },
+    {
+      "scope": "Diagnostic on a known failure slice with unreviewed targets",
+      "variant": "full-body",
+      "prompt": "Fit the equipment from the second image to the pose and facing direction of the character in the first image. Keep the equipment design and pixel-art colors. Output only the fitted equipment on a transparent background.",
+      "sample": "ettingrinder-dark-boots-south",
+      "seed": 42,
+      "denoising_steps": 12,
+      "crop_boxes": {
+        "1": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "2": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "3": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "4": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "5": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "6": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "7": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "scores": {
+        "lora": {
+          "frames": 7,
+          "alpha_iou": 0.6208053691275168,
+          "alpha_recall": 0.9458077709611452,
+          "premultiplied_mae": 0.006938107777386904,
+          "target_foreground_composite_mae": 0.09258991597701517,
+          "boundary_f1": 0.6123188405797102,
+          "soft_alpha_mae": 0.02139328420162201,
+          "soft_target_foreground_composite_mae": 0.09196866379356254,
+          "empty_frames": 0
+        },
+        "lora_clipped": {
+          "frames": 7,
+          "alpha_iou": 0.6208053691275168,
+          "alpha_recall": 0.9458077709611452,
+          "premultiplied_mae": 0.006938107777386904,
+          "target_foreground_composite_mae": 0.09258991597701517,
+          "boundary_f1": 0.6123188405797102,
+          "soft_alpha_mae": 0.021169796586036682,
+          "soft_target_foreground_composite_mae": 0.09196866379356254,
+          "empty_frames": 0
+        },
+        "full-body": {
+          "frames": 7,
+          "alpha_iou": 0.62525320729237,
+          "alpha_recall": 0.9468302658486708,
+          "premultiplied_mae": 0.006634333170950413,
+          "target_foreground_composite_mae": 0.09035514306274497,
+          "boundary_f1": 0.6164874551971327,
+          "soft_alpha_mae": 0.021388906985521317,
+          "soft_target_foreground_composite_mae": 0.08942432572586487,
+          "empty_frames": 0
+        }
+      }
+    }
+  ]
+}
