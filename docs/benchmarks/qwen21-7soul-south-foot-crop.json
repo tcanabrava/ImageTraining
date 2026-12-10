@@ -1,0 +1,85 @@
+{
+  "scope": "Diagnostic on a known failure slice with unreviewed targets; crop and prompt changed together",
+  "sample": "7soul-green-boot-south",
+  "seed": 42,
+  "denoising_steps": 12,
+  "crop_boxes": {
+    "1": [
+      12,
+      24,
+      52,
+      64
+    ],
+    "2": [
+      12,
+      24,
+      52,
+      64
+    ],
+    "3": [
+      12,
+      24,
+      52,
+      64
+    ],
+    "4": [
+      12,
+      24,
+      52,
+      64
+    ],
+    "5": [
+      12,
+      24,
+      52,
+      64
+    ],
+    "6": [
+      11,
+      24,
+      51,
+      64
+    ],
+    "7": [
+      12,
+      24,
+      52,
+      64
+    ]
+  },
+  "scores": {
+    "lora": {
+      "frames": 7,
+      "alpha_iou": 0.0,
+      "alpha_recall": 0.0,
+      "premultiplied_mae": 0.0473904088139534,
+      "target_foreground_composite_mae": 0.23564048815684713,
+      "boundary_f1": 0.0,
+      "soft_alpha_mae": 0.15457043051719666,
+      "soft_target_foreground_composite_mae": 0.23504361357152334,
+      "empty_frames": 0
+    },
+    "lora_clipped": {
+      "frames": 7,
+      "alpha_iou": 0.0,
+      "alpha_recall": 0.0,
+      "premultiplied_mae": 0.009835653007030487,
+      "target_foreground_composite_mae": 0.23564048815684713,
+      "boundary_f1": 0.0,
+      "soft_alpha_mae": 0.038296978920698166,
+      "soft_target_foreground_composite_mae": 0.23504361357152334,
+      "empty_frames": 3
+    },
+    "lora_foot_crop": {
+      "frames": 7,
+      "alpha_iou": 0.7152133580705009,
+      "alpha_recall": 0.9821656050955414,
+      "premultiplied_mae": 0.006626218557357788,
+      "target_foreground_composite_mae": 0.13951791815950107,
+      "boundary_f1": 0.6788990825688074,
+      "soft_alpha_mae": 0.011760056018829346,
+      "soft_target_foreground_composite_mae": 0.13581726981322984,
+      "empty_frames": 0
+    }
+  }
+}

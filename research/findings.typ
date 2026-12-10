@@ -242,6 +242,30 @@ supports testing an explicit placement cue before another LoRA epoch.
 Per-view scores and empty-frame counts are in
 `docs/benchmarks/qwen21-single-icon-placement.json`.
 
+== Foot-centered Qwen diagnostic
+
+Aion job `16663724` tested a body-derived lower-body crop and an explicit
+placement prompt on the seven green-boot south frames that originally had
+zero mask overlap. It reused the step-164 adapter, seed 42, and 12 denoising
+steps. The generated crop was pasted back at its original coordinates.
+Mask IoU rose from 0 to 0.7152 and boundary F1 from 0 to 0.6789.
+Foreground error decreased from 0.2356 to 0.1395, with no empty frames.
+Post-generation clipping alone gave zero IoU and three empty frames.
+
+The crop and prompt changed together on a known failure slice with unreviewed
+targets. This result measures recovery on that slice. It leaves open how much
+each change contributed and how well it transfers to other views and designs.
+See `docs/benchmarks/qwen21-7soul-south-foot-crop.json`.
+
+Aion array `16665151` compared both changes separately on the same seven
+frames. Crop only with the original prompt had zero alpha IoU and foreground
+error of 0.2356. The explicit placement prompt on the full body reached
+0.1787 IoU, 0.2745 boundary F1, and 0.1590 foreground error. It recalled 99.2%
+of target mask pixels while also drawing substantial extra foreground.
+The crop and placement prompt together gave the tightest masks on this
+slice. The full-body placement prompt omits the sentence describing the
+input as a crop. See `docs/benchmarks/qwen21-7soul-south-foot-controls.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

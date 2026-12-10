@@ -1,0 +1,179 @@
+{
+  "aion_job": 16665151,
+  "controls": [
+    {
+      "scope": "Diagnostic on a known failure slice with unreviewed targets",
+      "variant": "crop-only",
+      "prompt": "Fit the equipment from the second image to the pose and facing direction of the character in the first image. Keep the equipment design and pixel-art colors. Output only the fitted equipment on a transparent background.",
+      "sample": "7soul-green-boot-south",
+      "seed": 42,
+      "denoising_steps": 12,
+      "crop_boxes": {
+        "1": [
+          12,
+          24,
+          52,
+          64
+        ],
+        "2": [
+          12,
+          24,
+          52,
+          64
+        ],
+        "3": [
+          12,
+          24,
+          52,
+          64
+        ],
+        "4": [
+          12,
+          24,
+          52,
+          64
+        ],
+        "5": [
+          12,
+          24,
+          52,
+          64
+        ],
+        "6": [
+          11,
+          24,
+          51,
+          64
+        ],
+        "7": [
+          12,
+          24,
+          52,
+          64
+        ]
+      },
+      "scores": {
+        "lora": {
+          "frames": 7,
+          "alpha_iou": 0.0,
+          "alpha_recall": 0.0,
+          "premultiplied_mae": 0.0473904088139534,
+          "target_foreground_composite_mae": 0.23564048815684713,
+          "boundary_f1": 0.0,
+          "soft_alpha_mae": 0.15457043051719666,
+          "soft_target_foreground_composite_mae": 0.23504361357152334,
+          "empty_frames": 0
+        },
+        "lora_clipped": {
+          "frames": 7,
+          "alpha_iou": 0.0,
+          "alpha_recall": 0.0,
+          "premultiplied_mae": 0.009835653007030487,
+          "target_foreground_composite_mae": 0.23564048815684713,
+          "boundary_f1": 0.0,
+          "soft_alpha_mae": 0.038296978920698166,
+          "soft_target_foreground_composite_mae": 0.23504361357152334,
+          "empty_frames": 3
+        },
+        "crop-only": {
+          "frames": 7,
+          "alpha_iou": 0.0,
+          "alpha_recall": 0.0,
+          "premultiplied_mae": 0.026401882991194725,
+          "target_foreground_composite_mae": 0.23564048815684713,
+          "boundary_f1": 0.0,
+          "soft_alpha_mae": 0.0863635465502739,
+          "soft_target_foreground_composite_mae": 0.23547083374800956,
+          "empty_frames": 0
+        }
+      }
+    },
+    {
+      "scope": "Diagnostic on a known failure slice with unreviewed targets",
+      "variant": "prompt-only",
+      "prompt": "Fit the equipment from the second image exactly onto the feet of the character in the first image. Leave every other pixel transparent, including the character's legs above the equipment. Return only the fitted footwear in its exact position in the first image.",
+      "sample": "7soul-green-boot-south",
+      "seed": 42,
+      "denoising_steps": 12,
+      "crop_boxes": {
+        "1": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "2": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "3": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "4": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "5": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "6": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "7": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "scores": {
+        "lora": {
+          "frames": 7,
+          "alpha_iou": 0.0,
+          "alpha_recall": 0.0,
+          "premultiplied_mae": 0.0473904088139534,
+          "target_foreground_composite_mae": 0.23564048815684713,
+          "boundary_f1": 0.0,
+          "soft_alpha_mae": 0.15457043051719666,
+          "soft_target_foreground_composite_mae": 0.23504361357152334,
+          "empty_frames": 0
+        },
+        "lora_clipped": {
+          "frames": 7,
+          "alpha_iou": 0.0,
+          "alpha_recall": 0.0,
+          "premultiplied_mae": 0.009835653007030487,
+          "target_foreground_composite_mae": 0.23564048815684713,
+          "boundary_f1": 0.0,
+          "soft_alpha_mae": 0.038296978920698166,
+          "soft_target_foreground_composite_mae": 0.23504361357152334,
+          "empty_frames": 3
+        },
+        "prompt-only": {
+          "frames": 7,
+          "alpha_iou": 0.1786697247706422,
+          "alpha_recall": 0.9923566878980892,
+          "premultiplied_mae": 0.0743422582745552,
+          "target_foreground_composite_mae": 0.15904918111813296,
+          "boundary_f1": 0.27448609431680776,
+          "soft_alpha_mae": 0.12535451352596283,
+          "soft_target_foreground_composite_mae": 0.15699094865479035,
+          "empty_frames": 0
+        }
+      }
+    }
+  ]
+}
