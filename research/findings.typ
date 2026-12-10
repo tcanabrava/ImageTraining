@@ -227,6 +227,21 @@ pixels above the feet with no overlap with the target mask. That failure is
 about placement and is worth checking before another training epoch. The
 per-view scores are in `docs/benchmarks/qwen21-single-icon-workflow.json`.
 
+== Body-derived feet region
+
+The existing feet region covered every binary target pixel on the 56 provisional
+frames. Clipping the canonical fitter's output to that region raised alpha IoU
+from 0.5829 to 0.6378 and boundary F1 from 0.5513 to 0.6057 without changing
+foreground composite MAE. The separately trained feet-conditioned checkpoint
+had lower foreground error (0.0996 versus 0.1345) and alpha IoU of 0.6033.
+
+Clipping Qwen + LoRA raised alpha IoU from 0.2667 to 0.4623, but produced five
+empty frames and left foreground error at 0.1607. A mask removes misplaced
+pixels and cannot recover boots that the model never drew at the feet. This
+supports testing an explicit placement cue before another LoRA epoch.
+Per-view scores and empty-frame counts are in
+`docs/benchmarks/qwen21-single-icon-placement.json`.
+
 = What the papers say about the route
 
 == Support for the current direction
