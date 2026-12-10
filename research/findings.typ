@@ -204,6 +204,29 @@ better. Keep the canonical fitter as the baseline for that comparison.
 The full Qwen scores are in `eval-16644870/comparison.json` in the Aion
 scratch run directory `image-training-qwen-cpu.uRHXivQW`.
 
+= Single-icon workflow check
+
+Aion jobs `16651873` and `16651874` scored 56 walk frames across four views
+of two footwear designs. Each design used the same downloaded CC0 icon in
+every view. Fitted targets were drafted from clean body guides and hand-placed
+landmarks. The target artwork awaits independent review, so these are
+provisional workflow scores.
+
+#tbl(
+  columns: (auto, auto, auto, auto),
+  [Model], [Alpha IoU], [Boundary F1], [Foreground composite MAE],
+  [Frozen Qwen], [0.0170], [0.0416], [0.2119],
+  [Qwen + LoRA], [0.2667], [0.3984], [0.1607],
+  [Canonical fitter], [0.5829], [0.5513], [0.1345],
+)
+
+The canonical fitter led on the pooled scores. The LoRA had higher alpha IoU
+on the green boot's east and west profiles, but scored zero IoU on its south
+view. In all seven scored south frames, the LoRA produced hundreds of visible
+pixels above the feet with no overlap with the target mask. That failure is
+about placement and is worth checking before another training epoch. The
+per-view scores are in `docs/benchmarks/qwen21-single-icon-workflow.json`.
+
 = What the papers say about the route
 
 == Support for the current direction
