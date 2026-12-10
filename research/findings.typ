@@ -290,6 +290,20 @@ by reference type. See `research/paper-placement.typ` and the detailed
 `qwen21-development-foot-crop.json` and
 `qwen21-matched-reference-placement.json` reports under `docs/benchmarks/`.
 
+The 42-frame extension across north, west, and east retained the reversal
+with poses and targets fixed. With standalone icons, the Qwen crop and
+prompt raised IoU from 0.3274 to 0.7400. With excluded-frame references,
+it lowered IoU from 0.7556 to 0.6558. The original south-view diagnostic
+is reported separately in the archived results.
+
+The canonical fitter also benefited from receiving an excluded-frame
+reference on the same 56 frames. Its IoU rose from 0.5829 to 0.8573 without
+a feet region, and from 0.6033 to 0.8845 with the feet-conditioned checkpoint.
+With that checkpoint, foreground error fell from 0.0996 to 0.0687.
+These results show that reference choice affects both architectures on
+these provisional families. See the four-view Qwen and canonical
+matched-reference JSON reports in `docs/benchmarks/`.
+
 = What the papers say about the route
 
 == Support for the current direction

@@ -29,6 +29,13 @@ body-derived crop with placement prompt. Keep the 12 denoising steps and seed
 42 fixed for the initial comparison. Use the development results to choose
 the primary comparison before freezing the reviewed set.
 
+The matched-reference pilot supports comparing two inference settings
+explicitly. Qwen with the crop and placement prompt had the highest mask
+IoU with standalone icons. The feet-conditioned canonical fitter had the
+highest IoU with excluded walk-frame references and the lowest foreground
+error in both settings among those two methods. This is a provisional
+observation from two families. Keep both settings in the paper comparison.
+
 The geometric baseline identifies visible foot spans in the lowest seven rows
 of the body, proportionally resizes the icon, and aligns it to the soles.
 It only uses the body and icon. The simple silhouette rule can merge

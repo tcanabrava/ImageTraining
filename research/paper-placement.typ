@@ -92,7 +92,21 @@ for both frame-derived references. On the dark boot icon, foreground error
 nevertheless increased from 0.0926 to 0.1005. The excluded-frame references
 share the target artwork's rendering conventions and authoring process, so
 this comparison tests a bundled change in reference appearance and origin.
-Both families remain provisional and only the south view was tested.
+Both families remain provisional.
+
+An extension to the 42 north, west, and east frames retained the pattern.
+On the same targets, icon-conditioned IoU increased from 0.3274 to 0.7400
+with the intervention, while frame-derived IoU fell from 0.7556 to 0.6558.
+Pooling all 56 frames yielded 0.2667 to 0.7424 with icons and 0.7861 to
+0.6730 with frame-derived references.
+
+Changing the reference also improved the canonical fitter. Across all
+56 frames, switching from an icon to an excluded-frame reference increased
+IoU from 0.5829 to 0.8573 for the unconstrained checkpoint and from 0.6033
+to 0.8845 for the feet-conditioned checkpoint. The latter's foreground MAE
+decreased from 0.0996 to 0.0687. Better fitting from a frame-derived reference
+therefore occurs in both models on these targets. The two-family sample and
+the targets' shared drawing conventions limit the scope of this result.
 
 On west-facing LPC plate boots, crop-only IoU was 0.5541 and prompt-only IoU
 was 0.1471, compared with 0.7201 for the original LoRA and 0.6085 for the
@@ -109,6 +123,6 @@ without isolating the effect of cropping.
 
 #text(size: 9pt)[
   Experiment records: Aion jobs 16663724, 16665151, 16667348–16667349,
-  16668601–16668602, 16670427, and 16670503. Detailed scores and the
+  16668601–16668602, 16670427, 16670503, and 16675065–16675066. Detailed scores and the
   crop-coverage audit are archived in the repository under `docs/benchmarks/`.
 ]
