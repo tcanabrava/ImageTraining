@@ -266,6 +266,19 @@ The crop and placement prompt together gave the tightest masks on this
 slice. The full-body placement prompt omits the sentence describing the
 input as a crop. See `docs/benchmarks/qwen21-7soul-south-foot-controls.json`.
 
+Aion jobs `16667348` and `16667349` extended the combined crop and prompt to
+the other 49 frames. Alpha IoU increased from 0.3620 to 0.7468, boundary F1
+from 0.4747 to 0.6273, and foreground error decreased from 0.1500 to 0.1291.
+The crop produced no empty frames. Across all 56 frames, its alpha IoU was
+0.7424, boundary F1 was 0.6344, and foreground error was 0.1304. It improved
+IoU in all eight design-view combinations relative to the original LoRA.
+The clipped canonical fitter reached 0.6378 IoU and the feet-conditioned
+canonical fitter retained the lowest foreground error at 0.0996.
+
+The extension covers new frames and views within the same two icon families.
+The fitted artwork still awaits independent review. The complete results are
+in `docs/benchmarks/qwen21-single-icon-foot-extension.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

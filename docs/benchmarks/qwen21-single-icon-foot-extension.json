@@ -1,0 +1,357 @@
+{
+  "scope": "Provisional single-icon targets; remaining 49 distinct frames from the same two design families",
+  "aion_job": "16667348",
+  "pilot_job": 16663724,
+  "extension": {
+    "lora": {
+      "frames": 49,
+      "alpha_iou": 0.3620049015732469,
+      "alpha_recall": 0.8366526585053901,
+      "premultiplied_mae": 0.015062223188579082,
+      "target_foreground_composite_mae": 0.14996375435851758,
+      "boundary_f1": 0.47468075737560544,
+      "soft_alpha_mae": 0.04092979058623314,
+      "soft_target_foreground_composite_mae": 0.14838975436708235,
+      "empty_frames": 0
+    },
+    "lora_clipped": {
+      "frames": 49,
+      "alpha_iou": 0.5208143767060964,
+      "alpha_recall": 0.8366526585053901,
+      "premultiplied_mae": 0.008356695994734764,
+      "target_foreground_composite_mae": 0.14996375435851758,
+      "boundary_f1": 0.5325209945661123,
+      "soft_alpha_mae": 0.021646959707140923,
+      "soft_target_foreground_composite_mae": 0.14838975436708235,
+      "empty_frames": 2
+    },
+    "lora_foot_crop": {
+      "frames": 49,
+      "alpha_iou": 0.7467856602631977,
+      "alpha_recall": 0.9020646811620683,
+      "premultiplied_mae": 0.004813097417354584,
+      "target_foreground_composite_mae": 0.1290556576983982,
+      "boundary_f1": 0.6273211987497702,
+      "soft_alpha_mae": 0.009425215423107147,
+      "soft_target_foreground_composite_mae": 0.12694522935033345,
+      "empty_frames": 0
+    }
+  },
+  "all": {
+    "lora": {
+      "frames": 56,
+      "alpha_iou": 0.2667016133729396,
+      "alpha_recall": 0.7317034196228827,
+      "premultiplied_mae": 0.019103245809674263,
+      "target_foreground_composite_mae": 0.16071100865891658,
+      "boundary_f1": 0.398423062707897,
+      "soft_alpha_mae": 0.05513487011194229,
+      "soft_target_foreground_composite_mae": 0.1592595592225285,
+      "empty_frames": 0
+    },
+    "lora_clipped": {
+      "frames": 56,
+      "alpha_iou": 0.4622917718324079,
+      "alpha_recall": 0.7317034196228827,
+      "premultiplied_mae": 0.008541565388441086,
+      "target_foreground_composite_mae": 0.16071100865891658,
+      "boundary_f1": 0.48704819277108435,
+      "soft_alpha_mae": 0.02372821234166622,
+      "soft_target_foreground_composite_mae": 0.1592595592225285,
+      "empty_frames": 5
+    },
+    "lora_foot_crop": {
+      "frames": 56,
+      "alpha_iou": 0.7423592144622188,
+      "alpha_recall": 0.9121124960051135,
+      "premultiplied_mae": 0.005039737559854984,
+      "target_foreground_composite_mae": 0.13036803776582642,
+      "boundary_f1": 0.6344477895737601,
+      "soft_alpha_mae": 0.009717070497572422,
+      "soft_target_foreground_composite_mae": 0.12805812986460663,
+      "empty_frames": 0
+    }
+  },
+  "samples": {
+    "7soul-green-boot-east": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.33060109289617484,
+        "alpha_recall": 0.952755905511811,
+        "premultiplied_mae": 0.020655209198594093,
+        "target_foreground_composite_mae": 0.178094802816396,
+        "boundary_f1": 0.41243523316062175,
+        "soft_alpha_mae": 0.04181000962853432,
+        "soft_target_foreground_composite_mae": 0.17446840141076114,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.4416058394160584,
+        "alpha_recall": 0.952755905511811,
+        "premultiplied_mae": 0.012207488529384136,
+        "target_foreground_composite_mae": 0.178094802816396,
+        "boundary_f1": 0.46768507638072854,
+        "soft_alpha_mae": 0.02609705924987793,
+        "soft_target_foreground_composite_mae": 0.17446840141076114,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.6350053361792957,
+        "alpha_recall": 0.937007874015748,
+        "premultiplied_mae": 0.006170807871967554,
+        "target_foreground_composite_mae": 0.15775412411827427,
+        "boundary_f1": 0.5087209302325582,
+        "soft_alpha_mae": 0.012407951056957245,
+        "soft_target_foreground_composite_mae": 0.1532975324495571,
+        "empty_frames": 0
+      }
+    },
+    "7soul-green-boot-north": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.022675736961451247,
+        "alpha_recall": 0.1388888888888889,
+        "premultiplied_mae": 0.04684532433748245,
+        "target_foreground_composite_mae": 0.22393971195927373,
+        "boundary_f1": 0.061615320566194835,
+        "soft_alpha_mae": 0.1500626504421234,
+        "soft_target_foreground_composite_mae": 0.22311534175166378,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.09746588693957114,
+        "alpha_recall": 0.1388888888888889,
+        "premultiplied_mae": 0.008432084694504738,
+        "target_foreground_composite_mae": 0.22393971195927373,
+        "boundary_f1": 0.12780656303972365,
+        "soft_alpha_mae": 0.03253621608018875,
+        "soft_target_foreground_composite_mae": 0.22311534175166378,
+        "empty_frames": 2
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.6877431906614786,
+        "alpha_recall": 0.9819444444444444,
+        "premultiplied_mae": 0.006389326881617308,
+        "target_foreground_composite_mae": 0.1385947757297092,
+        "boundary_f1": 0.655421686746988,
+        "soft_alpha_mae": 0.012556076049804688,
+        "soft_target_foreground_composite_mae": 0.13563355339898003,
+        "empty_frames": 0
+      }
+    },
+    "7soul-green-boot-south": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.0,
+        "alpha_recall": 0.0,
+        "premultiplied_mae": 0.0473904088139534,
+        "target_foreground_composite_mae": 0.23564048815684713,
+        "boundary_f1": 0.0,
+        "soft_alpha_mae": 0.15457043051719666,
+        "soft_target_foreground_composite_mae": 0.23504361357152334,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.0,
+        "alpha_recall": 0.0,
+        "premultiplied_mae": 0.009835653007030487,
+        "target_foreground_composite_mae": 0.23564048815684713,
+        "boundary_f1": 0.0,
+        "soft_alpha_mae": 0.038296978920698166,
+        "soft_target_foreground_composite_mae": 0.23504361357152334,
+        "empty_frames": 3
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.7152133580705009,
+        "alpha_recall": 0.9821656050955414,
+        "premultiplied_mae": 0.006626218557357788,
+        "target_foreground_composite_mae": 0.13951791815950107,
+        "boundary_f1": 0.6788990825688074,
+        "soft_alpha_mae": 0.011760056018829346,
+        "soft_target_foreground_composite_mae": 0.13581726981322984,
+        "empty_frames": 0
+      }
+    },
+    "7soul-green-boot-west": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.4763811048839071,
+        "alpha_recall": 0.937007874015748,
+        "premultiplied_mae": 0.011049745604395866,
+        "target_foreground_composite_mae": 0.19416808281044948,
+        "boundary_f1": 0.49572649572649574,
+        "soft_alpha_mae": 0.022821882739663124,
+        "soft_target_foreground_composite_mae": 0.19173252376045768,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.4813915857605178,
+        "alpha_recall": 0.937007874015748,
+        "premultiplied_mae": 0.010972012765705585,
+        "target_foreground_composite_mae": 0.19416808281044948,
+        "boundary_f1": 0.498159509202454,
+        "soft_alpha_mae": 0.022086726501584053,
+        "soft_target_foreground_composite_mae": 0.19173252376045768,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.6690140845070423,
+        "alpha_recall": 0.8976377952755905,
+        "premultiplied_mae": 0.0060638971626758575,
+        "target_foreground_composite_mae": 0.18434256005474903,
+        "boundary_f1": 0.48923076923076925,
+        "soft_alpha_mae": 0.010299998335540295,
+        "soft_target_foreground_composite_mae": 0.179820175371145,
+        "empty_frames": 0
+      }
+    },
+    "ettingrinder-dark-boots-east": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.6639784946236559,
+        "alpha_recall": 0.9332493702770781,
+        "premultiplied_mae": 0.005751734599471092,
+        "target_foreground_composite_mae": 0.1316968788127755,
+        "boundary_f1": 0.592057761732852,
+        "soft_alpha_mae": 0.014099839143455029,
+        "soft_target_foreground_composite_mae": 0.1304223151090864,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.6639784946236559,
+        "alpha_recall": 0.9332493702770781,
+        "premultiplied_mae": 0.005751734599471092,
+        "target_foreground_composite_mae": 0.1316968788127755,
+        "boundary_f1": 0.592057761732852,
+        "soft_alpha_mae": 0.01384489331394434,
+        "soft_target_foreground_composite_mae": 0.1304223151090864,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.8491879350348028,
+        "alpha_recall": 0.9219143576826196,
+        "premultiplied_mae": 0.003240573685616255,
+        "target_foreground_composite_mae": 0.10473650748943902,
+        "boundary_f1": 0.710204081632653,
+        "soft_alpha_mae": 0.005958672147244215,
+        "soft_target_foreground_composite_mae": 0.10384506622750052,
+        "empty_frames": 0
+      }
+    },
+    "ettingrinder-dark-boots-north": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.6310122038765255,
+        "alpha_recall": 0.9543973941368078,
+        "premultiplied_mae": 0.008352618664503098,
+        "target_foreground_composite_mae": 0.13904465776485592,
+        "boundary_f1": 0.6660268714011516,
+        "soft_alpha_mae": 0.020561562851071358,
+        "soft_target_foreground_composite_mae": 0.13748045240326978,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.6310122038765255,
+        "alpha_recall": 0.9543973941368078,
+        "premultiplied_mae": 0.008352618664503098,
+        "target_foreground_composite_mae": 0.13904465776485592,
+        "boundary_f1": 0.6660268714011516,
+        "soft_alpha_mae": 0.020269004628062248,
+        "soft_target_foreground_composite_mae": 0.13748045240326978,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.865,
+        "alpha_recall": 0.9391965255157437,
+        "premultiplied_mae": 0.0041551776230335236,
+        "target_foreground_composite_mae": 0.11748525348211862,
+        "boundary_f1": 0.7950169875424689,
+        "soft_alpha_mae": 0.006008184514939785,
+        "soft_target_foreground_composite_mae": 0.11615641894566595,
+        "empty_frames": 0
+      }
+    },
+    "ettingrinder-dark-boots-south": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.6208053691275168,
+        "alpha_recall": 0.9458077709611452,
+        "premultiplied_mae": 0.006938107777386904,
+        "target_foreground_composite_mae": 0.09258991597701517,
+        "boundary_f1": 0.6123188405797102,
+        "soft_alpha_mae": 0.02139328420162201,
+        "soft_target_foreground_composite_mae": 0.09196866379356254,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.6208053691275168,
+        "alpha_recall": 0.9458077709611452,
+        "premultiplied_mae": 0.006938107777386904,
+        "target_foreground_composite_mae": 0.09258991597701517,
+        "boundary_f1": 0.6123188405797102,
+        "soft_alpha_mae": 0.021169796586036682,
+        "soft_target_foreground_composite_mae": 0.09196866379356254,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.7824858757062146,
+        "alpha_recall": 0.8496932515337423,
+        "premultiplied_mae": 0.0038058129139244556,
+        "target_foreground_composite_mae": 0.10046780930137504,
+        "boundary_f1": 0.6381578947368421,
+        "soft_alpha_mae": 0.009676175191998482,
+        "soft_target_foreground_composite_mae": 0.0991106819927733,
+        "empty_frames": 0
+      }
+    },
+    "ettingrinder-dark-boots-west": {
+      "lora": {
+        "frames": 7,
+        "alpha_iou": 0.632213608957795,
+        "alpha_recall": 0.9291139240506329,
+        "premultiplied_mae": 0.00584282586351037,
+        "target_foreground_composite_mae": 0.12651609267866562,
+        "boundary_f1": 0.5804935370152762,
+        "soft_alpha_mae": 0.015759309753775597,
+        "soft_target_foreground_composite_mae": 0.12510924520371836,
+        "empty_frames": 0
+      },
+      "lora_clipped": {
+        "frames": 7,
+        "alpha_iou": 0.632213608957795,
+        "alpha_recall": 0.9291139240506329,
+        "premultiplied_mae": 0.00584282586351037,
+        "target_foreground_composite_mae": 0.12651609267866562,
+        "boundary_f1": 0.5804935370152762,
+        "soft_alpha_mae": 0.01552501879632473,
+        "soft_target_foreground_composite_mae": 0.12510924520371836,
+        "empty_frames": 0
+      },
+      "lora_foot_crop": {
+        "frames": 7,
+        "alpha_iou": 0.732183908045977,
+        "alpha_recall": 0.8063291139240506,
+        "premultiplied_mae": 0.003866084385663271,
+        "target_foreground_composite_mae": 0.12617689687994463,
+        "boundary_f1": 0.5317139001349528,
+        "soft_alpha_mae": 0.009069448336958885,
+        "soft_target_foreground_composite_mae": 0.1255974491940269,
+        "empty_frames": 0
+      }
+    }
+  }
+}
