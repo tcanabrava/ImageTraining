@@ -332,6 +332,22 @@ The icon crop rescued some failures, while its benefit depended on the
 design, inference seed, and metric. See
 `docs/benchmarks/qwen21-matched-reference-seed43.json`.
 
+Aion job `16678232` completed the seed-44 replicate. Cropping increased
+green-icon IoU from 0.7186 to 0.7740 and decreased dark-icon IoU from
+0.8406 to 0.6210. With excluded-frame references, it reduced IoU for both
+designs (0.8929 to 0.7065 and 0.8713 to 0.5561). Across seeds 42–44 and
+the two south-facing designs, cropping improved IoU in four of six
+standalone-icon comparisons and zero of six excluded-frame comparisons.
+The same 14 target frames were reused. See
+`docs/benchmarks/qwen21-matched-reference-seed44.json`.
+
+A local CPU timing check on the 56 icon poses measured a median of 2.76 ms
+per seven-frame walk for geometric placement and 95.57 ms for the
+feet-conditioned canonical fitter. Timings include compositing and in-memory
+PNG encoding. The canonical checkpoint loaded in 22.78 ms. These timings
+use a different host and scope from the Aion Qwen denoising logs.
+See `docs/benchmarks/single-icon-local-runtime.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

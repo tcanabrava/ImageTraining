@@ -156,3 +156,20 @@ on all four views, then review the finished layers against the icons and record
 the target fingerprints. The single-icon task leaves some views underspecified.
 Record the accepted interpretation of unseen details before scoring and report
 this pilot separately from any four-reference benchmark.
+
+### Review the base and equipment as separate layers
+
+The base PNG is copied byte-for-byte from the clean character guide. Each
+equipment PNG has the same canvas and frame coordinates. It contains fitted
+equipment over transparency. To review a pair, open the base PNG and import
+the equipment PNG as a layer above it at offset (0, 0), without resizing.
+Toggle the base off to inspect the equipment alone. The three-row preview
+shows the base, the equipment layer, and their alpha composite, in that order.
+
+The local `data/new-footwear-review/` draft covers 96 walk frames across a
+wide armored boot, an open sandal, and a tall cuff-and-buckle boot. The
+armored-toe drafts extend outside the body's alpha in all four views.
+Review the isolated equipment and its placement on the base before approving
+or freezing the targets. Keep the downloaded references, fitted layers, and
+any composite previews separate. No model predictions have been scored on
+these designs.

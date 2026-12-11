@@ -17,11 +17,16 @@ def checkerboard(size: tuple[int, int]) -> Image.Image:
 
 def preview_dataset(manifest: Path, output: Path, *, allow_empty: bool = False) -> None:
     document, _ = load_dataset(manifest, require_nonempty_equipment=not allow_empty)
+    render_layer_previews(manifest.parent, document, output)
+
+
+def render_layer_previews(root: Path, document: dict, output: Path) -> None:
+    """Render base, equipment and composite rows without modifying the inputs."""
     output.mkdir(parents=True, exist_ok=True)
     width, height = document["frame_size"]
     for sample in document["samples"]:
-        base = rgba(asset_path(manifest.parent, sample["base"]))
-        equipment = rgba(asset_path(manifest.parent, sample["equipment"]))
+        base = rgba(asset_path(root, sample["base"]))
+        equipment = rgba(asset_path(root, sample["equipment"]))
         sheet = Image.new("RGB", (width * len(sample["frames"]), height * 3))
         animation = []
         for index in range(len(sample["frames"])):

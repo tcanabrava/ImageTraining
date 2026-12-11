@@ -150,8 +150,24 @@ references, cropping reduced IoU for both designs at seed 43, from
 0.8788 to 0.6826 and from 0.8611 to 0.5817. The crop can recover misplaced
 standalone-icon outputs, but the result varies by design, seed, and metric.
 
+Seed 44 reproduced the seed-43 direction of effects on the same poses.
+Cropping increased green-icon IoU from 0.7186 to 0.7740 and decreased dark-icon
+IoU from 0.8406 to 0.6210. For the excluded-frame references, full-body
+inference led on both designs. Across three seeds and two south-facing
+designs, cropping improved IoU in four of six icon comparisons and zero
+of six excluded-frame comparisons. This is inference-seed sensitivity on
+fixed targets and a single trained adapter.
+
+On a local CPU with four PyTorch threads, median time per seven-frame walk
+was 2.76 ms for geometric placement and 95.57 ms for the feet-conditioned
+canonical fitter across 40 timed walks per method. These times cover prepared
+inputs through prediction, compositing, and in-memory PNG encoding.
+Canonical model loading took 22.78 ms separately. The Aion Qwen measurements
+above cover only denoising on different hardware and do not provide a
+controlled speed ratio.
+
 #text(size: 9pt)[
   Experiment records: Aion jobs 16663724, 16665151, 16667348–16667349,
-  16668601–16668602, 16670427, 16670503, 16675065–16675066, 16676138, and 16676681. Detailed scores and the
+  16668601–16668602, 16670427, 16670503, 16675065–16675066, 16676138, 16676681, and 16678232. Detailed scores and the
   crop-coverage audit are archived in the repository under `docs/benchmarks/`.
 ]

@@ -33,7 +33,7 @@ def foot_crop(body):
 
 
 @torch.inference_mode()
-def run(dataset, checkpoint, training_args, existing, output, sample, variant="crop-and-prompt"):
+def run(dataset, checkpoint, training_args, existing, output, sample, variant="crop-and-prompt", seed=SEED):
     from diffsynth.pipelines.qwen_image_21 import ModelConfig, QwenImage21Pipeline
 
     _, rows = validation_rows(dataset)
@@ -63,7 +63,7 @@ def run(dataset, checkpoint, training_args, existing, output, sample, variant="c
         elif variant == "prompt-only":
             prompt = PROMPT.replace("The first image is a lower-body crop. ", "")
         generated_crop = pipe(prompt=prompt, edit_image=[crop, icon], width=WORKING[0], height=WORKING[1],
-                              seed=SEED, num_inference_steps=STEPS)
+                              seed=seed, num_inference_steps=STEPS)
         if generated_crop.mode != "RGBA" or generated_crop.size != WORKING:
             raise ValueError("Expected 256×256 RGBA output")
         canvas = Image.new("RGBA", FRAME)
@@ -85,7 +85,8 @@ def run(dataset, checkpoint, training_args, existing, output, sample, variant="c
                            "empty_frames": sum(not (tile[3] >= .5).any().item() for tile in predictions)}
     report = {"scope": "Diagnostic on a known failure slice with unreviewed targets",
               "variant": variant, "prompt": prompt,
-              "sample": sample, "seed": SEED, "denoising_steps": STEPS, "crop_boxes": crops, "scores": scores}
+              "sample": sample, "seed": seed, "existing_prediction_seed": SEED,
+              "denoising_steps": STEPS, "crop_boxes": crops, "scores": scores}
     save_json(output / "comparison.json", report)
     print(json.dumps(scores, indent=2), flush=True)
 
@@ -97,5 +98,6 @@ if __name__ == "__main__":
     parser.add_argument("--sample", required=True)
     parser.add_argument("--variant", choices=("crop-and-prompt", "crop-only", "prompt-only", "full-body"),
                         default="crop-and-prompt")
+    parser.add_argument("--seed", type=int, default=SEED)
     args = parser.parse_args()
-    run(args.dataset, args.checkpoint, args.training_args, args.existing, args.output, args.sample, args.variant)
+    run(args.dataset, args.checkpoint, args.training_args, args.existing, args.output, args.sample, args.variant, args.seed)
