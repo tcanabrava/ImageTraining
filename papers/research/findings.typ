@@ -286,7 +286,7 @@ matched 14-frame south-view diagnostic, the intervention raised IoU for both
 standalone icons and lowered it for both excluded-frame references. Body
 poses and fitted targets were identical within that comparison. These two
 provisional families support reporting the placement intervention separately
-by reference type. See `research/paper-placement.typ` and the detailed
+by reference type. See `papers/research/paper-placement.typ` and the detailed
 `qwen21-development-foot-crop.json` and
 `qwen21-matched-reference-placement.json` reports under `docs/benchmarks/`.
 
@@ -316,6 +316,21 @@ The dark icon changed from 20 by 17 to 21 by 18 pixels, and IoU changed from
 The crop and placement prompt still gave higher IoU (0.7152). Viewpoint,
 silhouette proportions, and drawing style remain distinct across reference
 types. See `docs/benchmarks/qwen21-single-icon-scale.json`.
+
+== Sensitivity to inference seed
+
+Aion job `16676681` repeated the matched south-view comparison with inference
+seed 43. Full-body inference with the standalone green icon achieved 0.7433
+IoU, compared with zero at seed 42. Cropping at seed 43 raised it to 0.8060,
+but increased foreground error from 0.1198 to 0.1626. With the standalone
+dark boot icon, cropping decreased IoU from 0.8000 to 0.6511. With the
+excluded walk-frame references, cropping reduced IoU on both designs
+(0.8788 to 0.6826 for green and 0.8611 to 0.5817 for dark).
+
+The frame-derived result held across both tested seeds on this slice.
+The icon crop rescued some failures, while its benefit depended on the
+design, inference seed, and metric. See
+`docs/benchmarks/qwen21-matched-reference-seed43.json`.
 
 = What the papers say about the route
 

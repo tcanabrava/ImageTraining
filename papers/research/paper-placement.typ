@@ -2,7 +2,7 @@
 #set text(size: 11pt, lang: "en")
 #set heading(numbering: "1.1")
 
-= Results: Explicit placement helps when the reference is a standalone icon
+= Results: Placement conditioning depends on reference and inference seed
 
 We examined whether body-derived spatial conditioning improves footwear fitting
 with Qwen-Image-2.1 and a rank-8 LoRA. The intervention centers a 40 by 40
@@ -139,8 +139,19 @@ below the 0.7152 from the crop and placement prompt. This diagnostic covers
 pixel representation, and scale matching leaves viewpoint, proportions,
 and drawing style distinct.
 
+== Sensitivity to inference seed
+
+We repeated the matched comparison on all 14 south-facing frames with
+inference seed 43. With the green icon, full-body IoU rose from zero at
+seed 42 to 0.7433 at seed 43. At seed 43, cropping increased IoU further
+to 0.8060 while foreground MAE increased from 0.1198 to 0.1626. With the
+dark icon, cropping reduced IoU from 0.8000 to 0.6511. With excluded-frame
+references, cropping reduced IoU for both designs at seed 43, from
+0.8788 to 0.6826 and from 0.8611 to 0.5817. The crop can recover misplaced
+standalone-icon outputs, but the result varies by design, seed, and metric.
+
 #text(size: 9pt)[
   Experiment records: Aion jobs 16663724, 16665151, 16667348–16667349,
-  16668601–16668602, 16670427, 16670503, 16675065–16675066, and 16676138. Detailed scores and the
+  16668601–16668602, 16670427, 16670503, 16675065–16675066, 16676138, and 16676681. Detailed scores and the
   crop-coverage audit are archived in the repository under `docs/benchmarks/`.
 ]
