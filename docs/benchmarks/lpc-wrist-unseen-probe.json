@@ -1,0 +1,84 @@
+{
+  "scope": "Frozen glove checkpoints on unseen wrist designs, same body and south walk; same-design frame reference",
+  "dataset": {
+    "samples": 2,
+    "designs": 2,
+    "target_frames": {
+      "train": 0,
+      "val": 0,
+      "test": 13
+    },
+    "reference_duplicate_frames": {
+      "train": 0,
+      "val": 0,
+      "test": 1
+    },
+    "fingerprint": "359bb74e4a67b62be748b381fd37421a8fc8c5f6c4bfec16c710c0a642bd9ade"
+  },
+  "samples": {
+    "cuffs": {
+      "copy_reference": {
+        "frames": 6,
+        "alpha_iou": 0.5320623916811091,
+        "alpha_recall": 0.6977272727272728,
+        "premultiplied_mae": 0.0060772402212023735,
+        "target_foreground_composite_mae": 0.26292336203835226,
+        "boundary_f1": 0.35376532399299476,
+        "soft_alpha_mae": 0.010986328125,
+        "soft_target_foreground_composite_mae": 0.26292336203835226
+      },
+      "reference_transfer": {
+        "frames": 6,
+        "alpha_iou": 0.3680241327300151,
+        "alpha_recall": 0.5545454545454546,
+        "premultiplied_mae": 0.007507617119699717,
+        "target_foreground_composite_mae": 0.31019014300722064,
+        "boundary_f1": 0.24916943521594684,
+        "soft_alpha_mae": 0.01704915426671505,
+        "soft_target_foreground_composite_mae": 0.31019014300722064
+      },
+      "canonical_transfer": {
+        "frames": 6,
+        "alpha_iou": 0.2391304347826087,
+        "alpha_recall": 0.45,
+        "premultiplied_mae": 0.014675776474177837,
+        "target_foreground_composite_mae": 0.3658110185102983,
+        "boundary_f1": 0.1536,
+        "soft_alpha_mae": 0.025634765625,
+        "soft_target_foreground_composite_mae": 0.3658110185102983
+      }
+    },
+    "lace": {
+      "copy_reference": {
+        "frames": 7,
+        "alpha_iou": 0.43333333333333335,
+        "alpha_recall": 0.6085106382978723,
+        "premultiplied_mae": 0.004446140490472317,
+        "target_foreground_composite_mae": 0.4251536700742465,
+        "boundary_f1": 0.5396825396825397,
+        "soft_alpha_mae": 0.006522042211145163,
+        "soft_target_foreground_composite_mae": 0.4251536700742465
+      },
+      "reference_transfer": {
+        "frames": 7,
+        "alpha_iou": 0.3860294117647059,
+        "alpha_recall": 0.8936170212765957,
+        "premultiplied_mae": 0.006790757179260254,
+        "target_foreground_composite_mae": 0.33132527669270834,
+        "boundary_f1": 0.41924398625429554,
+        "soft_alpha_mae": 0.01164899580180645,
+        "soft_target_foreground_composite_mae": 0.33132527669270834
+      },
+      "canonical_transfer": {
+        "frames": 7,
+        "alpha_iou": 0.29901269393511987,
+        "alpha_recall": 0.902127659574468,
+        "premultiplied_mae": 0.009074553847312927,
+        "target_foreground_composite_mae": 0.3030677524864251,
+        "boundary_f1": 0.4181523500810373,
+        "soft_alpha_mae": 0.017333984375,
+        "soft_target_foreground_composite_mae": 0.3030677524864251
+      }
+    }
+  }
+}

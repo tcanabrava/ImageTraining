@@ -648,3 +648,24 @@ without an attachment region.
 The adapter reduced foreground error by 45.6% relative to frozen Qwen.
 The canonical fitter performed best on the frame-derived development set.
 Independent single-icon references remain a separate evaluation condition.
+
+### Transfer from gloves to wristwear
+
+The glove checkpoints trained on five poses of one metal glove design.
+Without retraining, we tested them on LPC cuffs and lace wristwear using
+the same body and south-facing walk with a frame-derived reference for each
+item. The scored set contained six cuff frames and seven lace frames after
+reference and reference-identical target exclusions.
+
+Copying the reference achieved mask IoU of 0.5321 on cuffs and 0.4333 on
+lace. The aligned fitter reached 0.3680 and 0.3860, and the centered fitter
+reached 0.2391 and 0.2990. On lace, the centered fitter reduced foreground
+error from 0.4252 to 0.3031 despite the lower mask overlap. In the reviewed
+preview frame, generated wristwear covered more of the hands than the
+narrow target bands. The same-design glove result therefore leaves
+cross-design transfer unresolved.
+
+Both fitters exported transparent equipment-only PNGs. The base matched the
+glove pilot base byte-for-byte, and compositing the separate files reproduced
+the saved previews. See the [scores](benchmarks/lpc-wrist-unseen-probe.json)
+and `configs/lpc-wrist-probe.json` for the pinned LPC selection.
