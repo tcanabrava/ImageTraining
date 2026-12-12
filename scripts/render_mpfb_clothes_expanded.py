@@ -8,6 +8,8 @@ import bpy
 from bpy_extras.object_utils import world_to_camera_view
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from equipment_fitter.pose import LANDMARKS
 import render_mpfb_clothes as pilot
 
 ROOT = Path("runs/mpfb-clothes-expanded").resolve()
@@ -39,11 +41,6 @@ STYLES = {
         ("wide-brim", 1.544, (0.31, 0.24, 0.10), 0.048),
     ],
 }
-LANDMARKS = (
-    "head", "neck01", "shoulder01.L", "shoulder01.R", "lowerarm01.L", "lowerarm01.R",
-    "wrist.L", "wrist.R", "upperleg01.L", "upperleg01.R", "lowerleg01.L", "lowerleg01.R",
-    "foot.L", "foot.R", "toe1-1.L", "toe1-1.R",
-)
 
 
 def style_region(category, cut, center):

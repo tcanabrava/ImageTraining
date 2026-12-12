@@ -9,7 +9,7 @@ import torch
 
 from .data import asset_path, frame, load_dataset, rgba, save_json, reference_pair
 from .model import build_model
-from .tensors import conditioning, image_tensor
+from .tensors import conditioning, image_tensor, pose_conditioning
 from .training import environment, select_device
 
 
@@ -55,12 +55,15 @@ def infer(checkpoint_path: Path, base_path: Path, reference_path: Path, referenc
     torch.set_num_threads(threads)
     device = select_device(requested_device)
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-    if checkpoint.get("format_version") != 1 or checkpoint.get("input_contract") not in ("aligned-reference-rgba-v1", "canonical-footwear-rgba-v1"):
+    contract = checkpoint.get("input_contract")
+    if checkpoint.get("format_version") != 1 or contract not in (
+        "aligned-reference-rgba-v1", "canonical-footwear-rgba-v1", "aligned-joints-rgba-v1"
+    ):
         raise ValueError("Unsupported checkpoint")
     model = build_model(checkpoint["config"]).to(device)
     model.load_state_dict(checkpoint["model"])
     model.eval()
-    canonical = checkpoint["input_contract"] == "canonical-footwear-rgba-v1"
+    canonical = contract == "canonical-footwear-rgba-v1"
     base, reference = map(rgba, (base_path, reference_path))
     if not canonical and reference_base_path is None:
         raise ValueError("Aligned checkpoints require a reference body")
@@ -93,6 +96,8 @@ def infer(checkpoint_path: Path, base_path: Path, reference_path: Path, referenc
         if canonical:
             from .canonical import canonical_conditioning
             inputs = canonical_conditioning(b, ref, checkpoint["config"]["attachment"])
+        elif contract == "aligned-joints-rgba-v1":
+            inputs = pose_conditioning(b, ref_base, ref, f.get("joints"))
         else:
             inputs = conditioning(b, ref_base, ref)
         prediction = model(inputs.unsqueeze(0).to(device)).sigmoid()[0]

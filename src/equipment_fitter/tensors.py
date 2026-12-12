@@ -6,6 +6,7 @@ from PIL import Image
 from torch.utils.data import Dataset
 
 from .data import asset_path, frame, load_dataset, rgba, reference_pair, scored_indices
+from .pose import heatmaps
 
 
 def image_tensor(image: Image.Image) -> torch.Tensor:
@@ -18,6 +19,11 @@ def conditioning(base: torch.Tensor, reference_base: torch.Tensor, reference: to
     height, width = base.shape[-2:]
     y, x = torch.meshgrid(torch.linspace(-1, 1, height), torch.linspace(-1, 1, width), indexing="ij")
     return torch.cat((premultiply(base), premultiply(reference_base), premultiply(reference), x[None], y[None]))
+
+
+def pose_conditioning(base, reference_base, reference, joints):
+    inputs = conditioning(base, reference_base, reference)
+    return torch.cat((inputs, heatmaps(joints, *base.shape[-2:], device=base.device)))
 
 
 class FrameDataset(Dataset):
@@ -47,6 +53,8 @@ class FrameDataset(Dataset):
                 target = image_tensor(frame(equipment, sample, i, self.size))
                 if architecture == "canonical_transfer":
                     inputs = canonical_conditioning(target_base, reference, attachment)
+                elif architecture == "pose_unet":
+                    inputs = pose_conditioning(target_base, ref_base, reference, sample["frames"][i].get("joints"))
                 else:
                     inputs = conditioning(target_base, ref_base, reference)
                 self.items.append((inputs, target, baseline_reference.clone()))

@@ -875,3 +875,21 @@ with new designs, boundary F1 increased from 0.3463 to 0.4973 and
 foreground error fell from 0.1672 to 0.1184. Dataset expansion changed
 styles, bodies, and pose coverage together. It does not isolate their
 individual effects. See the [same-target scores](benchmarks/mpfb-clothes-expanded.json).
+
+### Projected joint conditioning
+
+We appended heatmaps for 16 Blender-projected body joints to the existing
+reference and body inputs. Both fitters used the expanded training split,
+the same 400-step schedule, and the same held-out renders.
+
+| Target body and design | Image-only IoU ↑ | Joint-conditioned IoU ↑ | Image-only boundary F1 ↑ | Joint-conditioned boundary F1 ↑ |
+|---|---:|---:|---:|---:|
+| Known body, known design | 0.7989 | 0.8016 | 0.5867 | 0.6165 |
+| Known body, new design | 0.8018 | 0.7833 | 0.5279 | 0.4753 |
+| New body, known design | 0.7838 | 0.7728 | 0.5791 | 0.5833 |
+| New body, new design | 0.7793 | 0.7593 | 0.4973 | 0.4520 |
+
+The joint model reduced foreground error on the two known-design groups.
+The image-only model retained better mask overlap and boundary F1 on both
+new-design groups. The experiment uses one seed and exact projected joints.
+See the [joint-conditioned scores](benchmarks/mpfb-clothes-joints.json).

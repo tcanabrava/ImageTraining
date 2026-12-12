@@ -77,3 +77,21 @@ The authored meshes and renders are in `runs/mpfb-clothes-expanded/`.
 The comparison evaluates all six held-out poses at both camera angles.
 The review ZIP samples the first pose for every evaluated garment,
 camera, and body.
+
+## Fitting with projected joints
+
+The expanded renderer records the projected head, neck, shoulders,
+elbows, wrists, hips, knees, ankles, and toe joints in the target image.
+The joint-conditioned fitter adds a heatmap for each of the 16 joints
+to the existing aligned body and reference inputs.
+
+```sh
+PYTHONPATH=src python scripts/train_mpfb_clothes_expanded.py \
+    --name joints --config configs/train-mpfb-clothes-joints.json
+```
+
+For inference, each target frame's layout entry must include a `joints`
+object with the same names as the generated `joints.json` files. Its
+values are normalized image coordinates with the origin at top left.
+This pilot uses joints projected from Blender. Other 2D assets would
+need compatible joint annotations or estimates.

@@ -3,6 +3,7 @@
 import torch
 from torch import nn
 from torch.nn import functional as F
+from .pose import LANDMARKS
 
 
 def block(inputs: int, outputs: int) -> nn.Sequential:
@@ -11,11 +12,11 @@ def block(inputs: int, outputs: int) -> nn.Sequential:
 
 
 class EquipmentUNet(nn.Module):
-    def __init__(self, width: int = 16, output_channels: int = 4):
+    def __init__(self, width: int = 16, output_channels: int = 4, input_channels: int = 14):
         super().__init__()
         if width < 4 or width % 4:
             raise ValueError("Model width must be a positive multiple of four")
-        self.enc1 = block(14, width)
+        self.enc1 = block(input_channels, width)
         self.enc2 = block(width, width * 2)
         self.middle = block(width * 2, width * 4)
         self.dec2 = block(width * 6, width * 2)
@@ -100,6 +101,8 @@ def build_model(config):
     architecture = config.get("architecture", "unet")
     if architecture == "unet":
         return EquipmentUNet(config["width"])
+    if architecture == "pose_unet":
+        return EquipmentUNet(config["width"], input_channels=14 + len(LANDMARKS))
     if architecture == "reference_transfer":
         return ReferenceTransfer(config["width"])
     if architecture == "canonical_transfer":

@@ -33,7 +33,7 @@ class TrainConfig:
     threads: int = 4
 
     def validate(self):
-        if self.architecture not in ("unet", "reference_transfer", "canonical_transfer"):
+        if self.architecture not in ("unet", "reference_transfer", "canonical_transfer", "pose_unet"):
             raise ValueError("Unknown architecture")
         if self.attachment not in ("none", "feet") or (self.attachment != "none" and self.architecture != "canonical_transfer"):
             raise ValueError("Attachment mode requires canonical transfer")
@@ -183,6 +183,10 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
         torch.cuda.synchronize(device)
     started = time.perf_counter()
     optimization_seconds = 0.0
+    contracts = {
+        "canonical_transfer": "canonical-footwear-rgba-v1",
+        "pose_unet": "aligned-joints-rgba-v1",
+    }
     for step in range(start_step + 1, config.steps + 1):
         model.train()
         tick = time.perf_counter()
@@ -211,7 +215,7 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
                           "step": step, "config": asdict(config), "frame_size": list(training.size),
                           "sampler_state": sampler.get_state() if sampler is not None else None,
                           "dataset_fingerprint": training.report["fingerprint"],
-                          "input_contract": "canonical-footwear-rgba-v1" if config.architecture == "canonical_transfer" else "aligned-reference-rgba-v1"}
+                          "input_contract": contracts.get(config.architecture, "aligned-reference-rgba-v1")}
             temporary = output / "last.pt.tmp"
             torch.save(checkpoint, temporary)
             temporary.replace(output / "last.pt")

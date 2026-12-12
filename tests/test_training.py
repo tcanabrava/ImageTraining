@@ -8,6 +8,7 @@ import torch
 from equipment_fitter.fixture import create_fixture
 from equipment_fitter.inference import export_input, infer
 from equipment_fitter.model import EquipmentUNet, fitting_loss
+from equipment_fitter.pose import LANDMARKS, heatmaps
 from equipment_fitter.tensors import FrameDataset
 from equipment_fitter.training import train
 
@@ -33,9 +34,15 @@ def test_empty_target_and_odd_dimensions_have_finite_gradients():
     assert all(torch.isfinite(p.grad).all() for p in model.parameters())
 
 
-@pytest.mark.parametrize("architecture", ["unet", "reference_transfer", "canonical_transfer"])
+@pytest.mark.parametrize("architecture", ["unet", "reference_transfer", "canonical_transfer", "pose_unet"])
 def test_training_resume_and_inference_without_target_sheet(tmp_path, architecture):
     manifest = create_fixture(tmp_path / "data")
+    if architecture == "pose_unet":
+        document = json.loads(manifest.read_text())
+        for sample in document["samples"]:
+            for index, frame in enumerate(sample["frames"]):
+                frame["joints"] = {name: [0.2 + 0.1 * index, 0.3] for name in LANDMARKS}
+        manifest.write_text(json.dumps(document))
     config = tmp_path / "config.json"
     values = {"architecture": architecture, "steps": 2, "batch_size": 2, "width": 4, "learning_rate": 0.001,
               "seed": 7, "log_every": 1, "threads": 1}
@@ -72,8 +79,22 @@ def test_training_resume_and_inference_without_target_sheet(tmp_path, architectu
     with Image.open(tmp_path / "prediction/composite.png") as c:
         assert np.array_equal(expected, np.array(c))
     layout = json.loads((inputs / "layout.json").read_text())
+    if architecture == "pose_unet":
+        joints = layout["frames"][1].pop("joints")
+        (inputs / "layout.json").write_text(json.dumps(layout))
+        with pytest.raises(ValueError, match="projected body joints"):
+            infer(tmp_path / "run/last.pt", inputs / "base.png", inputs / "reference.png",
+                  inputs / "reference-base.png", inputs / "layout.json", tmp_path / "missing", "cpu", 1)
+        layout["frames"][1]["joints"] = joints
     layout["frames"][1]["xy"] = layout["frames"][0]["xy"]
     (inputs / "layout.json").write_text(json.dumps(layout))
     with pytest.raises(ValueError, match="Overlapping"):
         infer(tmp_path / "run/last.pt", inputs / "base.png", inputs / "reference.png",
               inputs / "reference-base.png", inputs / "layout.json", tmp_path / "invalid", "cpu", 1)
+
+
+def test_joint_heatmaps_use_top_left_pixel_coordinates():
+    joints = {name: [0.25, 0.75] for name in LANDMARKS}
+    maps = heatmaps(joints, 10, 14, device="cpu")
+    assert maps.shape == (len(LANDMARKS), 10, 14)
+    assert maps[0].argmax().item() == 7 * 14 + 3
