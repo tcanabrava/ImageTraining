@@ -766,3 +766,20 @@ RGBA matches on all 12 greathelm frames. The barbuta and flattop scored
 0.8458 and 0.8884 IoU, respectively, in both directions. The three
 helmets share one LPC artist, body, and walk. This experiment covers
 opposite side views. See the [scores](benchmarks/lpc-helmet-mirror.json).
+
+### Calibrating mirrored helmet placement
+
+We searched integer offsets from −2 to +2 pixels on each axis after
+mirroring and head translation. For each held-out design and direction,
+we chose the offset that minimized mean foreground composite MAE on the
+other two designs. Calibration increased mean mask IoU from 0.9114 to
+0.9265 and increased foreground error from 0.0753 to 0.0780. It fixed
+the barbuta, shifted the previously exact greathelm out of alignment,
+and kept the flattop unchanged.
+
+A diagnostic that selected offsets using the target frames recovered
+all 36 scored RGBA tiles exactly. The barbuta and flattop each needed
+one pixel left in both transfer directions. The greathelm needed no
+shift. The diagnostic isolates the remaining error to placement on
+these sprites. The correct offset remains unknown at inference time.
+See the [fold scores](benchmarks/lpc-helmet-mirror-offset.json).

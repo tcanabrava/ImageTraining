@@ -1,0 +1,272 @@
+{
+  "scope": "Integer offset calibration for mirrored lateral helmet references, with one held-out design per fold.",
+  "protocol": "For each transfer direction, minimize mean foreground composite MAE on the other two designs over integer offsets from -2 to +2 on each axis. Ties prefer smallest Manhattan distance, then lexicographic order. The held-out oracle uses the same search on the held-out targets for diagnosis only.",
+  "designs": {
+    "greathelm": {
+      "east-to-west": {
+        "selected_offset": [
+          -1,
+          0
+        ],
+        "oracle_offset": [
+          0,
+          0
+        ],
+        "uncalibrated": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "calibrated": {
+          "frames": 6,
+          "alpha_iou": 0.891213389121339,
+          "alpha_recall": 0.9424778761061947,
+          "premultiplied_mae": 0.012678717263042927,
+          "target_foreground_composite_mae": 0.10902886404752028,
+          "boundary_f1": 0.4444444444444444,
+          "soft_alpha_mae": 0.0126953125,
+          "soft_target_foreground_composite_mae": 0.10902886404752028
+        },
+        "oracle": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "oracle_exact_rgba_tiles": 6
+      },
+      "west-to-east": {
+        "selected_offset": [
+          -1,
+          0
+        ],
+        "oracle_offset": [
+          0,
+          0
+        ],
+        "uncalibrated": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "calibrated": {
+          "frames": 6,
+          "alpha_iou": 0.891213389121339,
+          "alpha_recall": 0.9424778761061947,
+          "premultiplied_mae": 0.012678716331720352,
+          "target_foreground_composite_mae": 0.10902885654565742,
+          "boundary_f1": 0.4444444444444444,
+          "soft_alpha_mae": 0.0126953125,
+          "soft_target_foreground_composite_mae": 0.10902885654565742
+        },
+        "oracle": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "oracle_exact_rgba_tiles": 6
+      }
+    },
+    "barbuta": {
+      "east-to-west": {
+        "selected_offset": [
+          -1,
+          0
+        ],
+        "oracle_offset": [
+          -1,
+          0
+        ],
+        "uncalibrated": {
+          "frames": 6,
+          "alpha_iou": 0.8458049886621315,
+          "alpha_recall": 0.9164619164619164,
+          "premultiplied_mae": 0.010939415544271469,
+          "target_foreground_composite_mae": 0.10050906452883993,
+          "boundary_f1": 0.5,
+          "soft_alpha_mae": 0.0166015625,
+          "soft_target_foreground_composite_mae": 0.10050906452883993
+        },
+        "calibrated": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "oracle": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "oracle_exact_rgba_tiles": 6
+      },
+      "west-to-east": {
+        "selected_offset": [
+          -1,
+          0
+        ],
+        "oracle_offset": [
+          -1,
+          0
+        ],
+        "uncalibrated": {
+          "frames": 6,
+          "alpha_iou": 0.8458049886621315,
+          "alpha_recall": 0.9164619164619164,
+          "premultiplied_mae": 0.010939414612948895,
+          "target_foreground_composite_mae": 0.10104222653050778,
+          "boundary_f1": 0.5,
+          "soft_alpha_mae": 0.0166015625,
+          "soft_target_foreground_composite_mae": 0.10104222653050778
+        },
+        "calibrated": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "oracle": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "oracle_exact_rgba_tiles": 6
+      }
+    },
+    "flattop": {
+      "east-to-west": {
+        "selected_offset": [
+          0,
+          0
+        ],
+        "oracle_offset": [
+          -1,
+          0
+        ],
+        "uncalibrated": {
+          "frames": 6,
+          "alpha_iou": 0.8883928571428571,
+          "alpha_recall": 0.9408983451536643,
+          "premultiplied_mae": 0.013532091863453388,
+          "target_foreground_composite_mae": 0.1250081203852484,
+          "boundary_f1": 0.4666666666666667,
+          "soft_alpha_mae": 0.01220703125,
+          "soft_target_foreground_composite_mae": 0.1250081203852484
+        },
+        "calibrated": {
+          "frames": 6,
+          "alpha_iou": 0.8883928571428571,
+          "alpha_recall": 0.9408983451536643,
+          "premultiplied_mae": 0.013532091863453388,
+          "target_foreground_composite_mae": 0.1250081203852484,
+          "boundary_f1": 0.4666666666666667,
+          "soft_alpha_mae": 0.01220703125,
+          "soft_target_foreground_composite_mae": 0.1250081203852484
+        },
+        "oracle": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "oracle_exact_rgba_tiles": 6
+      },
+      "west-to-east": {
+        "selected_offset": [
+          0,
+          0
+        ],
+        "oracle_offset": [
+          -1,
+          0
+        ],
+        "uncalibrated": {
+          "frames": 6,
+          "alpha_iou": 0.8883928571428571,
+          "alpha_recall": 0.9408983451536643,
+          "premultiplied_mae": 0.013532092794775963,
+          "target_foreground_composite_mae": 0.12500811236907342,
+          "boundary_f1": 0.4666666666666667,
+          "soft_alpha_mae": 0.01220703125,
+          "soft_target_foreground_composite_mae": 0.12500811236907342
+        },
+        "calibrated": {
+          "frames": 6,
+          "alpha_iou": 0.8883928571428571,
+          "alpha_recall": 0.9408983451536643,
+          "premultiplied_mae": 0.013532092794775963,
+          "target_foreground_composite_mae": 0.12500811236907342,
+          "boundary_f1": 0.4666666666666667,
+          "soft_alpha_mae": 0.01220703125,
+          "soft_target_foreground_composite_mae": 0.12500811236907342
+        },
+        "oracle": {
+          "frames": 6,
+          "alpha_iou": 1.0,
+          "alpha_recall": 1.0,
+          "premultiplied_mae": 0.0,
+          "target_foreground_composite_mae": 0.0,
+          "boundary_f1": 1.0,
+          "soft_alpha_mae": 0.0,
+          "soft_target_foreground_composite_mae": 0.0
+        },
+        "oracle_exact_rgba_tiles": 6
+      }
+    }
+  },
+  "macro_mean": {
+    "uncalibrated": {
+      "alpha_iou": 0.9113992819349962,
+      "target_foreground_composite_mae": 0.07526125396894492
+    },
+    "calibrated": {
+      "alpha_iou": 0.9265354154213987,
+      "target_foreground_composite_mae": 0.07801232555791658
+    },
+    "oracle": {
+      "alpha_iou": 1.0,
+      "target_foreground_composite_mae": 0.0
+    }
+  }
+}
