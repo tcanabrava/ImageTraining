@@ -132,3 +132,14 @@ serve as interpolation anchors. Separate controls use projections at
 four or six keyframes. The review ZIP is under
 `runs/mpfb-sword-swing-inbetweens-3/sparse-grip-review/`.
 `equipment.png` is the cubic interpolation output from manual marks.
+
+## Where to add grip marks
+
+After rendering the in-between swing, compare two locations for extra
+marks with `PYTHONPATH=src python scripts/measure_mpfb_sword_anchor_density.py`.
+The analysis uses Blender grip projections as simulated marks and adds
+paired random offsets to test sensitivity to annotation errors. All
+layouts share the same evaluation frames and projected blade guides.
+The review ZIP is under
+`runs/mpfb-sword-swing-inbetweens-3/anchor-placement-review/`. Its
+`equipment.png` uses the layout with added marks near the crossing.

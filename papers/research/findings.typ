@@ -499,6 +499,14 @@ raised mean IoU to 0.3759 and six exact grip marks raised it to
 0.6150. Supplying the exact grip for every frame reached 0.7364.
 See `docs/benchmarks/mpfb-sword-keyframes.json`.
 
+An equal-count follow-up scored the same 13 unmarked frames for all
+layouts. Adding two exact grip marks near the hand crossing reached
+mean IoU of 0.6378, compared with 0.4436 when the marks were added
+elsewhere. With simulated mark offsets up to one pixel, the two
+layouts reached 0.5827 and 0.3987. This is a placement comparison
+on the same synthetic swing with exact blade guides.
+See `docs/benchmarks/mpfb-sword-anchor-density.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

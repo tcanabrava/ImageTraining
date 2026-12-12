@@ -1054,3 +1054,26 @@ individual marks using the same blade warp. The six-anchor diagnostic
 includes a mark at each crossing pose and is scored only on the new
 in-between frames. The test uses one synthetic body and motion.
 See the [scores](benchmarks/mpfb-sword-keyframes.json).
+
+### Placing extra grip marks near the hand crossing
+
+Starting from the same four anchor frames, we compared adding two
+marks around the torso crossing with adding two marks away from it.
+We scored the same 13 frames for every layout by excluding the union
+of marked frames. The blade guides were fixed. Exact marks came from
+the rig. Noise trials applied independent uniform offsets within
+a disk to each mark, shared across layouts, with 24 draws per radius.
+
+| Maximum simulated mark error | Four marks IoU ↑ | Six marks away from crossing IoU ↑ | Six marks near crossing IoU ↑ |
+|---|---:|---:|---:|
+| 0 px | 0.3608 | 0.4436 | 0.6378 |
+| 0.5 px | 0.3596 | 0.4310 | 0.6168 |
+| 1 px | 0.3496 | 0.3987 | 0.5827 |
+| 2 px | 0.3104 | 0.3308 | 0.4843 |
+
+With exact marks, the two extra crossing anchors reduced mean grip
+error to 0.50 pixels versus 1.53 pixels for extra anchors away from
+the crossing. The crossing interval itself reached 0.6731 IoU with
+nearby anchors and 0.3176 with anchors elsewhere. The locations were
+chosen after viewing this one synthetic swing.
+See the [scores](benchmarks/mpfb-sword-anchor-density.json).
