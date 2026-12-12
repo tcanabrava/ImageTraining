@@ -1,0 +1,168 @@
+{
+  "dataset": {
+    "samples": 12,
+    "designs": 6,
+    "target_frames": {
+      "train": 216,
+      "val": 0,
+      "test": 0
+    },
+    "reference_duplicate_frames": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "fingerprint": "b149f8d649e689567eae7e1b96bedd92e232a3df175acd3b4feb67a0ca01734c"
+  },
+  "training": {
+    "architecture": "unet",
+    "attachment": "none",
+    "steps": 400,
+    "batch_size": 8,
+    "width": 12,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "log_every": 100,
+    "threads": 4,
+    "boundary_weight": 0.0
+  },
+  "train_bodies": [
+    "neutral"
+  ],
+  "heldout_body": null,
+  "train_styles": [
+    "helmet-cap",
+    "helmet-ridge",
+    "shield-round",
+    "shield-hex",
+    "sword-straight",
+    "sword-short"
+  ],
+  "heldout_styles": [
+    "helmet-flared",
+    "shield-kite",
+    "sword-crystal"
+  ],
+  "training_poses": [
+    "train-00",
+    "train-01",
+    "train-02",
+    "train-03",
+    "train-04",
+    "train-05",
+    "train-06",
+    "train-07",
+    "train-08",
+    "train-09",
+    "train-10",
+    "train-11",
+    "train-12",
+    "train-13",
+    "bend-0",
+    "bend-1",
+    "bend-2",
+    "bend-3"
+  ],
+  "heldout_poses": [
+    "holdout-00",
+    "holdout-01",
+    "holdout-02",
+    "holdout-03",
+    "reach",
+    "crouch"
+  ],
+  "groups": {
+    "seen_body_holdout_design": {
+      "copy_reference": {
+        "alpha_iou": 0.2048841392681412,
+        "soft_target_foreground_composite_mae": 0.3735286824981585,
+        "boundary_f1": 0.153394611666996
+      },
+      "fitter": {
+        "alpha_iou": 0.3511891898246805,
+        "soft_target_foreground_composite_mae": 0.17452482552851964,
+        "boundary_f1": 0.2065018356824094
+      },
+      "projected_anchor_translation": {
+        "alpha_iou": 0.4366358872175713,
+        "soft_target_foreground_composite_mae": 0.2372324643602455,
+        "boundary_f1": 0.3419262378109896
+      }
+    },
+    "seen_body_train_design": {
+      "copy_reference": {
+        "alpha_iou": 0.18249470415421512,
+        "soft_target_foreground_composite_mae": 0.37518392219047725,
+        "boundary_f1": 0.13112306346845481
+      },
+      "fitter": {
+        "alpha_iou": 0.3202509932854342,
+        "soft_target_foreground_composite_mae": 0.14658466419076108,
+        "boundary_f1": 0.16526015083028067
+      },
+      "nearest_training_pose": {
+        "alpha_iou": 0.21904044404614129,
+        "soft_target_foreground_composite_mae": 0.35435713694047943,
+        "boundary_f1": 0.12530415725621266
+      },
+      "projected_anchor_translation": {
+        "alpha_iou": 0.4734319777505519,
+        "soft_target_foreground_composite_mae": 0.21007596122141822,
+        "boundary_f1": 0.39078519038495557
+      }
+    }
+  },
+  "heldout_designs_by_category": {
+    "helmet": {
+      "copy_reference": {
+        "alpha_iou": 0.439461204722026,
+        "boundary_f1": 0.28098301581547347,
+        "soft_target_foreground_composite_mae": 0.26122355934734487
+      },
+      "projected_anchor_translation": {
+        "alpha_iou": 0.6533738866658061,
+        "boundary_f1": 0.4877095969570229,
+        "soft_target_foreground_composite_mae": 0.15330969836980074
+      },
+      "fitter": {
+        "alpha_iou": 0.5875130344108446,
+        "boundary_f1": 0.36005940594059405,
+        "soft_target_foreground_composite_mae": 0.14562850422650198
+      }
+    },
+    "shield": {
+      "copy_reference": {
+        "alpha_iou": 0.14250894750435708,
+        "boundary_f1": 0.12255094210930173,
+        "soft_target_foreground_composite_mae": 0.3625106599027571
+      },
+      "projected_anchor_translation": {
+        "alpha_iou": 0.49626337650493424,
+        "boundary_f1": 0.296913632875778,
+        "soft_target_foreground_composite_mae": 0.1559073166228248
+      },
+      "fitter": {
+        "alpha_iou": 0.35178511471093565,
+        "boundary_f1": 0.1905333013512433,
+        "soft_target_foreground_composite_mae": 0.15774707079763878
+      }
+    },
+    "sword": {
+      "copy_reference": {
+        "alpha_iou": 0.03268226557804047,
+        "boundary_f1": 0.05664987707621275,
+        "soft_target_foreground_composite_mae": 0.4968518282443736
+      },
+      "projected_anchor_translation": {
+        "alpha_iou": 0.16027039848197344,
+        "boundary_f1": 0.24115548360016792,
+        "soft_target_foreground_composite_mae": 0.402480378088111
+      },
+      "fitter": {
+        "alpha_iou": 0.11426942035226118,
+        "boundary_f1": 0.06891279975539086,
+        "soft_target_foreground_composite_mae": 0.22019890156141814
+      }
+    }
+  }
+}

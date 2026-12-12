@@ -452,6 +452,46 @@ F1 declined from 0.4973 to 0.4613. The expanded image-only fitter
 retained the highest overlap on the unseen garment groups.
 See `docs/benchmarks/mpfb-clothes-boundaries.json`.
 
+A rigid equipment pilot held out a helmet, shield, and sword design
+and tested each on 12 pose-and-view combinations of the same synthetic
+body. Translating the neutral sprite by the exact projected attachment
+point reached mask IoU of 0.6534, 0.4963, and 0.1603, respectively.
+The learned fitter reached 0.5875, 0.3518, and 0.1143. The sword
+poses vary wrist rotation and projected blade length.
+See `docs/benchmarks/mpfb-props-pilot.json`.
+
+Using the rig-projected grip, guard, and tip, we rotated the neutral
+sword sprite in the image plane and optionally scaled it along the
+blade axis. On the held-out sword, mean mask IoU rose from 0.1603
+with translation to 0.7081 with rotation and 0.7527 with length
+scaling. Mean visible blade direction error fell from 23.2 to 0.62
+degrees. The projections came from Blender and the experiment used
+one synthetic rig. See `docs/benchmarks/mpfb-sword-warp.json`.
+
+The 2D grip estimation probe reused the 12 held-out crystal sword
+frames. With a supplied blade angle and its neutral length, mean
+per-frame IoU was 0.7079 with a rig-projected grip standing in for a
+manual mark. A silhouette rule reached 0.3954 with 2.98 pixels mean
+grip error. A small silhouette regressor reached 0.2506 with 4.26
+pixels mean grip error. Estimating the entire placement from the
+silhouette reached 0.1335. See `docs/benchmarks/mpfb-sword-grip.json`.
+
+A six-frame sword swing on a second body and camera reached mean
+IoU of 0.5705 with exact rig guides. Marking the grip on the clean
+base and the blade on the rendered motion yielded 0.3089. Retaining
+the marked blade with an exact grip yielded 0.5195. The manual
+grip was 2.78 pixels off on average, with two zero-overlap frames
+when both guides were manually marked. The body, motion, and camera
+changed together. See `docs/benchmarks/mpfb-sword-swing.json`.
+
+Matching the projected blade width and thickness increased mean frame
+IoU on the swing from 0.5705 to 0.7075. A body-depth mask increased it
+to 0.7309. Using the original manual grip with exact blade geometry,
+the width and thickness correction increased IoU from 0.3032 to
+0.3573. On the 12 earlier crystal sword frames, the same correction
+without depth masking increased IoU from 0.7586 to 0.8288.
+See `docs/benchmarks/mpfb-sword-visibility.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

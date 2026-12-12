@@ -1,0 +1,62 @@
+{
+  "windup": {
+    "grip": [
+      32.5,
+      43.5
+    ],
+    "blade_vector": [
+      -10.5,
+      -12.5
+    ]
+  },
+  "raise": {
+    "grip": [
+      39.5,
+      37.5
+    ],
+    "blade_vector": [
+      -6,
+      -19
+    ]
+  },
+  "start": {
+    "grip": [
+      41.5,
+      36.5
+    ],
+    "blade_vector": [
+      -3,
+      -18.5
+    ]
+  },
+  "mid": {
+    "grip": [
+      56.5,
+      33.5
+    ],
+    "blade_vector": [
+      3,
+      -18
+    ]
+  },
+  "follow": {
+    "grip": [
+      61.5,
+      37.5
+    ],
+    "blade_vector": [
+      12.5,
+      -9
+    ]
+  },
+  "recover": {
+    "grip": [
+      57.5,
+      41.5
+    ],
+    "blade_vector": [
+      14,
+      -8
+    ]
+  }
+}

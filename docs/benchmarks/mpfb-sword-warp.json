@@ -1,0 +1,459 @@
+{
+  "scope": "Six held-out poses and two views per sword on one MPFB body. Warp inputs use exact grip and blade-axis projections from the rig and modeled prop. The destination equipment image is used only for scoring.",
+  "geometry_metric": "Angles and distances compare farthest visible pixels from the projected grip across nonempty alpha masks (threshold 0.5). The grip distance checks adjacency and includes fingers obscuring the handle.",
+  "styles": {
+    "sword-straight": {
+      "design_split": "train",
+      "mean": {
+        "copy": {
+          "alpha_iou": 0.01833668594417903,
+          "foreground_error": 0.47655926713248975,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 7.039810503155489,
+          "blade_direction_error_degrees": 26.74905519863058,
+          "blade_reach_error_pixels": 6.178573688336792
+        },
+        "translate": {
+          "alpha_iou": 0.1376961707470182,
+          "foreground_error": 0.3937246791376662,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.1806270830730206,
+          "blade_direction_error_degrees": 23.47305666774541,
+          "blade_reach_error_pixels": 1.1503862218966778
+        },
+        "rotate": {
+          "alpha_iou": 0.7503319016009371,
+          "foreground_error": 0.10333987901256718,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.504431542206869,
+          "blade_direction_error_degrees": 0.489244806036463,
+          "blade_reach_error_pixels": 1.1307251083614718
+        },
+        "rotate_and_scale": {
+          "alpha_iou": 0.7734561259151423,
+          "foreground_error": 0.09672078922185509,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.4401004053702893,
+          "blade_direction_error_degrees": 0.10678869371905485,
+          "blade_reach_error_pixels": 0.2665816210129113
+        },
+        "learned": {
+          "alpha_iou": 0.09489303914120195,
+          "foreground_error": 0.1864660658654876,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 0.5595181996885867,
+          "blade_direction_error_degrees": 45.390932001431345,
+          "blade_reach_error_pixels": 9.373413073937062
+        }
+      },
+      "by_view": {
+        "front": {
+          "copy": {
+            "frames": 6,
+            "alpha_iou": 0.03048780487804878,
+            "alpha_recall": 0.06329113924050633,
+            "premultiplied_mae": 0.003666140139102936,
+            "target_foreground_composite_mae": 0.5894515282997099,
+            "boundary_f1": 0.05934718100890208,
+            "soft_alpha_mae": 0.005698316730558872,
+            "soft_target_foreground_composite_mae": 0.4481487145585598
+          },
+          "translate": {
+            "frames": 6,
+            "alpha_iou": 0.14576271186440679,
+            "alpha_recall": 0.2721518987341772,
+            "premultiplied_mae": 0.0029735395219177008,
+            "target_foreground_composite_mae": 0.4757508225581817,
+            "boundary_f1": 0.24925816023738873,
+            "soft_alpha_mae": 0.0044858758337795734,
+            "soft_target_foreground_composite_mae": 0.366339896079595
+          },
+          "rotate": {
+            "frames": 6,
+            "alpha_iou": 0.6852791878172588,
+            "alpha_recall": 0.8544303797468354,
+            "premultiplied_mae": 0.0008133056689985096,
+            "target_foreground_composite_mae": 0.12564738792709157,
+            "boundary_f1": 0.8096676737160121,
+            "soft_alpha_mae": 0.0014469720190390944,
+            "soft_target_foreground_composite_mae": 0.1239794410725392
+          },
+          "rotate_and_scale": {
+            "frames": 6,
+            "alpha_iou": 0.73224043715847,
+            "alpha_recall": 0.8481012658227848,
+            "premultiplied_mae": 0.0006476848502643406,
+            "target_foreground_composite_mae": 0.12897328083022233,
+            "boundary_f1": 0.8417721518987342,
+            "soft_alpha_mae": 0.0011414504842832685,
+            "soft_target_foreground_composite_mae": 0.11231160070561927
+          },
+          "learned": {
+            "frames": 6,
+            "alpha_iou": 0.09029484029484029,
+            "alpha_recall": 0.930379746835443,
+            "premultiplied_mae": 0.017855491489171982,
+            "target_foreground_composite_mae": 0.09153636497787282,
+            "boundary_f1": 0.08630952380952381,
+            "soft_alpha_mae": 0.030345426872372627,
+            "soft_target_foreground_composite_mae": 0.16291649355883406
+          }
+        },
+        "three-quarter": {
+          "copy": {
+            "frames": 6,
+            "alpha_iou": 0.006185567010309278,
+            "alpha_recall": 0.012711864406779662,
+            "premultiplied_mae": 0.00596570735797286,
+            "target_foreground_composite_mae": 0.6609560433080641,
+            "boundary_f1": 0.012320328542094456,
+            "soft_alpha_mae": 0.008358865045011044,
+            "soft_target_foreground_composite_mae": 0.5049698197064197
+          },
+          "translate": {
+            "frames": 6,
+            "alpha_iou": 0.12962962962962962,
+            "alpha_recall": 0.23728813559322035,
+            "premultiplied_mae": 0.0047664097510278225,
+            "target_foreground_composite_mae": 0.5284369517180879,
+            "boundary_f1": 0.22587268993839835,
+            "soft_alpha_mae": 0.006544741801917553,
+            "soft_target_foreground_composite_mae": 0.4211094621957373
+          },
+          "rotate": {
+            "frames": 6,
+            "alpha_iou": 0.8153846153846154,
+            "alpha_recall": 0.8983050847457628,
+            "premultiplied_mae": 0.0006895982660353184,
+            "target_foreground_composite_mae": 0.09564083982995675,
+            "boundary_f1": 0.8959660297239915,
+            "soft_alpha_mae": 0.0011718750465661287,
+            "soft_target_foreground_composite_mae": 0.08270031695259515
+          },
+          "rotate_and_scale": {
+            "frames": 6,
+            "alpha_iou": 0.8146718146718147,
+            "alpha_recall": 0.8940677966101694,
+            "premultiplied_mae": 0.000692789675667882,
+            "target_foreground_composite_mae": 0.09914699920826713,
+            "boundary_f1": 0.8955223880597015,
+            "soft_alpha_mae": 0.0011062744306400418,
+            "soft_target_foreground_composite_mae": 0.08112997773809091
+          },
+          "learned": {
+            "frames": 6,
+            "alpha_iou": 0.0994912379875636,
+            "alpha_recall": 0.7457627118644068,
+            "premultiplied_mae": 0.019602643325924873,
+            "target_foreground_composite_mae": 0.20334000237243996,
+            "boundary_f1": 0.04638472032742155,
+            "soft_alpha_mae": 0.03151034936308861,
+            "soft_target_foreground_composite_mae": 0.21001563817214117
+          }
+        }
+      }
+    },
+    "sword-short": {
+      "design_split": "train",
+      "mean": {
+        "copy": {
+          "alpha_iou": 0.009303045656702133,
+          "foreground_error": 0.45636279395116447,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 7.039810503155489,
+          "blade_direction_error_degrees": 37.71739001485785,
+          "blade_reach_error_pixels": 6.073996827750556
+        },
+        "translate": {
+          "alpha_iou": 0.1750645419745393,
+          "foreground_error": 0.34645966720330956,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.1806270830730206,
+          "blade_direction_error_degrees": 23.502943450251163,
+          "blade_reach_error_pixels": 1.0716606695171895
+        },
+        "rotate": {
+          "alpha_iou": 0.7133665361584524,
+          "foreground_error": 0.10246339063508547,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.504431542206869,
+          "blade_direction_error_degrees": 0.8781227860188736,
+          "blade_reach_error_pixels": 1.08365476721167
+        },
+        "rotate_and_scale": {
+          "alpha_iou": 0.7417365878464277,
+          "foreground_error": 0.09640965923918154,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.4401004053702893,
+          "blade_direction_error_degrees": 0.8708297756825893,
+          "blade_reach_error_pixels": 0.5552575675456065
+        },
+        "learned": {
+          "alpha_iou": 0.08859386042803037,
+          "foreground_error": 0.16279782650592967,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 0.5047123175597038,
+          "blade_direction_error_degrees": 57.15667184743807,
+          "blade_reach_error_pixels": 12.862988984551976
+        }
+      },
+      "by_view": {
+        "front": {
+          "copy": {
+            "frames": 6,
+            "alpha_iou": 0.010752688172043012,
+            "alpha_recall": 0.022727272727272728,
+            "premultiplied_mae": 0.00298455567099154,
+            "target_foreground_composite_mae": 0.5828183877347696,
+            "boundary_f1": 0.021352313167259787,
+            "soft_alpha_mae": 0.004773241467773914,
+            "soft_target_foreground_composite_mae": 0.43871054598861053
+          },
+          "translate": {
+            "frames": 6,
+            "alpha_iou": 0.1799163179916318,
+            "alpha_recall": 0.32575757575757575,
+            "premultiplied_mae": 0.0021703520324081182,
+            "target_foreground_composite_mae": 0.4205387770527541,
+            "boundary_f1": 0.298932384341637,
+            "soft_alpha_mae": 0.0033528644125908613,
+            "soft_target_foreground_composite_mae": 0.32267638699254586
+          },
+          "rotate": {
+            "frames": 6,
+            "alpha_iou": 0.6526946107784432,
+            "alpha_recall": 0.8257575757575758,
+            "premultiplied_mae": 0.0007063826196826994,
+            "target_foreground_composite_mae": 0.1415626834137271,
+            "boundary_f1": 0.7854545454545454,
+            "soft_alpha_mae": 0.001235773554071784,
+            "soft_target_foreground_composite_mae": 0.12480678816356848
+          },
+          "rotate_and_scale": {
+            "frames": 6,
+            "alpha_iou": 0.7105263157894737,
+            "alpha_recall": 0.8181818181818182,
+            "premultiplied_mae": 0.0005427711294032633,
+            "target_foreground_composite_mae": 0.14293919187603574,
+            "boundary_f1": 0.8262548262548263,
+            "soft_alpha_mae": 0.0010077671613544226,
+            "soft_target_foreground_composite_mae": 0.11561634929424963
+          },
+          "learned": {
+            "frames": 6,
+            "alpha_iou": 0.0818639798488665,
+            "alpha_recall": 0.9848484848484849,
+            "premultiplied_mae": 0.017604129388928413,
+            "target_foreground_composite_mae": 0.07263814560090652,
+            "boundary_f1": 0.06531881804043546,
+            "soft_alpha_mae": 0.030340317636728287,
+            "soft_target_foreground_composite_mae": 0.14821317574140255
+          }
+        },
+        "three-quarter": {
+          "copy": {
+            "frames": 6,
+            "alpha_iou": 0.007853403141361256,
+            "alpha_recall": 0.016042780748663103,
+            "premultiplied_mae": 0.004484126809984446,
+            "target_foreground_composite_mae": 0.6227884819588346,
+            "boundary_f1": 0.015625,
+            "soft_alpha_mae": 0.006486586760729551,
+            "soft_target_foreground_composite_mae": 0.4740150419137184
+          },
+          "translate": {
+            "frames": 6,
+            "alpha_iou": 0.1702127659574468,
+            "alpha_recall": 0.2994652406417112,
+            "premultiplied_mae": 0.003313480643555522,
+            "target_foreground_composite_mae": 0.4599070285518327,
+            "boundary_f1": 0.2864583333333333,
+            "soft_alpha_mae": 0.004699698183685541,
+            "soft_target_foreground_composite_mae": 0.3702429474140733
+          },
+          "rotate": {
+            "frames": 6,
+            "alpha_iou": 0.7740384615384616,
+            "alpha_recall": 0.8609625668449198,
+            "premultiplied_mae": 0.0006207353435456753,
+            "target_foreground_composite_mae": 0.11097129780978443,
+            "boundary_f1": 0.8695652173913043,
+            "soft_alpha_mae": 0.0009691159357316792,
+            "soft_target_foreground_composite_mae": 0.08011999310660245
+          },
+          "rotate_and_scale": {
+            "frames": 6,
+            "alpha_iou": 0.7729468599033816,
+            "alpha_recall": 0.8556149732620321,
+            "premultiplied_mae": 0.0006203571683727205,
+            "target_foreground_composite_mae": 0.11473908993862104,
+            "boundary_f1": 0.8688524590163934,
+            "soft_alpha_mae": 0.0009269897127524018,
+            "soft_target_foreground_composite_mae": 0.07720296918411347
+          },
+          "learned": {
+            "frames": 6,
+            "alpha_iou": 0.09532374100719425,
+            "alpha_recall": 0.8502673796791443,
+            "premultiplied_mae": 0.01859433203935623,
+            "target_foreground_composite_mae": 0.1333752800436581,
+            "boundary_f1": 0.06676342525399129,
+            "soft_alpha_mae": 0.03034343756735325,
+            "soft_target_foreground_composite_mae": 0.17738247727045675
+          }
+        }
+      }
+    },
+    "sword-crystal": {
+      "design_split": "holdout",
+      "mean": {
+        "copy": {
+          "alpha_iou": 0.03268226557804047,
+          "foreground_error": 0.4968518282443736,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 6.9878513964921565,
+          "blade_direction_error_degrees": 26.315467398188396,
+          "blade_reach_error_pixels": 6.174460019243307
+        },
+        "translate": {
+          "alpha_iou": 0.16027039848197344,
+          "foreground_error": 0.40248039359760646,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.1806270830730206,
+          "blade_direction_error_degrees": 23.22113164330349,
+          "blade_reach_error_pixels": 1.446977840467123
+        },
+        "rotate": {
+          "alpha_iou": 0.7080779569892472,
+          "foreground_error": 0.10958990724481252,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.504431542206869,
+          "blade_direction_error_degrees": 0.7495095933766147,
+          "blade_reach_error_pixels": 1.3841057654134188
+        },
+        "rotate_and_scale": {
+          "alpha_iou": 0.752671068427371,
+          "foreground_error": 0.10189785100710202,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 1.4401004053702893,
+          "blade_direction_error_degrees": 0.6245245498114856,
+          "blade_reach_error_pixels": 0.22613988333475574
+        },
+        "learned": {
+          "alpha_iou": 0.11426942035226118,
+          "foreground_error": 0.22019890156141814,
+          "visible_frames": 12,
+          "grip_to_nearest_visible_pixel": 0.9060985997706748,
+          "blade_direction_error_degrees": 46.71869704608116,
+          "blade_reach_error_pixels": 9.34527888437918
+        }
+      },
+      "by_view": {
+        "front": {
+          "copy": {
+            "frames": 6,
+            "alpha_iou": 0.05133928571428571,
+            "alpha_recall": 0.107981220657277,
+            "premultiplied_mae": 0.004893875680863857,
+            "target_foreground_composite_mae": 0.5574703306099619,
+            "boundary_f1": 0.0871559633027523,
+            "soft_alpha_mae": 0.007436555344611406,
+            "soft_target_foreground_composite_mae": 0.4554976119110451
+          },
+          "translate": {
+            "frames": 6,
+            "alpha_iou": 0.15441176470588236,
+            "alpha_recall": 0.29577464788732394,
+            "premultiplied_mae": 0.004056883510202169,
+            "target_foreground_composite_mae": 0.46011849225780027,
+            "boundary_f1": 0.23394495412844038,
+            "soft_alpha_mae": 0.005971214734017849,
+            "soft_target_foreground_composite_mae": 0.38043664565741847
+          },
+          "rotate": {
+            "frames": 6,
+            "alpha_iou": 0.6236559139784946,
+            "alpha_recall": 0.8169014084507042,
+            "premultiplied_mae": 0.0013732865918427706,
+            "target_foreground_composite_mae": 0.16376692364473297,
+            "boundary_f1": 0.6763285024154589,
+            "soft_alpha_mae": 0.0019398630829527974,
+            "soft_target_foreground_composite_mae": 0.1319391817208218
+          },
+          "rotate_and_scale": {
+            "frames": 6,
+            "alpha_iou": 0.6941176470588235,
+            "alpha_recall": 0.8309859154929577,
+            "premultiplied_mae": 0.0010451889829710126,
+            "target_foreground_composite_mae": 0.1518180978503399,
+            "boundary_f1": 0.7341772151898734,
+            "soft_alpha_mae": 0.0015070409281179309,
+            "soft_target_foreground_composite_mae": 0.11946603869278045
+          },
+          "learned": {
+            "frames": 6,
+            "alpha_iou": 0.10860280658938377,
+            "alpha_recall": 0.8356807511737089,
+            "premultiplied_mae": 0.01771313138306141,
+            "target_foreground_composite_mae": 0.16408604486074432,
+            "boundary_f1": 0.09248554913294797,
+            "soft_alpha_mae": 0.03022010810673237,
+            "soft_target_foreground_composite_mae": 0.1837493089319954
+          }
+        },
+        "three-quarter": {
+          "copy": {
+            "frames": 6,
+            "alpha_iou": 0.014025245441795231,
+            "alpha_recall": 0.029498525073746312,
+            "premultiplied_mae": 0.008690910413861275,
+            "target_foreground_composite_mae": 0.6498544518574852,
+            "boundary_f1": 0.026143790849673203,
+            "soft_alpha_mae": 0.012183555401861668,
+            "soft_target_foreground_composite_mae": 0.538206044577702
+          },
+          "translate": {
+            "frames": 6,
+            "alpha_iou": 0.16612903225806452,
+            "alpha_recall": 0.30383480825958703,
+            "premultiplied_mae": 0.006527342833578587,
+            "target_foreground_composite_mae": 0.4846974000583825,
+            "boundary_f1": 0.24836601307189543,
+            "soft_alpha_mae": 0.00915401428937912,
+            "soft_target_foreground_composite_mae": 0.4245241415377944
+          },
+          "rotate": {
+            "frames": 6,
+            "alpha_iou": 0.7925,
+            "alpha_recall": 0.9351032448377581,
+            "premultiplied_mae": 0.0011951366905122995,
+            "target_foreground_composite_mae": 0.07542367670739998,
+            "boundary_f1": 0.7993197278911565,
+            "soft_alpha_mae": 0.0015389546751976013,
+            "soft_target_foreground_composite_mae": 0.08724063276880321
+          },
+          "rotate_and_scale": {
+            "frames": 6,
+            "alpha_iou": 0.8112244897959183,
+            "alpha_recall": 0.9380530973451328,
+            "premultiplied_mae": 0.001088284538127482,
+            "target_foreground_composite_mae": 0.07396224630500246,
+            "boundary_f1": 0.815068493150685,
+            "soft_alpha_mae": 0.001434560981579125,
+            "soft_target_foreground_composite_mae": 0.0843296633214236
+          },
+          "learned": {
+            "frames": 6,
+            "alpha_iou": 0.11993603411513859,
+            "alpha_recall": 0.6637168141592921,
+            "premultiplied_mae": 0.020334627479314804,
+            "target_foreground_composite_mae": 0.2631769621032295,
+            "boundary_f1": 0.04534005037783375,
+            "soft_alpha_mae": 0.032653216272592545,
+            "soft_target_foreground_composite_mae": 0.2566484941908409
+          }
+        }
+      }
+    }
+  }
+}

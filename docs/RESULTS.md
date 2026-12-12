@@ -911,3 +911,120 @@ Foreground error increased in all four groups. With this loss weight
 and seed, the expanded image-only model without the added loss is the
 strongest choice for unseen clothing designs.
 See the [same-target scores](benchmarks/mpfb-clothes-boundaries.json).
+
+### Rigid equipment on the MakeHuman rig
+
+We authored three stylized designs each for helmets, shields, and swords.
+The props followed the head, left forearm, or right wrist. Rendering each
+prop separately with a body holdout supplied pose-specific occlusion.
+An aligned U-Net trained on 216 layers from six designs and 18 poses.
+Each held-out design was scored on six different poses in two views of
+the same body. The reference was the neutral layer from the matching view.
+
+| Held-out design | Copy neutral IoU ↑ | Shift by projected attachment IoU ↑ | Learned fitter IoU ↑ |
+|---|---:|---:|---:|
+| Flared helmet | 0.4395 | 0.6534 | 0.5875 |
+| Kite shield | 0.1425 | 0.4963 | 0.3518 |
+| Crystal sword | 0.0327 | 0.1603 | 0.1143 |
+
+Shifting by the exact Blender attachment point led for all three
+held-out designs. The sword remained difficult because the wrist
+changes its angle and the projected blade length varies. In the reviewed
+stride frame, the translated sword reached the hand and retained the
+neutral blade angle, while the fitted result blurred the blade.
+See the [scores](benchmarks/mpfb-props-pilot.json) and
+[render and review instructions](MPFB-PROPS-PILOT.md).
+
+### Grip-centered rotation for swords
+
+We used Blender to project the grip, guard, and blade tip for the
+existing prop poses. We warped the neutral sprite around its grip
+using the reference and destination projections. Target equipment
+pixels were used only to score the predictions.
+
+| Method | Held-out sword mask IoU ↑ | Visible blade angle error ↓ | Visible blade reach error ↓ |
+|---|---:|---:|---:|
+| Shift to the grip | 0.1603 | 23.2° | 1.45 px |
+| Shift and rotate around the grip | 0.7081 | 0.75° | 1.38 px |
+| Also scale along the blade | 0.7527 | 0.62° | 0.23 px |
+| Learned fitter | 0.1143 | 46.7° | 9.35 px |
+
+The held-out crystal sword was evaluated on 12 images. Angle and reach
+use the visible tip estimated from the farthest mask pixels from the
+projected grip. With rotation and scaling, the nearest visible sword
+pixel averaged 1.44 pixels from the grip. Finger occlusion can leave
+the exact grip pixel transparent. The same warp reached mask IoU of
+0.7735 and 0.7417 on the two known swords. These results use exact
+projected prop geometry on one synthetic rig.
+See the [scores](benchmarks/mpfb-sword-warp.json).
+
+### Estimating a sword grip from a 2D base frame
+
+We trained a small silhouette-to-grip and blade-vector regressor for each
+camera using 18 training poses and the straight sword's projected labels.
+We evaluated the held-out crystal sword in 12 pose-and-view combinations.
+A reference-calibrated silhouette rule selected the outermost points in
+the expected arm-height band. Blender coordinates stood in for manual
+marks and a supplied blade angle.
+
+| Method | Mean frame IoU ↑ | Mean grip error ↓ |
+|---|---:|---:|
+| Marked grip, supplied angle, reference length | 0.7079 | 0 px |
+| Silhouette grip, supplied angle, reference length | 0.3954 | 2.98 px |
+| Learned grip, supplied angle, reference length | 0.2506 | 4.26 px |
+| Learned grip, angle, and length | 0.1335 | 4.26 px |
+
+Exact grip, angle, and length reached 0.7586 with equal weighting per
+frame. The earlier sword-warp comparison pooled pixels within each view.
+The silhouette rule exceeded this small learned estimator. A grip error
+of roughly three pixels substantially reduced overlap for the thin sword
+on a 96 × 96 frame. See the [scores](benchmarks/mpfb-sword-grip.json).
+
+### Manual sword attachment on a second body and swing
+
+We rendered six swing frames at 96 × 96 on a taller, broader
+MakeHuman body, using the existing crystal sword from a different
+camera angle. Grip positions were manually marked on the clean base
+images before inspecting the targets. The supplied blade vectors were
+marked along the blade in the rendered swing. The same neutral sprite
+and warp were used in each comparison.
+
+| Grip and blade guides | Mean frame IoU ↑ | Mean grip error ↓ |
+|---|---:|---:|
+| Exact grip, exact blade | 0.5705 | 0 px |
+| Exact grip, manually marked blade | 0.5195 | 0 px |
+| Manually marked grip, exact blade | 0.3032 | 2.78 px |
+| Manually marked grip and blade | 0.3089 | 2.78 px |
+| Silhouette grip, manually marked blade | 0.0159 | 14.46 px |
+
+Two frames with the sword hand across the torso had zero overlap
+using both manual marks. With exact guides, the sprite still differs
+in blade width and occlusion from the rendered target. The test
+changes body, motion, and camera together.
+See the [scores](benchmarks/mpfb-sword-swing.json).
+
+### Matching sword thickness and body occlusion
+
+We used the same six swing frames to compare length-only warping with
+two width estimates. A planar affine warp used a projected blade-face
+basis. The thickness-aware warp estimated the blade's extent across
+its projected axis using its width and thickness, then scaled the
+reference across that axis. For the visibility variants, we used an
+unoccluded neutral sprite and masked pixels where the posed body's
+depth was in front of an approximate blade plane.
+
+| Rig-guided method | Mean frame IoU ↑ | Mean foreground error ↓ |
+|---|---:|---:|
+| Rotation and length | 0.5705 | 0.2148 |
+| Planar width | 0.5353 | 0.1454 |
+| Rotation, length, and visibility | 0.5821 | 0.2125 |
+| Match projected thickness and width | 0.7075 | 0.1413 |
+| Match projected thickness and width, with visibility | 0.7309 | 0.1390 |
+
+With the original manual grip and exact blade geometry, matching width
+and thickness increased mean IoU from 0.3032 to 0.3573. On 12 earlier
+crystal sword frames, using the same visible reference layer for both
+methods, the thickness-aware warp increased mean frame IoU from 0.7586
+to 0.8288 without depth masking. Both checks use exact Blender
+projections and one sword design.
+See the [scores](benchmarks/mpfb-sword-visibility.json).

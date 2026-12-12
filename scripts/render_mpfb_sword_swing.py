@@ -1,0 +1,133 @@
+"""Render a sword swing on a second MakeHuman body for 2D placement review."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_mpfb_clothes as pilot
+from render_mpfb_props import curl_sword_hand, sword
+
+ROOT = Path("runs/mpfb-sword-swing").resolve()
+# Upper arm pitch and sweep, elbow bend, torso turn, and wrist twist.
+SWING = {
+    "neutral": (0, 0, 0, 0, 0),
+    "windup": (-28, -63, 24, -23, -0.39),
+    "raise": (-48, -42, 48, -20, -0.29),
+    "start": (-35, -14, 58, -11, -0.06),
+    "mid": (-22, 38, 42, 6, 0.26),
+    "follow": (12, 72, 24, 21, 0.39),
+    "recover": (22, 43, 35, 18, 0.21),
+}
+
+
+def body_visibility(body, camera, guides):
+    """Approximate visibility at the sword's plane using the posed body only."""
+    graph = bpy.context.evaluated_depsgraph_get()
+    tree = BVHTree.FromObject(body, graph)
+    inverse_body = body.matrix_world.inverted()
+    camera_matrix = camera.matrix_world
+    direction = (camera_matrix.to_quaternion() @ Vector((0, 0, -1))).normalized()
+    local_direction = (inverse_body.to_3x3() @ direction).normalized()
+    normal = (guides["tip"] - guides["guard"]).cross(guides["blade_edge"] - guides["guard"]).normalized()
+    denominator = direction.dot(normal)
+    size = 2 * pilot.SIZE
+    visibility = np.ones((size, size), dtype=np.float32)
+    if abs(denominator) < 1e-5:
+        return visibility[::2, ::2].copy()
+    # A small depth allowance keeps the near surface of the thickened blade visible.
+    for y in range(size):
+        screen_y = (0.5 - (y + 0.5) / size) * camera.data.ortho_scale
+        for x in range(size):
+            screen_x = ((x + 0.5) / size - 0.5) * camera.data.ortho_scale
+            start = camera_matrix @ Vector((screen_x, screen_y, 0))
+            sword_distance = (guides["grip"] - start).dot(normal) / denominator
+            hit, _, _, _ = tree.ray_cast(inverse_body @ start, local_direction)
+            if hit is not None and (body.matrix_world @ hit - start).dot(direction) < sword_distance - 0.016:
+                visibility[y, x] = 0
+    return visibility.reshape(pilot.SIZE, 2, pilot.SIZE, 2).mean(axis=(1, 3))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--geometry-only", action="store_true", help="Export guides for the existing swing renders.")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
+    from bl_ext.user_default.mpfb.services.humanservice import HumanService
+    from bl_ext.user_default.mpfb.services.targetservice import TargetService
+
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    macro = TargetService.get_default_macro_info_dict()
+    macro.update({"height": 0.62, "weight": 0.71, "muscle": 0.72, "gender": 0.62})
+    body = HumanService.create_human(macro_detail_dict=macro)
+    rig = HumanService.add_builtin_rig(body, "default")
+    bpy.context.view_layer.update()
+    blade = pilot.material("Blue crystal", (0.18, 0.55, 0.70))
+    metal = pilot.material("Metal trim", (0.43, 0.31, 0.14))
+    wrap = pilot.material("Grip wrap", (0.095, 0.045, 0.028))
+    anchor, pieces, points = sword("sword-crystal", rig, blade, metal, wrap, 1.09)
+    clay, holdout, scene, camera = pilot.configure_scene(body)
+    camera.data.ortho_scale = 2.45
+    camera.location = (-3, -4, 1.38)
+    pilot.aim(camera, (0, 0, 0.94))
+
+    for name, (pitch, sweep, elbow, torso, twist) in SWING.items():
+        pose = ({
+            "upperarm01.R": (pitch, -22, sweep),
+            "lowerarm01.R": (-16, 0, elbow),
+            "upperarm01.L": (8, -15, -12),
+            "spine01": (4, 0, torso),
+            "head": (0, 0, torso / 3),
+            "upperleg01.L": (13, 0, -8),
+            "upperleg01.R": (-9, 0, 6),
+            "lowerleg01.L": (-11, 0, 0),
+        } if name != "neutral" else {})
+        pilot.set_pose(rig, pose)
+        curl_sword_hand(rig, twist)
+        bpy.context.view_layer.update()
+        folder = ROOT / "renders" / name
+        folder.mkdir(parents=True, exist_ok=True)
+        for obj in pieces:
+            obj.hide_render = True
+        body.data.materials[0] = clay
+        if not args.geometry_only:
+            scene.render.filepath = str(folder / "base.png")
+            bpy.ops.render.render(write_still=True)
+        projected = {}
+        guides = {label: anchor.matrix_world @ local for label, local in points.items()}
+        for label, world in guides.items():
+            point = world_to_camera_view(scene, camera, world)
+            projected[label] = [round(point.x, 6), round(1 - point.y, 6)]
+        (folder / "width-landmarks.json").write_text(json.dumps(projected) + "\n")
+        np.save(folder / "body-visibility.npy", body_visibility(body, camera, guides))
+        for obj in pieces:
+            obj.hide_render = False
+        if name == "neutral":
+            body.hide_render = True
+            scene.render.filepath = str(folder / "unoccluded-reference.png")
+            bpy.ops.render.render(write_still=True)
+            body.hide_render = False
+        if args.geometry_only:
+            continue
+        (folder / "landmarks.json").write_text(json.dumps(projected) + "\n")
+        body.data.materials[0] = holdout
+        scene.render.filepath = str(folder / "sword-crystal.png")
+        bpy.ops.render.render(write_still=True)
+
+    if args.geometry_only:
+        return
+    body.data.materials[0] = clay
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "scene.blend"))
+    (ROOT / "poses.json").write_text(json.dumps({"body_macro": macro, "poses": list(SWING)}, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
