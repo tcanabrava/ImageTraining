@@ -16,3 +16,7 @@ python scripts/package_mpfb_pilot.py
 ```
 
 Open `runs/mpfb-pose-pilot/layer-review.zip`. For each view and pose, open `base.png` and place `equipment.png` above it at the same origin. The equipment render uses a body holdout for occlusion. `composite.png` verifies the two-layer overlay. The render script also saves the editable Blender scenes.
+
+Run `PYTHONPATH=src python scripts/measure_mpfb_translation.py` in the
+project Python environment to score head translation and produce a
+separate review ZIP under `runs/mpfb-pose-pilot/head-translation/`.

@@ -1,0 +1,9 @@
+{
+  "architecture": "unet",
+  "steps": 400,
+  "batch_size": 8,
+  "width": 12,
+  "seed": 42,
+  "threads": 4,
+  "log_every": 100
+}

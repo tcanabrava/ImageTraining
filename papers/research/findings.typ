@@ -409,6 +409,25 @@ flattop needed a one-pixel shift left, and the greathelm needed no
 shift. This target-informed diagnostic isolates placement error in
 these sprites. See `docs/benchmarks/lpc-helmet-mirror-offset.json`.
 
+We also tested a procedural helmet rendered on the same MakeHuman body
+under two skeletons and three orthographic views. For 18 non-neutral
+pose and view combinations, shifting the neutral helmet by the body
+silhouette's head displacement increased mean IoU from 0.6626 to 0.7866.
+Alignment using the target helmet mask reached 0.8514 overall and
+0.7167 on the look-down pose. The latter pose rotates the helmet in
+3D and changes its projection. This is a synthetic pilot on one body
+and equipment design. See `docs/benchmarks/mpfb-head-translation.json`.
+
+A MakeClothes pilot rendered an unmodified base and one equipment layer
+per garment for boots, pants, a jacket, and a hat. We trained an aligned
+U-Net on 28 synthetic poses and evaluated 10 held-out poses in two
+matched camera views. The four garment designs and body were shared.
+Across the 80 garment layers, mean mask overlap was 0.5870 for copying
+the neutral reference, 0.7024 for copying from the closest training-body
+silhouette, and 0.7680 for the fitter. The closest-pose baseline led for
+pants. Several rendered targets show garment clipping. See
+`docs/benchmarks/mpfb-clothes-heldout-poses.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

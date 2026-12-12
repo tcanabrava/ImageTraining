@@ -1,0 +1,982 @@
+{
+  "scope": "One MPFB body and procedurally generated helmet, two rigs, three views per rig, neutral reference per view and rig, three scored poses per view.",
+  "target_mask_alignment": "Diagnostic only; maximizes binary alpha overlap using the target helmet mask.",
+  "means": {
+    "copy": {
+      "alpha_iou": 0.6626302430938313,
+      "soft_target_foreground_composite_mae": 0.16558364674749695
+    },
+    "head_translation": {
+      "alpha_iou": 0.7865730183277644,
+      "soft_target_foreground_composite_mae": 0.09286132178726693
+    },
+    "target_mask_alignment": {
+      "alpha_iou": 0.8513644879219525,
+      "soft_target_foreground_composite_mae": 0.06837627500432246
+    }
+  },
+  "by_pose": {
+    "stride-left": {
+      "copy": {
+        "alpha_iou": 0.873621375538945,
+        "soft_target_foreground_composite_mae": 0.04487281099496657
+      },
+      "head_translation": {
+        "alpha_iou": 0.873621375538945,
+        "soft_target_foreground_composite_mae": 0.04487281099496657
+      },
+      "target_mask_alignment": {
+        "alpha_iou": 0.922234967525755,
+        "soft_target_foreground_composite_mae": 0.034430801849364395
+      }
+    },
+    "stride-right": {
+      "copy": {
+        "alpha_iou": 0.871604744583024,
+        "soft_target_foreground_composite_mae": 0.058412181490654295
+      },
+      "head_translation": {
+        "alpha_iou": 0.8914666310351769,
+        "soft_target_foreground_composite_mae": 0.05241226368887639
+      },
+      "target_mask_alignment": {
+        "alpha_iou": 0.9151906503481343,
+        "soft_target_foreground_composite_mae": 0.044499370095936706
+      }
+    },
+    "look-down": {
+      "copy": {
+        "alpha_iou": 0.24266460915952504,
+        "soft_target_foreground_composite_mae": 0.39346594775686994
+      },
+      "head_translation": {
+        "alpha_iou": 0.5946310484091714,
+        "soft_target_foreground_composite_mae": 0.18129889067795785
+      },
+      "target_mask_alignment": {
+        "alpha_iou": 0.7166678458919682,
+        "soft_target_foreground_composite_mae": 0.12619865306766626
+      }
+    }
+  },
+  "samples": [
+    {
+      "rig": "default",
+      "pose": "stride-left",
+      "view": "front",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          0
+        ],
+        "target_mask_alignment": [
+          0,
+          -1
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8795180722891566,
+          "alpha_recall": 0.9707446808510638,
+          "premultiplied_mae": 0.000547940144315362,
+          "target_foreground_composite_mae": 0.044990269004875884,
+          "boundary_f1": 0.6,
+          "soft_alpha_mae": 0.0007899265619926155,
+          "soft_target_foreground_composite_mae": 0.03709430401951219
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8795180722891566,
+          "alpha_recall": 0.9707446808510638,
+          "premultiplied_mae": 0.000547940144315362,
+          "target_foreground_composite_mae": 0.044990269004875884,
+          "boundary_f1": 0.6,
+          "soft_alpha_mae": 0.0007899265619926155,
+          "soft_target_foreground_composite_mae": 0.03709430401951219
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9211822660098522,
+          "alpha_recall": 0.9946808510638298,
+          "premultiplied_mae": 0.00039978031418286264,
+          "target_foreground_composite_mae": 0.022305659368528543,
+          "boundary_f1": 0.6352941176470588,
+          "soft_alpha_mae": 0.0005727132083848119,
+          "soft_target_foreground_composite_mae": 0.03428026190478588
+        }
+      }
+    },
+    {
+      "rig": "default",
+      "pose": "stride-right",
+      "view": "front",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          0
+        ],
+        "target_mask_alignment": [
+          0,
+          1
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8797327394209354,
+          "alpha_recall": 0.8977272727272727,
+          "premultiplied_mae": 0.0005337584298104048,
+          "target_foreground_composite_mae": 0.06422163067441998,
+          "boundary_f1": 0.5568181818181818,
+          "soft_alpha_mae": 0.0008181703742593527,
+          "soft_target_foreground_composite_mae": 0.06282114033640966
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8797327394209354,
+          "alpha_recall": 0.8977272727272727,
+          "premultiplied_mae": 0.0005337584298104048,
+          "target_foreground_composite_mae": 0.06422163067441998,
+          "boundary_f1": 0.5568181818181818,
+          "soft_alpha_mae": 0.0008181703742593527,
+          "soft_target_foreground_composite_mae": 0.06282114033640966
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9181818181818182,
+          "alpha_recall": 0.9181818181818182,
+          "premultiplied_mae": 0.000408057909226045,
+          "target_foreground_composite_mae": 0.06077836932558002,
+          "boundary_f1": 0.6136363636363636,
+          "soft_alpha_mae": 0.0005856382776983082,
+          "soft_target_foreground_composite_mae": 0.04718718699634222
+        }
+      }
+    },
+    {
+      "rig": "default",
+      "pose": "look-down",
+      "view": "front",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          5
+        ],
+        "target_mask_alignment": [
+          0,
+          7
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.3166441136671177,
+          "alpha_recall": 0.4112478031634446,
+          "premultiplied_mae": 0.004893184639513493,
+          "target_foreground_composite_mae": 0.3514731820033319,
+          "boundary_f1": 0.042105263157894736,
+          "soft_alpha_mae": 0.0077306414023041725,
+          "soft_target_foreground_composite_mae": 0.35149743140875606
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.5977011494252874,
+          "alpha_recall": 0.6397188049209139,
+          "premultiplied_mae": 0.002148277824744582,
+          "target_foreground_composite_mae": 0.19445650606876097,
+          "boundary_f1": 0.25263157894736843,
+          "soft_alpha_mae": 0.0037901634350419044,
+          "soft_target_foreground_composite_mae": 0.19942502419729033
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.7100175746924429,
+          "alpha_recall": 0.7100175746924429,
+          "premultiplied_mae": 0.001336749759502709,
+          "target_foreground_composite_mae": 0.15396350576784015,
+          "boundary_f1": 0.5052631578947369,
+          "soft_alpha_mae": 0.0025807099882513285,
+          "soft_target_foreground_composite_mae": 0.14651588999980217
+        }
+      }
+    },
+    {
+      "rig": "default",
+      "pose": "stride-left",
+      "view": "side",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          0
+        ],
+        "target_mask_alignment": [
+          1,
+          0
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8796680497925311,
+          "alpha_recall": 0.9359823399558499,
+          "premultiplied_mae": 0.0006166744860820472,
+          "target_foreground_composite_mae": 0.054945248904870306,
+          "boundary_f1": 0.43386243386243384,
+          "soft_alpha_mae": 0.0008942248532548547,
+          "soft_target_foreground_composite_mae": 0.05018622805566064
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8796680497925311,
+          "alpha_recall": 0.9359823399558499,
+          "premultiplied_mae": 0.0006166744860820472,
+          "target_foreground_composite_mae": 0.054945248904870306,
+          "boundary_f1": 0.43386243386243384,
+          "soft_alpha_mae": 0.0008942248532548547,
+          "soft_target_foreground_composite_mae": 0.05018622805566064
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9317697228144989,
+          "alpha_recall": 0.9646799116997793,
+          "premultiplied_mae": 0.00035059312358498573,
+          "target_foreground_composite_mae": 0.03444862506072077,
+          "boundary_f1": 0.6772486772486772,
+          "soft_alpha_mae": 0.000570259871892631,
+          "soft_target_foreground_composite_mae": 0.03179528847724878
+        }
+      }
+    },
+    {
+      "rig": "default",
+      "pose": "stride-right",
+      "view": "side",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          -1,
+          0
+        ],
+        "target_mask_alignment": [
+          -1,
+          0
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8657024793388429,
+          "alpha_recall": 0.9311111111111111,
+          "premultiplied_mae": 0.0006955614662729204,
+          "target_foreground_composite_mae": 0.05339142975983796,
+          "boundary_f1": 0.4166666666666667,
+          "soft_alpha_mae": 0.0009289311710745096,
+          "soft_target_foreground_composite_mae": 0.05071824775201938
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.9212765957446809,
+          "alpha_recall": 0.9622222222222222,
+          "premultiplied_mae": 0.00040358994738198817,
+          "target_foreground_composite_mae": 0.03263326009114583,
+          "boundary_f1": 0.6770833333333334,
+          "soft_alpha_mae": 0.0005744484951719642,
+          "soft_target_foreground_composite_mae": 0.03501052490115928
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9212765957446809,
+          "alpha_recall": 0.9622222222222222,
+          "premultiplied_mae": 0.00040358994738198817,
+          "target_foreground_composite_mae": 0.03263326009114583,
+          "boundary_f1": 0.6770833333333334,
+          "soft_alpha_mae": 0.0005744484951719642,
+          "soft_target_foreground_composite_mae": 0.03501052490115928
+        }
+      }
+    },
+    {
+      "rig": "default",
+      "pose": "look-down",
+      "view": "side",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          -10,
+          3
+        ],
+        "target_mask_alignment": [
+          -11,
+          5
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.22939560439560439,
+          "alpha_recall": 0.3778280542986425,
+          "premultiplied_mae": 0.005670005921274424,
+          "target_foreground_composite_mae": 0.4012776140353978,
+          "boundary_f1": 0.04060913705583756,
+          "soft_alpha_mae": 0.008489810861647129,
+          "soft_target_foreground_composite_mae": 0.3889206937614631
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.6184448462929476,
+          "alpha_recall": 0.7737556561085973,
+          "premultiplied_mae": 0.0021039179991930723,
+          "target_foreground_composite_mae": 0.13881643073770975,
+          "boundary_f1": 0.20304568527918782,
+          "soft_alpha_mae": 0.003263884922489524,
+          "soft_target_foreground_composite_mae": 0.14184081277278757
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.7080152671755725,
+          "alpha_recall": 0.8393665158371041,
+          "premultiplied_mae": 0.001452636788599193,
+          "target_foreground_composite_mae": 0.0968177875961833,
+          "boundary_f1": 0.4365482233502538,
+          "soft_alpha_mae": 0.0023251401726156473,
+          "soft_target_foreground_composite_mae": 0.09372702217234405
+        }
+      }
+    },
+    {
+      "rig": "default",
+      "pose": "stride-left",
+      "view": "three-quarter",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          0
+        ],
+        "target_mask_alignment": [
+          1,
+          -1
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8616780045351474,
+          "alpha_recall": 0.9571788413098237,
+          "premultiplied_mae": 0.0006464740145020187,
+          "target_foreground_composite_mae": 0.046726262038941146,
+          "boundary_f1": 0.47191011235955055,
+          "soft_alpha_mae": 0.000925161293707788,
+          "soft_target_foreground_composite_mae": 0.04733661697606458
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8616780045351474,
+          "alpha_recall": 0.9571788413098237,
+          "premultiplied_mae": 0.0006464740145020187,
+          "target_foreground_composite_mae": 0.046726262038941146,
+          "boundary_f1": 0.47191011235955055,
+          "soft_alpha_mae": 0.000925161293707788,
+          "soft_target_foreground_composite_mae": 0.04733661697606458
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9137529137529138,
+          "alpha_recall": 0.9874055415617129,
+          "premultiplied_mae": 0.00045706555829383433,
+          "target_foreground_composite_mae": 0.02407599576474437,
+          "boundary_f1": 0.5955056179775281,
+          "soft_alpha_mae": 0.0006469128420576453,
+          "soft_target_foreground_composite_mae": 0.03721562406258434
+        }
+      }
+    },
+    {
+      "rig": "default",
+      "pose": "stride-right",
+      "view": "three-quarter",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          -1,
+          0
+        ],
+        "target_mask_alignment": [
+          -1,
+          1
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8693790149892934,
+          "alpha_recall": 0.9042316258351893,
+          "premultiplied_mae": 0.0006323122652247548,
+          "target_foreground_composite_mae": 0.06399405861042479,
+          "boundary_f1": 0.5108695652173914,
+          "soft_alpha_mae": 0.0009000292629934847,
+          "soft_target_foreground_composite_mae": 0.061697156383533854
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8733905579399142,
+          "alpha_recall": 0.9064587973273942,
+          "premultiplied_mae": 0.0006033903337083757,
+          "target_foreground_composite_mae": 0.05995313025618272,
+          "boundary_f1": 0.532608695652174,
+          "soft_alpha_mae": 0.0008656819118186831,
+          "soft_target_foreground_composite_mae": 0.059405125829060226
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9061135371179039,
+          "alpha_recall": 0.9242761692650334,
+          "premultiplied_mae": 0.0004720251599792391,
+          "target_foreground_composite_mae": 0.057420267559637736,
+          "boundary_f1": 0.5652173913043478,
+          "soft_alpha_mae": 0.0006943048210814595,
+          "soft_target_foreground_composite_mae": 0.05130039839030861
+        }
+      }
+    },
+    {
+      "rig": "default",
+      "pose": "look-down",
+      "view": "three-quarter",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          -7,
+          4
+        ],
+        "target_mask_alignment": [
+          -8,
+          6
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.2630208333333333,
+          "alpha_recall": 0.36996336996337,
+          "premultiplied_mae": 0.005582084413617849,
+          "target_foreground_composite_mae": 0.38996143830128205,
+          "boundary_f1": 0.03076923076923077,
+          "soft_alpha_mae": 0.008581303060054779,
+          "soft_target_foreground_composite_mae": 0.3798507215649332
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.6006600660066007,
+          "alpha_recall": 0.6666666666666666,
+          "premultiplied_mae": 0.0021641950588673353,
+          "target_foreground_composite_mae": 0.18171611781230923,
+          "boundary_f1": 0.2153846153846154,
+          "soft_alpha_mae": 0.00367946270853281,
+          "soft_target_foreground_composite_mae": 0.18565509379435385
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.7259786476868327,
+          "alpha_recall": 0.7472527472527473,
+          "premultiplied_mae": 0.0012892779195681214,
+          "target_foreground_composite_mae": 0.1355191651135865,
+          "boundary_f1": 0.5025641025641026,
+          "soft_alpha_mae": 0.00241675297729671,
+          "soft_target_foreground_composite_mae": 0.1357683101237339
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "stride-left",
+      "view": "front",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          0
+        ],
+        "target_mask_alignment": [
+          0,
+          -1
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8795180722891566,
+          "alpha_recall": 0.9707446808510638,
+          "premultiplied_mae": 0.000547940144315362,
+          "target_foreground_composite_mae": 0.044990269004875884,
+          "boundary_f1": 0.6,
+          "soft_alpha_mae": 0.0007899265619926155,
+          "soft_target_foreground_composite_mae": 0.03709430401951219
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8795180722891566,
+          "alpha_recall": 0.9707446808510638,
+          "premultiplied_mae": 0.000547940144315362,
+          "target_foreground_composite_mae": 0.044990269004875884,
+          "boundary_f1": 0.6,
+          "soft_alpha_mae": 0.0007899265619926155,
+          "soft_target_foreground_composite_mae": 0.03709430401951219
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9211822660098522,
+          "alpha_recall": 0.9946808510638298,
+          "premultiplied_mae": 0.00039978031418286264,
+          "target_foreground_composite_mae": 0.022305659368528543,
+          "boundary_f1": 0.6352941176470588,
+          "soft_alpha_mae": 0.0005727132083848119,
+          "soft_target_foreground_composite_mae": 0.03428026190478588
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "stride-right",
+      "view": "front",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          0
+        ],
+        "target_mask_alignment": [
+          0,
+          1
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8797327394209354,
+          "alpha_recall": 0.8977272727272727,
+          "premultiplied_mae": 0.0005337584298104048,
+          "target_foreground_composite_mae": 0.06422163067441998,
+          "boundary_f1": 0.5568181818181818,
+          "soft_alpha_mae": 0.0008181703742593527,
+          "soft_target_foreground_composite_mae": 0.06282114033640966
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8797327394209354,
+          "alpha_recall": 0.8977272727272727,
+          "premultiplied_mae": 0.0005337584298104048,
+          "target_foreground_composite_mae": 0.06422163067441998,
+          "boundary_f1": 0.5568181818181818,
+          "soft_alpha_mae": 0.0008181703742593527,
+          "soft_target_foreground_composite_mae": 0.06282114033640966
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9181818181818182,
+          "alpha_recall": 0.9181818181818182,
+          "premultiplied_mae": 0.000408057909226045,
+          "target_foreground_composite_mae": 0.06077836932558002,
+          "boundary_f1": 0.6136363636363636,
+          "soft_alpha_mae": 0.0005856382776983082,
+          "soft_target_foreground_composite_mae": 0.04718718699634222
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "look-down",
+      "view": "front",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          5
+        ],
+        "target_mask_alignment": [
+          0,
+          8
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.2900662251655629,
+          "alpha_recall": 0.38421052631578945,
+          "premultiplied_mae": 0.005192735698074102,
+          "target_foreground_composite_mae": 0.3672996476379751,
+          "boundary_f1": 0.0425531914893617,
+          "soft_alpha_mae": 0.00816746149212122,
+          "soft_target_foreground_composite_mae": 0.36547888835653175
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.5534290271132376,
+          "alpha_recall": 0.6087719298245614,
+          "premultiplied_mae": 0.002507587429136038,
+          "target_foreground_composite_mae": 0.21348239831757126,
+          "boundary_f1": 0.1595744680851064,
+          "soft_alpha_mae": 0.004253551829606295,
+          "soft_target_foreground_composite_mae": 0.21466949683066913
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.7087719298245614,
+          "alpha_recall": 0.7087719298245614,
+          "premultiplied_mae": 0.0013704985613003373,
+          "target_foreground_composite_mae": 0.15757367764300073,
+          "boundary_f1": 0.4148936170212766,
+          "soft_alpha_mae": 0.002578795189037919,
+          "soft_target_foreground_composite_mae": 0.14545800048604648
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "stride-left",
+      "view": "side",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          0
+        ],
+        "target_mask_alignment": [
+          1,
+          0
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8796680497925311,
+          "alpha_recall": 0.9359823399558499,
+          "premultiplied_mae": 0.0006166744860820472,
+          "target_foreground_composite_mae": 0.054945248904870306,
+          "boundary_f1": 0.43386243386243384,
+          "soft_alpha_mae": 0.0008942248532548547,
+          "soft_target_foreground_composite_mae": 0.05018622805566064
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8796680497925311,
+          "alpha_recall": 0.9359823399558499,
+          "premultiplied_mae": 0.0006166744860820472,
+          "target_foreground_composite_mae": 0.054945248904870306,
+          "boundary_f1": 0.43386243386243384,
+          "soft_alpha_mae": 0.0008942248532548547,
+          "soft_target_foreground_composite_mae": 0.05018622805566064
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9317697228144989,
+          "alpha_recall": 0.9646799116997793,
+          "premultiplied_mae": 0.00035059312358498573,
+          "target_foreground_composite_mae": 0.03444862506072077,
+          "boundary_f1": 0.6772486772486772,
+          "soft_alpha_mae": 0.000570259871892631,
+          "soft_target_foreground_composite_mae": 0.03179528847724878
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "stride-right",
+      "view": "side",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          -1,
+          0
+        ],
+        "target_mask_alignment": [
+          -1,
+          0
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8657024793388429,
+          "alpha_recall": 0.9311111111111111,
+          "premultiplied_mae": 0.0006955614662729204,
+          "target_foreground_composite_mae": 0.05339142975983796,
+          "boundary_f1": 0.4166666666666667,
+          "soft_alpha_mae": 0.0009289311710745096,
+          "soft_target_foreground_composite_mae": 0.05071824775201938
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.9212765957446809,
+          "alpha_recall": 0.9622222222222222,
+          "premultiplied_mae": 0.00040358994738198817,
+          "target_foreground_composite_mae": 0.03263326009114583,
+          "boundary_f1": 0.6770833333333334,
+          "soft_alpha_mae": 0.0005744484951719642,
+          "soft_target_foreground_composite_mae": 0.03501052490115928
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9212765957446809,
+          "alpha_recall": 0.9622222222222222,
+          "premultiplied_mae": 0.00040358994738198817,
+          "target_foreground_composite_mae": 0.03263326009114583,
+          "boundary_f1": 0.6770833333333334,
+          "soft_alpha_mae": 0.0005744484951719642,
+          "soft_target_foreground_composite_mae": 0.03501052490115928
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "look-down",
+      "view": "side",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          -14,
+          3
+        ],
+        "target_mask_alignment": [
+          -15,
+          5
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.15512820512820513,
+          "alpha_recall": 0.2700892857142857,
+          "premultiplied_mae": 0.006620718631893396,
+          "target_foreground_composite_mae": 0.4696778796968006,
+          "boundary_f1": 0.04040404040404041,
+          "soft_alpha_mae": 0.009962373413145542,
+          "soft_target_foreground_composite_mae": 0.4559254732747746
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.6263537906137184,
+          "alpha_recall": 0.7745535714285714,
+          "premultiplied_mae": 0.002064265077933669,
+          "target_foreground_composite_mae": 0.13856792449951172,
+          "boundary_f1": 0.18181818181818182,
+          "soft_alpha_mae": 0.0032564052380621433,
+          "soft_target_foreground_composite_mae": 0.14552824373978535
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.7194656488549618,
+          "alpha_recall": 0.8415178571428571,
+          "premultiplied_mae": 0.0013960694195702672,
+          "target_foreground_composite_mae": 0.09598214285714286,
+          "boundary_f1": 0.4444444444444444,
+          "soft_alpha_mae": 0.0023407579865306616,
+          "soft_target_foreground_composite_mae": 0.10010662734200823
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "stride-left",
+      "view": "three-quarter",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          0,
+          0
+        ],
+        "target_mask_alignment": [
+          1,
+          -1
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8616780045351474,
+          "alpha_recall": 0.9571788413098237,
+          "premultiplied_mae": 0.0006464939215220511,
+          "target_foreground_composite_mae": 0.04672955465757176,
+          "boundary_f1": 0.47191011235955055,
+          "soft_alpha_mae": 0.000925161293707788,
+          "soft_target_foreground_composite_mae": 0.047339184843389163
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8616780045351474,
+          "alpha_recall": 0.9571788413098237,
+          "premultiplied_mae": 0.0006464939215220511,
+          "target_foreground_composite_mae": 0.04672955465757176,
+          "boundary_f1": 0.47191011235955055,
+          "soft_alpha_mae": 0.000925161293707788,
+          "soft_target_foreground_composite_mae": 0.047339184843389163
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9137529137529138,
+          "alpha_recall": 0.9874055415617129,
+          "premultiplied_mae": 0.00045708552352152765,
+          "target_foreground_composite_mae": 0.024079288383374985,
+          "boundary_f1": 0.5955056179775281,
+          "soft_alpha_mae": 0.0006469128420576453,
+          "soft_target_foreground_composite_mae": 0.03721808626953273
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "stride-right",
+      "view": "three-quarter",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          -1,
+          0
+        ],
+        "target_mask_alignment": [
+          -1,
+          1
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.8693790149892934,
+          "alpha_recall": 0.9042316258351893,
+          "premultiplied_mae": 0.0006323122652247548,
+          "target_foreground_composite_mae": 0.06399405861042479,
+          "boundary_f1": 0.5108695652173914,
+          "soft_alpha_mae": 0.0009000292629934847,
+          "soft_target_foreground_composite_mae": 0.061697156383533854
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.8733905579399142,
+          "alpha_recall": 0.9064587973273942,
+          "premultiplied_mae": 0.0006033903337083757,
+          "target_foreground_composite_mae": 0.05995313025618272,
+          "boundary_f1": 0.532608695652174,
+          "soft_alpha_mae": 0.0008656819118186831,
+          "soft_target_foreground_composite_mae": 0.059405125829060226
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.9061135371179039,
+          "alpha_recall": 0.9242761692650334,
+          "premultiplied_mae": 0.0004720251599792391,
+          "target_foreground_composite_mae": 0.057420267559637736,
+          "boundary_f1": 0.5652173913043478,
+          "soft_alpha_mae": 0.0006943048210814595,
+          "soft_target_foreground_composite_mae": 0.05130039839030861
+        }
+      }
+    },
+    {
+      "rig": "game_engine",
+      "pose": "look-down",
+      "view": "three-quarter",
+      "offsets": {
+        "copy": [
+          0,
+          0
+        ],
+        "head_translation": [
+          -10,
+          4
+        ],
+        "target_mask_alignment": [
+          -10,
+          7
+        ]
+      },
+      "scores": {
+        "copy": {
+          "frames": 1,
+          "alpha_iou": 0.20173267326732675,
+          "alpha_recall": 0.2979890310786106,
+          "premultiplied_mae": 0.0063181365840137005,
+          "target_foreground_composite_mae": 0.4328088103671542,
+          "boundary_f1": 0.020618556701030927,
+          "soft_alpha_mae": 0.009721644222736359,
+          "soft_target_foreground_composite_mae": 0.41912247817476106
+        },
+        "head_translation": {
+          "frames": 1,
+          "alpha_iou": 0.5711974110032363,
+          "alpha_recall": 0.6453382084095064,
+          "premultiplied_mae": 0.0024191865231841803,
+          "target_foreground_composite_mae": 0.19615730318189176,
+          "boundary_f1": 0.14432989690721648,
+          "soft_alpha_mae": 0.004003367852419615,
+          "soft_target_foreground_composite_mae": 0.20067467273286083
+        },
+        "target_mask_alignment": {
+          "frames": 1,
+          "alpha_iou": 0.7277580071174378,
+          "alpha_recall": 0.7477148080438757,
+          "premultiplied_mae": 0.0013271357165649533,
+          "target_foreground_composite_mae": 0.14225424069736442,
+          "boundary_f1": 0.422680412371134,
+          "soft_alpha_mae": 0.0024093925021588802,
+          "soft_target_foreground_composite_mae": 0.1356160682820628
+        }
+      }
+    }
+  ]
+}

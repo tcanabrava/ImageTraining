@@ -783,3 +783,53 @@ one pixel left in both transfer directions. The greathelm needed no
 shift. The diagnostic isolates the remaining error to placement on
 these sprites. The correct offset remains unknown at inference time.
 See the [fold scores](benchmarks/lpc-helmet-mirror-offset.json).
+
+### Helmet translation on posed MakeHuman renders
+
+We used the neutral helmet render as the reference for each rig and
+camera view. We scored three other poses in each view for 18 paired
+targets across the Default and Game Engine rigs. Both rigs used the
+same MakeHuman body and procedural helmet.
+
+| Method | Mean mask IoU ↑ | Mean foreground composite MAE ↓ |
+|---|---:|---:|
+| Copy the neutral helmet | 0.6626 | 0.1656 |
+| Translate with the silhouette head anchor | 0.7866 | 0.0929 |
+| Align to the target helmet mask | 0.8514 | 0.0684 |
+
+Target-mask alignment searches integer translations to maximize mask
+intersection. It uses the ground truth for diagnosis only. On the
+look-down pose, mean IoU reached 0.5946 with the silhouette anchor and
+0.7167 with target-mask alignment. This pose rotates the helmet in 3D,
+which changes the projected shape and visible surfaces.
+See the [scores](benchmarks/mpfb-head-translation.json) and
+[render and review instructions](MPFB-PILOT.md).
+
+### Training on separately rendered MakeHuman clothes
+
+We authored boots, pants, a jacket, and a hat with MakeClothes and
+bound them to one MPFB body. Each camera and pose produced an unclothed
+base and one transparent render per garment. The 96 × 96 pilot used
+28 training poses and 10 held-out poses at two matching camera angles.
+The neutral reference for each garment and camera was excluded from
+supervised targets. The same designs, colors, body, and rig were used
+throughout. Several renders show clipping at the garment edges.
+
+We trained the existing aligned U-Net for 400 steps on CPU. For comparison,
+we copied the neutral reference and copied the garment from the training
+pose whose clean body silhouette most closely matched the target.
+
+| Garment | Copy neutral IoU ↑ | Closest training pose IoU ↑ | Trained fitter IoU ↑ |
+|---|---:|---:|---:|
+| Boots | 0.4026 | 0.6144 | 0.6406 |
+| Pants | 0.7211 | 0.8621 | 0.8217 |
+| Jacket | 0.7069 | 0.7789 | 0.8601 |
+| Hat | 0.5175 | 0.5540 | 0.7498 |
+| Macro mean | 0.5870 | 0.7024 | 0.7680 |
+
+The table averages the two camera-view scores for each garment across
+80 evaluated layers. Mean soft foreground composite MAE was 0.1539 for
+copying, 0.1292 for the closest training pose, and 0.0680 for the fitter.
+The predicted previews have softer boundaries than the rendered garments.
+See the [scores](benchmarks/mpfb-clothes-heldout-poses.json) and
+[reproduction instructions](MPFB-CLOTHES-PILOT.md).
