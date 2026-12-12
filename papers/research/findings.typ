@@ -381,6 +381,17 @@ scored highest for three source directions and the canonical fitter
 scored highest for south. The four comparisons reuse the same design
 and walk cycle. See `docs/benchmarks/lpc-helmet-single-direction.json`.
 
+A three-fold follow-up held out each helmet in turn. We used the
+canonical fitter's first equipment prediction for each missing
+direction and translated it with the head across the walk. Mean
+mask IoU was 0.7866 with reuse and 0.7842 with frame-by-frame
+prediction. Foreground composite MAE was 0.1688 and 0.1682,
+respectively. Translating the supplied sprite directly led on both
+aggregate metrics (0.7960 IoU and 0.1595 MAE). When given the
+correct authored view, translation matched all 48 scored RGBA
+targets exactly. The folds share one LPC artist, body, and walk.
+See `docs/benchmarks/lpc-helmet-reuse.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

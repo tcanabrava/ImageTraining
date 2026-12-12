@@ -716,3 +716,31 @@ translation retained the highest mask IoU with north, west, and east
 references, while the fitter led with a south reference. These are repeated
 comparisons on one design and walk cycle. The references came from aligned
 animation frames. See the [per-direction scores](benchmarks/lpc-helmet-single-direction.json).
+
+### Reusing one predicted helmet sprite per direction
+
+We ran three folds with the same 400-step CPU training setup, holding
+out the greathelm, barbuta, and flattop in turn. For each of the four
+source reference directions, we took the canonical fitter's equipment
+prediction at the first pose of each of the other three directions and
+translated that tile with the head for the remaining poses. The
+frame-by-frame comparison used the same checkpoints, references, and
+scored frames. The head anchor used the same silhouette rule as above.
+
+With the correct authored view supplied, head translation reproduced
+all 48 scored RGBA target tiles exactly across the three designs.
+All designs share the same LPC artist, body, and walk cycle.
+
+| Method | Mean mask IoU ↑ | Mean foreground composite MAE ↓ |
+|---|---:|---:|
+| One predicted sprite per direction | 0.7866 | 0.1688 |
+| Frame-by-frame canonical fitter | 0.7842 | 0.1682 |
+| Translate the supplied sprite with the head | 0.7960 | 0.1595 |
+| Copy the supplied sprite | 0.7653 | 0.1767 |
+
+Each mean weights the 12 design and source-direction combinations
+equally. Those comparisons reuse target poses. Sprite reuse improved
+mask IoU in seven combinations and foreground error in six. Its gains
+on the greathelm did not repeat consistently on the other designs.
+Translation of the supplied sprite led on both aggregate metrics.
+See the [fold and direction scores](benchmarks/lpc-helmet-reuse.json).
