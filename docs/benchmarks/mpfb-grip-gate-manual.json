@@ -1,0 +1,186 @@
+{
+  "scope": "Two fresh swing motions, each on a new body and camera. Each motion contributes 13 unmarked frames under each of two grip-mark layouts. Exact blade guides are shared.",
+  "inputs": "The heatmap and both learned confidence gates are frozen from earlier experiments. Their thresholds were set without the new motion clips.",
+  "grip_marks": "Marked by eye on enlarged clean keyframes before reading their exact grip coordinates in this experiment.",
+  "checkpoint_sha256": "bea93ec92910d34cf8ce04ec49a1d8b003603771bb4e1df536ba01e79d617127",
+  "gate_files": {
+    "offset_gate": {
+      "path": "docs/benchmarks/mpfb-grip-gate.json",
+      "sha256": "61a2b1fecaa491ff644ef65554da67a63f49a4d6acf582602f1afc4946597139"
+    },
+    "trajectory_gate": {
+      "path": "docs/benchmarks/mpfb-grip-trajectory-gate.json",
+      "sha256": "8123feb1cefd0ef949f64e9e0060581a009b6dd1a8ce04496e5c2c5a3ffe2478"
+    }
+  },
+  "decisions": {
+    "offset_gate": {
+      "accepted": 21,
+      "improved": 12,
+      "worsened": 5
+    },
+    "trajectory_gate": {
+      "accepted": 11,
+      "improved": 8,
+      "worsened": 0
+    },
+    "outline_gate": {
+      "accepted": 6,
+      "improved": 4,
+      "worsened": 0
+    }
+  },
+  "target_informed_choice_max_iou": 0.35558122671049663,
+  "overall": {
+    "interpolation": {
+      "mask_iou": 0.25751774230498736,
+      "grip_error_pixels": 3.7154014977939553
+    },
+    "heatmap": {
+      "mask_iou": 0.22110220864064822,
+      "grip_error_pixels": 4.088792252765161
+    },
+    "exact_grip": {
+      "mask_iou": 0.7111033468862126,
+      "grip_error_pixels": 0.0
+    },
+    "offset_gate": {
+      "mask_iou": 0.3167302588241939,
+      "grip_error_pixels": 3.4650883861688633
+    },
+    "trajectory_gate": {
+      "mask_iou": 0.3147548967459086,
+      "grip_error_pixels": 3.3472756694397203
+    },
+    "outline_gate": {
+      "mask_iou": 0.3065181164197717,
+      "grip_error_pixels": 3.3142017745873886
+    }
+  },
+  "by_layout": {
+    "four_marks": {
+      "interpolation": {
+        "mask_iou": 0.21477043389111225,
+        "grip_error_pixels": 4.550358087585256
+      },
+      "heatmap": {
+        "mask_iou": 0.18123035089529058,
+        "grip_error_pixels": 5.032893831237727
+      },
+      "exact_grip": {
+        "mask_iou": 0.7111033468862126,
+        "grip_error_pixels": 0.0
+      },
+      "offset_gate": {
+        "mask_iou": 0.2203808910894527,
+        "grip_error_pixels": 4.6264114150327975
+      },
+      "trajectory_gate": {
+        "mask_iou": 0.2755719118208048,
+        "grip_error_pixels": 4.036053248046572
+      },
+      "outline_gate": {
+        "mask_iou": 0.255485378493414,
+        "grip_error_pixels": 4.0392509976644275
+      }
+    },
+    "six_marks_near_crossing": {
+      "interpolation": {
+        "mask_iou": 0.30026505071886245,
+        "grip_error_pixels": 2.880444908002655
+      },
+      "heatmap": {
+        "mask_iou": 0.2609740663860059,
+        "grip_error_pixels": 3.1446906742925944
+      },
+      "exact_grip": {
+        "mask_iou": 0.7111033468862126,
+        "grip_error_pixels": 0.0
+      },
+      "offset_gate": {
+        "mask_iou": 0.4130796265589351,
+        "grip_error_pixels": 2.3037653573049295
+      },
+      "trajectory_gate": {
+        "mask_iou": 0.3539378816710124,
+        "grip_error_pixels": 2.658498090832869
+      },
+      "outline_gate": {
+        "mask_iou": 0.3575508543461295,
+        "grip_error_pixels": 2.5891525515103497
+      }
+    }
+  },
+  "by_motion": {
+    "diagonal": {
+      "interpolation": {
+        "mask_iou": 0.19546584275023896,
+        "grip_error_pixels": 3.6843016237954016
+      },
+      "heatmap": {
+        "mask_iou": 0.17755729456382957,
+        "grip_error_pixels": 4.220806799506992
+      },
+      "exact_grip": {
+        "mask_iou": 0.6713350047750964,
+        "grip_error_pixels": 0.0
+      },
+      "offset_gate": {
+        "mask_iou": 0.22821682936564433,
+        "grip_error_pixels": 3.7408534874645185
+      },
+      "trajectory_gate": {
+        "mask_iou": 0.21710700471926977,
+        "grip_error_pixels": 3.6098743063799748
+      },
+      "outline_gate": {
+        "mask_iou": 0.19546584275023896,
+        "grip_error_pixels": 3.6843016237954016
+      }
+    },
+    "return-cut": {
+      "interpolation": {
+        "mask_iou": 0.31956964185973574,
+        "grip_error_pixels": 3.7465013717925086
+      },
+      "heatmap": {
+        "mask_iou": 0.2646471227174669,
+        "grip_error_pixels": 3.956777706023329
+      },
+      "exact_grip": {
+        "mask_iou": 0.7508716889973287,
+        "grip_error_pixels": 0.0
+      },
+      "offset_gate": {
+        "mask_iou": 0.4052436882827435,
+        "grip_error_pixels": 3.1893232848732085
+      },
+      "trajectory_gate": {
+        "mask_iou": 0.4124027887725475,
+        "grip_error_pixels": 3.084677032499466
+      },
+      "outline_gate": {
+        "mask_iou": 0.4175703900893045,
+        "grip_error_pixels": 2.9441019253793757
+      }
+    }
+  },
+  "annotation_error_pixels": {
+    "diagonal": {
+      "windup": 0.827632274518102,
+      "raise": 5.213396026036008,
+      "start": 7.735289928048981,
+      "mid": 0.4935002162998537,
+      "follow": 1.7931265250528157,
+      "recover": 1.687244506572774
+    },
+    "return-cut": {
+      "windup": 0.8690628935583405,
+      "raise": 0.5094587383488531,
+      "start": 0.6223944596154373,
+      "mid": 7.307547486092996,
+      "follow": 0.5985735628508874,
+      "recover": 1.094610575764733
+    }
+  }
+}

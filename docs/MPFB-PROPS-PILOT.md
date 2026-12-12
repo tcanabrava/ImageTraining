@@ -243,3 +243,12 @@ settings from the two earlier benchmark JSON files. The review ZIP
 in `runs/mpfb-grip-gate-fresh/` contains the unmodified base, all
 comparison layers, and the target. Its `equipment.png` is the output
 with the motion-calibrated gate.
+
+## Testing hand-marked grips
+
+Run `PYTHONPATH=src python scripts/measure_mpfb_grip_gate_fresh.py --manual-marks`
+on the same diagonal and return-cut clips. This uses the grip positions
+in `configs/mpfb-sword-fresh-grip-marks.json`, measured in pixels from
+the upper left of each enlarged clean keyframe. The gates, scored
+frames, and supplied blade guides match the simulated-mark comparison.
+The separate review ZIP is in `runs/mpfb-grip-gate-manual/`.

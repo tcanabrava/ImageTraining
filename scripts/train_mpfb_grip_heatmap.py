@@ -103,7 +103,7 @@ def score(layer, target, point, truth):
             "grip_error_pixels": float(np.linalg.norm(point - truth))}
 
 
-def evaluation_frames(motions=MOTIONS):
+def evaluation_frames(motions=MOTIONS, manual_marks=None):
     rng = np.random.default_rng(2142)
     layouts = ("four_marks", "six_marks_near_crossing")
     marked_frames = set(chain.from_iterable(LAYOUTS.values()))
@@ -121,7 +121,10 @@ def evaluation_frames(motions=MOTIONS):
         for layout in layouts:
             keys = sorted(LAYOUTS[layout], key=time.__getitem__)
             sample_times = np.array([time[key] for key in keys])
-            samples = np.stack([guides[key]["grip"] + offsets[key] for key in keys])
+            samples = np.stack([
+                guides[key]["grip"] + offsets[key] if manual_marks is None else manual_marks[motion][key]
+                for key in keys
+            ])
             for name in frames:
                 folder = renders / name
                 prior = interpolate_cubic(time[name], sample_times, samples)

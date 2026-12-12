@@ -1247,3 +1247,28 @@ from 0.5244 to 0.5783. The same 26 frames appear in the four- and
 six-mark conditions. This is a fresh synthetic test with one sword
 design and simulated grip marks.
 See the [scores](benchmarks/mpfb-grip-gate-fresh.json).
+
+### Visually marked grips on the same two motions
+
+We marked the grip by eye on six clean keyframes per clip, before
+reading their exact grip coordinates for this comparison. The clips
+had already been inspected for the simulated-mark experiment.
+Each method retained the same 52 evaluation cases and exact blade
+guides. The 12 visual marks had a median error of 0.98 pixels and a
+mean error of 2.40 pixels. Three marks were over five pixels off.
+
+| Method | Mean mask IoU ↑ | Mean grip error ↓ | Applied corrections |
+|---|---:|---:|---:|
+| Interpolation | 0.2575 | 3.72 px | 0 |
+| Always apply heatmap | 0.2211 | 4.09 px | 52 |
+| Gate calibrated on random offsets | 0.3167 | 3.47 px | 21 |
+| Gate calibrated on motion | 0.3148 | 3.35 px | 11 |
+| Simple outline rule | 0.3065 | 3.31 px | 6 |
+| Exact grip | 0.7111 | 0 px | — |
+
+The motion-calibrated gate improved eight accepted cases and tied
+interpolation in the other three. Both learned gates improved on
+interpolation with these marks. Compared with the simulated-mark test,
+the random-offset gate accepted more useful corrections. The
+evaluation uses one annotator, two synthetic clips, and exact blade
+guides. See the [scores](benchmarks/mpfb-grip-gate-manual.json).

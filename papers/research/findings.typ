@@ -569,6 +569,15 @@ The return cut accounted for most of the gain. Each of the 26
 unique evaluation frames was scored with two keyframe layouts.
 See `docs/benchmarks/mpfb-grip-gate-fresh.json`.
 
+Using visually marked grips on the same two motions, mean IoU
+was 0.2575 for interpolation, 0.3148 for the motion-calibrated
+gate, and 0.3167 for the random-offset gate. Three of the twelve
+manual keyframe marks were over five pixels away from the rig grip.
+The motion-calibrated gate improved eight of eleven accepted cases
+and tied interpolation in three. The clips had been used for the
+simulated-mark experiment and the blade guides were rig-projected.
+See `docs/benchmarks/mpfb-grip-gate-manual.json`.
+
 = What the papers say about the route
 
 == Support for the current direction
