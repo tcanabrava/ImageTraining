@@ -74,9 +74,8 @@ PYTHONPATH=src python scripts/train_mpfb_clothes_expanded.py
 ```
 
 The authored meshes and renders are in `runs/mpfb-clothes-expanded/`.
-The comparison evaluates all six held-out poses at both camera angles.
-The review ZIP samples the first pose for every evaluated garment,
-camera, and body.
+The comparison and review ZIP cover all six held-out poses for every
+evaluated garment, camera, and body.
 
 ## Fitting with projected joints
 
@@ -95,3 +94,15 @@ object with the same names as the generated `joints.json` files. Its
 values are normalized image coordinates with the origin at top left.
 This pilot uses joints projected from Blender. Other 2D assets would
 need compatible joint annotations or estimates.
+
+## Training with an explicit edge loss
+
+The boundary experiment uses the expanded dataset and the image-only
+fitter. Its additional loss matches the local alpha transitions in the
+predicted and target layers. The weight is 0.5. The original alpha,
+color, and premultiplied losses remain part of the objective.
+
+```sh
+PYTHONPATH=src python scripts/train_mpfb_clothes_expanded.py \
+    --name boundaries --config configs/train-mpfb-clothes-boundaries.json
+```

@@ -428,6 +428,30 @@ silhouette, and 0.7680 for the fitter. The closest-pose baseline led for
 pants. Several rendered targets show garment clipping. See
 `docs/benchmarks/mpfb-clothes-heldout-poses.json`.
 
+We moved boot, pants, and jacket clearance after skinning and repeated
+training with the same schedule. Evaluated on the same revised renders,
+mean mask IoU increased from 0.7665 with the original weights to 0.8006
+after retraining, and foreground error rose from 0.0681 to 0.0715.
+The revised targets retain some clipping.
+See `docs/benchmarks/mpfb-clothes-clearance.json`.
+
+The expanded experiment varied garment cut, color, body shape, and
+pose coverage. Training on eight designs and two bodies raised mask
+IoU on the held-out body and held-out designs from 0.7057 to 0.7793
+on the same evaluation renders. Conditioning on 16 exact projected
+body joints changed IoU to 0.7593 on that group, while improving
+boundary F1 from 0.5867 to 0.6165 for the known body and designs.
+See `docs/benchmarks/mpfb-clothes-expanded.json` and
+`docs/benchmarks/mpfb-clothes-joints.json`.
+
+
+An explicit alpha edge loss improved boundary F1 from 0.5867 to
+0.6475 on the known body and designs. For the held-out body and
+designs, mean mask IoU declined from 0.7793 to 0.7619 and boundary
+F1 declined from 0.4973 to 0.4613. The expanded image-only fitter
+retained the highest overlap on the unseen garment groups.
+See `docs/benchmarks/mpfb-clothes-boundaries.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

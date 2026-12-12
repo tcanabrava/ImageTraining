@@ -32,7 +32,11 @@ class EquipmentUNet(nn.Module):
         return self.output(e)
 
 
-def fitting_loss(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+def alpha_edges(alpha: torch.Tensor) -> torch.Tensor:
+    return F.max_pool2d(alpha, 3, stride=1, padding=1) + F.max_pool2d(-alpha, 3, stride=1, padding=1)
+
+
+def fitting_loss(logits: torch.Tensor, target: torch.Tensor, boundary_weight: float = 0.0) -> torch.Tensor:
     prediction = logits.sigmoid()
     alpha = target[:, 3:4]
     predicted_alpha = prediction[:, 3:4]
@@ -48,7 +52,13 @@ def fitting_loss(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
     premult_error = (prediction[:, :3] * predicted_alpha - target[:, :3] * alpha).abs().mean(1, keepdim=True)
     premult_loss = 0.5 * ((premult_error * alpha).sum(dims) / foreground +
                           (premult_error * (1 - alpha)).sum(dims) / background)
-    return (alpha_loss + dice + visible_rgb + premult_loss).mean()
+    loss = alpha_loss + dice + visible_rgb + premult_loss
+    if boundary_weight:
+        predicted_edges, target_edges = alpha_edges(predicted_alpha), alpha_edges(alpha)
+        edge_mass = (predicted_edges + target_edges).sum(dims).clamp_min(1)
+        edge_error = (predicted_edges - target_edges).abs().sum(dims) / edge_mass
+        loss = loss + boundary_weight * edge_error
+    return loss.mean()
 
 
 class ReferenceTransfer(nn.Module):

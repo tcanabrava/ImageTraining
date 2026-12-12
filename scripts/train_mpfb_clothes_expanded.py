@@ -103,10 +103,7 @@ def score(metadata, checkpoint, device, destination):
                         target_path = item / f"{style}.png"
                         targets_tensor.append(image_tensor(rgba(target_path)))
                         predictions.append(image_tensor(outfit))
-                        # Include all garments for the first pose of each review view.
-                        if item != targets[0]:
-                            continue
-                        entry = destination / "review" / body / view / style
+                        entry = destination / "review" / body / item.parent.name / view / style
                         entry.mkdir(parents=True, exist_ok=True)
                         base_tile = rgba(item / "base.png")
                         outfit.save(entry / "equipment.png")

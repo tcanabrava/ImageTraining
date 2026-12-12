@@ -1,0 +1,138 @@
+{
+  "dataset": {
+    "samples": 32,
+    "designs": 8,
+    "target_frames": {
+      "train": 576,
+      "val": 0,
+      "test": 0
+    },
+    "reference_duplicate_frames": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "fingerprint": "570cc9bca18902ac38ae7a46da2dcfe8dd85ea55dd3bf5b664412cddc3b19352"
+  },
+  "training": {
+    "architecture": "unet",
+    "attachment": "none",
+    "steps": 400,
+    "batch_size": 8,
+    "width": 12,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "log_every": 100,
+    "threads": 4,
+    "boundary_weight": 0.5
+  },
+  "train_bodies": [
+    "neutral",
+    "stocky"
+  ],
+  "heldout_body": "slender",
+  "train_styles": [
+    "boots-ankle",
+    "boots-tall",
+    "pants-long",
+    "pants-short",
+    "jacket-cropped",
+    "jacket-long",
+    "hat-cap",
+    "hat-low-brim"
+  ],
+  "heldout_styles": [
+    "boots-mid",
+    "pants-cropped",
+    "jacket-field",
+    "hat-wide-brim"
+  ],
+  "training_poses": [
+    "train-00",
+    "train-01",
+    "train-02",
+    "train-03",
+    "train-04",
+    "train-05",
+    "train-06",
+    "train-07",
+    "train-08",
+    "train-09",
+    "train-10",
+    "train-11",
+    "train-12",
+    "train-13",
+    "bend-0",
+    "bend-1",
+    "bend-2",
+    "bend-3"
+  ],
+  "heldout_poses": [
+    "holdout-00",
+    "holdout-01",
+    "holdout-02",
+    "holdout-03",
+    "reach",
+    "crouch"
+  ],
+  "groups": {
+    "new_body_holdout_design": {
+      "copy_reference": {
+        "alpha_iou": 0.620361228211888,
+        "soft_target_foreground_composite_mae": 0.1645883846468585,
+        "boundary_f1": 0.40892075515821397
+      },
+      "fitter": {
+        "alpha_iou": 0.7619042208156415,
+        "soft_target_foreground_composite_mae": 0.1419751622350467,
+        "boundary_f1": 0.46126164303481265
+      }
+    },
+    "new_body_train_design": {
+      "copy_reference": {
+        "alpha_iou": 0.5949257738388817,
+        "soft_target_foreground_composite_mae": 0.16900191055905123,
+        "boundary_f1": 0.4104693568683848
+      },
+      "fitter": {
+        "alpha_iou": 0.7808642092271453,
+        "soft_target_foreground_composite_mae": 0.10736169332829831,
+        "boundary_f1": 0.5855181745762383
+      },
+      "nearest_training_pose": {
+        "alpha_iou": 0.38162982896764247,
+        "soft_target_foreground_composite_mae": 0.29724184308671814,
+        "boundary_f1": 0.18136671196180676
+      }
+    },
+    "seen_body_holdout_design": {
+      "copy_reference": {
+        "alpha_iou": 0.6250797968511419,
+        "soft_target_foreground_composite_mae": 0.15828828188695918,
+        "boundary_f1": 0.397695230732138
+      },
+      "fitter": {
+        "alpha_iou": 0.7927615385541724,
+        "soft_target_foreground_composite_mae": 0.12460654248039502,
+        "boundary_f1": 0.5098524510414476
+      }
+    },
+    "seen_body_train_design": {
+      "copy_reference": {
+        "alpha_iou": 0.6004511913006003,
+        "soft_target_foreground_composite_mae": 0.16210516693418628,
+        "boundary_f1": 0.4063669433804732
+      },
+      "fitter": {
+        "alpha_iou": 0.81485698036667,
+        "soft_target_foreground_composite_mae": 0.09026126144742096,
+        "boundary_f1": 0.6474529498952429
+      },
+      "nearest_training_pose": {
+        "alpha_iou": 0.6537842754776283,
+        "soft_target_foreground_composite_mae": 0.1466953057494377,
+        "boundary_f1": 0.4479393675758525
+      }
+    }
+  }
+}

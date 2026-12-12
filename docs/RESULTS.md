@@ -849,9 +849,8 @@ retrained weights using the same updated reference and target renders.
 | Hat | 0.7498 | 0.7525 |
 | Macro mean | 0.7665 | 0.8006 |
 
-Mean soft foreground error rose from 0.0681 to 0.0715. The rerenders
-retain some clipping, so this measures retraining on revised renders
-rather than fitting perfectly clean ground truth.
+Mean soft foreground error rose from 0.0681 to 0.0715. The revised
+targets retain some clipping.
 See the [same-target scores](benchmarks/mpfb-clothes-clearance.json).
 
 ### More garment designs, body shapes, and poses
@@ -873,8 +872,8 @@ garment on the target body under the same camera.
 Both fitters used the same 400-step model configuration. On the new body
 with new designs, boundary F1 increased from 0.3463 to 0.4973 and
 foreground error fell from 0.1672 to 0.1184. Dataset expansion changed
-styles, bodies, and pose coverage together. It does not isolate their
-individual effects. See the [same-target scores](benchmarks/mpfb-clothes-expanded.json).
+styles, bodies, and pose coverage together. Their individual effects
+remain unresolved. See the [same-target scores](benchmarks/mpfb-clothes-expanded.json).
 
 ### Projected joint conditioning
 
@@ -893,3 +892,22 @@ The joint model reduced foreground error on the two known-design groups.
 The image-only model retained better mask overlap and boundary F1 on both
 new-design groups. The experiment uses one seed and exact projected joints.
 See the [joint-conditioned scores](benchmarks/mpfb-clothes-joints.json).
+
+### Explicit alpha edge loss
+
+We added a loss that matches local alpha transitions in the prediction
+and target. We used the image-only architecture because it led on both
+held-out-design groups. The training data, seed, width, and 400-step
+schedule matched the expanded model without the added loss.
+
+| Target body and design | Image-only IoU ↑ | Edge loss IoU ↑ | Image-only boundary F1 ↑ | Edge loss boundary F1 ↑ |
+|---|---:|---:|---:|---:|
+| Known body, known design | 0.7989 | 0.8149 | 0.5867 | 0.6475 |
+| Known body, new design | 0.8018 | 0.7928 | 0.5279 | 0.5099 |
+| New body, known design | 0.7838 | 0.7809 | 0.5791 | 0.5855 |
+| New body, new design | 0.7793 | 0.7619 | 0.4973 | 0.4613 |
+
+Foreground error increased in all four groups. With this loss weight
+and seed, the expanded image-only model without the added loss is the
+strongest choice for unseen clothing designs.
+See the [same-target scores](benchmarks/mpfb-clothes-boundaries.json).

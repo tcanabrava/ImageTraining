@@ -25,12 +25,13 @@ def test_hidden_rgb_does_not_affect_loss():
     assert torch.isfinite(logits.grad).all()
 
 
-def test_empty_target_and_odd_dimensions_have_finite_gradients():
+@pytest.mark.parametrize("boundary_weight", [0.0, 0.5])
+def test_empty_target_and_odd_dimensions_have_finite_gradients(boundary_weight):
     torch.set_num_threads(1)
     model = EquipmentUNet(4)
     logits = model(torch.zeros(1, 14, 17, 19))
     assert logits.shape == (1, 4, 17, 19)
-    fitting_loss(logits, torch.zeros_like(logits)).backward()
+    fitting_loss(logits, torch.zeros_like(logits), boundary_weight=boundary_weight).backward()
     assert all(torch.isfinite(p.grad).all() for p in model.parameters())
 
 

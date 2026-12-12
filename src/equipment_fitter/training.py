@@ -31,6 +31,7 @@ class TrainConfig:
     seed: int = 42
     log_every: int = 25
     threads: int = 4
+    boundary_weight: float = 0.0
 
     def validate(self):
         if self.architecture not in ("unet", "reference_transfer", "canonical_transfer", "pose_unet"):
@@ -44,6 +45,8 @@ class TrainConfig:
             raise ValueError("seed must be a nonnegative integer")
         if not math.isfinite(self.learning_rate) or self.learning_rate <= 0:
             raise ValueError("learning_rate must be positive and finite")
+        if not math.isfinite(self.boundary_weight) or self.boundary_weight < 0:
+            raise ValueError("boundary_weight must be nonnegative and finite")
         if self.width % 4:
             raise ValueError("width must be a multiple of four")
 
@@ -148,6 +151,8 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
             raise ValueError("Resume config mismatch: architecture")
         if checkpoint["config"].get("attachment", "none") != config.attachment:
             raise ValueError("Resume config mismatch: attachment")
+        if checkpoint["config"].get("boundary_weight", 0.0) != config.boundary_weight:
+            raise ValueError("Resume config mismatch: boundary_weight")
         for key in ("width", "batch_size", "learning_rate", "seed"):
             if checkpoint["config"][key] != getattr(config, key):
                 raise ValueError(f"Resume config mismatch: {key}")
@@ -194,7 +199,7 @@ def train(manifest: Path, config_path: Path, output: Path, requested_device: str
         indices = torch.randint(len(training), (config.batch_size,), generator=generator)
         inputs, target, _ = batch(training, indices, device)
         optimizer.zero_grad(set_to_none=True)
-        loss = fitting_loss(model(inputs), target)
+        loss = fitting_loss(model(inputs), target, boundary_weight=config.boundary_weight)
         if not torch.isfinite(loss):
             raise ValueError(f"Nonfinite loss at step {step}")
         loss.backward()
