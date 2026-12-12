@@ -372,6 +372,15 @@ The canonical fitter trained for 400 steps and reached mask IoU of
 reached 1.0000. Foreground composite MAE was 0.1480, 0.1217, and 0.0000,
 respectively. See `docs/benchmarks/lpc-helmet-probe.json`.
 
+We repeated the evaluation using one aligned greathelm reference for
+all directions, once for each source direction. Across the other three
+directions, canonical mask IoU ranged from 0.8851 to 0.9198. Relative
+to matched references on the same target frames, it improved for north
+and south references and declined for east and west. Head translation
+scored highest for three source directions and the canonical fitter
+scored highest for south. The four comparisons reuse the same design
+and walk cycle. See `docs/benchmarks/lpc-helmet-single-direction.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

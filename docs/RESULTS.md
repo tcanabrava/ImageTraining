@@ -695,3 +695,24 @@ of a rigid sprite from view-specific references on one walking body.
 
 See the [scores](benchmarks/lpc-helmet-probe.json) and
 `configs/lpc-helmet-probe.json` for the pinned LPC selection.
+
+### One helmet reference direction
+
+We froze the 400-step checkpoint and reused one aligned greathelm frame
+across all four directions. We repeated this with each reference direction.
+The table pools targets from the other three directions and gives the
+canonical fitter's matched-reference control on those same frames.
+
+| Reference | Frames | Canonical IoU | Matched canonical IoU | Copy IoU | Head translation IoU |
+|---|---:|---:|---:|---:|---:|
+| North | 14 | 0.9198 | 0.8947 | 0.9093 | 0.9228 |
+| West | 10 | 0.8957 | 0.9112 | 0.8637 | 0.9444 |
+| South | 14 | 0.9002 | 0.8897 | 0.8662 | 0.8563 |
+| East | 10 | 0.8851 | 0.8981 | 0.8629 | 0.9435 |
+
+Using one direction raised canonical mask IoU for two references and
+lowered it for two. The fitter beat copying in all four cases. Head
+translation retained the highest mask IoU with north, west, and east
+references, while the fitter led with a south reference. These are repeated
+comparisons on one design and walk cycle. The references came from aligned
+animation frames. See the [per-direction scores](benchmarks/lpc-helmet-single-direction.json).
