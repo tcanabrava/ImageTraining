@@ -52,3 +52,28 @@ MPFB_CLOTHES_RUN=runs/mpfb-clothes-clean PYTHONPATH=src \
     --checkpoint runs/mpfb-clothes-pilot/training/last.pt \
     --evaluation original-weights
 ```
+
+## Expanded clothing benchmark
+
+The expanded render adds two garment variations per category, two
+additional body shapes, and poses with deeper leg bends and arm reaches.
+Training uses eight designs, two body shapes, and 18 poses. Evaluation
+uses six distinct poses with four combinations of body and design
+familiarity. The third body shape and the four held-out designs are
+omitted from training. The fitter receives one neutral reference for the
+requested design on the target body in the same camera view.
+
+Run these commands from the repository root with the isolated MPFB
+profile. The MakeClothes base-mesh cross-reference cache reduces asset
+authoring time and is optional.
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 8 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_clothes_expanded.py
+PYTHONPATH=src python scripts/train_mpfb_clothes_expanded.py
+```
+
+The authored meshes and renders are in `runs/mpfb-clothes-expanded/`.
+The comparison evaluates all six held-out poses at both camera angles.
+The review ZIP samples the first pose for every evaluated garment,
+camera, and body.

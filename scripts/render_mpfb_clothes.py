@@ -32,11 +32,14 @@ def garment_region(name, center):
     return z > 1.544
 
 
-def garment_mesh(body, name, group_name, clearance):
+def garment_mesh(body, name, group_name, clearance, region=None):
+    if region is None:
+        def region(center):
+            return garment_region(name, center)
     group_index = body.vertex_groups[group_name].index
     group_vertices = {v.index for v in body.data.vertices if any(g.group == group_index for g in v.groups)}
     faces = [list(face.vertices) for face in body.data.polygons
-             if group_vertices.issuperset(face.vertices) and garment_region(name, face.center)]
+             if group_vertices.issuperset(face.vertices) and region(face.center)]
     indices = sorted({index for face in faces for index in face})
     mapping = {index: new_index for new_index, index in enumerate(indices)}
     coords = []
@@ -125,6 +128,51 @@ def set_pose(rig, pose):
         bone.rotation_quaternion = rotation
 
 
+def configure_scene(body):
+    clay = material("Slate mannequin", (0.32, 0.39, 0.46))
+    holdout = bpy.data.materials.new("Body holdout")
+    holdout.use_nodes = True
+    nodes = holdout.node_tree.nodes
+    nodes.clear()
+    holdout.node_tree.links.new(nodes.new("ShaderNodeHoldout").outputs[0],
+                               nodes.new("ShaderNodeOutputMaterial").inputs["Surface"])
+    assign_material(body, clay)
+
+    add_light("Key", (2, -3, 4), 390, 4)
+    add_light("Fill", (-3, 0, 2.5), 260, 3)
+    add_light("Rim", (1, 3, 3), 320, 3)
+    camera = bpy.data.objects.new("Camera", bpy.data.cameras.new("Orthographic"))
+    bpy.context.collection.objects.link(camera)
+    camera.data.type = "ORTHO"
+    camera.data.ortho_scale = 1.98
+    scene = bpy.context.scene
+    scene.camera = camera
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 8
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x = scene.render.resolution_y = SIZE
+    scene.render.resolution_percentage = 100
+    scene.render.film_transparent = True
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+
+    return clay, holdout, scene, camera
+
+
+def render_layers(scene, dest, body, clay, holdout, garments, selected):
+    body.data.materials[0] = clay
+    scene.render.filepath = str(dest / "base.png")
+    bpy.ops.render.render(write_still=True)
+    body.data.materials[0] = holdout
+    for name in selected:
+        obj = garments[name]
+        obj.hide_render = False
+        scene.render.filepath = str(dest / f"{name}.png")
+        bpy.ops.render.render(write_still=True)
+        obj.hide_render = True
+
+
 def main():
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
     from bl_ext.user_default.mpfb.services.clothesservice import ClothesService
@@ -168,33 +216,7 @@ def main():
         assign_material(obj, material(name, color))
         garments[name] = obj
 
-    clay = material("Slate mannequin", (0.32, 0.39, 0.46))
-    holdout = bpy.data.materials.new("Body holdout")
-    holdout.use_nodes = True
-    nodes = holdout.node_tree.nodes
-    nodes.clear()
-    holdout.node_tree.links.new(nodes.new("ShaderNodeHoldout").outputs[0],
-                               nodes.new("ShaderNodeOutputMaterial").inputs["Surface"])
-    assign_material(body, clay)
-
-    add_light("Key", (2, -3, 4), 390, 4)
-    add_light("Fill", (-3, 0, 2.5), 260, 3)
-    add_light("Rim", (1, 3, 3), 320, 3)
-    camera = bpy.data.objects.new("Camera", bpy.data.cameras.new("Orthographic"))
-    bpy.context.collection.objects.link(camera)
-    camera.data.type = "ORTHO"
-    camera.data.ortho_scale = 1.98
-    scene = bpy.context.scene
-    scene.camera = camera
-    scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
-    scene.cycles.samples = 8
-    scene.cycles.use_denoising = True
-    scene.render.resolution_x = scene.render.resolution_y = SIZE
-    scene.render.resolution_percentage = 100
-    scene.render.film_transparent = True
-    scene.render.image_settings.file_format = "PNG"
-    scene.render.image_settings.color_mode = "RGBA"
+    clay, holdout, scene, camera = configure_scene(body)
 
     poses = pose_parameters()
     (ROOT / "poses.json").write_text(json.dumps({
@@ -208,16 +230,7 @@ def main():
             aim(camera, (0, 0, 0.83))
             dest = ROOT / "renders" / subset / pose_name / view
             dest.mkdir(parents=True, exist_ok=True)
-            aim_path = dest / "base.png"
-            body.data.materials[0] = clay
-            scene.render.filepath = str(aim_path)
-            bpy.ops.render.render(write_still=True)
-            body.data.materials[0] = holdout
-            for name, obj in garments.items():
-                obj.hide_render = False
-                scene.render.filepath = str(dest / f"{name}.png")
-                bpy.ops.render.render(write_still=True)
-                obj.hide_render = True
+            render_layers(scene, dest, body, clay, holdout, garments, garments)
 
     set_pose(rig, {})
     body.data.materials[0] = clay

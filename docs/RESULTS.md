@@ -853,3 +853,25 @@ Mean soft foreground error rose from 0.0681 to 0.0715. The rerenders
 retain some clipping, so this measures retraining on revised renders
 rather than fitting perfectly clean ground truth.
 See the [same-target scores](benchmarks/mpfb-clothes-clearance.json).
+
+### More garment designs, body shapes, and poses
+
+We expanded MakeClothes to 12 related garment designs, three body shapes,
+and distinct bend, stride, and reach poses. Two bodies, eight designs,
+and 18 poses supplied 576 training layers. Six different poses were
+scored at both camera angles with known or held-out designs on a known
+or held-out body. Each reference was a neutral render of the requested
+garment on the target body under the same camera.
+
+| Target body and design | Copy neutral IoU ↑ | Four-design fitter IoU ↑ | Expanded fitter IoU ↑ |
+|---|---:|---:|---:|
+| Known body, known design | 0.6005 | 0.7499 | 0.7989 |
+| Known body, new design | 0.6251 | 0.7260 | 0.8018 |
+| New body, known design | 0.5949 | 0.7174 | 0.7838 |
+| New body, new design | 0.6204 | 0.7057 | 0.7793 |
+
+Both fitters used the same 400-step model configuration. On the new body
+with new designs, boundary F1 increased from 0.3463 to 0.4973 and
+foreground error fell from 0.1672 to 0.1184. Dataset expansion changed
+styles, bodies, and pose coverage together. It does not isolate their
+individual effects. See the [same-target scores](benchmarks/mpfb-clothes-expanded.json).
