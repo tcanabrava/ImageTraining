@@ -25,12 +25,31 @@ SWING = {
     "follow": (12, 72, 24, 21, 0.39),
     "recover": (22, 43, 35, 18, 0.21),
 }
+BACKHAND = {
+    "neutral": (0, 0, 0, 0, 0),
+    "windup": (18, 77, 29, 22, 0.43),
+    "raise": (-6, 73, 23, 18, 0.31),
+    "start": (-35, 44, 44, 8, 0.16),
+    "mid": (-44, -12, 57, -9, -0.07),
+    "follow": (-23, -66, 27, -27, -0.42),
+    "recover": (6, -61, 31, -15, -0.30),
+}
+OVERHEAD = {
+    "neutral": (0, 0, 0, 0, 0),
+    "windup": (-24, -23, 53, -7, -0.24),
+    "raise": (-58, -22, 64, -8, -0.37),
+    "start": (-87, -10, 52, -10, -0.20),
+    "mid": (-54, 19, 25, 4, 0.05),
+    "follow": (13, 30, 30, 14, 0.28),
+    "recover": (17, 26, 42, 17, 0.14),
+}
+MOTIONS = {"swing": SWING, "backhand": BACKHAND, "overhead": OVERHEAD}
 
 
-def swing_frames(inbetweens):
+def swing_frames(motion, inbetweens):
     frames = {}
     frame_times = {}
-    keys = list(SWING.items())
+    keys = list(motion.items())
     for index, (name, angles) in enumerate(keys):
         frames[name] = angles
         frame_times[name] = index * (inbetweens + 1)
@@ -76,11 +95,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geometry-only", action="store_true", help="Export guides for the existing swing renders.")
     parser.add_argument("--inbetweens", type=int, default=0, help="Render extra frames between swing poses.")
+    parser.add_argument("--motion", choices=MOTIONS, default="swing")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if args.inbetweens < 0:
         parser.error("--inbetweens cannot be negative")
-    root = ROOT if args.inbetweens == 0 else ROOT.with_name(f"{ROOT.name}-inbetweens-{args.inbetweens}")
-    frames, frame_times = swing_frames(args.inbetweens)
+    root = ROOT if args.motion == "swing" else ROOT.with_name(f"mpfb-sword-{args.motion}")
+    if args.inbetweens:
+        root = root.with_name(f"{root.name}-inbetweens-{args.inbetweens}")
+    motion = MOTIONS[args.motion]
+    frames, frame_times = swing_frames(motion, args.inbetweens)
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
     from bl_ext.user_default.mpfb.services.targetservice import TargetService
@@ -89,6 +112,8 @@ def main():
     bpy.ops.object.delete(use_global=False)
     macro = TargetService.get_default_macro_info_dict()
     macro.update({"height": 0.62, "weight": 0.71, "muscle": 0.72, "gender": 0.62})
+    if args.motion != "swing":
+        macro.update({"height": 0.69, "weight": 0.36, "muscle": 0.43, "gender": 0.43})
     body = HumanService.create_human(macro_detail_dict=macro)
     rig = HumanService.add_builtin_rig(body, "default")
     bpy.context.view_layer.update()
@@ -98,7 +123,7 @@ def main():
     anchor, pieces, points = sword("sword-crystal", rig, blade, metal, wrap, 1.09)
     clay, holdout, scene, camera = pilot.configure_scene(body)
     camera.data.ortho_scale = 2.45
-    camera.location = (-3, -4, 1.38)
+    camera.location = (-3, -4, 1.38) if args.motion == "swing" else (-1.6, -4.7, 1.48)
     pilot.aim(camera, (0, 0, 0.94))
 
     for name, (pitch, sweep, elbow, torso, twist) in frames.items():
@@ -150,7 +175,8 @@ def main():
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(root / "scene.blend"))
     (root / "poses.json").write_text(json.dumps({
-        "body_macro": macro, "poses": list(frames), "frame_times": frame_times, "key_poses": list(SWING),
+        "body_macro": macro, "poses": list(frames), "frame_times": frame_times, "key_poses": list(motion),
+        "motion": args.motion,
     }, indent=2) + "\n")
 
 

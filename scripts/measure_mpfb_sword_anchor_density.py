@@ -1,6 +1,8 @@
 """Measure where extra grip marks help and how sensitive they are to annotation error."""
+import argparse
 import json
 from itertools import chain
+from pathlib import Path
 from statistics import mean
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -12,7 +14,6 @@ from measure_mpfb_sword_keyframes import ANCHORS, ROOT, interpolate_cubic
 from measure_mpfb_sword_visibility import landmarks, warp_profile
 from measure_mpfb_sword_warp import composite
 
-OUTPUT = ROOT / "anchor-placement-review"
 LAYOUTS = {
     "four_marks": ANCHORS,
     "six_marks_away_from_crossing": (*ANCHORS, "windup-to-raise-2", "follow-to-recover-2"),
@@ -59,7 +60,7 @@ def summary(rows):
 
 
 def preview(root, poses):
-    headers = ("Clean base", "Four marks", "Extra marks away from crossing", "Extra marks near crossing", "Blender target")
+    headers = ("Clean base", "Four marks", "Extra marks in outer poses", "Extra marks in middle poses", "Blender target")
     canvas = Image.new("RGB", (192 * len(headers), 25 + 192 * len(poses)), "#e8edf2")
     draw = ImageDraw.Draw(canvas)
     for col, header in enumerate(headers):
@@ -77,10 +78,14 @@ def preview(root, poses):
 
 
 def main():
-    OUTPUT.mkdir(exist_ok=True)
-    metadata = json.loads((ROOT / "poses.json").read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args()
+    output = args.root / "anchor-placement-review"
+    output.mkdir(exist_ok=True)
+    metadata = json.loads((args.root / "poses.json").read_text())
     time = metadata["frame_times"]
-    rendered = ROOT / "renders"
+    rendered = args.root / "renders"
     neutral = rendered / "neutral"
     reference_path = neutral / "sword-crystal.png"
     reference = rgba(reference_path)
@@ -112,10 +117,10 @@ def main():
                 exact_scores[layout] = rows
     exact_offsets = {key: np.zeros(2) for key in keys}
     tracks = {name: track(name, time, guides, exact_offsets) for name in LAYOUTS}
-    with ZipFile(OUTPUT / "layer-review.zip", "w", ZIP_DEFLATED) as archive:
+    with ZipFile(output / "layer-review.zip", "w", ZIP_DEFLATED) as archive:
         for frame in frames:
             source_folder = rendered / frame
-            folder = OUTPUT / frame
+            folder = output / frame
             folder.mkdir(exist_ok=True)
             base_path = source_folder / "base.png"
             target_path = source_folder / "sword-crystal.png"
@@ -128,13 +133,18 @@ def main():
                 warp_profile(reference, source, guides[frame], grip).save(folder / filename)
             composite(rgba(base_path), rgba(folder / "equipment.png"), folder / "composite.png")
             for path in sorted(folder.glob("*.png")):
-                archive.write(path, path.relative_to(OUTPUT))
-    with ZipFile(OUTPUT / "layer-review.zip") as archive:
+                archive.write(path, path.relative_to(output))
+    with ZipFile(output / "layer-review.zip") as archive:
         assert archive.testzip() is None
-    preview(OUTPUT, ("raise-to-start-2", "start-to-mid-2", "mid-to-follow-2"))
+    preview(output, ("raise-to-start-2", "start-to-mid-2", "mid-to-follow-2"))
     report = {
         "scope": "One existing synthetic swing. All methods use the same Blender-projected blade angle, length, and width. Frames serving as anchors in any condition are omitted from scoring.",
-        "layout_choice": "The two near-crossing marks were chosen from poses where the hand crosses the torso in the previous review. The away-from-crossing layout adds two marks outside the crossing interval.",
+        "motion": metadata.get("motion", "swing"),
+        "layout_choice": (
+            "The original layout was chosen from poses where the hand crosses the torso."
+            if metadata.get("motion", "swing") == "swing"
+            else "The middle-phase and outer-phase anchor frames were fixed from the original protocol before rendering this motion."
+        ),
         "annotation_model": "Blender grip projections simulate exact marks. In noisy trials, a reproducible uniform offset in a disk is applied to each marked grip, shared across layouts.",
         "noise_trials_per_radius": REPEATS,
         "layouts": LAYOUTS,
@@ -143,7 +153,7 @@ def main():
         "means_by_noise_radius_pixels": results,
         "exact_mark_frame_scores": exact_scores,
     }
-    save_json(OUTPUT / "comparison.json", report)
+    save_json(output / "comparison.json", report)
     print(json.dumps(results, indent=2))
 
 

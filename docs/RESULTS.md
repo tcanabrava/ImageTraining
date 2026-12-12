@@ -1077,3 +1077,124 @@ the crossing. The crossing interval itself reached 0.6731 IoU with
 nearby anchors and 0.3176 with anchors elsewhere. The locations were
 chosen after viewing this one synthetic swing.
 See the [scores](benchmarks/mpfb-sword-anchor-density.json).
+
+### Repeating the grip mark comparison on two new motions
+
+We reused the predefined middle- and outer-phase anchor locations
+on backhand and overhead motions. The two motions share a second
+MakeHuman body and a camera that differ from the original swing.
+We used the same crystal sword and 13 unmarked frames per motion.
+For clarity, the middle-phase labels refer to the pose plan in both
+motions, including the overhead action.
+
+| Motion and maximum simulated mark error | Four marks IoU ↑ | Six with outer marks IoU ↑ | Six with middle marks IoU ↑ |
+|---|---:|---:|---:|
+| Backhand, exact | 0.3589 | 0.3771 | 0.5226 |
+| Backhand, up to 1 px | 0.3330 | 0.3493 | 0.4898 |
+| Overhead, exact | 0.3223 | 0.3405 | 0.6139 |
+| Overhead, up to 1 px | 0.3027 | 0.3083 | 0.5824 |
+
+With exact keyframe marks, middle placement reduced mean grip error
+from 4.04 to 1.03 pixels on the backhand and from 5.69 to 1.00 pixels
+on the overhead motion. The extra marks were placed at the planned
+start and middle poses before rendering. These tests use simulated
+grip marks and exact projected blade guides.
+See the [scores](benchmarks/mpfb-sword-anchor-replication.json).
+
+### Learned refinement of a geometrically placed sword
+
+We trained a small U-Net for 400 CPU steps on 72 rendered layers of
+the straight and short swords. The model took a 56 × 56 crop around
+the starting grip and predicted a bounded displacement and a visibility
+mask. Output colors were sampled from the starting sword. Training
+included exact placements and perturbations of up to 2.5 pixels,
+10 degrees, and 12 percent in blade length.
+
+We evaluated the held-out crystal sword in 63 frames spanning three
+unseen swings, two held-out body profiles, and different cameras.
+Each method received the same starting layer for every frame and
+perturbation condition.
+
+| Starting placement | Geometry IoU ↑ | Refined IoU ↑ | Geometry blade angle error ↓ | Refined blade angle error ↓ |
+|---|---:|---:|---:|---:|
+| Exact guides | 0.7625 | 0.6332 | 0.84° | 1.85° |
+| Up to 1 px, 4°, 5% length error | 0.5872 | 0.5341 | 2.57° | 2.67° |
+| Up to 2 px, 8°, 10% length error | 0.4297 | 0.3965 | 4.90° | 5.54° |
+
+Foreground error also increased in every condition. Applying the learned
+displacements alone reproduced most of the decline, while applying
+only the learned visibility left mask IoU within 0.001 of geometry
+alone. The experiment used one training seed and simulated guide errors.
+See the [scores](benchmarks/mpfb-sword-refiner.json).
+
+### Learned whole-sword correction
+
+We trained a small model to predict one grip shift, rotation, and
+projected length adjustment for the whole sword. Training used the
+same 72 rendered layers and 400 steps as the local refiner. We verified
+that the starting geometry scores matched the previous run on every
+evaluated frame. The correction warps the neutral sword once using the
+updated guides.
+
+| Starting placement | Geometry IoU ↑ | Full correction IoU ↑ | Half correction IoU ↑ | Grip-only correction IoU ↑ |
+|---|---:|---:|---:|---:|
+| Exact guides | 0.7625 | 0.5416 | 0.6701 | 0.5350 |
+| Up to 1 px, 4°, 5% length error | 0.5872 | 0.4858 | 0.5515 | 0.4845 |
+| Up to 2 px, 8°, 10% length error | 0.4297 | 0.4217 | 0.4277 | 0.4201 |
+
+The full correction moved already exact grips by 0.86 pixels on
+average. With moderate perturbations, the half correction reduced
+mean grip error from 1.23 to 1.16 pixels and foreground error from
+0.2669 to 0.2633. The full correction improved the overhead motion
+from 0.4882 to 0.5282 IoU in that condition, while both other motions
+lost overlap. This was one seed with simulated guide errors and exact
+Blender supervision. See the [scores](benchmarks/mpfb-sword-transform.json).
+
+### Finding the grip with a learned heatmap
+
+We rendered 192 clean frames on three new body profiles with randomized
+arm, torso, and wrist poses and cameras. Blender provided grip labels.
+A small U-Net learned a grip heatmap from a 40 × 40 crop centered on a
+noisy grip estimate. We evaluated 13 unmarked frames from each of
+three held-out swings, with exact blade guides. The starting estimate
+was cubic interpolation through either four or six rig-derived keyframe
+marks perturbed by up to one pixel.
+
+| Mark layout | Interpolation IoU ↑ | Heatmap IoU ↑ | Half correction IoU ↑ | Exact grip IoU ↑ |
+|---|---:|---:|---:|---:|
+| Four marks | 0.3756 | 0.2574 | 0.3005 | 0.7675 |
+| Six marks | 0.5952 | 0.3316 | 0.4420 | 0.7675 |
+
+Starting grip error averaged 3.82 and 0.87 pixels, respectively.
+The heatmap raised it to 4.48 and 2.09 pixels. A target-informed
+diagnostic found that the heatmap improved mean IoU from 0.1729 to
+0.2960 on ten cases with starting errors between three and nine
+pixels. For the 39 cases with less than one pixel of error, it
+reduced overlap from 0.6830 to 0.3554. These counts include the same
+test frames with two different starting estimates. The diagnostic
+uses the exact grip to group errors after prediction.
+See the [scores](benchmarks/mpfb-grip-heatmap.json).
+
+### Confidence checks for applying grip corrections
+
+We froze the grip heatmap and calibrated a gate on 128 additional
+renders from two body profiles. One body fit the rule, and the other
+selected its threshold. The gate predicted grip-error reduction from
+heatmap spread, peak, probability near the prior, proposed displacement,
+and distance to the body outline. It penalized moving an initially
+accurate grip. The comparison reused the same 78 cases as the heatmap
+experiment and verified identical interpolation and heatmap scores.
+
+| Method | Mean mask IoU ↑ | Mean grip error ↓ | Applied corrections |
+|---|---:|---:|---:|
+| Interpolation | 0.4854 | 2.34 px | 0 |
+| Always apply heatmap | 0.2945 | 3.28 px | 78 |
+| Learned confidence gate | 0.3816 | 2.90 px | 45 |
+| Require movement toward nearby visible body | 0.4877 | 2.31 px | 3 |
+
+The learned gate improved overlap in 14 of its 45 accepted cases and
+worsened it in 29. The outline rule improved one case and worsened one.
+A target-informed choice between interpolation and the heatmap would
+reach 0.5463 IoU. Calibration used independent synthetic grip offsets
+while the test used trajectory interpolation errors.
+See the [scores](benchmarks/mpfb-grip-gate.json).

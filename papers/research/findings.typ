@@ -507,6 +507,53 @@ layouts reached 0.5827 and 0.3987. This is a placement comparison
 on the same synthetic swing with exact blade guides.
 See `docs/benchmarks/mpfb-sword-anchor-density.json`.
 
+On two additional motions with a different body and camera from the
+original swing, adding two marks in the middle phase reached mask
+IoU of 0.5226 on the backhand and 0.6139 on the overhead swing.
+Adding two outer-phase marks reached 0.3771 and 0.3405. With
+simulated errors up to one pixel, the respective scores were 0.4898
+and 0.5824 for middle marks and 0.3493 and 0.3083 for outer marks.
+The tested keyframe locations were fixed from the original protocol
+before rendering either motion.
+See `docs/benchmarks/mpfb-sword-anchor-replication.json`.
+
+A learned residual warp and visibility mask were trained on 72 sword
+layers and evaluated on 63 frames of an unseen sword across three
+swings. Compared with geometry alone, refinement reduced IoU from
+0.7625 to 0.6332 with exact guides, from 0.5872 to 0.5341 with mild
+perturbation, and from 0.4297 to 0.3965 with moderate perturbation.
+The displacement-only diagnostic reproduced most of the loss.
+Visibility alone changed IoU by less than 0.001 in all conditions.
+See `docs/benchmarks/mpfb-sword-refiner.json`.
+
+A whole-sword correction predicted a grip shift, screen-space angle,
+and projected length adjustment. On the same held-out inputs, the
+full correction reached mask IoU of 0.5416 with exact guides, 0.4858
+with mild perturbation, and 0.4217 with moderate perturbation. The
+geometry baselines were 0.7625, 0.5872, and 0.4297. The moderate
+overhead motion improved from 0.4882 to 0.5282 with the full
+correction, while the other motions declined. The full correction
+moved exact grips by 0.86 pixels on average.
+See `docs/benchmarks/mpfb-sword-transform.json`.
+
+A grip heatmap trained on 192 clean body renders reduced overlap
+relative to keyframe interpolation, from 0.3756 to 0.2574 with four
+marks and from 0.5952 to 0.3316 with six marks. A post-hoc diagnostic
+using the true grip error showed a gain from 0.1729 to 0.2960 on ten
+cases starting three to nine pixels away. For the 39 cases starting
+within one pixel, overlap fell from 0.6830 to 0.3554. The comparison
+uses exact blade guides across three held-out motions.
+See `docs/benchmarks/mpfb-grip-heatmap.json`.
+
+A confidence gate fitted and tuned on two additional synthetic
+body profiles reached 0.3816 mean IoU on the same 78 cases. Always
+applying the heatmap reached 0.2945, and interpolation alone reached
+0.4854. A conservative outline rule changed three cases and reached
+0.4877. A target-informed choice between interpolation and the heatmap
+reached 0.5463. The calibration offsets were sampled independently,
+while test errors came from trajectory interpolation.
+See `docs/benchmarks/mpfb-grip-gate.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

@@ -1,0 +1,782 @@
+{
+  "backhand": {
+    "scope": "One existing synthetic swing. All methods use the same Blender-projected blade angle, length, and width. Frames serving as anchors in any condition are omitted from scoring.",
+    "motion": "backhand",
+    "layout_choice": "The middle-phase and outer-phase anchor frames were fixed from the original protocol before rendering this motion.",
+    "annotation_model": "Blender grip projections simulate exact marks. In noisy trials, a reproducible uniform offset in a disk is applied to each marked grip, shared across layouts.",
+    "noise_trials_per_radius": 24,
+    "layouts": {
+      "four_marks": [
+        "windup",
+        "raise",
+        "follow",
+        "recover"
+      ],
+      "six_marks_away_from_crossing": [
+        "windup",
+        "raise",
+        "follow",
+        "recover",
+        "windup-to-raise-2",
+        "follow-to-recover-2"
+      ],
+      "six_marks_near_crossing": [
+        "windup",
+        "raise",
+        "follow",
+        "recover",
+        "start",
+        "mid"
+      ]
+    },
+    "scored_frames": [
+      "windup-to-raise-1",
+      "windup-to-raise-3",
+      "raise-to-start-1",
+      "raise-to-start-2",
+      "raise-to-start-3",
+      "start-to-mid-1",
+      "start-to-mid-2",
+      "start-to-mid-3",
+      "mid-to-follow-1",
+      "mid-to-follow-2",
+      "mid-to-follow-3",
+      "follow-to-recover-1",
+      "follow-to-recover-3"
+    ],
+    "crossing_frames": [
+      "raise-to-start-1",
+      "raise-to-start-2",
+      "raise-to-start-3",
+      "start-to-mid-1",
+      "start-to-mid-2",
+      "start-to-mid-3",
+      "mid-to-follow-1",
+      "mid-to-follow-2",
+      "mid-to-follow-3"
+    ],
+    "means_by_noise_radius_pixels": {
+      "0": {
+        "four_marks": {
+          "all": {
+            "grip_error_pixels": 4.265571061430758,
+            "mask_iou": 0.3589179891682843
+          },
+          "crossing": {
+            "grip_error_pixels": 5.8370293127083634,
+            "mask_iou": 0.21973846561912871
+          }
+        },
+        "six_marks_away_from_crossing": {
+          "all": {
+            "grip_error_pixels": 4.041515313710269,
+            "mask_iou": 0.37705692512587624
+          },
+          "crossing": {
+            "grip_error_pixels": 5.7317807682543265,
+            "mask_iou": 0.21255372393259558
+          }
+        },
+        "six_marks_near_crossing": {
+          "all": {
+            "grip_error_pixels": 1.0260274660850341,
+            "mask_iou": 0.5225708410362774
+          },
+          "crossing": {
+            "grip_error_pixels": 1.2135206474302185,
+            "mask_iou": 0.47801307451038016
+          }
+        }
+      },
+      "0.5": {
+        "four_marks": {
+          "all": {
+            "grip_error_pixels": 4.29823919758998,
+            "mask_iou": 0.35313658635507206
+          },
+          "crossing": {
+            "grip_error_pixels": 5.870516394554746,
+            "mask_iou": 0.21228014353111815
+          }
+        },
+        "six_marks_away_from_crossing": {
+          "all": {
+            "grip_error_pixels": 4.103140612410126,
+            "mask_iou": 0.36721909496334115
+          },
+          "crossing": {
+            "grip_error_pixels": 5.767154127009963,
+            "mask_iou": 0.20601694287356598
+          }
+        },
+        "six_marks_near_crossing": {
+          "all": {
+            "grip_error_pixels": 1.0621580147144793,
+            "mask_iou": 0.5119893208517281
+          },
+          "crossing": {
+            "grip_error_pixels": 1.2377985685237,
+            "mask_iou": 0.46203170055957776
+          }
+        }
+      },
+      "1": {
+        "four_marks": {
+          "all": {
+            "grip_error_pixels": 4.371094119509489,
+            "mask_iou": 0.3329878414598474
+          },
+          "crossing": {
+            "grip_error_pixels": 5.922178104818821,
+            "mask_iou": 0.20374628523291397
+          }
+        },
+        "six_marks_away_from_crossing": {
+          "all": {
+            "grip_error_pixels": 4.204292951079501,
+            "mask_iou": 0.3493130494486361
+          },
+          "crossing": {
+            "grip_error_pixels": 5.829948115290984,
+            "mask_iou": 0.20069226490006725
+          }
+        },
+        "six_marks_near_crossing": {
+          "all": {
+            "grip_error_pixels": 1.1713794664238646,
+            "mask_iou": 0.4898355030265213
+          },
+          "crossing": {
+            "grip_error_pixels": 1.3180338695325333,
+            "mask_iou": 0.44739612931893624
+          }
+        }
+      },
+      "2": {
+        "four_marks": {
+          "all": {
+            "grip_error_pixels": 4.610301022145678,
+            "mask_iou": 0.28482118650917443
+          },
+          "crossing": {
+            "grip_error_pixels": 6.084958208519778,
+            "mask_iou": 0.1810201523375558
+          }
+        },
+        "six_marks_away_from_crossing": {
+          "all": {
+            "grip_error_pixels": 4.487007079225234,
+            "mask_iou": 0.3012697724353657
+          },
+          "crossing": {
+            "grip_error_pixels": 6.043799161043858,
+            "mask_iou": 0.17868527914037477
+          }
+        },
+        "six_marks_near_crossing": {
+          "all": {
+            "grip_error_pixels": 1.5174574487994077,
+            "mask_iou": 0.43807430919103146
+          },
+          "crossing": {
+            "grip_error_pixels": 1.6136456550672575,
+            "mask_iou": 0.41290668835053984
+          }
+        }
+      }
+    },
+    "exact_mark_frame_scores": {
+      "four_marks": [
+        {
+          "frame": "windup-to-raise-1",
+          "grip_error_pixels": 0.4522067553161575,
+          "mask_iou": 0.7
+        },
+        {
+          "frame": "windup-to-raise-3",
+          "grip_error_pixels": 1.022071444116338,
+          "mask_iou": 0.7377049180327869
+        },
+        {
+          "frame": "raise-to-start-1",
+          "grip_error_pixels": 1.5092848881106464,
+          "mask_iou": 0.6986301369863014
+        },
+        {
+          "frame": "raise-to-start-2",
+          "grip_error_pixels": 3.588334149039716,
+          "mask_iou": 0.35294117647058826
+        },
+        {
+          "frame": "raise-to-start-3",
+          "grip_error_pixels": 6.114118670234231,
+          "mask_iou": 0.06976744186046512
+        },
+        {
+          "frame": "start-to-mid-1",
+          "grip_error_pixels": 9.507102991514614,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "start-to-mid-2",
+          "grip_error_pixels": 9.830619815285909,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "start-to-mid-3",
+          "grip_error_pixels": 10.00003795072212,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "mid-to-follow-1",
+          "grip_error_pixels": 6.6663070984151505,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "mid-to-follow-2",
+          "grip_error_pixels": 3.6189323460433953,
+          "mask_iou": 0.15789473684210525
+        },
+        {
+          "frame": "mid-to-follow-3",
+          "grip_error_pixels": 1.6985259050094927,
+          "mask_iou": 0.6984126984126984
+        },
+        {
+          "frame": "follow-to-recover-1",
+          "grip_error_pixels": 0.9863035075260803,
+          "mask_iou": 0.5384615384615384
+        },
+        {
+          "frame": "follow-to-recover-3",
+          "grip_error_pixels": 0.4585782772659956,
+          "mask_iou": 0.7121212121212122
+        }
+      ],
+      "six_marks_away_from_crossing": [
+        {
+          "frame": "windup-to-raise-1",
+          "grip_error_pixels": 0.05672527087638887,
+          "mask_iou": 0.8043478260869565
+        },
+        {
+          "frame": "windup-to-raise-3",
+          "grip_error_pixels": 0.4424625454634514,
+          "mask_iou": 0.7377049180327869
+        },
+        {
+          "frame": "raise-to-start-1",
+          "grip_error_pixels": 1.4678789262388754,
+          "mask_iou": 0.7123287671232876
+        },
+        {
+          "frame": "raise-to-start-2",
+          "grip_error_pixels": 3.5180278392237625,
+          "mask_iou": 0.32038834951456313
+        },
+        {
+          "frame": "raise-to-start-3",
+          "grip_error_pixels": 6.024223116781201,
+          "mask_iou": 0.03759398496240601
+        },
+        {
+          "frame": "start-to-mid-1",
+          "grip_error_pixels": 9.391296716722653,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "start-to-mid-2",
+          "grip_error_pixels": 9.701344721128926,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "start-to-mid-3",
+          "grip_error_pixels": 9.863420700762354,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "mid-to-follow-1",
+          "grip_error_pixels": 6.526722008164051,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "mid-to-follow-2",
+          "grip_error_pixels": 3.480926820855689,
+          "mask_iou": 0.15517241379310345
+        },
+        {
+          "frame": "mid-to-follow-3",
+          "grip_error_pixels": 1.612186064411424,
+          "mask_iou": 0.6875
+        },
+        {
+          "frame": "follow-to-recover-1",
+          "grip_error_pixels": 0.40993264056671314,
+          "mask_iou": 0.7123287671232876
+        },
+        {
+          "frame": "follow-to-recover-3",
+          "grip_error_pixels": 0.04455170703800415,
+          "mask_iou": 0.734375
+        }
+      ],
+      "six_marks_near_crossing": [
+        {
+          "frame": "windup-to-raise-1",
+          "grip_error_pixels": 0.24064414888547517,
+          "mask_iou": 0.7346938775510204
+        },
+        {
+          "frame": "windup-to-raise-3",
+          "grip_error_pixels": 0.2901298747514864,
+          "mask_iou": 0.75
+        },
+        {
+          "frame": "raise-to-start-1",
+          "grip_error_pixels": 0.3811131725574599,
+          "mask_iou": 0.7605633802816901
+        },
+        {
+          "frame": "raise-to-start-2",
+          "grip_error_pixels": 0.8057819020677989,
+          "mask_iou": 0.6666666666666666
+        },
+        {
+          "frame": "raise-to-start-3",
+          "grip_error_pixels": 0.8382486115868556,
+          "mask_iou": 0.6235294117647059
+        },
+        {
+          "frame": "start-to-mid-1",
+          "grip_error_pixels": 0.6346860336231172,
+          "mask_iou": 0.6741573033707865
+        },
+        {
+          "frame": "start-to-mid-2",
+          "grip_error_pixels": 0.8494881984913069,
+          "mask_iou": 0.6867469879518072
+        },
+        {
+          "frame": "start-to-mid-3",
+          "grip_error_pixels": 0.6671222130886156,
+          "mask_iou": 0.726027397260274
+        },
+        {
+          "frame": "mid-to-follow-1",
+          "grip_error_pixels": 2.005195814434604,
+          "mask_iou": 0.013888888888888888
+        },
+        {
+          "frame": "mid-to-follow-2",
+          "grip_error_pixels": 2.7138087373549444,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "mid-to-follow-3",
+          "grip_error_pixels": 2.026241143667263,
+          "mask_iou": 0.15053763440860216
+        },
+        {
+          "frame": "follow-to-recover-1",
+          "grip_error_pixels": 1.371470198612473,
+          "mask_iou": 0.3595505617977528
+        },
+        {
+          "frame": "follow-to-recover-3",
+          "grip_error_pixels": 0.5144270099840452,
+          "mask_iou": 0.6470588235294118
+        }
+      ]
+    }
+  },
+  "overhead": {
+    "scope": "One existing synthetic swing. All methods use the same Blender-projected blade angle, length, and width. Frames serving as anchors in any condition are omitted from scoring.",
+    "motion": "overhead",
+    "layout_choice": "The middle-phase and outer-phase anchor frames were fixed from the original protocol before rendering this motion.",
+    "annotation_model": "Blender grip projections simulate exact marks. In noisy trials, a reproducible uniform offset in a disk is applied to each marked grip, shared across layouts.",
+    "noise_trials_per_radius": 24,
+    "layouts": {
+      "four_marks": [
+        "windup",
+        "raise",
+        "follow",
+        "recover"
+      ],
+      "six_marks_away_from_crossing": [
+        "windup",
+        "raise",
+        "follow",
+        "recover",
+        "windup-to-raise-2",
+        "follow-to-recover-2"
+      ],
+      "six_marks_near_crossing": [
+        "windup",
+        "raise",
+        "follow",
+        "recover",
+        "start",
+        "mid"
+      ]
+    },
+    "scored_frames": [
+      "windup-to-raise-1",
+      "windup-to-raise-3",
+      "raise-to-start-1",
+      "raise-to-start-2",
+      "raise-to-start-3",
+      "start-to-mid-1",
+      "start-to-mid-2",
+      "start-to-mid-3",
+      "mid-to-follow-1",
+      "mid-to-follow-2",
+      "mid-to-follow-3",
+      "follow-to-recover-1",
+      "follow-to-recover-3"
+    ],
+    "crossing_frames": [
+      "raise-to-start-1",
+      "raise-to-start-2",
+      "raise-to-start-3",
+      "start-to-mid-1",
+      "start-to-mid-2",
+      "start-to-mid-3",
+      "mid-to-follow-1",
+      "mid-to-follow-2",
+      "mid-to-follow-3"
+    ],
+    "means_by_noise_radius_pixels": {
+      "0": {
+        "four_marks": {
+          "all": {
+            "grip_error_pixels": 5.86152083493908,
+            "mask_iou": 0.32226534939275253
+          },
+          "crossing": {
+            "grip_error_pixels": 8.203871420302717,
+            "mask_iou": 0.15174374710989585
+          }
+        },
+        "six_marks_away_from_crossing": {
+          "all": {
+            "grip_error_pixels": 5.687429718970609,
+            "mask_iou": 0.34049850596746684
+          },
+          "crossing": {
+            "grip_error_pixels": 8.130814187562185,
+            "mask_iou": 0.15713383072057535
+          }
+        },
+        "six_marks_near_crossing": {
+          "all": {
+            "grip_error_pixels": 1.0005393747364428,
+            "mask_iou": 0.6138926562212292
+          },
+          "crossing": {
+            "grip_error_pixels": 1.209697434050874,
+            "mask_iou": 0.5863648339440145
+          }
+        }
+      },
+      "0.5": {
+        "four_marks": {
+          "all": {
+            "grip_error_pixels": 5.910715483677116,
+            "mask_iou": 0.3179163184942398
+          },
+          "crossing": {
+            "grip_error_pixels": 8.256556121725588,
+            "mask_iou": 0.14591685134337373
+          }
+        },
+        "six_marks_away_from_crossing": {
+          "all": {
+            "grip_error_pixels": 5.778926939774431,
+            "mask_iou": 0.32830882071738265
+          },
+          "crossing": {
+            "grip_error_pixels": 8.206016797913428,
+            "mask_iou": 0.14771436844496053
+          }
+        },
+        "six_marks_near_crossing": {
+          "all": {
+            "grip_error_pixels": 1.025428057716077,
+            "mask_iou": 0.6085527655446074
+          },
+          "crossing": {
+            "grip_error_pixels": 1.2152171603463322,
+            "mask_iou": 0.5847578528258944
+          }
+        }
+      },
+      "1": {
+        "four_marks": {
+          "all": {
+            "grip_error_pixels": 5.998130970260025,
+            "mask_iou": 0.3027149948392468
+          },
+          "crossing": {
+            "grip_error_pixels": 8.320806382069456,
+            "mask_iou": 0.14211813848774363
+          }
+        },
+        "six_marks_away_from_crossing": {
+          "all": {
+            "grip_error_pixels": 5.902218688486142,
+            "mask_iou": 0.30832036928497963
+          },
+          "crossing": {
+            "grip_error_pixels": 8.296627731438967,
+            "mask_iou": 0.14264886090800186
+          }
+        },
+        "six_marks_near_crossing": {
+          "all": {
+            "grip_error_pixels": 1.1190056200771825,
+            "mask_iou": 0.582363208235281
+          },
+          "crossing": {
+            "grip_error_pixels": 1.2699764608754527,
+            "mask_iou": 0.5629907763601713
+          }
+        }
+      },
+      "2": {
+        "four_marks": {
+          "all": {
+            "grip_error_pixels": 6.238819529220591,
+            "mask_iou": 0.26213544060806293
+          },
+          "crossing": {
+            "grip_error_pixels": 8.48466550099507,
+            "mask_iou": 0.13402298008198735
+          }
+        },
+        "six_marks_away_from_crossing": {
+          "all": {
+            "grip_error_pixels": 6.196442710154547,
+            "mask_iou": 0.2680828882632059
+          },
+          "crossing": {
+            "grip_error_pixels": 8.523956623456328,
+            "mask_iou": 0.1384344007015565
+          }
+        },
+        "six_marks_near_crossing": {
+          "all": {
+            "grip_error_pixels": 1.4390350272208234,
+            "mask_iou": 0.496036927301292
+          },
+          "crossing": {
+            "grip_error_pixels": 1.5268856432660292,
+            "mask_iou": 0.481847042328829
+          }
+        }
+      }
+    },
+    "exact_mark_frame_scores": {
+      "four_marks": [
+        {
+          "frame": "windup-to-raise-1",
+          "grip_error_pixels": 0.5965643876184966,
+          "mask_iou": 0.6666666666666666
+        },
+        {
+          "frame": "windup-to-raise-3",
+          "grip_error_pixels": 1.2456129927596469,
+          "mask_iou": 0.631578947368421
+        },
+        {
+          "frame": "raise-to-start-1",
+          "grip_error_pixels": 2.494548516150415,
+          "mask_iou": 0.3
+        },
+        {
+          "frame": "raise-to-start-2",
+          "grip_error_pixels": 5.668339201344909,
+          "mask_iou": 0.11904761904761904
+        },
+        {
+          "frame": "raise-to-start-3",
+          "grip_error_pixels": 9.363777578066026,
+          "mask_iou": 0.024096385542168676
+        },
+        {
+          "frame": "start-to-mid-1",
+          "grip_error_pixels": 13.267302145297574,
+          "mask_iou": 0.13043478260869565
+        },
+        {
+          "frame": "start-to-mid-2",
+          "grip_error_pixels": 13.101382939135696,
+          "mask_iou": 0.0990990990990991
+        },
+        {
+          "frame": "start-to-mid-3",
+          "grip_error_pixels": 12.879875244441536,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "mid-to-follow-1",
+          "grip_error_pixels": 8.934675599370443,
+          "mask_iou": 0.015503875968992248
+        },
+        {
+          "frame": "mid-to-follow-2",
+          "grip_error_pixels": 5.548789019178177,
+          "mask_iou": 0.16842105263157894
+        },
+        {
+          "frame": "mid-to-follow-3",
+          "grip_error_pixels": 2.5761525397396756,
+          "mask_iou": 0.509090909090909
+        },
+        {
+          "frame": "follow-to-recover-1",
+          "grip_error_pixels": 0.4057212684852744,
+          "mask_iou": 0.75
+        },
+        {
+          "frame": "follow-to-recover-3",
+          "grip_error_pixels": 0.11702942262017549,
+          "mask_iou": 0.7755102040816326
+        }
+      ],
+      "six_marks_away_from_crossing": [
+        {
+          "frame": "windup-to-raise-1",
+          "grip_error_pixels": 0.07108840031960613,
+          "mask_iou": 0.7272727272727273
+        },
+        {
+          "frame": "windup-to-raise-3",
+          "grip_error_pixels": 0.4957125364977163,
+          "mask_iou": 0.7192982456140351
+        },
+        {
+          "frame": "raise-to-start-1",
+          "grip_error_pixels": 2.4347668217436627,
+          "mask_iou": 0.3333333333333333
+        },
+        {
+          "frame": "raise-to-start-2",
+          "grip_error_pixels": 5.568992662473476,
+          "mask_iou": 0.13095238095238096
+        },
+        {
+          "frame": "raise-to-start-3",
+          "grip_error_pixels": 9.241871519365132,
+          "mask_iou": 0.024691358024691357
+        },
+        {
+          "frame": "start-to-mid-1",
+          "grip_error_pixels": 13.141954683839373,
+          "mask_iou": 0.14285714285714285
+        },
+        {
+          "frame": "start-to-mid-2",
+          "grip_error_pixels": 12.991436018907224,
+          "mask_iou": 0.1
+        },
+        {
+          "frame": "start-to-mid-3",
+          "grip_error_pixels": 12.792513934705232,
+          "mask_iou": 0.0
+        },
+        {
+          "frame": "mid-to-follow-1",
+          "grip_error_pixels": 8.89843094153,
+          "mask_iou": 0.015384615384615385
+        },
+        {
+          "frame": "mid-to-follow-2",
+          "grip_error_pixels": 5.533546824445236,
+          "mask_iou": 0.15789473684210525
+        },
+        {
+          "frame": "mid-to-follow-3",
+          "grip_error_pixels": 2.5738142810503257,
+          "mask_iou": 0.509090909090909
+        },
+        {
+          "frame": "follow-to-recover-1",
+          "grip_error_pixels": 0.18602777057471254,
+          "mask_iou": 0.7948717948717948
+        },
+        {
+          "frame": "follow-to-recover-3",
+          "grip_error_pixels": 0.006429951166224633,
+          "mask_iou": 0.7708333333333334
+        }
+      ],
+      "six_marks_near_crossing": [
+        {
+          "frame": "windup-to-raise-1",
+          "grip_error_pixels": 0.2192234877530863,
+          "mask_iou": 0.6964285714285714
+        },
+        {
+          "frame": "windup-to-raise-3",
+          "grip_error_pixels": 0.1853116639707959,
+          "mask_iou": 0.7454545454545455
+        },
+        {
+          "frame": "raise-to-start-1",
+          "grip_error_pixels": 0.4241833155486115,
+          "mask_iou": 0.6792452830188679
+        },
+        {
+          "frame": "raise-to-start-2",
+          "grip_error_pixels": 1.1563256831896493,
+          "mask_iou": 0.6792452830188679
+        },
+        {
+          "frame": "raise-to-start-3",
+          "grip_error_pixels": 1.340180414910366,
+          "mask_iou": 0.5636363636363636
+        },
+        {
+          "frame": "start-to-mid-1",
+          "grip_error_pixels": 1.2295889388794987,
+          "mask_iou": 0.7333333333333333
+        },
+        {
+          "frame": "start-to-mid-2",
+          "grip_error_pixels": 1.424117756261747,
+          "mask_iou": 0.5945945945945946
+        },
+        {
+          "frame": "start-to-mid-3",
+          "grip_error_pixels": 1.004323924931748,
+          "mask_iou": 0.5662650602409639
+        },
+        {
+          "frame": "mid-to-follow-1",
+          "grip_error_pixels": 1.5500796075828651,
+          "mask_iou": 0.6025641025641025
+        },
+        {
+          "frame": "mid-to-follow-2",
+          "grip_error_pixels": 1.6730554367814576,
+          "mask_iou": 0.4177215189873418
+        },
+        {
+          "frame": "mid-to-follow-3",
+          "grip_error_pixels": 1.0854218283719215,
+          "mask_iou": 0.4406779661016949
+        },
+        {
+          "frame": "follow-to-recover-1",
+          "grip_error_pixels": 1.2958236311042626,
+          "mask_iou": 0.5555555555555556
+        },
+        {
+          "frame": "follow-to-recover-3",
+          "grip_error_pixels": 0.41937618228774676,
+          "mask_iou": 0.7058823529411765
+        }
+      ]
+    }
+  }
+}

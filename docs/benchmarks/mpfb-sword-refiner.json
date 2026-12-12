@@ -1,0 +1,490 @@
+{
+  "scope": "Train on the original MPFB prop pilot's neutral body, two known sword designs, and 18 static poses in two views. Evaluate the held-out crystal sword on three different motions, with body profiles and camera views absent from training.",
+  "model": "Local residual warp plus visibility. RGB is sampled from the rough sword layer.",
+  "steps": 400,
+  "training_layers": 72,
+  "test_perturbation_limits": {
+    "exact": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mild": [
+      1.0,
+      4.0,
+      0.05
+    ],
+    "moderate": [
+      2.0,
+      8.0,
+      0.1
+    ]
+  },
+  "perturbation_units": "Maximum radial grip displacement in pixels, absolute angle in degrees, and fraction of blade length.",
+  "overall": {
+    "exact": {
+      "geometry": {
+        "frames": 63,
+        "mask_iou": 0.7624963262440903,
+        "foreground_error": 0.11994723694069906,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 0.8407971925296616,
+        "blade_reach_error_pixels": 0.3877865823230752,
+        "grip_to_nearest_visible_pixel": 0.4589143252404781
+      },
+      "refined": {
+        "frames": 63,
+        "mask_iou": 0.633167412201368,
+        "foreground_error": 0.1739083076374549,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 1.8457159890465213,
+        "blade_reach_error_pixels": 0.60967338872554,
+        "grip_to_nearest_visible_pixel": 0.5787015593266072
+      },
+      "displacement_only": {
+        "frames": 63,
+        "mask_iou": 0.6359888423480399,
+        "foreground_error": 0.17233767590758778,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 1.8331266834989066,
+        "blade_reach_error_pixels": 0.6269100398584068,
+        "grip_to_nearest_visible_pixel": 0.5688212735542266
+      },
+      "visibility_only": {
+        "frames": 63,
+        "mask_iou": 0.7617428002904605,
+        "foreground_error": 0.121475394153027,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 0.8242939773296502,
+        "blade_reach_error_pixels": 0.3872472975123636,
+        "grip_to_nearest_visible_pixel": 0.46890200106540525
+      }
+    },
+    "mild": {
+      "geometry": {
+        "frames": 63,
+        "mask_iou": 0.5872405493479855,
+        "foreground_error": 0.18844510706159642,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 2.569495132449898,
+        "blade_reach_error_pixels": 0.8021543601826185,
+        "grip_to_nearest_visible_pixel": 0.5135199050988712
+      },
+      "refined": {
+        "frames": 63,
+        "mask_iou": 0.534096434305409,
+        "foreground_error": 0.21229486614995308,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 2.6683985162358357,
+        "blade_reach_error_pixels": 1.0687664635971486,
+        "grip_to_nearest_visible_pixel": 0.6789038692229368
+      },
+      "displacement_only": {
+        "frames": 63,
+        "mask_iou": 0.5360016222952888,
+        "foreground_error": 0.21119477064656292,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 2.6751569527080252,
+        "blade_reach_error_pixels": 0.9526846912478064,
+        "grip_to_nearest_visible_pixel": 0.6561174053741697
+      },
+      "visibility_only": {
+        "frames": 63,
+        "mask_iou": 0.5864257648337163,
+        "foreground_error": 0.18914528698606792,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 2.595017206900603,
+        "blade_reach_error_pixels": 0.8166656059132972,
+        "grip_to_nearest_visible_pixel": 0.5135199050988712
+      }
+    },
+    "moderate": {
+      "geometry": {
+        "frames": 63,
+        "mask_iou": 0.42974749890014563,
+        "foreground_error": 0.2668870420862491,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 4.896102269604081,
+        "blade_reach_error_pixels": 1.1455066216078595,
+        "grip_to_nearest_visible_pixel": 0.5770008057445686
+      },
+      "refined": {
+        "frames": 63,
+        "mask_iou": 0.39646026808541956,
+        "foreground_error": 0.2727924452716575,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 5.541650416680191,
+        "blade_reach_error_pixels": 1.3569813058980507,
+        "grip_to_nearest_visible_pixel": 0.6616473158915978
+      },
+      "displacement_only": {
+        "frames": 63,
+        "mask_iou": 0.398663060690373,
+        "foreground_error": 0.27191133716597543,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 5.494375652698078,
+        "blade_reach_error_pixels": 1.3432123770225537,
+        "grip_to_nearest_visible_pixel": 0.6616473158915978
+      },
+      "visibility_only": {
+        "frames": 63,
+        "mask_iou": 0.4304005667228031,
+        "foreground_error": 0.26737675507402026,
+        "frames_with_visible_geometry": 63,
+        "blade_angle_error_degrees": 4.930429864096084,
+        "blade_reach_error_pixels": 1.1313619492546136,
+        "grip_to_nearest_visible_pixel": 0.5770008057445686
+      }
+    }
+  },
+  "by_motion": {
+    "swing": {
+      "exact": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.7281421911433383,
+          "foreground_error": 0.13947182235796174,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 0.6607107853303754,
+          "blade_reach_error_pixels": 0.36008891431466,
+          "grip_to_nearest_visible_pixel": 0.36661234120247765
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.6170947267762394,
+          "foreground_error": 0.1957098620100649,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 1.3147082086592878,
+          "blade_reach_error_pixels": 0.8166379988004452,
+          "grip_to_nearest_visible_pixel": 0.37528632712185084
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.6220148741322706,
+          "foreground_error": 0.19379698918393937,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 1.3147082086592878,
+          "blade_reach_error_pixels": 0.8166379988004452,
+          "grip_to_nearest_visible_pixel": 0.37528632712185084
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.7296848414214012,
+          "foreground_error": 0.14138713291062344,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 0.6112011397303413,
+          "blade_reach_error_pixels": 0.35847105988252503,
+          "grip_to_nearest_visible_pixel": 0.36661234120247765
+        }
+      },
+      "mild": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.5791663571385628,
+          "foreground_error": 0.19063797637348065,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 2.5565933837541817,
+          "blade_reach_error_pixels": 0.7939581017158798,
+          "grip_to_nearest_visible_pixel": 0.36661234120247765
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.5135127564709744,
+          "foreground_error": 0.22862148097403642,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 2.3744758003738933,
+          "blade_reach_error_pixels": 1.4005253126920023,
+          "grip_to_nearest_visible_pixel": 0.4233653449214944
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.5170392230444987,
+          "foreground_error": 0.22713544646210537,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 2.346888689991225,
+          "blade_reach_error_pixels": 1.0911890748687039,
+          "grip_to_nearest_visible_pixel": 0.4233653449214944
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.5804596513139268,
+          "foreground_error": 0.19203606917052396,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 2.5565933837541817,
+          "blade_reach_error_pixels": 0.7939581017158798,
+          "grip_to_nearest_visible_pixel": 0.36661234120247765
+        }
+      },
+      "moderate": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.35253837759996226,
+          "foreground_error": 0.2904056013309805,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 4.771100600240525,
+          "blade_reach_error_pixels": 0.9772436866515141,
+          "grip_to_nearest_visible_pixel": 0.43394191424105283
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.3484063531226843,
+          "foreground_error": 0.2825797912954177,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 4.792770777764283,
+          "blade_reach_error_pixels": 1.2413226002933935,
+          "grip_to_nearest_visible_pixel": 0.47140735274848217
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.3487539783271356,
+          "foreground_error": 0.2813315635692165,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 4.792770777764283,
+          "blade_reach_error_pixels": 1.2413226002933935,
+          "grip_to_nearest_visible_pixel": 0.47140735274848217
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.35354673140196985,
+          "foreground_error": 0.2912055999295166,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 4.8879691485864685,
+          "blade_reach_error_pixels": 0.9580263343545664,
+          "grip_to_nearest_visible_pixel": 0.43394191424105283
+        }
+      }
+    },
+    "backhand": {
+      "exact": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.773899210143926,
+          "foreground_error": 0.10599614009010122,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 0.90485841113492,
+          "blade_reach_error_pixels": 0.4731308336132883,
+          "grip_to_nearest_visible_pixel": 0.46177209950532083
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.6643561729759265,
+          "foreground_error": 0.14776442460577272,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 1.7525368020176533,
+          "blade_reach_error_pixels": 0.5023403061820891,
+          "grip_to_nearest_visible_pixel": 0.6497961783744913
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.6653019679513387,
+          "foreground_error": 0.14595996141768502,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 1.7525368020176533,
+          "blade_reach_error_pixels": 0.5023403061820891,
+          "grip_to_nearest_visible_pixel": 0.6201553210573497
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.7742465146081183,
+          "foreground_error": 0.10741643402421663,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 0.90485841113492,
+          "blade_reach_error_pixels": 0.4731308336132883,
+          "grip_to_nearest_visible_pixel": 0.46177209950532083
+        }
+      },
+      "mild": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.6008872311135618,
+          "foreground_error": 0.17234110225058874,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 1.9497212180534313,
+          "blade_reach_error_pixels": 0.7150372051191274,
+          "grip_to_nearest_visible_pixel": 0.52244440745955
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.5874748591018971,
+          "foreground_error": 0.1771437423322775,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 2.3225906891925905,
+          "blade_reach_error_pixels": 0.717514733058543,
+          "grip_to_nearest_visible_pixel": 0.7463913602875386
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.5897049443255323,
+          "foreground_error": 0.17541909520025614,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 2.3704531089918266,
+          "blade_reach_error_pixels": 0.6786056538338152,
+          "grip_to_nearest_visible_pixel": 0.6780319687412377
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.6026440629575078,
+          "foreground_error": 0.17315313975572366,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 1.9497212180534313,
+          "blade_reach_error_pixels": 0.7150372051191274,
+          "grip_to_nearest_visible_pixel": 0.52244440745955
+        }
+      },
+      "moderate": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.44850607873261183,
+          "foreground_error": 0.25749851512916894,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 4.986046788452857,
+          "blade_reach_error_pixels": 1.358263366198716,
+          "grip_to_nearest_visible_pixel": 0.7068870085251996
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.4120228675731082,
+          "foreground_error": 0.26733508530071187,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 6.025224443326181,
+          "blade_reach_error_pixels": 1.5306793681442508,
+          "grip_to_nearest_visible_pixel": 0.8520149733278181
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.4138065669153798,
+          "foreground_error": 0.2663413892845785,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 6.051582311104306,
+          "blade_reach_error_pixels": 1.481393635176385,
+          "grip_to_nearest_visible_pixel": 0.8520149733278181
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.44838053119993976,
+          "foreground_error": 0.25809718536825627,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 4.986046788452857,
+          "blade_reach_error_pixels": 1.358263366198716,
+          "grip_to_nearest_visible_pixel": 0.7068870085251996
+        }
+      }
+    },
+    "overhead": {
+      "exact": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.7854475774450063,
+          "foreground_error": 0.11437374837403419,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 0.956822381123689,
+          "blade_reach_error_pixels": 0.3301399990412774,
+          "grip_to_nearest_visible_pixel": 0.5483585350136357
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.618051336851938,
+          "foreground_error": 0.17825063629652713,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 2.4699029564626227,
+          "blade_reach_error_pixels": 0.5100418611940858,
+          "grip_to_nearest_visible_pixel": 0.7110221724834793
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.6206496849605101,
+          "foreground_error": 0.177256077121139,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 2.4321350398197787,
+          "blade_reach_error_pixels": 0.5617518145926861,
+          "grip_to_nearest_visible_pixel": 0.7110221724834793
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.7812970448418618,
+          "foreground_error": 0.11562261552424093,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 0.956822381123689,
+          "blade_reach_error_pixels": 0.3301399990412774,
+          "grip_to_nearest_visible_pixel": 0.5783215624884172
+        }
+      },
+      "mild": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.5816680597918321,
+          "foreground_error": 0.20235624256071988,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 3.2021707955420804,
+          "blade_reach_error_pixels": 0.8974677737128486,
+          "grip_to_nearest_visible_pixel": 0.6515029666345862
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.5013016873433555,
+          "foreground_error": 0.23111937514354533,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 3.3081290591410237,
+          "blade_reach_error_pixels": 1.0882593450409,
+          "grip_to_nearest_visible_pixel": 0.8669549024597771
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.5012606995158356,
+          "foreground_error": 0.23102977027732724,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 3.3081290591410237,
+          "blade_reach_error_pixels": 1.0882593450409,
+          "grip_to_nearest_visible_pixel": 0.8669549024597771
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.5761735802297141,
+          "foreground_error": 0.20224665203195616,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 3.278737018894195,
+          "blade_reach_error_pixels": 0.9410015109048845,
+          "grip_to_nearest_visible_pixel": 0.6515029666345862
+        }
+      },
+      "moderate": {
+        "geometry": {
+          "frames": 21,
+          "mask_iou": 0.4881980403678629,
+          "foreground_error": 0.25275700979859783,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 4.931159420118863,
+          "blade_reach_error_pixels": 1.1010128119733487,
+          "grip_to_nearest_visible_pixel": 0.5901734944674533
+        },
+        "refined": {
+          "frames": 21,
+          "mask_iou": 0.42895158356046625,
+          "foreground_error": 0.26846245921884293,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 5.80695602895011,
+          "blade_reach_error_pixels": 1.2989419492565077,
+          "grip_to_nearest_visible_pixel": 0.6615196215984931
+        },
+        "displacement_only": {
+          "frames": 21,
+          "mask_iou": 0.4334286368286035,
+          "foreground_error": 0.2680610586441312,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 5.638773869225644,
+          "blade_reach_error_pixels": 1.3069208955978824,
+          "grip_to_nearest_visible_pixel": 0.6615196215984931
+        },
+        "visibility_only": {
+          "frames": 21,
+          "mask_iou": 0.4892744375664997,
+          "foreground_error": 0.25282747992428783,
+          "frames_with_visible_geometry": 21,
+          "blade_angle_error_degrees": 4.917273655248927,
+          "blade_reach_error_pixels": 1.0777961472105586,
+          "grip_to_nearest_visible_pixel": 0.5901734944674533
+        }
+      }
+    }
+  }
+}

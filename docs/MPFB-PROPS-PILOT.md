@@ -143,3 +143,76 @@ layouts share the same evaluation frames and projected blade guides.
 The review ZIP is under
 `runs/mpfb-sword-swing-inbetweens-3/anchor-placement-review/`. Its
 `equipment.png` uses the layout with added marks near the crossing.
+
+Use the same comparison on the alternate backhand and overhead motions
+by adding `--motion backhand --inbetweens 3` or
+`--motion overhead --inbetweens 3` to the swing renderer. Pass
+`--root runs/mpfb-sword-backhand-inbetweens-3` or
+`--root runs/mpfb-sword-overhead-inbetweens-3` to the anchor analysis.
+Each motion has its own layer review ZIP.
+
+## Learned refinement of a placed sword
+
+After generating prop-pilot sword landmarks and rendering the swing,
+backhand, and overhead clips with three in-between frames per interval,
+run `PYTHONPATH=src python scripts/train_mpfb_sword_refiner.py`.
+
+The refiner takes a crop of the clean body and the pre-positioned sword.
+It learns a small displacement field and a visibility mask while
+sampling color from the input sword layer. Training uses the original
+prop pilot's straight and short swords. Evaluation uses the crystal
+sword, other body profiles, and different motions. The same perturbed
+geometry input is used for both methods on each evaluated frame.
+
+The checkpoint, scores, preview, and layer ZIP are in
+`runs/mpfb-sword-refiner/`. In the review archive, `geometry.png` is
+the starting layer and `equipment.png` is the learned refinement.
+
+## Whole-sword correction
+
+Run `PYTHONPATH=src python scripts/train_mpfb_sword_transform.py` with
+the same input renders as the local refiner. The model learns the
+inverse of the simulated perturbation to the grip, angle, and projected
+blade length. It produces one correction for the entire sword. The
+evaluation reuses the same seeded perturbations as the local refiner
+and includes half-strength and grip-only corrections.
+
+The results are in `runs/mpfb-sword-transform/`. Open the unchanged
+`base.png` and add `equipment.png` above it for the full correction.
+The archive also includes the geometry baseline, half correction, and
+grip-only correction.
+
+## Learning to locate the grip from the clean body
+
+Render the clean training poses with the isolated MPFB profile, then
+train the grip heatmap. The evaluation uses the existing three dense
+swing renders.
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 6 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_grip_training.py
+PYTHONPATH=src python scripts/train_mpfb_grip_heatmap.py
+```
+
+The heatmap takes a body crop around an existing grip estimate. Its
+predicted position is used to move the sword as a unit with the same
+blade guides used by the interpolation baseline. The review ZIP in
+`runs/mpfb-grip-heatmap/` includes the clean base, the interpolated and
+learned layers, the exact-grip control, and the rendered target.
+
+## Deciding whether to apply a learned grip correction
+
+Render the two additional calibration bodies, then evaluate the frozen
+heatmap with a confidence gate:
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 6 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_grip_training.py -- --validation
+PYTHONPATH=src python scripts/measure_mpfb_grip_gate.py
+```
+
+The confidence gate is fitted using grip-error changes on one calibration
+body and its threshold is chosen on the other. The review ZIP in
+`runs/mpfb-grip-gate/` includes the clean base, interpolation, heatmap
+output, confidence-gated `equipment.png`, outline-rule alternative,
+and Blender target.
