@@ -492,6 +492,13 @@ the width and thickness correction increased IoU from 0.3032 to
 without depth masking increased IoU from 0.7586 to 0.8288.
 See `docs/benchmarks/mpfb-sword-visibility.json`.
 
+Cubic interpolation of four manually marked grips reached 0.3168
+mean IoU and 1.92 pixels of grip error on 15 newly rendered
+in-between frames, with exact blade guides. Four exact grip marks
+raised mean IoU to 0.3759 and six exact grip marks raised it to
+0.6150. Supplying the exact grip for every frame reached 0.7364.
+See `docs/benchmarks/mpfb-sword-keyframes.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

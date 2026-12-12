@@ -27,6 +27,24 @@ SWING = {
 }
 
 
+def swing_frames(inbetweens):
+    frames = {}
+    frame_times = {}
+    keys = list(SWING.items())
+    for index, (name, angles) in enumerate(keys):
+        frames[name] = angles
+        frame_times[name] = index * (inbetweens + 1)
+        if index == 0 or index == len(keys) - 1:
+            continue
+        next_name, next_angles = keys[index + 1]
+        for step in range(1, inbetweens + 1):
+            ratio = step / (inbetweens + 1)
+            frame = f"{name}-to-{next_name}-{step}"
+            frames[frame] = tuple(a + ratio * (b - a) for a, b in zip(angles, next_angles))
+            frame_times[frame] = frame_times[name] + step
+    return frames, frame_times
+
+
 def body_visibility(body, camera, guides):
     """Approximate visibility at the sword's plane using the posed body only."""
     graph = bpy.context.evaluated_depsgraph_get()
@@ -57,7 +75,12 @@ def body_visibility(body, camera, guides):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geometry-only", action="store_true", help="Export guides for the existing swing renders.")
+    parser.add_argument("--inbetweens", type=int, default=0, help="Render extra frames between swing poses.")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.inbetweens < 0:
+        parser.error("--inbetweens cannot be negative")
+    root = ROOT if args.inbetweens == 0 else ROOT.with_name(f"{ROOT.name}-inbetweens-{args.inbetweens}")
+    frames, frame_times = swing_frames(args.inbetweens)
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
     from bl_ext.user_default.mpfb.services.targetservice import TargetService
@@ -78,7 +101,7 @@ def main():
     camera.location = (-3, -4, 1.38)
     pilot.aim(camera, (0, 0, 0.94))
 
-    for name, (pitch, sweep, elbow, torso, twist) in SWING.items():
+    for name, (pitch, sweep, elbow, torso, twist) in frames.items():
         pose = ({
             "upperarm01.R": (pitch, -22, sweep),
             "lowerarm01.R": (-16, 0, elbow),
@@ -92,7 +115,7 @@ def main():
         pilot.set_pose(rig, pose)
         curl_sword_hand(rig, twist)
         bpy.context.view_layer.update()
-        folder = ROOT / "renders" / name
+        folder = root / "renders" / name
         folder.mkdir(parents=True, exist_ok=True)
         for obj in pieces:
             obj.hide_render = True
@@ -125,8 +148,10 @@ def main():
         return
     body.data.materials[0] = clay
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "scene.blend"))
-    (ROOT / "poses.json").write_text(json.dumps({"body_macro": macro, "poses": list(SWING)}, indent=2) + "\n")
+    bpy.ops.wm.save_as_mainfile(filepath=str(root / "scene.blend"))
+    (root / "poses.json").write_text(json.dumps({
+        "body_macro": macro, "poses": list(frames), "frame_times": frame_times, "key_poses": list(SWING),
+    }, indent=2) + "\n")
 
 
 if __name__ == "__main__":

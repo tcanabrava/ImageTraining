@@ -1028,3 +1028,29 @@ methods, the thickness-aware warp increased mean frame IoU from 0.7586
 to 0.8288 without depth masking. Both checks use exact Blender
 projections and one sword design.
 See the [scores](benchmarks/mpfb-sword-visibility.json).
+
+### Interpolating sparse sword grip marks
+
+We rendered three frames between each of the six earlier swing poses.
+The original six paired base and equipment renders had identical RGBA pixels.
+For every method the blade angle, length, and width were supplied by
+Blender. We reused four manual grip marks and estimated the grip on
+15 new frames and the two earlier torso-crossing poses. The four marks
+were selected after visually reviewing the original swing, so the
+crossing comparison is exploratory.
+
+| Grip source | In-between frame IoU ↑ | Mean grip error ↓ |
+|---|---:|---:|
+| Per-frame silhouette rule | 0.0028 | 15.37 px |
+| Linear interpolation of four manual marks | 0.2059 | 3.05 px |
+| Cubic interpolation of four manual marks | 0.3168 | 1.92 px |
+| Cubic interpolation of four exact marks | 0.3759 | 1.55 px |
+| Cubic interpolation of six exact marks | 0.6150 | 0.54 px |
+| Exact grip every frame | 0.7364 | 0 px |
+
+On the two torso-crossing keyframes, cubic interpolation from the four
+manual marks reached 0.2776 IoU, compared with 0.0035 for the previous
+individual marks using the same blade warp. The six-anchor diagnostic
+includes a mark at each crossing pose and is scored only on the new
+in-between frames. The test uses one synthetic body and motion.
+See the [scores](benchmarks/mpfb-sword-keyframes.json).

@@ -114,3 +114,21 @@ the posed body lies in front of that plane at a pixel. The existing base
 and target renders supply the compositing background and evaluation
 target, respectively. The review ZIP is under
 `runs/mpfb-sword-swing/width-and-visibility/`.
+
+## Sparse grip marks across the swing
+
+Render three in-between frames per interval, keeping the six original
+swing poses and their images. Use the same Blender profile.
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 4 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_sword_swing.py -- --inbetweens 3
+PYTHONPATH=src python scripts/measure_mpfb_sword_keyframes.py
+```
+
+The comparison holds the projected blade guides fixed while changing
+the source of the grip. Four marks from the earlier manual review
+serve as interpolation anchors. Separate controls use projections at
+four or six keyframes. The review ZIP is under
+`runs/mpfb-sword-swing-inbetweens-3/sparse-grip-review/`.
+`equipment.png` is the cubic interpolation output from manual marks.
