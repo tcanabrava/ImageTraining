@@ -744,3 +744,25 @@ mask IoU in seven combinations and foreground error in six. Its gains
 on the greathelm did not repeat consistently on the other designs.
 Translation of the supplied sprite led on both aggregate metrics.
 See the [fold and direction scores](benchmarks/lpc-helmet-reuse.json).
+
+### Mirroring an opposite-facing helmet reference
+
+For east-to-west and west-to-east transfer, we horizontally flipped the
+aligned reference equipment and its reference body, then used the same
+head anchor to place the flipped equipment in each target frame. We
+scored the same six frames per direction and design as before.
+
+| Method | Mean mask IoU ↑ | Mean boundary F1 ↑ | Mean foreground composite MAE ↓ |
+|---|---:|---:|---:|
+| Mirror, then translate with the head | 0.9114 | 0.6556 | 0.0753 |
+| Translate with the head | 0.8278 | 0.6352 | 0.1311 |
+| One predicted sprite per direction | 0.7809 | 0.3851 | 0.1710 |
+| Frame-by-frame canonical fitter | 0.7696 | 0.3467 | 0.1732 |
+| Copy the reference | 0.7488 | 0.1981 | 0.1918 |
+
+The means weight the six design and direction comparisons equally.
+Mirroring improved IoU over translation alone in all six, with exact
+RGBA matches on all 12 greathelm frames. The barbuta and flattop scored
+0.8458 and 0.8884 IoU, respectively, in both directions. The three
+helmets share one LPC artist, body, and walk. This experiment covers
+opposite side views. See the [scores](benchmarks/lpc-helmet-mirror.json).

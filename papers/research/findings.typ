@@ -392,6 +392,15 @@ correct authored view, translation matched all 48 scored RGBA
 targets exactly. The folds share one LPC artist, body, and walk.
 See `docs/benchmarks/lpc-helmet-reuse.json`.
 
+For east-to-west and west-to-east transfer, horizontally flipping the
+equipment reference and its reference body before head translation
+increased mean IoU from 0.8278 to 0.9114 and reduced foreground
+composite MAE from 0.1311 to 0.0753. Mirroring improved IoU in
+all six helmet and direction comparisons and exactly reproduced
+the 12 scored greathelm RGBA tiles. The result covers opposite
+side views on the same three LPC helmets and walk cycle.
+See `docs/benchmarks/lpc-helmet-mirror.json`.
+
 = What the papers say about the route
 
 == Support for the current direction
