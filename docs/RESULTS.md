@@ -833,3 +833,23 @@ copying, 0.1292 for the closest training pose, and 0.0680 for the fitter.
 The predicted previews have softer boundaries than the rendered garments.
 See the [scores](benchmarks/mpfb-clothes-heldout-poses.json) and
 [reproduction instructions](MPFB-CLOTHES-PILOT.md).
+
+### Garment clearance after posing
+
+We moved the clearance for boots, pants, and jacket to a modifier that
+runs after skinning. The hat, cameras, bodies, poses, and 400-step
+training schedule were unchanged. We evaluated both the original and
+retrained weights using the same updated reference and target renders.
+
+| Garment | Original weights IoU ↑ | Retrained weights IoU ↑ |
+|---|---:|---:|
+| Boots | 0.6413 | 0.7300 |
+| Pants | 0.8187 | 0.8470 |
+| Jacket | 0.8564 | 0.8731 |
+| Hat | 0.7498 | 0.7525 |
+| Macro mean | 0.7665 | 0.8006 |
+
+Mean soft foreground error rose from 0.0681 to 0.0715. The rerenders
+retain some clipping, so this measures retraining on revised renders
+rather than fitting perfectly clean ground truth.
+See the [same-target scores](benchmarks/mpfb-clothes-clearance.json).

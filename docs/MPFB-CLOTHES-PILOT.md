@@ -33,3 +33,22 @@ under `runs/mpfb-clothes-pilot/`. The evaluation ZIP in
 `holdout-evaluation/layer-review.zip` contains the original base, predicted
 equipment, neutral reference, target equipment, and verified composite
 for every evaluated garment layer.
+
+## Clearance after posing
+
+Set `MPFB_CLOTHES_RUN=runs/mpfb-clothes-clean` and `MPFB_CLOTHES_CLEAN=1`
+for both commands to repeat the pilot with the boots, pants, and jacket
+matched to their source surfaces before adding clearance. A Blender
+Displace modifier adds clearance after the armature deformation. The hat
+keeps its existing fit. The camera, joint angles, seed, model, and
+training schedule are shared with the original pilot.
+
+To evaluate the original weights on the cleaned renders, run the following
+in the project Python environment.
+
+```sh
+MPFB_CLOTHES_RUN=runs/mpfb-clothes-clean PYTHONPATH=src \
+    python scripts/train_mpfb_clothes.py \
+    --checkpoint runs/mpfb-clothes-pilot/training/last.pt \
+    --evaluation original-weights
+```

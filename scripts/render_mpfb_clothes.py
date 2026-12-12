@@ -1,5 +1,6 @@
 """Author four MakeClothes assets and render separate, pose-aligned RGBA layers."""
 import json
+import os
 from itertools import product
 from math import radians
 from pathlib import Path
@@ -8,7 +9,8 @@ from random import Random
 import bpy
 from mathutils import Matrix, Quaternion, Vector
 
-ROOT = Path("runs/mpfb-clothes-pilot").resolve()
+ROOT = Path(os.environ.get("MPFB_CLOTHES_RUN", "runs/mpfb-clothes-pilot")).resolve()
+POST_POSE_CLEARANCE = os.environ.get("MPFB_CLOTHES_CLEAN") == "1"
 GARMENTS = {
     "boots": ("body", (0.18, 0.06, 0.025), 0.018),
     "pants": ("helper-tights", (0.04, 0.16, 0.35), 0.011),
@@ -135,7 +137,10 @@ def main():
     body = HumanService.create_human(mask_helpers=False)
     scale = ClothesService.get_reference_scale(body)
     for name, (group, _, clearance) in GARMENTS.items():
-        garment = garment_mesh(body, name, group, clearance)
+        # Match the shell to the original surface, then add its clearance
+        # after skinning. The legacy pilot offset the mesh before matching.
+        use_pose_clearance = POST_POSE_CLEARANCE and name != "hat"
+        garment = garment_mesh(body, name, group, 0.0 if use_pose_clearance else clearance)
         checks = ClothesService.mesh_is_valid_as_clothes(garment, body)
         if not checks["all_checks_ok"]:
             raise ValueError(f"{name}: {checks}")
@@ -150,10 +155,15 @@ def main():
     mask.vertex_group = "body"
     rig = HumanService.add_builtin_rig(body, "default")
     garments = {}
-    for name, (_, color, _) in GARMENTS.items():
+    for name, (_, color, clearance) in GARMENTS.items():
         obj = HumanService.add_mhclo_asset(str(asset_dir / f"{name}.mhclo"), body, subdiv_levels=0)
         if not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):
             raise ValueError(f"Garment is missing its rig binding: {name}")
+        if POST_POSE_CLEARANCE and name != "hat":
+            offset = obj.modifiers.new("Clearance after posing", "DISPLACE")
+            offset.direction = "NORMAL"
+            offset.mid_level = 0.0
+            offset.strength = clearance
         obj.hide_render = True
         assign_material(obj, material(name, color))
         garments[name] = obj
@@ -187,7 +197,10 @@ def main():
     scene.render.image_settings.color_mode = "RGBA"
 
     poses = pose_parameters()
-    (ROOT / "poses.json").write_text(json.dumps({"poses": poses, "views": CAMERAS, "size": SIZE}, indent=2) + "\n")
+    (ROOT / "poses.json").write_text(json.dumps({
+        "poses": poses, "views": CAMERAS, "size": SIZE,
+        "post_pose_clearance": POST_POSE_CLEARANCE,
+    }, indent=2) + "\n")
     for subset, entries in poses.items():
         for (pose_name, pose), (view, location) in product(entries.items(), CAMERAS.items()):
             set_pose(rig, pose)

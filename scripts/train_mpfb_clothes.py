@@ -1,6 +1,7 @@
 """Fit the authored garments on train poses and score separately rendered poses."""
 import argparse
 import json
+import os
 from pathlib import Path
 from statistics import mean
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -14,7 +15,7 @@ from equipment_fitter.rgba_roundtrip import fidelity
 from equipment_fitter.tensors import image_tensor
 from equipment_fitter.training import train
 
-ROOT = Path("runs/mpfb-clothes-pilot")
+ROOT = Path(os.environ.get("MPFB_CLOTHES_RUN", "runs/mpfb-clothes-pilot"))
 CONFIG = Path("configs/train-mpfb-clothes.json")
 GARMENTS = ("boots", "pants", "jacket", "hat")
 RENDERS = ROOT / "renders"
@@ -61,9 +62,8 @@ def prepare_training(metadata):
     return manifest
 
 
-def score_holdout(metadata, checkpoint, device):
+def score_holdout(metadata, checkpoint, device, evaluation):
     size = metadata["size"]
-    evaluation = ROOT / "holdout-evaluation"
     entries = {}
     prediction_count = 0
     evaluation.mkdir(exist_ok=True)
@@ -129,12 +129,11 @@ def summarize(views):
             for method in ("fitter", "copy_reference", "nearest_training_pose")}
 
 
-def preview(metadata):
+def preview(metadata, evaluation):
     view = list(metadata["views"])[-1]
     pose = next(iter(metadata["poses"]["holdout"]))
     source = RENDERS / "holdout" / pose / view
     neutral = RENDERS / "reference" / "neutral" / view
-    evaluation = ROOT / "holdout-evaluation"
     base = rgba(source / "base.png")
     cell = base.width * 2
     canvas = Image.new("RGB", (4 * cell + 96, 4 * cell + 40), "#e8edf2")
@@ -155,17 +154,24 @@ def preview(metadata):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--checkpoint", type=Path, help="Score an existing checkpoint using these renders.")
+    parser.add_argument("--evaluation", default="holdout-evaluation")
     args = parser.parse_args()
     metadata = json.loads((ROOT / "poses.json").read_text())
     manifest = prepare_training(metadata)
     _, dataset = load_dataset(manifest)
     model_directory = ROOT / "training"
-    train(manifest, CONFIG, model_directory, args.device)
-    entries, count = score_holdout(metadata, model_directory / "last.pt", args.device)
+    checkpoint = args.checkpoint
+    if checkpoint is None:
+        train(manifest, CONFIG, model_directory, args.device)
+        checkpoint = model_directory / "last.pt"
+    evaluation = ROOT / args.evaluation
+    entries, count = score_holdout(metadata, checkpoint, args.device, evaluation)
     report = {
         "scope": "One MPFB body and rig; four garment designs seen in training; held-out procedural poses at the two training camera angles.",
         "dataset": dataset,
-        "training": json.loads(CONFIG.read_text()),
+        "training": torch.load(checkpoint, map_location="cpu", weights_only=True)["config"],
+        "post_pose_clearance": metadata.get("post_pose_clearance", False),
         "training_poses": len(metadata["poses"]["train"]),
         "heldout_poses": len(metadata["poses"]["holdout"]),
         "heldout_layers": count,
@@ -174,8 +180,8 @@ def main():
                      for name, views in entries.items()},
         "macro_mean": summarize([view for views in entries.values() for view in views.values()]),
     }
-    save_json(ROOT / "holdout-evaluation" / "comparison.json", report)
-    preview(metadata)
+    save_json(evaluation / "comparison.json", report)
+    preview(metadata, evaluation)
     print(json.dumps(report["macro_mean"], indent=2), flush=True)
 
 

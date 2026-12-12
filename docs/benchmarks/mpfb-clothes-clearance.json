@@ -1,0 +1,758 @@
+{
+  "original_weights": {
+    "scope": "One MPFB body and rig; four garment designs seen in training; held-out procedural poses at the two training camera angles.",
+    "dataset": {
+      "samples": 8,
+      "designs": 4,
+      "target_frames": {
+        "train": 224,
+        "val": 0,
+        "test": 0
+      },
+      "reference_duplicate_frames": {
+        "train": 0,
+        "val": 0,
+        "test": 0
+      },
+      "fingerprint": "aeaae040bed0e39d78a98236cf54acac9b957637977e0760427004a4c5cac83c"
+    },
+    "training": {
+      "architecture": "unet",
+      "attachment": "none",
+      "steps": 400,
+      "batch_size": 8,
+      "width": 12,
+      "learning_rate": 0.001,
+      "seed": 42,
+      "log_every": 100,
+      "threads": 4
+    },
+    "post_pose_clearance": true,
+    "training_poses": 28,
+    "heldout_poses": 10,
+    "heldout_layers": 80,
+    "nearest_training_pose": "Copy equipment from the training pose with lowest body alpha MAE in the same camera.",
+    "garments": {
+      "boots": {
+        "mean": {
+          "fitter": {
+            "alpha_iou": 0.6413429515843855,
+            "soft_target_foreground_composite_mae": 0.07580225750987576
+          },
+          "copy_reference": {
+            "alpha_iou": 0.4021621474980671,
+            "soft_target_foreground_composite_mae": 0.19925807268964668
+          },
+          "nearest_training_pose": {
+            "alpha_iou": 0.614129973523741,
+            "soft_target_foreground_composite_mae": 0.13332359117250098
+          }
+        },
+        "by_view": {
+          "front": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.7795438838977194,
+              "alpha_recall": 0.9894736842105263,
+              "premultiplied_mae": 0.0017819536151364446,
+              "target_foreground_composite_mae": 0.06562091760468065,
+              "boundary_f1": 0.6761710794297352,
+              "soft_alpha_mae": 0.00853056088089943,
+              "soft_target_foreground_composite_mae": 0.06537152694828662
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.6473149492017417,
+              "alpha_recall": 0.7824561403508772,
+              "premultiplied_mae": 0.003571439068764448,
+              "target_foreground_composite_mae": 0.20475174753289474,
+              "boundary_f1": 0.5985714285714285,
+              "soft_alpha_mae": 0.005172675009816885,
+              "soft_target_foreground_composite_mae": 0.1775863455054692
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.6471014492753623,
+              "alpha_recall": 0.7833333333333333,
+              "premultiplied_mae": 0.0031220214441418648,
+              "target_foreground_composite_mae": 0.18335856833653144,
+              "boundary_f1": 0.5850144092219021,
+              "soft_alpha_mae": 0.0051556117832660675,
+              "soft_target_foreground_composite_mae": 0.16061746147319153
+            }
+          },
+          "three-quarter": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.5031420192710515,
+              "alpha_recall": 0.9716828478964401,
+              "premultiplied_mae": 0.0053254785016179085,
+              "target_foreground_composite_mae": 0.07630772266573119,
+              "boundary_f1": 0.39611440906637885,
+              "soft_alpha_mae": 0.016966955736279488,
+              "soft_target_foreground_composite_mae": 0.0862329880714649
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.15700934579439252,
+              "alpha_recall": 0.27184466019417475,
+              "premultiplied_mae": 0.006984882988035679,
+              "target_foreground_composite_mae": 0.26435055367511967,
+              "boundary_f1": 0.1562881562881563,
+              "soft_alpha_mae": 0.018839528784155846,
+              "soft_target_foreground_composite_mae": 0.22092979987382413
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.5811584977721197,
+              "alpha_recall": 0.738673139158576,
+              "premultiplied_mae": 0.0030128902290016413,
+              "target_foreground_composite_mae": 0.13390761851750016,
+              "boundary_f1": 0.5238959467634604,
+              "soft_alpha_mae": 0.0068456390872597694,
+              "soft_target_foreground_composite_mae": 0.10602972087181045
+            }
+          }
+        }
+      },
+      "pants": {
+        "mean": {
+          "fitter": {
+            "alpha_iou": 0.8187141856727393,
+            "soft_target_foreground_composite_mae": 0.054957934285581614
+          },
+          "copy_reference": {
+            "alpha_iou": 0.7202620437802716,
+            "soft_target_foreground_composite_mae": 0.11192424417608093
+          },
+          "nearest_training_pose": {
+            "alpha_iou": 0.8620739239368775,
+            "soft_target_foreground_composite_mae": 0.08365021984254964
+          }
+        },
+        "by_view": {
+          "front": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.8473702914001422,
+              "alpha_recall": 0.9853305785123967,
+              "premultiplied_mae": 0.005977144464850426,
+              "target_foreground_composite_mae": 0.04397153407745782,
+              "boundary_f1": 0.6260139860139861,
+              "soft_alpha_mae": 0.014307896606624126,
+              "soft_target_foreground_composite_mae": 0.04935464799433747
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.9101123595505618,
+              "alpha_recall": 0.9873966942148761,
+              "premultiplied_mae": 0.005477615166455507,
+              "target_foreground_composite_mae": 0.07247528832806044,
+              "boundary_f1": 0.7942297223734349,
+              "soft_alpha_mae": 0.004851068835705519,
+              "soft_target_foreground_composite_mae": 0.0679087709064043
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.8999803883114336,
+              "alpha_recall": 0.9481404958677686,
+              "premultiplied_mae": 0.007187074515968561,
+              "target_foreground_composite_mae": 0.11512856391507403,
+              "boundary_f1": 0.7823736144904028,
+              "soft_alpha_mae": 0.005533088464289904,
+              "soft_target_foreground_composite_mae": 0.10630963359909273
+            }
+          },
+          "three-quarter": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.7900580799453365,
+              "alpha_recall": 0.9710266638673105,
+              "premultiplied_mae": 0.008111298084259033,
+              "target_foreground_composite_mae": 0.057547626472669096,
+              "boundary_f1": 0.5573954532697165,
+              "soft_alpha_mae": 0.018109850585460663,
+              "soft_target_foreground_composite_mae": 0.06056122057682575
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.5304117280099813,
+              "alpha_recall": 0.7140457694730212,
+              "premultiplied_mae": 0.015934960916638374,
+              "target_foreground_composite_mae": 0.17041658055366016,
+              "boundary_f1": 0.2815992053637944,
+              "soft_alpha_mae": 0.03157079964876175,
+              "soft_target_foreground_composite_mae": 0.15593971744575755
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.8241674595623216,
+              "alpha_recall": 0.9093008608020156,
+              "premultiplied_mae": 0.005693380255252123,
+              "target_foreground_composite_mae": 0.0664641285336404,
+              "boundary_f1": 0.6823649859227029,
+              "soft_alpha_mae": 0.009917874820530415,
+              "soft_target_foreground_composite_mae": 0.06099080608600655
+            }
+          }
+        }
+      },
+      "jacket": {
+        "mean": {
+          "fitter": {
+            "alpha_iou": 0.8563679618823812,
+            "soft_target_foreground_composite_mae": 0.07097069711699776
+          },
+          "copy_reference": {
+            "alpha_iou": 0.7055957702638493,
+            "soft_target_foreground_composite_mae": 0.09734994607226381
+          },
+          "nearest_training_pose": {
+            "alpha_iou": 0.7766250458775079,
+            "soft_target_foreground_composite_mae": 0.10429561510387002
+          }
+        },
+        "by_view": {
+          "front": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.8668668668668669,
+              "alpha_recall": 0.9763246899661782,
+              "premultiplied_mae": 0.007388145662844181,
+              "target_foreground_composite_mae": 0.06885292409700693,
+              "boundary_f1": 0.5702257941063911,
+              "soft_alpha_mae": 0.013561708852648735,
+              "soft_target_foreground_composite_mae": 0.07143921041938142
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.6758600237247924,
+              "alpha_recall": 0.856444945509207,
+              "premultiplied_mae": 0.014401495456695557,
+              "target_foreground_composite_mae": 0.10678967983967885,
+              "boundary_f1": 0.3830707445165277,
+              "soft_alpha_mae": 0.02405058592557907,
+              "soft_target_foreground_composite_mae": 0.10469255224680922
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.8466586081851148,
+              "alpha_recall": 0.9212701991732432,
+              "premultiplied_mae": 0.006692964117974043,
+              "target_foreground_composite_mae": 0.07408611341092008,
+              "boundary_f1": 0.566145092460882,
+              "soft_alpha_mae": 0.009639118798077106,
+              "soft_target_foreground_composite_mae": 0.07147337373148846
+            }
+          },
+          "three-quarter": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.8458690568978956,
+              "alpha_recall": 0.9726641272686534,
+              "premultiplied_mae": 0.006714962888509035,
+              "target_foreground_composite_mae": 0.0706049299229428,
+              "boundary_f1": 0.5604670558798999,
+              "soft_alpha_mae": 0.013092407025396824,
+              "soft_target_foreground_composite_mae": 0.0705021838146141
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.7353315168029064,
+              "alpha_recall": 0.9070132198073045,
+              "premultiplied_mae": 0.010688330978155136,
+              "target_foreground_composite_mae": 0.09494126365684984,
+              "boundary_f1": 0.40964722822174227,
+              "soft_alpha_mae": 0.015469132922589779,
+              "soft_target_foreground_composite_mae": 0.0900073398977184
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.7065914835699009,
+              "alpha_recall": 0.8142505041451938,
+              "premultiplied_mae": 0.010731364600360394,
+              "target_foreground_composite_mae": 0.14540559035168796,
+              "boundary_f1": 0.38756715272448194,
+              "soft_alpha_mae": 0.016427654772996902,
+              "soft_target_foreground_composite_mae": 0.13711785647625158
+            }
+          }
+        }
+      },
+      "hat": {
+        "mean": {
+          "fitter": {
+            "alpha_iou": 0.7497534516765286,
+            "soft_target_foreground_composite_mae": 0.07051056200178416
+          },
+          "copy_reference": {
+            "alpha_iou": 0.5175032105264141,
+            "soft_target_foreground_composite_mae": 0.2072607875381474
+          },
+          "nearest_training_pose": {
+            "alpha_iou": 0.5540230924029135,
+            "soft_target_foreground_composite_mae": 0.19610709431082674
+          }
+        },
+        "by_view": {
+          "front": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.7495069033530573,
+              "alpha_recall": 0.9547738693467337,
+              "premultiplied_mae": 0.0019019778119400144,
+              "target_foreground_composite_mae": 0.06468781514383441,
+              "boundary_f1": 0.5829268292682926,
+              "soft_alpha_mae": 0.006832873914390802,
+              "soft_target_foreground_composite_mae": 0.07441624448725125
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.5088408644400786,
+              "alpha_recall": 0.6507537688442211,
+              "premultiplied_mae": 0.00358626083470881,
+              "target_foreground_composite_mae": 0.2340197794800827,
+              "boundary_f1": 0.3462986198243413,
+              "soft_alpha_mae": 0.005422751884907484,
+              "soft_target_foreground_composite_mae": 0.2117158526898882
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.5766497461928934,
+              "alpha_recall": 0.7135678391959799,
+              "premultiplied_mae": 0.00305670453235507,
+              "target_foreground_composite_mae": 0.20813052179026645,
+              "boundary_f1": 0.36474908200734396,
+              "soft_alpha_mae": 0.004413466434925795,
+              "soft_target_foreground_composite_mae": 0.19271154821278658
+            }
+          },
+          "three-quarter": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.75,
+              "alpha_recall": 0.9538834951456311,
+              "premultiplied_mae": 0.0019169277511537075,
+              "target_foreground_composite_mae": 0.06167587107439257,
+              "boundary_f1": 0.5683453237410072,
+              "soft_alpha_mae": 0.007247201167047024,
+              "soft_target_foreground_composite_mae": 0.06660487951631706
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.5261655566127498,
+              "alpha_recall": 0.6711165048543689,
+              "premultiplied_mae": 0.0035942750982940197,
+              "target_foreground_composite_mae": 0.2239545803625607,
+              "boundary_f1": 0.375609756097561,
+              "soft_alpha_mae": 0.0054433466866612434,
+              "soft_target_foreground_composite_mae": 0.20280572238640657
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.5313964386129335,
+              "alpha_recall": 0.6881067961165048,
+              "premultiplied_mae": 0.0035631414502859116,
+              "target_foreground_composite_mae": 0.2167745547001416,
+              "boundary_f1": 0.343980343980344,
+              "soft_alpha_mae": 0.0054844520054757595,
+              "soft_target_foreground_composite_mae": 0.1995026404088669
+            }
+          }
+        }
+      }
+    },
+    "macro_mean": {
+      "fitter": {
+        "alpha_iou": 0.7665446377040087,
+        "soft_target_foreground_composite_mae": 0.06806036272855982
+      },
+      "copy_reference": {
+        "alpha_iou": 0.5863807930171505,
+        "soft_target_foreground_composite_mae": 0.1539482626190347
+      },
+      "nearest_training_pose": {
+        "alpha_iou": 0.70171300893526,
+        "soft_target_foreground_composite_mae": 0.12934413010743684
+      }
+    }
+  },
+  "retrained": {
+    "scope": "One MPFB body and rig; four garment designs seen in training; held-out procedural poses at the two training camera angles.",
+    "dataset": {
+      "samples": 8,
+      "designs": 4,
+      "target_frames": {
+        "train": 224,
+        "val": 0,
+        "test": 0
+      },
+      "reference_duplicate_frames": {
+        "train": 0,
+        "val": 0,
+        "test": 0
+      },
+      "fingerprint": "aeaae040bed0e39d78a98236cf54acac9b957637977e0760427004a4c5cac83c"
+    },
+    "training": {
+      "architecture": "unet",
+      "attachment": "none",
+      "steps": 400,
+      "batch_size": 8,
+      "width": 12,
+      "learning_rate": 0.001,
+      "seed": 42,
+      "log_every": 100,
+      "threads": 4
+    },
+    "post_pose_clearance": true,
+    "training_poses": 28,
+    "heldout_poses": 10,
+    "heldout_layers": 80,
+    "nearest_training_pose": "Copy equipment from the training pose with lowest body alpha MAE in the same camera.",
+    "garments": {
+      "boots": {
+        "mean": {
+          "fitter": {
+            "alpha_iou": 0.7299736315693763,
+            "soft_target_foreground_composite_mae": 0.07704166247452186
+          },
+          "copy_reference": {
+            "alpha_iou": 0.4021621474980671,
+            "soft_target_foreground_composite_mae": 0.19925807268964668
+          },
+          "nearest_training_pose": {
+            "alpha_iou": 0.614129973523741,
+            "soft_target_foreground_composite_mae": 0.13332359117250098
+          }
+        },
+        "by_view": {
+          "front": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.8376068376068376,
+              "alpha_recall": 0.9456140350877194,
+              "premultiplied_mae": 0.0012867647456005216,
+              "target_foreground_composite_mae": 0.07311203270627742,
+              "boundary_f1": 0.742816091954023,
+              "soft_alpha_mae": 0.00680487509816885,
+              "soft_target_foreground_composite_mae": 0.06431855737310166
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.6473149492017417,
+              "alpha_recall": 0.7824561403508772,
+              "premultiplied_mae": 0.003571439068764448,
+              "target_foreground_composite_mae": 0.20475174753289474,
+              "boundary_f1": 0.5985714285714285,
+              "soft_alpha_mae": 0.005172675009816885,
+              "soft_target_foreground_composite_mae": 0.1775863455054692
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.6471014492753623,
+              "alpha_recall": 0.7833333333333333,
+              "premultiplied_mae": 0.0031220214441418648,
+              "target_foreground_composite_mae": 0.18335856833653144,
+              "boundary_f1": 0.5850144092219021,
+              "soft_alpha_mae": 0.0051556117832660675,
+              "soft_target_foreground_composite_mae": 0.16061746147319153
+            }
+          },
+          "three-quarter": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.6223404255319149,
+              "alpha_recall": 0.8519417475728155,
+              "premultiplied_mae": 0.0029248083010315895,
+              "target_foreground_composite_mae": 0.11319246261251012,
+              "boundary_f1": 0.5124069478908189,
+              "soft_alpha_mae": 0.010754527524113655,
+              "soft_target_foreground_composite_mae": 0.08976476757594207
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.15700934579439252,
+              "alpha_recall": 0.27184466019417475,
+              "premultiplied_mae": 0.006984882988035679,
+              "target_foreground_composite_mae": 0.26435055367511967,
+              "boundary_f1": 0.1562881562881563,
+              "soft_alpha_mae": 0.018839528784155846,
+              "soft_target_foreground_composite_mae": 0.22092979987382413
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.5811584977721197,
+              "alpha_recall": 0.738673139158576,
+              "premultiplied_mae": 0.0030128902290016413,
+              "target_foreground_composite_mae": 0.13390761851750016,
+              "boundary_f1": 0.5238959467634604,
+              "soft_alpha_mae": 0.0068456390872597694,
+              "soft_target_foreground_composite_mae": 0.10602972087181045
+            }
+          }
+        }
+      },
+      "pants": {
+        "mean": {
+          "fitter": {
+            "alpha_iou": 0.847010432298541,
+            "soft_target_foreground_composite_mae": 0.07013692469386179
+          },
+          "copy_reference": {
+            "alpha_iou": 0.7202620437802716,
+            "soft_target_foreground_composite_mae": 0.11192424417608093
+          },
+          "nearest_training_pose": {
+            "alpha_iou": 0.8620739239368775,
+            "soft_target_foreground_composite_mae": 0.08365021984254964
+          }
+        },
+        "by_view": {
+          "front": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.8788732394366198,
+              "alpha_recall": 0.9669421487603306,
+              "premultiplied_mae": 0.005908097140491009,
+              "target_foreground_composite_mae": 0.06676497446275612,
+              "boundary_f1": 0.7102272727272727,
+              "soft_alpha_mae": 0.011736622080206871,
+              "soft_target_foreground_composite_mae": 0.06392417762198327
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.9101123595505618,
+              "alpha_recall": 0.9873966942148761,
+              "premultiplied_mae": 0.005477615166455507,
+              "target_foreground_composite_mae": 0.07247528832806044,
+              "boundary_f1": 0.7942297223734349,
+              "soft_alpha_mae": 0.004851068835705519,
+              "soft_target_foreground_composite_mae": 0.0679087709064043
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.8999803883114336,
+              "alpha_recall": 0.9481404958677686,
+              "premultiplied_mae": 0.007187074515968561,
+              "target_foreground_composite_mae": 0.11512856391507403,
+              "boundary_f1": 0.7823736144904028,
+              "soft_alpha_mae": 0.005533088464289904,
+              "soft_target_foreground_composite_mae": 0.10630963359909273
+            }
+          },
+          "three-quarter": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.8151476251604621,
+              "alpha_recall": 0.9332353558681503,
+              "premultiplied_mae": 0.007714361418038607,
+              "target_foreground_composite_mae": 0.08312028907179474,
+              "boundary_f1": 0.5839120370370371,
+              "soft_alpha_mae": 0.01528935320675373,
+              "soft_target_foreground_composite_mae": 0.07634967176574031
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.5304117280099813,
+              "alpha_recall": 0.7140457694730212,
+              "premultiplied_mae": 0.015934960916638374,
+              "target_foreground_composite_mae": 0.17041658055366016,
+              "boundary_f1": 0.2815992053637944,
+              "soft_alpha_mae": 0.03157079964876175,
+              "soft_target_foreground_composite_mae": 0.15593971744575755
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.8241674595623216,
+              "alpha_recall": 0.9093008608020156,
+              "premultiplied_mae": 0.005693380255252123,
+              "target_foreground_composite_mae": 0.0664641285336404,
+              "boundary_f1": 0.6823649859227029,
+              "soft_alpha_mae": 0.009917874820530415,
+              "soft_target_foreground_composite_mae": 0.06099080608600655
+            }
+          }
+        }
+      },
+      "jacket": {
+        "mean": {
+          "fitter": {
+            "alpha_iou": 0.8730611664927193,
+            "soft_target_foreground_composite_mae": 0.07182939755576896
+          },
+          "copy_reference": {
+            "alpha_iou": 0.7055957702638493,
+            "soft_target_foreground_composite_mae": 0.09734994607226381
+          },
+          "nearest_training_pose": {
+            "alpha_iou": 0.7766250458775079,
+            "soft_target_foreground_composite_mae": 0.10429561510387002
+          }
+        },
+        "by_view": {
+          "front": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.8804537521815009,
+              "alpha_recall": 0.9479518977827884,
+              "premultiplied_mae": 0.006930884439498186,
+              "target_foreground_composite_mae": 0.08220433967835948,
+              "boundary_f1": 0.6172839506172839,
+              "soft_alpha_mae": 0.012109586969017982,
+              "soft_target_foreground_composite_mae": 0.07438760450773105
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.6758600237247924,
+              "alpha_recall": 0.856444945509207,
+              "premultiplied_mae": 0.014401495456695557,
+              "target_foreground_composite_mae": 0.10678967983967885,
+              "boundary_f1": 0.3830707445165277,
+              "soft_alpha_mae": 0.02405058592557907,
+              "soft_target_foreground_composite_mae": 0.10469255224680922
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.8466586081851148,
+              "alpha_recall": 0.9212701991732432,
+              "premultiplied_mae": 0.006692964117974043,
+              "target_foreground_composite_mae": 0.07408611341092008,
+              "boundary_f1": 0.566145092460882,
+              "soft_alpha_mae": 0.009639118798077106,
+              "soft_target_foreground_composite_mae": 0.07147337373148846
+            }
+          },
+          "three-quarter": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.8656685808039376,
+              "alpha_recall": 0.9457763835984764,
+              "premultiplied_mae": 0.005910536739975214,
+              "target_foreground_composite_mae": 0.07860623364737378,
+              "boundary_f1": 0.5984186433624636,
+              "soft_alpha_mae": 0.01165471039712429,
+              "soft_target_foreground_composite_mae": 0.06927119060380688
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.7353315168029064,
+              "alpha_recall": 0.9070132198073045,
+              "premultiplied_mae": 0.010688330978155136,
+              "target_foreground_composite_mae": 0.09494126365684984,
+              "boundary_f1": 0.40964722822174227,
+              "soft_alpha_mae": 0.015469132922589779,
+              "soft_target_foreground_composite_mae": 0.0900073398977184
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.7065914835699009,
+              "alpha_recall": 0.8142505041451938,
+              "premultiplied_mae": 0.010731364600360394,
+              "target_foreground_composite_mae": 0.14540559035168796,
+              "boundary_f1": 0.38756715272448194,
+              "soft_alpha_mae": 0.016427654772996902,
+              "soft_target_foreground_composite_mae": 0.13711785647625158
+            }
+          }
+        }
+      },
+      "hat": {
+        "mean": {
+          "fitter": {
+            "alpha_iou": 0.7525408208254982,
+            "soft_target_foreground_composite_mae": 0.06709198594380214
+          },
+          "copy_reference": {
+            "alpha_iou": 0.5175032105264141,
+            "soft_target_foreground_composite_mae": 0.2072607875381474
+          },
+          "nearest_training_pose": {
+            "alpha_iou": 0.5540230924029135,
+            "soft_target_foreground_composite_mae": 0.19610709431082674
+          }
+        },
+        "by_view": {
+          "front": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.7522299306243806,
+              "alpha_recall": 0.9535175879396985,
+              "premultiplied_mae": 0.0019139208598062396,
+              "target_foreground_composite_mae": 0.07016618687104141,
+              "boundary_f1": 0.6014851485148515,
+              "soft_alpha_mae": 0.0067794714123010635,
+              "soft_target_foreground_composite_mae": 0.0713699762637698
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.5088408644400786,
+              "alpha_recall": 0.6507537688442211,
+              "premultiplied_mae": 0.00358626083470881,
+              "target_foreground_composite_mae": 0.2340197794800827,
+              "boundary_f1": 0.3462986198243413,
+              "soft_alpha_mae": 0.005422751884907484,
+              "soft_target_foreground_composite_mae": 0.2117158526898882
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.5766497461928934,
+              "alpha_recall": 0.7135678391959799,
+              "premultiplied_mae": 0.00305670453235507,
+              "target_foreground_composite_mae": 0.20813052179026645,
+              "boundary_f1": 0.36474908200734396,
+              "soft_alpha_mae": 0.004413466434925795,
+              "soft_target_foreground_composite_mae": 0.19271154821278658
+            }
+          },
+          "three-quarter": {
+            "fitter": {
+              "frames": 10,
+              "alpha_iou": 0.752851711026616,
+              "alpha_recall": 0.9611650485436893,
+              "premultiplied_mae": 0.0019476785091683269,
+              "target_foreground_composite_mae": 0.06223110705131852,
+              "boundary_f1": 0.6045949214026602,
+              "soft_alpha_mae": 0.00691972253844142,
+              "soft_target_foreground_composite_mae": 0.06281399562383447
+            },
+            "copy_reference": {
+              "frames": 10,
+              "alpha_iou": 0.5261655566127498,
+              "alpha_recall": 0.6711165048543689,
+              "premultiplied_mae": 0.0035942750982940197,
+              "target_foreground_composite_mae": 0.2239545803625607,
+              "boundary_f1": 0.375609756097561,
+              "soft_alpha_mae": 0.0054433466866612434,
+              "soft_target_foreground_composite_mae": 0.20280572238640657
+            },
+            "nearest_training_pose": {
+              "frames": 10,
+              "alpha_iou": 0.5313964386129335,
+              "alpha_recall": 0.6881067961165048,
+              "premultiplied_mae": 0.0035631414502859116,
+              "target_foreground_composite_mae": 0.2167745547001416,
+              "boundary_f1": 0.343980343980344,
+              "soft_alpha_mae": 0.0054844520054757595,
+              "soft_target_foreground_composite_mae": 0.1995026404088669
+            }
+          }
+        }
+      }
+    },
+    "macro_mean": {
+      "fitter": {
+        "alpha_iou": 0.8006465127965336,
+        "soft_target_foreground_composite_mae": 0.07152499266698868
+      },
+      "copy_reference": {
+        "alpha_iou": 0.5863807930171505,
+        "soft_target_foreground_composite_mae": 0.1539482626190347
+      },
+      "nearest_training_pose": {
+        "alpha_iou": 0.70171300893526,
+        "soft_target_foreground_composite_mae": 0.12934413010743684
+      }
+    }
+  }
+}
