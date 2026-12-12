@@ -216,3 +216,30 @@ body and its threshold is chosen on the other. The review ZIP in
 `runs/mpfb-grip-gate/` includes the clean base, interpolation, heatmap
 output, confidence-gated `equipment.png`, outline-rule alternative,
 and Blender target.
+
+## Calibrating the gate on interpolation errors
+
+Render six separate clips on the calibration bodies and calibrate the
+same gate using four- and six-mark grip tracks.
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 6 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_grip_training.py -- --trajectories
+PYTHONPATH=src python scripts/measure_mpfb_grip_gate.py --trajectories
+```
+
+The renderer outputs body frames with grip labels. The evaluator adds
+noise to keyframe marks, interpolates the track, and fits and tunes
+the confidence check on separate bodies. The original test clips and
+heatmap stay fixed. The review ZIP is in `runs/mpfb-grip-trajectory-gate/`.
+
+## Testing frozen gates on fresh motions
+
+Render the fresh motions by passing `--motion diagonal --inbetweens 3`
+and `--motion return-cut --inbetweens 3` to the swing renderer. Then
+run `PYTHONPATH=src python scripts/measure_mpfb_grip_gate_fresh.py`.
+This loads the existing grip heatmap checkpoint and the confidence
+settings from the two earlier benchmark JSON files. The review ZIP
+in `runs/mpfb-grip-gate-fresh/` contains the unmodified base, all
+comparison layers, and the target. Its `equipment.png` is the output
+with the motion-calibrated gate.

@@ -1198,3 +1198,52 @@ A target-informed choice between interpolation and the heatmap would
 reach 0.5463 IoU. Calibration used independent synthetic grip offsets
 while the test used trajectory interpolation errors.
 See the [scores](benchmarks/mpfb-grip-gate.json).
+
+### Calibrating confidence on errors from motion
+
+We generated six new calibration clips on two body profiles and
+evaluated the same confidence features with the same frozen heatmap.
+Calibration used cubic interpolation through four or six noisy grip
+marks, with the two bodies used separately for fitting and threshold
+selection. The original 78 evaluation cases and starting scores
+matched the previous confidence experiment frame by frame.
+
+| Gate calibration | Mean mask IoU ↑ | Mean grip error ↓ | Applied corrections |
+|---|---:|---:|---:|
+| Interpolation alone | 0.4854 | 2.34 px | 0 |
+| Independent offsets | 0.3816 | 2.90 px | 45 |
+| Interpolated motion | 0.4877 | 2.23 px | 19 |
+| Simple outline rule | 0.4877 | 2.31 px | 3 |
+
+The motion-calibrated gate improved 11 accepted cases and worsened
+seven. It raised six-mark overlap from 0.5952 to 0.6025 and lowered
+four-mark overlap from 0.3756 to 0.3728. Calibrating on trajectory
+errors recovered the earlier degradation. The overall difference
+relative to using interpolation alone was 0.0023 IoU on these
+reused synthetic test cases.
+See the [scores](benchmarks/mpfb-grip-trajectory-gate.json).
+
+### Frozen confidence gates on two fresh swings
+
+We froze the heatmap, confidence weights, and thresholds before
+rendering a diagonal swing and a return cut. The two motions each
+used a distinct body profile and camera. Each contributed the same
+13 unmarked frames to both keyframe layouts, totaling 52 cases.
+All methods received the same simulated marks and exact blade guides.
+
+| Method | Mean mask IoU ↑ | Mean grip error ↓ |
+|---|---:|---:|
+| Interpolation | 0.4108 | 2.21 px |
+| Always apply heatmap | 0.2677 | 2.96 px |
+| Gate calibrated on random offsets | 0.3587 | 2.43 px |
+| Simple outline rule | 0.4102 | 1.97 px |
+| Gate calibrated on motion | 0.4570 | 1.89 px |
+| Exact grip | 0.7111 | 0 px |
+
+The motion-calibrated gate changed 11 cases. It improved eight and
+worsened one. Its gains were 0.0041 IoU on the diagonal motion and
+0.0881 on the return cut. With six marks, it improved mean IoU
+from 0.5244 to 0.5783. The same 26 frames appear in the four- and
+six-mark conditions. This is a fresh synthetic test with one sword
+design and simulated grip marks.
+See the [scores](benchmarks/mpfb-grip-gate-fresh.json).

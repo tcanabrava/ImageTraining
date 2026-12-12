@@ -1,5 +1,7 @@
 """Calibrate when to accept or skip the learned 2D grip correction."""
+import argparse
 import json
+from itertools import chain
 from pathlib import Path
 from statistics import mean
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -9,7 +11,8 @@ from PIL import Image, ImageDraw
 import torch
 
 from equipment_fitter.data import rgba, save_json
-from measure_mpfb_sword_anchor_density import alpha_mask
+from measure_mpfb_sword_anchor_density import LAYOUTS, alpha_mask
+from measure_mpfb_sword_keyframes import interpolate_cubic
 from measure_mpfb_sword_visibility import warp_profile
 from train_mpfb_grip_heatmap import (
     GRID, ROOT as HEATMAP_ROOT, disk_noise, evaluation_frames, model_instance, posterior_for, score, summary,
@@ -18,6 +21,7 @@ from train_mpfb_sword_refiner import TEST_STYLE, export_layers
 
 ROOT = Path("runs/mpfb-grip-gate")
 CALIBRATION = Path("runs/mpfb-grip-validation")
+TRAJECTORY_CALIBRATION = Path("runs/mpfb-grip-trajectory-calibration")
 RADII = (0.5, 1, 2, 4, 8, 12)
 THRESHOLDS = (0, 0.1, 0.25, 0.5, 1, 2)
 FEATURES = (
@@ -67,6 +71,35 @@ def calibration_examples(model):
     return groups
 
 
+def trajectory_examples(model):
+    metadata = json.loads((TRAJECTORY_CALIBRATION / "labels.json").read_text())
+    clips = {}
+    for entry in metadata["frames"]:
+        path = Path(entry["image"])
+        clip = clips.setdefault((path.parts[0], entry["clip"]), {})
+        base = rgba(TRAJECTORY_CALIBRATION / path)
+        clip[entry["frame"]] = (entry["time"], np.array(entry["grip"]) * base.size, base)
+    all_marks = set(chain.from_iterable(LAYOUTS.values()))
+    groups = {}
+    rng = np.random.default_rng(7053)
+    for (body, _), clip in clips.items():
+        rows = groups.setdefault(body, [])
+        eligible = [name for name in clip if name not in all_marks]
+        for _ in range(5):
+            offsets = {name: disk_noise(rng, 1.0) for name in sorted(all_marks)}
+            for layout in ("four_marks", "six_marks_near_crossing"):
+                points = sorted(LAYOUTS[layout], key=lambda name: clip[name][0])
+                times = np.array([clip[name][0] for name in points])
+                positions = np.array([clip[name][1] + offsets[name] for name in points])
+                for name in eligible:
+                    time, truth, base = clip[name]
+                    prior = interpolate_cubic(time, times, positions)
+                    corrected, features = proposal_features(model, base, prior)
+                    rows.append((features, float(np.linalg.norm(prior - truth)),
+                                 float(np.linalg.norm(corrected - truth))))
+    return groups
+
+
 def utility(start, end):
     gain = np.clip(start - end, -3, 3)
     # Charge an additional cost for disturbing a grip that starts within one pixel.
@@ -102,10 +135,10 @@ def predicted_utility(gate, features):
     return ((features - gate["center"]) / gate["scale"]) @ gate["coefficients"] + gate["intercept"]
 
 
-def evaluate(model, gate):
+def evaluate(model, gate, output):
     rows = []
-    review = ROOT / "review"
-    bundle = ROOT / "layer-review.zip"
+    review = output / "review"
+    bundle = output / "layer-review.zip"
     with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
         for motion, layout, name, folder, reference, source, truth, prior in evaluation_frames():
             base_path, target_path = folder / "base.png", folder / f"{TEST_STYLE}.png"
@@ -129,7 +162,7 @@ def evaluate(model, gate):
     return rows
 
 
-def preview(rows):
+def preview(rows, output):
     changed = [row for row in rows if row["gate_applied"]]
     kept = [row for row in rows if not row["gate_applied"]]
     selected = changed[:2] + kept[:3 - min(len(changed), 2)]
@@ -139,7 +172,7 @@ def preview(rows):
     for col, title in enumerate(titles):
         draw.text((col * 192 + 8, 8), title, fill="#233444")
     for slot, row in enumerate(selected):
-        folder = ROOT / "review" / row["motion"] / row["layout"] / row["frame"]
+        folder = output / "review" / row["motion"] / row["layout"] / row["frame"]
         base = rgba(folder / "base.png")
         paths = ("interpolation.png", "heatmap.png", "equipment.png", "target.png")
         images = [base, *(Image.alpha_composite(base, rgba(folder / name)) for name in paths)]
@@ -147,7 +180,7 @@ def preview(rows):
             tile = image.resize((192, 192), Image.Resampling.NEAREST)
             canvas.paste(tile, (col * 192, 24 + slot * 192), tile)
         draw.text((8, 28 + slot * 192), row["motion"], fill="#233444")
-    canvas.save(ROOT / "preview.png")
+    canvas.save(output / "preview.png")
 
 
 def decision_summary(rows):
@@ -162,19 +195,28 @@ def decision_summary(rows):
 
 
 def main():
-    ROOT.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--trajectories", action="store_true", help="Calibrate on interpolated motion errors.")
+    args = parser.parse_args()
+    output = ROOT.with_name("mpfb-grip-trajectory-gate") if args.trajectories else ROOT
+    output.mkdir(exist_ok=True)
     torch.set_num_threads(4)
     model = model_instance().eval()
     checkpoint = torch.load(HEATMAP_ROOT / "grip-heatmap.pt", map_location="cpu", weights_only=True)
     model.load_state_dict(checkpoint["model"])
-    groups = calibration_examples(model)
+    groups = trajectory_examples(model) if args.trajectories else calibration_examples(model)
     gate, tuning = fitted_gate(groups["tall-light"], groups["short-heavy"])
-    rows = evaluate(model, gate)
+    rows = evaluate(model, gate, output)
     report = {
         "scope": "A frozen grip heatmap. A gate is fitted on one newly rendered body and its threshold is chosen on another. It is evaluated on the same three swing motions as the ungated comparison.",
         "decision": "A ridge regression estimates clipped grip-error reduction from heatmap and silhouette features. Moving a grip already within one pixel carries twice the penalty for worsening it. The threshold maximizes this utility on a separate calibration body.",
         "outline_rule": "Apply the proposed move if the prior is over one pixel outside the body and the proposal is at least one pixel closer to the body.",
         "calibration_examples": {name: len(items) for name, items in groups.items()},
+        "calibration_errors": (
+            "Cubic grip interpolation on six separate clips, using four or six rig-derived keyframe marks "
+            "perturbed by up to one pixel. Five trials per clip."
+            if args.trajectories else "Independent simulated grip offsets applied to clean calibration frames."
+        ),
         "tuning": tuning,
         "learned_gate": gate,
         "applied": {key: sum(row[key] for row in rows) for key in ("gate_applied", "outline_gate_applied")},
@@ -186,8 +228,8 @@ def main():
                       for layout in ("four_marks", "six_marks_near_crossing")},
         "samples": rows,
     }
-    preview(rows)
-    save_json(ROOT / "comparison.json", report)
+    preview(rows, output)
+    save_json(output / "comparison.json", report)
     print(json.dumps({key: report[key] for key in ("applied", "overall", "by_layout")}, indent=2))
     print("Selected threshold:", gate["threshold"])
 

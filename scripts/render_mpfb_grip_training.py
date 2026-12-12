@@ -23,6 +23,12 @@ VALIDATION_BODIES = {
     "tall-light": {"height": 0.79, "weight": 0.42, "muscle": 0.49, "gender": 0.38},
     "short-heavy": {"height": 0.34, "weight": 0.68, "muscle": 0.59, "gender": 0.68},
 }
+KEYS = ("windup", "raise", "start", "mid", "follow", "recover")
+TRAJECTORIES = {
+    "forward": ((-53, -61, -22, 38, 69, 28), (-19, -36, -30, -15, 17, 26)),
+    "reverse": ((66, 75, 38, -25, -68, -47), (15, -12, -32, -40, -23, 12)),
+    "high": ((-49, -30, -8, 24, 47, 21), (-22, -66, -76, -43, 8, 21)),
+}
 
 
 def pose_sample(rng, index):
@@ -42,18 +48,56 @@ def pose_sample(rng, index):
     }
 
 
+def trajectory_samples(rng):
+    for clip, (sweeps, pitches) in TRAJECTORIES.items():
+        keys = []
+        camera = (rng.uniform(-3.9, 0), rng.uniform(-5.3, -3.8), rng.uniform(1.19, 1.65))
+        for index, (sweep, pitch) in enumerate(zip(sweeps, pitches)):
+            pose = pose_sample(rng, index)
+            pose["upperarm01.R"] = (pitch + rng.uniform(-5, 5), rng.uniform(-24, -10),
+                                    sweep + rng.uniform(-5, 5))
+            pose["spine01"] = (4, 0, sweep * 0.28)
+            pose["lowerarm01.R"] = (-13, 0, rng.uniform(26, 47))
+            keys.append((pose, rng.uniform(-0.4, 0.4)))
+        for index, (pose, twist) in enumerate(keys):
+            yield {"clip": clip, "frame": KEYS[index], "time": 4 * index}, pose, twist, camera
+            if index == len(keys) - 1:
+                continue
+            following, next_twist = keys[index + 1]
+            for step in (1, 2, 3):
+                ratio = step / 4
+                between = {bone: tuple(a + ratio * (b - a) for a, b in zip(angles, following[bone]))
+                           for bone, angles in pose.items()}
+                frame = f"{KEYS[index]}-to-{KEYS[index + 1]}-{step}"
+                yield {"clip": clip, "frame": frame, "time": 4 * index + step}, between, (
+                    twist + ratio * (next_twist - twist)
+                ), camera
+
+
+def random_samples(rng):
+    for index in range(POSES_PER_BODY):
+        pose = pose_sample(rng, index)
+        twist = rng.uniform(-0.49, 0.49)
+        camera = (rng.uniform(-3.9, 2.0), rng.uniform(-5.3, -3.8), rng.uniform(1.19, 1.65))
+        yield {}, pose, twist, camera
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--validation", action="store_true", help="Render separate confidence-calibration bodies.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--validation", action="store_true", help="Render separate confidence-calibration bodies.")
+    mode.add_argument("--trajectories", action="store_true", help="Render motion clips on the calibration bodies.")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
     from bl_ext.user_default.mpfb.services.targetservice import TargetService
 
-    seed = 8145 if args.validation else 4891
+    seed = 9361 if args.trajectories else 8145 if args.validation else 4891
     rng = Random(seed)
-    root = ROOT.with_name("mpfb-grip-validation") if args.validation else ROOT
-    bodies = VALIDATION_BODIES if args.validation else BODIES
+    root = ROOT.with_name("mpfb-grip-trajectory-calibration") if args.trajectories else (
+        ROOT.with_name("mpfb-grip-validation") if args.validation else ROOT
+    )
+    bodies = VALIDATION_BODIES if args.validation or args.trajectories else BODIES
     records = []
     for body_name, values in bodies.items():
         bpy.ops.object.select_all(action="SELECT")
@@ -71,12 +115,11 @@ def main():
         camera.data.ortho_scale = 2.45
         output = root / body_name
         output.mkdir(parents=True, exist_ok=True)
-        for index in range(POSES_PER_BODY):
-            pose = pose_sample(rng, index)
-            twist = rng.uniform(-0.49, 0.49)
+        samples = trajectory_samples(rng) if args.trajectories else random_samples(rng)
+        for index, (timing, pose, twist, camera_location) in enumerate(samples):
             pilot.set_pose(rig, pose)
             curl_sword_hand(rig, twist)
-            camera.location = (rng.uniform(-3.9, 2.0), rng.uniform(-5.3, -3.8), rng.uniform(1.19, 1.65))
+            camera.location = camera_location
             pilot.aim(camera, (0, 0, 0.92))
             bpy.context.view_layer.update()
             grip = world_to_camera_view(scene, camera, anchor.matrix_world @ points["grip"])
@@ -86,6 +129,7 @@ def main():
             records.append({
                 "image": relative, "grip": [round(grip.x, 6), round(1 - grip.y, 6)],
                 "angles": pose, "wrist_twist": twist, "camera": list(camera.location),
+                **timing,
             })
     (root / "labels.json").write_text(json.dumps({
         "size": pilot.SIZE, "body_profiles": bodies, "seed": seed, "frames": records,

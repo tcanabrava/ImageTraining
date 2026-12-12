@@ -103,11 +103,11 @@ def score(layer, target, point, truth):
             "grip_error_pixels": float(np.linalg.norm(point - truth))}
 
 
-def evaluation_frames():
+def evaluation_frames(motions=MOTIONS):
     rng = np.random.default_rng(2142)
     layouts = ("four_marks", "six_marks_near_crossing")
     marked_frames = set(chain.from_iterable(LAYOUTS.values()))
-    for motion in MOTIONS:
+    for motion in motions:
         root = Path(f"runs/mpfb-sword-{motion}-inbetweens-3")
         metadata = json.loads((root / "poses.json").read_text())
         time = metadata["frame_times"]

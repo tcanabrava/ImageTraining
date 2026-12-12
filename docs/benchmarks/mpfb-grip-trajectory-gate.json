@@ -1,0 +1,156 @@
+{
+  "scope": "A frozen grip heatmap. A gate is fitted on one newly rendered body and its threshold is chosen on another. It is evaluated on the same three swing motions as the ungated comparison.",
+  "decision": "A ridge regression estimates clipped grip-error reduction from heatmap and silhouette features. Moving a grip already within one pixel carries twice the penalty for worsening it. The threshold maximizes this utility on a separate calibration body.",
+  "outline_rule": "Apply the proposed move if the prior is over one pixel outside the body and the proposal is at least one pixel closer to the body.",
+  "calibration_examples": {
+    "tall-light": 390,
+    "short-heavy": 390
+  },
+  "calibration_errors": "Cubic grip interpolation on six separate clips, using four or six rig-derived keyframe marks perturbed by up to one pixel. Five trials per clip.",
+  "tuning": [
+    {
+      "threshold": 0,
+      "mean_utility": 0.30935022876507623,
+      "acceptance": 0.45897435897435895
+    },
+    {
+      "threshold": 0.1,
+      "mean_utility": 0.3060921053554031,
+      "acceptance": 0.44358974358974357
+    },
+    {
+      "threshold": 0.25,
+      "mean_utility": 0.3025198634408935,
+      "acceptance": 0.3974358974358974
+    },
+    {
+      "threshold": 0.5,
+      "mean_utility": 0.2627652960397732,
+      "acceptance": 0.2948717948717949
+    },
+    {
+      "threshold": 1,
+      "mean_utility": 0.1870309776807183,
+      "acceptance": 0.12564102564102564
+    },
+    {
+      "threshold": 2,
+      "mean_utility": 0.030434870419924806,
+      "acceptance": 0.01282051282051282
+    },
+    {
+      "threshold": null,
+      "mean_utility": 0.0,
+      "acceptance": 0.0
+    }
+  ],
+  "learned_gate": {
+    "feature_order": [
+      "move_pixels",
+      "heatmap_spread_pixels",
+      "heatmap_peak",
+      "mass_near_prior",
+      "prior_signed_outline_distance",
+      "proposal_signed_outline_distance"
+    ],
+    "center": [
+      1.8578236619500514,
+      2.4326081052804605,
+      0.14493287702401478,
+      0.337324031958064,
+      -1.411002978653282,
+      -2.1421970951235676
+    ],
+    "scale": [
+      1.2501136586083001,
+      1.1537448609602314,
+      0.04461809393544387,
+      0.2505490731112932,
+      1.9200319001308437,
+      1.277208257388186
+    ],
+    "coefficients": [
+      -0.3450423777252478,
+      -0.07603478770123341,
+      0.9996202599146945,
+      -0.7235776576040327,
+      0.1724015779411668,
+      0.02029941880741466
+    ],
+    "intercept": -0.24998966861919117,
+    "threshold": 0
+  },
+  "applied": {
+    "gate_applied": 19,
+    "outline_gate_applied": 3
+  },
+  "decisions": {
+    "gated": {
+      "accepted": 19,
+      "improved": 11,
+      "worsened": 7
+    },
+    "outline_gate": {
+      "accepted": 3,
+      "improved": 1,
+      "worsened": 1
+    }
+  },
+  "target_informed_choice_max_iou": 0.5462985319919942,
+  "overall": {
+    "interpolation": {
+      "mask_iou": 0.48538402299484856,
+      "grip_error_pixels": 2.3439307180047617
+    },
+    "heatmap": {
+      "mask_iou": 0.29450734643338183,
+      "grip_error_pixels": 3.28446141493384
+    },
+    "gated": {
+      "mask_iou": 0.487679728773142,
+      "grip_error_pixels": 2.232563222099832
+    },
+    "outline_gate": {
+      "mask_iou": 0.4876804236089137,
+      "grip_error_pixels": 2.3128598428266387
+    }
+  },
+  "by_layout": {
+    "four_marks": {
+      "interpolation": {
+        "mask_iou": 0.375599540443155,
+        "grip_error_pixels": 3.8210350127416763
+      },
+      "heatmap": {
+        "mask_iou": 0.2573779065373748,
+        "grip_error_pixels": 4.4779011228441785
+      },
+      "gated": {
+        "mask_iou": 0.37283054566324286,
+        "grip_error_pixels": 3.656260751466883
+      },
+      "outline_gate": {
+        "mask_iou": 0.3801923416712853,
+        "grip_error_pixels": 3.7588932623854303
+      }
+    },
+    "six_marks_near_crossing": {
+      "interpolation": {
+        "mask_iou": 0.5951685055465421,
+        "grip_error_pixels": 0.8668264232678471
+      },
+      "heatmap": {
+        "mask_iou": 0.33163678632938887,
+        "grip_error_pixels": 2.091021707023502
+      },
+      "gated": {
+        "mask_iou": 0.602528911883041,
+        "grip_error_pixels": 0.8088656927327807
+      },
+      "outline_gate": {
+        "mask_iou": 0.5951685055465421,
+        "grip_error_pixels": 0.8668264232678471
+      }
+    }
+  }
+}

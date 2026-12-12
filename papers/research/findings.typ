@@ -554,6 +554,21 @@ reached 0.5463. The calibration offsets were sampled independently,
 while test errors came from trajectory interpolation.
 See `docs/benchmarks/mpfb-grip-gate.json`.
 
+Calibrating the confidence gate on six newly rendered motions and
+interpolated grip errors changed mean IoU from 0.3816 to 0.4877
+on the same evaluation cases. Interpolation alone reached 0.4854.
+The updated gate applied 19 corrections, of which 11 improved
+overlap and seven reduced it. Overall overlap matched the simple
+outline rule to four decimal places. See
+`docs/benchmarks/mpfb-grip-trajectory-gate.json`.
+
+On two fresh motions and body profiles, the frozen motion-calibrated
+gate raised mean IoU from 0.4108 with interpolation alone to 0.4570.
+It accepted 11 corrections, improving eight and worsening one.
+The return cut accounted for most of the gain. Each of the 26
+unique evaluation frames was scored with two keyframe layouts.
+See `docs/benchmarks/mpfb-grip-gate-fresh.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

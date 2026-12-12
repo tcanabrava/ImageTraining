@@ -43,7 +43,30 @@ OVERHEAD = {
     "follow": (13, 30, 30, 14, 0.28),
     "recover": (17, 26, 42, 17, 0.14),
 }
-MOTIONS = {"swing": SWING, "backhand": BACKHAND, "overhead": OVERHEAD}
+DIAGONAL = {
+    "neutral": (0, 0, 0, 0, 0),
+    "windup": (-38, -66, 32, -19, -0.29),
+    "raise": (-69, -46, 46, -17, -0.46),
+    "start": (-63, -13, 45, -8, -0.02),
+    "mid": (-22, 38, 23, 12, 0.32),
+    "follow": (25, 68, 34, 24, 0.48),
+    "recover": (11, 34, 34, 11, 0.20),
+}
+RETURN_CUT = {
+    "neutral": (0, 0, 0, 0, 0),
+    "windup": (-9, 52, 48, 21, 0.13),
+    "raise": (6, 74, 44, 29, 0.41),
+    "start": (-15, 54, 60, 16, 0.17),
+    "mid": (-46, 1, 47, -4, -0.08),
+    "follow": (-54, -58, 18, -23, -0.45),
+    "recover": (-12, -43, 31, -17, -0.32),
+}
+MOTIONS = {"swing": SWING, "backhand": BACKHAND, "overhead": OVERHEAD,
+           "diagonal": DIAGONAL, "return-cut": RETURN_CUT}
+FRESH_PROFILES = {
+    "diagonal": ({"height": 0.49, "weight": 0.48, "muscle": 0.77, "gender": 0.44}, (-2.4, -4.4, 1.28)),
+    "return-cut": ({"height": 0.71, "weight": 0.53, "muscle": 0.38, "gender": 0.64}, (-0.85, -4.7, 1.37)),
+}
 
 
 def swing_frames(motion, inbetweens):
@@ -114,6 +137,10 @@ def main():
     macro.update({"height": 0.62, "weight": 0.71, "muscle": 0.72, "gender": 0.62})
     if args.motion != "swing":
         macro.update({"height": 0.69, "weight": 0.36, "muscle": 0.43, "gender": 0.43})
+    camera_location = (-3, -4, 1.38) if args.motion == "swing" else (-1.6, -4.7, 1.48)
+    if args.motion in FRESH_PROFILES:
+        body_profile, camera_location = FRESH_PROFILES[args.motion]
+        macro.update(body_profile)
     body = HumanService.create_human(macro_detail_dict=macro)
     rig = HumanService.add_builtin_rig(body, "default")
     bpy.context.view_layer.update()
@@ -123,7 +150,7 @@ def main():
     anchor, pieces, points = sword("sword-crystal", rig, blade, metal, wrap, 1.09)
     clay, holdout, scene, camera = pilot.configure_scene(body)
     camera.data.ortho_scale = 2.45
-    camera.location = (-3, -4, 1.38) if args.motion == "swing" else (-1.6, -4.7, 1.48)
+    camera.location = camera_location
     pilot.aim(camera, (0, 0, 0.94))
 
     for name, (pitch, sweep, elbow, torso, twist) in frames.items():
