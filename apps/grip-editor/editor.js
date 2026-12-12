@@ -1,0 +1,762 @@
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const scene = byId("scene");
+const sceneContext = scene.getContext("2d");
+const referencePreview = byId("reference-preview");
+const thumbnailBounds = new WeakMap();
+const state = {
+  demos: [], frames: [], frame: 0, name: "Animation", demoId: null,
+  reference: null, marks: new Map(), bladeMarks: new Map(), strokes: new Map(),
+  tracked: null, trackPreview: false, trackerAvailable: false, tracking: false, trackRevision: 0, loadRevision: 0,
+  tool: "grip", view: "composite", zoom: "fit", brush: 4, activeStroke: null, playback: null,
+};
+const toolHints = {
+  grip: "Click the hand where the equipment should attach.",
+  direction: "Click where the blade tip should land in this frame.",
+  "reference-grip": "Click the handle’s grip point on the equipment PNG.",
+  "reference-tip": "Click the blade tip on the equipment PNG.",
+  hide: "Drag where the body should cover the equipment.",
+  reveal: "Drag to restore equipment hidden by a stroke.",
+};
+const referenceTool = () => state.tool.startsWith("reference-");
+const currentFrame = () => state.frames[state.frame];
+const setStatus = (message, error = false) => {
+  byId("status").textContent = message;
+  byId("status").classList.toggle("error", error);
+};
+const canvasFor = (width, height) => {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+};
+const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const direction = (grip, tip) => ({
+  angle: Math.atan2(tip[1] - grip[1], tip[0] - grip[0]),
+  length: distance(grip, tip),
+});
+const angleDelta = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+const entries = (map) => [...map.entries()].sort((a, b) => a[0] - b[0]);
+
+function loadImage(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("Could not load a PNG image."));
+    image.src = url;
+  });
+}
+function dataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read the file."));
+    reader.readAsDataURL(file);
+  });
+}
+async function fromFile(file) {
+  const url = await dataUrl(file);
+  if (!url.startsWith("data:image/png;base64,")) throw new Error("Select PNG files.");
+  const image = await loadImage(url);
+  if (Math.min(image.width, image.height) < 2 || Math.max(image.width, image.height) > 512) {
+    throw new Error("PNG dimensions must be between 2 and 512 pixels.");
+  }
+  return {url, image, name: file.name};
+}
+async function request(path, payload) {
+  const options = payload === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload),
+  };
+  const response = await fetch(path, options);
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result.error || "The local server could not complete the request.");
+  }
+  return response;
+}
+function stopPlayback() {
+  if (state.playback !== null) clearInterval(state.playback);
+  state.playback = null;
+  byId("play").textContent = "Play";
+}
+function invalidateTrack() {
+  state.tracked = null;
+  state.trackPreview = false;
+  state.trackRevision++;
+}
+function replaceFrames(frames, name, demoId) {
+  stopPlayback();
+  invalidateTrack();
+  state.frames = frames;
+  state.name = name;
+  state.demoId = demoId;
+  state.frame = 0;
+  state.marks = new Map();
+  state.bladeMarks = new Map();
+  state.strokes = new Map();
+  state.tool = "grip";
+  state.view = "composite";
+  state.zoom = "fit";
+  makeTimeline();
+}
+
+async function loadDemo(id) {
+  const demo = state.demos.find((item) => item.id === id);
+  if (!demo) return;
+  const revision = ++state.loadRevision;
+  setStatus("Loading example…");
+  const frames = await Promise.all(demo.frames.map(async (frame) => ({
+    ...frame, image: await loadImage(frame.url),
+  })));
+  const referenceImage = await loadImage(demo.reference.url);
+  if (revision !== state.loadRevision) return;
+  replaceFrames(frames, demo.name, id);
+  state.reference = {...demo.reference, image: referenceImage};
+  frames.forEach((frame, i) => { if (frame.grip) state.marks.set(i, frame.grip); });
+  state.frame = Math.max(0, frames.findIndex((frame) => frame.name === "start-to-mid-2"));
+  setStatus("Example loaded with grip marks and blade guides. Click a frame to edit.");
+  refresh();
+  scrollToFrame();
+}
+
+function enclosing(points, frame) {
+  const last = points.length - 1;
+  if (last < 0) return null;
+  if (frame <= points[0][0]) return [0, 0, 0];
+  if (frame >= points[last][0]) return [last, last, 0];
+  const right = points.findIndex(([index]) => index > frame);
+  const left = right - 1;
+  return [left, right, (frame - points[left][0]) / (points[right][0] - points[left][0])];
+}
+function interpolateGrip(frame) {
+  const points = entries(state.marks);
+  const segment = enclosing(points, frame);
+  if (!segment) return null;
+  const [left, right, ratio] = segment;
+  if (left === right) return points[left][1];
+  const [i, a] = points[left];
+  const [j, b] = points[right];
+  const span = j - i;
+  const slope = (from, to, axis) => (points[to][1][axis] - points[from][1][axis]) /
+    (points[to][0] - points[from][0]);
+  return a.map((value, axis) => {
+    const middle = slope(left, right, axis);
+    const start = left === 0 ? middle : (slope(left - 1, left, axis) + middle) / 2;
+    const finish = right === points.length - 1 ? middle : (slope(right, right + 1, axis) + middle) / 2;
+    const squared = ratio * ratio;
+    const cubed = squared * ratio;
+    return (2 * cubed - 3 * squared + 1) * value + (cubed - 2 * squared + ratio) * span * start +
+      (-2 * cubed + 3 * squared) * b[axis] + (cubed - squared) * span * finish;
+  });
+}
+function gripAt(index) {
+  if (state.marks.has(index)) return state.marks.get(index);
+  const tracked = state.tracked?.[index];
+  // For a missed or disputed track, keep the marked-keyframe interpolation.
+  return state.trackPreview && tracked?.point && !tracked.needs_review ? tracked.point : interpolateGrip(index);
+}
+function sourceGuide() {
+  const ref = state.reference;
+  if (!ref?.grip || !ref?.tip) return null;
+  const guide = direction(ref.grip, ref.tip);
+  return guide.length >= 1 ? guide : null;
+}
+function guideAt(index) {
+  const source = sourceGuide();
+  if (!source) return null;
+  const fallback = {angle: source.angle, length: 1, width: 1};
+  const base = state.frames[index]?.guide || fallback;
+  const marks = entries(state.bladeMarks);
+  const segment = enclosing(marks, index);
+  if (!segment) return base;
+  const [left, right, ratio] = segment;
+  const adjust = ([frame, value]) => {
+    const guide = state.frames[frame]?.guide || fallback;
+    return {angle: angleDelta(guide.angle, value.angle), length: value.length / guide.length};
+  };
+  const a = adjust(marks[left]);
+  const b = adjust(marks[right]);
+  return {
+    angle: base.angle + a.angle + ratio * angleDelta(a.angle, b.angle),
+    length: base.length * (a.length * (1 - ratio) + b.length * ratio),
+    width: base.width,
+  };
+}
+
+function paintMask(context, stroke) {
+  if (!stroke.points.length) return;
+  context.globalCompositeOperation = stroke.erase ? "destination-out" : "source-over";
+  context.lineWidth = stroke.width;
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  context.strokeStyle = "#fff";
+  context.fillStyle = "#fff";
+  context.beginPath();
+  const first = stroke.points[0];
+  if (stroke.points.length === 1) {
+    context.arc(first[0], first[1], stroke.width / 2, 0, Math.PI * 2);
+    context.fill();
+    return;
+  }
+  context.moveTo(...first);
+  stroke.points.slice(1).forEach((point) => context.lineTo(...point));
+  context.stroke();
+}
+function equipmentFor(index) {
+  const frame = state.frames[index];
+  const output = canvasFor(frame.image.width, frame.image.height);
+  const grip = gripAt(index);
+  const source = sourceGuide();
+  const target = guideAt(index);
+  if (!grip || !source || !target) return output;
+  const context = output.getContext("2d");
+  context.imageSmoothingEnabled = Math.max(output.width, output.height) > 128;
+  context.imageSmoothingQuality = "high";
+  context.save();
+  context.translate(...grip);
+  context.rotate(target.angle);
+  context.scale(target.length, target.width);
+  context.rotate(-source.angle);
+  context.translate(-state.reference.grip[0], -state.reference.grip[1]);
+  context.drawImage(state.reference.image, 0, 0);
+  context.restore();
+  const strokes = [...(state.strokes.get(index) || [])];
+  if (state.activeStroke?.frame === index) strokes.push(state.activeStroke);
+  if (strokes.length) {
+    const mask = canvasFor(output.width, output.height);
+    const maskContext = mask.getContext("2d");
+    strokes.forEach((stroke) => paintMask(maskContext, stroke));
+    context.globalCompositeOperation = "destination-out";
+    context.drawImage(mask, 0, 0);
+  }
+  return output;
+}
+function drawMark(context, grip, tip, color) {
+  if (!grip) return;
+  const radius = Math.max(scene.width, scene.height) / 96;
+  context.save();
+  context.lineWidth = radius * 0.6;
+  context.strokeStyle = color;
+  if (tip) {
+    context.setLineDash([radius * 1.4, radius]);
+    context.beginPath();
+    context.moveTo(...grip);
+    context.lineTo(...tip);
+    context.stroke();
+    context.setLineDash([]);
+    context.beginPath();
+    context.arc(...tip, radius * 1.25, 0, Math.PI * 2);
+    context.stroke();
+  }
+  context.beginPath();
+  context.arc(...grip, radius * 2.45, 0, Math.PI * 2);
+  context.stroke();
+  context.restore();
+}
+function drawScene() {
+  const frame = currentFrame();
+  const reference = referenceTool();
+  const image = reference ? state.reference?.image : frame?.image;
+  if (!image) {
+    sceneContext.clearRect(0, 0, scene.width, scene.height);
+    return;
+  }
+  const nativeScale = state.zoom === "fit" ? null : Number(state.zoom);
+  scene.parentElement.style.width = nativeScale ? `${image.width * nativeScale}px` : "";
+  scene.parentElement.style.height = nativeScale ? `${image.height * nativeScale}px` : "";
+  scene.style.aspectRatio = nativeScale ? `${image.width} / ${image.height}` : "";
+  scene.classList.toggle("pixel-art", Math.max(image.width, image.height) <= 128);
+  if (scene.width !== image.width || scene.height !== image.height) {
+    scene.width = image.width;
+    scene.height = image.height;
+  }
+  sceneContext.clearRect(0, 0, scene.width, scene.height);
+  sceneContext.imageSmoothingEnabled = false;
+  if (reference) {
+    sceneContext.drawImage(image, 0, 0);
+    drawMark(sceneContext, state.reference.grip, state.reference.tip, "#188060");
+    return;
+  }
+  if (state.view !== "layer") sceneContext.drawImage(image, 0, 0);
+  if (state.view !== "base") sceneContext.drawImage(equipmentFor(state.frame), 0, 0);
+  if (state.view === "layer" || state.playback !== null) return;
+  const grip = gripAt(state.frame);
+  const guide = guideAt(state.frame);
+  const source = sourceGuide();
+  const tip = grip && guide && source ? [
+    grip[0] + Math.cos(guide.angle) * guide.length * source.length,
+    grip[1] + Math.sin(guide.angle) * guide.length * source.length,
+  ] : null;
+  drawMark(sceneContext, grip, tip, state.marks.has(state.frame) ? "#197655" : "#c47b0b");
+}
+function drawReferencePreview() {
+  const image = state.reference?.image;
+  const context = referencePreview.getContext("2d");
+  context.clearRect(0, 0, referencePreview.width, referencePreview.height);
+  if (!image) return;
+  if (!thumbnailBounds.has(image)) {
+    const source = canvasFor(image.width, image.height).getContext("2d");
+    source.drawImage(image, 0, 0);
+    const pixels = source.getImageData(0, 0, image.width, image.height).data;
+    let left = image.width, top = image.height, right = 0, bottom = 0;
+    for (let y = 0; y < image.height; y++) {
+      for (let x = 0; x < image.width; x++) {
+        if (pixels[4 * (y * image.width + x) + 3] < 8) continue;
+        left = Math.min(left, x); top = Math.min(top, y);
+        right = Math.max(right, x + 1); bottom = Math.max(bottom, y + 1);
+      }
+    }
+    thumbnailBounds.set(image, right > left ? [left, top, right - left, bottom - top] :
+      [0, 0, image.width, image.height]);
+  }
+  const [x, y, cropWidth, cropHeight] = thumbnailBounds.get(image);
+  context.imageSmoothingEnabled = false;
+  const scale = Math.min(76 / cropWidth, 76 / cropHeight);
+  const width = cropWidth * scale, height = cropHeight * scale;
+  context.drawImage(image, x, y, cropWidth, cropHeight, (96 - width) / 2, (96 - height) / 2, width, height);
+}
+function makeTimeline() {
+  const timeline = byId("frames");
+  timeline.replaceChildren();
+  state.frames.forEach((item, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "frame-tile";
+    button.title = item.name;
+    button.setAttribute("aria-label", `Frame ${index + 1}, ${item.name}`);
+    const image = document.createElement("img");
+    image.src = item.url;
+    image.alt = "";
+    const number = document.createElement("span");
+    number.textContent = String(index + 1).padStart(2, "0");
+    const flag = document.createElement("i");
+    flag.className = "thumb-indicator";
+    button.append(image, number, flag);
+    button.addEventListener("click", () => selectFrame(index));
+    timeline.append(button);
+  });
+}
+function updateButtons() {
+  const frame = currentFrame();
+  const grip = gripAt(state.frame);
+  byId("run-tracker").disabled = !state.trackerAvailable || !state.marks.size ||
+    state.frames.length < 2 || state.tracking;
+  byId("run-tracker").textContent = state.tracking ? "Tracking…" : "Track with CoTracker3";
+  byId("preview-track").disabled = !state.tracked;
+  byId("preview-track").setAttribute("aria-pressed", String(state.trackPreview));
+  byId("next-mark").disabled = !frame || state.marks.size >= state.frames.length;
+  byId("clear-mark").disabled = !state.marks.has(state.frame) && !state.bladeMarks.has(state.frame);
+  byId("undo-stroke").disabled = !state.strokes.get(state.frame)?.length;
+  byId("export-frame").disabled = !grip || !sourceGuide() || Boolean(state.activeStroke);
+  byId("export-zip").disabled = !frame || !sourceGuide() || state.marks.size === 0 ||
+    Boolean(state.activeStroke) || state.exporting;
+  byId("save-marks").disabled = !frame || !state.reference;
+  byId("marks-file").disabled = !frame || !state.reference;
+  byId("reference-edit").disabled = !state.reference;
+  byId("previous-frame").disabled = !frame || state.frame === 0;
+  byId("next-frame").disabled = !frame || state.frame === state.frames.length - 1;
+  byId("play").disabled = state.frames.length < 2;
+  for (const button of document.querySelectorAll("[data-tool]")) {
+    const tool = button.dataset.tool;
+    button.setAttribute("aria-pressed", String(state.tool === tool));
+    button.disabled = tool.startsWith("reference-") ? !state.reference :
+      !frame || (["direction", "hide", "reveal"].includes(tool) && (!grip || !sourceGuide()));
+  }
+  for (const button of document.querySelectorAll("[data-view]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
+  }
+  for (const button of document.querySelectorAll("[data-zoom]")) {
+    button.disabled = referenceTool() ? !state.reference : !frame;
+    button.setAttribute("aria-pressed", String(button.dataset.zoom === state.zoom));
+  }
+}
+function refresh() {
+  const frame = currentFrame();
+  const ref = state.reference;
+  const inReference = referenceTool();
+  byId("workspace-name").textContent = inReference ? "Equipment reference" : state.name;
+  byId("frame-name").textContent = inReference ? "Reference marks" :
+    frame ? `Frame ${String(state.frame + 1).padStart(2, "0")} · ${frame.name.replace(/[-_]/g, " ")}` : "Load a frame to start";
+  byId("frame-count").textContent = `${state.frames.length} frames`;
+  byId("reference-size").textContent = ref ? `${ref.image.width} × ${ref.image.height}` : "";
+  const image = inReference ? ref?.image : frame?.image;
+  byId("resolution").textContent = image ? `${image.width} × ${image.height}` : "";
+  const tracked = state.tracked?.[state.frame];
+  const manual = state.marks.has(state.frame);
+  const review = tracked?.needs_review && !manual;
+  byId("frame-state").textContent = manual ? "Marked" : review ? "Review grip" :
+    state.trackPreview && tracked?.point ? "Tracked preview" : gripAt(state.frame) ? "Interpolated" : "No grip";
+  byId("frame-state").classList.toggle("review", Boolean(review));
+  byId("tracker-state").textContent = state.trackerAvailable ? "Local" : "Unavailable";
+  const reviewCount = state.tracked?.filter((item) => item.needs_review).length || 0;
+  byId("track-info").textContent = state.tracking ? "Comparing tracks from nearby marks…" :
+    state.tracked ? `${reviewCount} frames flagged for review.` :
+      state.marks.size ? `${state.marks.size} marked frames. Interpolation is active.` : "Mark a grip to start a track.";
+  byId("canvas-hint").textContent = toolHints[state.tool];
+  for (const [index, button] of [...byId("frames").children].entries()) {
+    button.setAttribute("aria-current", String(state.frame === index));
+    const flag = button.lastElementChild;
+    flag.className = "thumb-indicator";
+    if (state.marks.has(index)) flag.classList.add("marked");
+    else if (state.tracked?.[index]?.needs_review) flag.classList.add("review");
+  }
+  drawScene();
+  drawReferencePreview();
+  updateButtons();
+}
+function scrollToFrame() {
+  byId("frames").children[state.frame]?.scrollIntoView({block: "nearest", inline: "nearest"});
+}
+function selectFrame(index) {
+  if (!state.frames.length) return;
+  state.frame = Math.max(0, Math.min(index, state.frames.length - 1));
+  state.activeStroke = null;
+  if (referenceTool()) state.tool = "grip";
+  if (["direction", "hide", "reveal"].includes(state.tool) && !gripAt(state.frame)) state.tool = "grip";
+  refresh();
+  scrollToFrame();
+}
+function suggestedFrame() {
+  const candidates = state.frames.map((_, index) => index).filter((index) => !state.marks.has(index));
+  if (!candidates.length) return null;
+  const marked = [...state.marks.keys()];
+  const ranked = candidates.map((index) => {
+    const track = state.tracked?.[index];
+    const separation = marked.length ? Math.min(...marked.map((mark) => Math.abs(index - mark))) :
+      state.frames.length - Math.abs(index - Math.floor(state.frames.length / 2));
+    return {index, priority: (track?.needs_review ? 100 : 0) + (track?.agreement || 0) + separation};
+  });
+  return ranked.reduce((best, item) => item.priority > best.priority ? item : best).index;
+}
+function pointerPoint(event) {
+  const rect = scene.getBoundingClientRect();
+  const scale = Math.min(rect.width / scene.width, rect.height / scene.height);
+  const x = (event.clientX - rect.left - (rect.width - scene.width * scale) / 2) / scale;
+  const y = (event.clientY - rect.top - (rect.height - scene.height * scale) / 2) / scale;
+  if (x < 0 || y < 0 || x >= scene.width || y >= scene.height) return null;
+  return [Math.floor(x) + 0.5, Math.floor(y) + 0.5];
+}
+function activeCursor(event) {
+  const point = pointerPoint(event);
+  byId("cursor-position").textContent = point ? `x ${Math.floor(point[0])}, y ${Math.floor(point[1])}` : "";
+  return point;
+}
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function matchesPoint(point, width, height) {
+  return Array.isArray(point) && point.length === 2 && point.every(Number.isFinite) &&
+    point[0] >= 0 && point[0] < width && point[1] >= 0 && point[1] < height;
+}
+function validateMap(raw, valueValid) {
+  if (!Array.isArray(raw)) throw new Error("The marks file has an invalid format.");
+  const validated = new Map();
+  for (const entry of raw) {
+    if (!Array.isArray(entry) || entry.length !== 2 || !Number.isInteger(entry[0]) ||
+      entry[0] < 0 || entry[0] >= state.frames.length || !valueValid(entry[1])) {
+      throw new Error("The marks file contains an invalid frame or point.");
+    }
+    validated.set(...entry);
+  }
+  return validated;
+}
+function restoreMarks(project) {
+  const size = [state.frames[0].image.width, state.frames[0].image.height];
+  if (project?.version !== 1 || project.names?.length !== state.frames.length ||
+      !state.frames.every((frame, index) => frame.name === project.names[index]) ||
+      project.size?.[0] !== size[0] || project.size?.[1] !== size[1]) {
+    throw new Error("Load the same base frames before reopening this marks file.");
+  }
+  const ref = state.reference;
+  const referenceSize = [ref.image.width, ref.image.height];
+  if (project.reference?.size?.[0] !== referenceSize[0] || project.reference?.size?.[1] !== referenceSize[1] ||
+      ![project.reference.grip, project.reference.tip].every(
+        (point) => point === null || matchesPoint(point, ...referenceSize)
+      )) throw new Error("Load the same equipment PNG before reopening these marks.");
+  const marks = validateMap(project.marks, (point) => matchesPoint(point, ...size));
+  const blades = validateMap(project.bladeMarks, (guide) => Number.isFinite(guide?.angle) &&
+    Number.isFinite(guide?.length) && guide.length > 0);
+  const strokes = validateMap(project.strokes, (items) => Array.isArray(items) && items.every((stroke) =>
+    typeof stroke?.erase === "boolean" && Number.isFinite(stroke.width) && stroke.width > 0 &&
+    stroke.width <= 18 && Array.isArray(stroke.points) && stroke.points.every((point) => matchesPoint(point, ...size))));
+  state.marks = marks;
+  state.bladeMarks = blades;
+  state.strokes = strokes;
+  state.reference.grip = project.reference.grip;
+  state.reference.tip = project.reference.tip;
+  invalidateTrack();
+  refresh();
+}
+
+scene.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  const point = activeCursor(event);
+  if (!point) return;
+  if (referenceTool() && state.reference) {
+    if (state.tool === "reference-grip") {
+      state.reference.grip = point;
+      state.tool = state.reference.tip ? "grip" : "reference-tip";
+    } else {
+      state.reference.tip = point;
+      state.tool = state.reference.grip ? "grip" : "reference-grip";
+    }
+    setStatus("Reference mark saved.");
+  } else if (state.tool === "grip" && currentFrame()) {
+    state.marks.set(state.frame, point);
+    invalidateTrack();
+    setStatus("Grip marked. Track again to update the surrounding frames.");
+  } else if (state.tool === "direction" && gripAt(state.frame) && sourceGuide()) {
+    const guide = direction(gripAt(state.frame), point);
+    if (guide.length < 1) return;
+    state.bladeMarks.set(state.frame, {angle: guide.angle, length: guide.length / sourceGuide().length});
+    setStatus("Blade direction and length marked.");
+  } else if (["hide", "reveal"].includes(state.tool) && gripAt(state.frame) && sourceGuide()) {
+    state.activeStroke = {frame: state.frame, erase: state.tool === "reveal", width: state.brush, points: [point]};
+    scene.setPointerCapture(event.pointerId);
+  }
+  refresh();
+});
+scene.addEventListener("pointermove", (event) => {
+  const point = activeCursor(event);
+  const stroke = state.activeStroke;
+  if (!stroke || !point || distance(point, stroke.points.at(-1)) < 0.5) return;
+  stroke.points.push(point);
+  drawScene();
+});
+function finishStroke() {
+  const stroke = state.activeStroke;
+  if (!stroke) return;
+  const strokes = state.strokes.get(stroke.frame) || [];
+  strokes.push(stroke);
+  state.strokes.set(stroke.frame, strokes);
+  state.activeStroke = null;
+  refresh();
+}
+scene.addEventListener("pointerup", finishStroke);
+scene.addEventListener("pointercancel", finishStroke);
+scene.addEventListener("pointerleave", () => { byId("cursor-position").textContent = ""; });
+
+for (const button of document.querySelectorAll("[data-tool]")) {
+  button.addEventListener("click", () => {
+    stopPlayback();
+    state.tool = button.dataset.tool;
+    if (["hide", "reveal"].includes(state.tool)) state.view = "composite";
+    refresh();
+  });
+}
+for (const button of document.querySelectorAll("[data-view]")) {
+  button.addEventListener("click", () => {
+    state.view = button.dataset.view;
+    if (referenceTool()) state.tool = "grip";
+    refresh();
+  });
+}
+for (const button of document.querySelectorAll("[data-zoom]")) {
+  button.addEventListener("click", () => {
+    stopPlayback();
+    state.zoom = button.dataset.zoom;
+    refresh();
+    const stage = byId("stage");
+    if (state.zoom === "fit") {
+      stage.scrollTo(0, 0);
+      return;
+    }
+    const focus = (referenceTool() ? state.reference?.grip : gripAt(state.frame)) ||
+      [scene.width / 2, scene.height / 2];
+    const sceneRect = scene.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    const scale = Number(state.zoom);
+    stage.scrollTo(
+      stage.scrollLeft + sceneRect.left - stageRect.left + focus[0] * scale - stage.clientWidth / 2,
+      stage.scrollTop + sceneRect.top - stageRect.top + focus[1] * scale - stage.clientHeight / 2,
+    );
+  });
+}
+byId("demo").addEventListener("change", (event) => loadDemo(event.target.value).catch((error) =>
+  setStatus(error.message, true)));
+byId("base-files").addEventListener("change", async (event) => {
+  const files = [...event.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
+  if (!files.length) return;
+  const revision = ++state.loadRevision;
+  try {
+    if (files.length > 120 || files.reduce((total, file) => total + file.size, 0) > 32 * 1024 * 1024) {
+      throw new Error("Load at most 120 PNG frames and 32 MB of images.");
+    }
+    const frames = await Promise.all(files.map(fromFile));
+    if (revision !== state.loadRevision) return;
+    if (frames.some((frame) => frame.image.width !== frames[0].image.width ||
+        frame.image.height !== frames[0].image.height)) throw new Error("All base frames must share a canvas size.");
+    replaceFrames(frames, "Imported animation", null);
+    byId("demo").value = "";
+    setStatus("Base frames loaded in filename order.");
+    refresh();
+  } catch (error) {
+    setStatus(error.message, true);
+  } finally {
+    event.target.value = "";
+  }
+});
+byId("reference-file").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const revision = ++state.loadRevision;
+  try {
+    const reference = await fromFile(file);
+    if (revision !== state.loadRevision) return;
+    stopPlayback();
+    state.reference = {...reference, grip: null, tip: null};
+    state.bladeMarks.clear();
+    state.frames.forEach((frame) => { delete frame.guide; });
+    state.tool = "reference-grip";
+    setStatus("Mark the grip and tip on the equipment image.");
+    refresh();
+  } catch (error) {
+    setStatus(error.message, true);
+  } finally {
+    event.target.value = "";
+  }
+});
+byId("reference-edit").addEventListener("click", () => {
+  stopPlayback();
+  state.tool = referenceTool() ? "grip" : "reference-grip";
+  refresh();
+});
+byId("clear-mark").addEventListener("click", () => {
+  state.marks.delete(state.frame);
+  state.bladeMarks.delete(state.frame);
+  invalidateTrack();
+  refresh();
+});
+byId("undo-stroke").addEventListener("click", () => {
+  state.strokes.get(state.frame)?.pop();
+  refresh();
+});
+byId("brush").addEventListener("input", (event) => {
+  state.brush = Number(event.target.value);
+  byId("brush-size").value = `${state.brush} px`;
+});
+byId("next-mark").addEventListener("click", () => {
+  const index = suggestedFrame();
+  if (index === null) return;
+  stopPlayback();
+  selectFrame(index);
+  state.tool = "grip";
+  setStatus(state.tracked?.[index]?.needs_review ?
+    "Review this grip. The tracked points disagree or were hard to see." :
+    "This frame is far from an existing grip mark.");
+  refresh();
+});
+byId("run-tracker").addEventListener("click", async () => {
+  stopPlayback();
+  const revision = state.trackRevision;
+  const payload = {marks: entries(state.marks).map(([frame, point]) => ({frame, point}))};
+  if (state.demoId) payload.demo = state.demoId;
+  else payload.frames = state.frames.map((frame) => frame.url);
+  state.tracking = true;
+  setStatus("Running CoTracker3 locally. A short clip can take up to a minute on CPU.");
+  refresh();
+  try {
+    const result = await (await request("/api/track", payload)).json();
+    if (revision === state.trackRevision && result.points.length === state.frames.length) {
+      state.tracked = result.points;
+      setStatus("Tracking complete. Preview the track and review the amber frames.");
+    } else {
+      setStatus("The marks changed during tracking. Run tracking again for the current marks.");
+    }
+  } catch (error) {
+    setStatus(error.message, true);
+  } finally {
+    state.tracking = false;
+    refresh();
+  }
+});
+byId("preview-track").addEventListener("click", () => {
+  state.trackPreview = !state.trackPreview;
+  setStatus(state.trackPreview ? "Showing visible tracked grips. Flagged frames use interpolation." :
+    "Showing marked-keyframe interpolation.");
+  refresh();
+});
+byId("previous-frame").addEventListener("click", () => { stopPlayback(); selectFrame(state.frame - 1); });
+byId("next-frame").addEventListener("click", () => { stopPlayback(); selectFrame(state.frame + 1); });
+byId("play").addEventListener("click", () => {
+  if (state.playback !== null) { stopPlayback(); refresh(); return; }
+  state.playback = setInterval(() => selectFrame((state.frame + 1) % state.frames.length), 125);
+  byId("play").textContent = "Pause";
+  refresh();
+});
+byId("export-frame").addEventListener("click", () => {
+  equipmentFor(state.frame).toBlob((blob) => {
+    if (blob) download(blob, `equipment-${String(state.frame + 1).padStart(3, "0")}.png`);
+  });
+  setStatus("Exported the transparent equipment layer.");
+});
+byId("export-zip").addEventListener("click", async () => {
+  stopPlayback();
+  state.exporting = true;
+  refresh();
+  try {
+    const frames = state.frames.map((_, index) => equipmentFor(index).toDataURL("image/png"));
+    const response = await request("/api/export", {frames});
+    download(await response.blob(), "equipment-layers.zip");
+    setStatus(`Exported ${frames.length} transparent equipment layers.`);
+  } catch (error) {
+    setStatus(error.message, true);
+  } finally {
+    state.exporting = false;
+    refresh();
+  }
+});
+byId("save-marks").addEventListener("click", () => {
+  const image = state.frames[0].image;
+  const reference = state.reference;
+  const project = {
+    version: 1, names: state.frames.map((frame) => frame.name), size: [image.width, image.height],
+    reference: {size: [reference.image.width, reference.image.height], grip: reference.grip, tip: reference.tip},
+    marks: entries(state.marks), bladeMarks: entries(state.bladeMarks), strokes: entries(state.strokes),
+  };
+  download(new Blob([JSON.stringify(project, null, 2)], {type: "application/json"}), "grip-marks.json");
+});
+byId("marks-file").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    restoreMarks(JSON.parse(await file.text()));
+    setStatus("Marks loaded. Run tracking to recompute the grip track.");
+  } catch (error) {
+    setStatus(error.message, true);
+  } finally {
+    event.target.value = "";
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey ||
+      ["INPUT", "SELECT", "BUTTON"].includes(event.target.tagName)) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    stopPlayback();
+    selectFrame(state.frame + (event.key === "ArrowLeft" ? -1 : 1));
+  }
+  if (event.code === "Space" && !byId("play").disabled) {
+    event.preventDefault();
+    byId("play").click();
+  }
+});
+
+refresh();
+request("/api/demos").then((response) => response.json()).then(async ({demos, tracker_available: available}) => {
+  state.demos = demos;
+  state.trackerAvailable = available;
+  for (const demo of demos) byId("demo").add(new Option(demo.name, demo.id));
+  if (demos.length && !state.frames.length && state.loadRevision === 0) {
+    byId("demo").value = demos[0].id;
+    await loadDemo(demos[0].id);
+  } else {
+    refresh();
+  }
+}).catch((error) => setStatus(error.message, true));

@@ -1,0 +1,317 @@
+"""Serve the local sprite attachment editor and its CoTracker3 endpoint."""
+import argparse
+import base64
+from binascii import Error as Base64Error
+from functools import partial
+from hashlib import file_digest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import io
+import json
+from pathlib import Path
+import math
+import sys
+import threading
+from urllib.parse import urlsplit
+from zipfile import ZIP_DEFLATED, ZipFile
+
+import numpy as np
+from PIL import Image, UnidentifiedImageError
+
+WORKSPACE = Path(__file__).resolve().parents[1]
+APP = WORKSPACE / "apps/grip-editor"
+CACHE = WORKSPACE / "data/cache/cotracker3"
+TRACKER_SOURCE = CACHE / "co-tracker-82e02e8029753ad4ef13cf06be7f4fc5facdda4d"
+TRACKER_WEIGHTS = CACHE / "scaled_offline.pth"
+TRACKER_DIGEST = "2670d4562ed69326dda775a26e54883925cd11b6fc9b24cb7aa9f8078bce7834"
+DEMO_MOTIONS = {"diagonal": "Diagonal swing", "return-cut": "Return cut"}
+MAX_FRAMES = 120
+MAX_DIMENSION = 512
+MAX_REQUEST_BYTES = 48 * 1024 * 1024
+
+
+def prepared_demos(*, prefer_high_resolution=True):
+    result = {}
+    marks_path = WORKSPACE / "configs/mpfb-sword-fresh-grip-marks.json"
+    marks = json.loads(marks_path.read_text()) if marks_path.is_file() else {}
+    clips = []
+    for motion, title in DEMO_MOTIONS.items():
+        root = WORKSPACE / f"runs/mpfb-sword-{motion}-inbetweens-3"
+        selected = root
+        if prefer_high_resolution:
+            candidates = (root.with_name(f"{root.name}-384px-editor"), root.with_name(f"{root.name}-384px"), root)
+            selected = next((candidate for candidate in candidates if (candidate / "poses.json").is_file()), root)
+        clips.append((motion, motion, title, selected))
+        if selected != root:
+            clips.append((motion, f"{motion}-96", title, root))
+    for motion, demo_id, title, root in clips:
+        source_manifest = root / "poses.json"
+        if not source_manifest.is_file():
+            continue
+        metadata = json.loads(source_manifest.read_text())
+        paths = {pose: root / "renders" / pose / "base.png" for pose in metadata["poses"][1:]}
+        neutral = root / "renders/neutral"
+        reference = neutral / "unoccluded-reference.png"
+        if not reference.is_file():
+            reference = neutral / "sword-crystal.png"
+        if not reference.is_file() or not (neutral / "width-landmarks.json").is_file() or any(
+            not path.is_file() or not (path.parent / "width-landmarks.json").is_file() for path in paths.values()
+        ):
+            continue
+
+        def guide(folder):
+            landmarks = json.loads((folder / "width-landmarks.json").read_text())
+            vector = np.array(landmarks["tip"]) - landmarks["guard"]
+            length = float(np.linalg.norm(vector))
+            normal = np.array((-vector[1], vector[0])) / length
+            width = sum(abs(np.dot(np.array(landmarks[key]) - landmarks["guard"], normal))
+                        for key in ("blade_edge", "blade_face"))
+            return {"angle": float(np.arctan2(vector[1], vector[0])), "length": length, "width": float(width),
+                    "grip": landmarks["grip"]}
+
+        source = guide(neutral)
+        source_size = image_size(reference)
+        src_grip = [p * side for p, side in zip(source["grip"], source_size)]
+        src_tip = [value + delta * source["length"] * side for value, delta, side in zip(
+            src_grip, (math.cos(source["angle"]), math.sin(source["angle"])), source_size
+        )]
+        frames = []
+        for index, (pose, path) in enumerate(paths.items()):
+            blade = guide(path.parent)
+            grip = marks.get(motion, {}).get(pose)
+            if grip is not None and source_size != (96, 96):
+                grip = [position * side for position, side in zip(blade["grip"], source_size)]
+            frames.append({
+                "name": pose, "url": f"/demo/{demo_id}/{index}.png",
+                "guide": {"angle": blade["angle"], "length": blade["length"] / source["length"],
+                          "width": blade["width"] / source["width"]},
+                "grip": grip,
+            })
+        result[demo_id] = {
+            "paths": list(paths.values()), "reference_path": reference,
+            "manifest": {
+                "id": demo_id, "name": f"{title} · {source_size[0]} px", "frames": frames,
+                "reference": {"url": f"/demo/{demo_id}/reference.png", "grip": src_grip, "tip": src_tip},
+            },
+        }
+    return result
+
+
+def image_size(path):
+    with Image.open(path) as image:
+        return image.size
+
+
+def read_png(value):
+    prefix = "data:image/png;base64,"
+    if not isinstance(value, str) or not value.startswith(prefix):
+        raise ValueError("Frames must be PNG images.")
+    try:
+        raw = base64.b64decode(value[len(prefix):], validate=True)
+        with Image.open(io.BytesIO(raw)) as image:
+            if image.format != "PNG" or min(image.size) < 2 or max(image.size) > MAX_DIMENSION:
+                raise ValueError(f"PNG dimensions must be between 2 and {MAX_DIMENSION} pixels.")
+            return raw, image.convert("RGBA")
+    except (Base64Error, UnidentifiedImageError, OSError, Image.DecompressionBombError) as error:
+        raise ValueError("Invalid PNG image.") from error
+
+
+def tracking_queries(raw, count, size):
+    if not isinstance(raw, list) or not 1 <= len(raw) <= 24:
+        raise ValueError("Add between 1 and 24 grip marks.")
+    marks = []
+    for mark in raw:
+        if not isinstance(mark, dict):
+            raise ValueError("Each grip mark needs a frame and point.")
+        frame, point = mark.get("frame"), mark.get("point")
+        if type(frame) is not int or not 0 <= frame < count:
+            raise ValueError("Invalid mark frame.")
+        if not isinstance(point, list) or len(point) != 2 or any(
+            type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value < limit
+            for value, limit in zip(point, size)
+        ):
+            raise ValueError("A grip mark lies outside its frame.")
+        marks.append((frame, float(point[0]), float(point[1])))
+    if len({mark[0] for mark in marks}) != len(marks):
+        raise ValueError("Use one grip mark per frame.")
+    return sorted(marks)
+
+
+def combine_tracks(tracks, visible, marks, size):
+    result = []
+    for frame, points in enumerate(tracks):
+        left = next((index for index in reversed(range(len(marks))) if marks[index][0] <= frame), None)
+        right = next((index for index, mark in enumerate(marks) if mark[0] >= frame), None)
+        if left is not None and left == right:
+            result.append({"point": list(marks[left][1:]), "agreement": 0.0, "needs_review": False})
+            continue
+        neighbors = [index for index in (left, right) if index is not None]
+        candidates = [i for i in neighbors if visible[frame, i] and np.isfinite(points[i]).all()
+                      and all(0 <= p < dim for p, dim in zip(points[i], size))]
+        agreement = None
+        if len(candidates) == 2:
+            agreement = float(np.linalg.norm(points[left] - points[right]))
+            ratio = (frame - marks[left][0]) / (marks[right][0] - marks[left][0])
+            point = (points[left] * (1 - ratio) + points[right] * ratio).tolist()
+        else:
+            point = points[candidates[0]].tolist() if candidates else None
+        threshold = max(size) * (3 / 96)
+        result.append({"point": point, "agreement": agreement,
+                       "needs_review": len(candidates) < len(neighbors) or (agreement or 0) > threshold})
+    return result
+
+
+class Tracker:
+    def __init__(self, device):
+        self.device = device
+        self.model = None
+        self.lock = threading.Lock()
+
+    @property
+    def available(self):
+        return TRACKER_WEIGHTS.is_file() and (TRACKER_SOURCE / "cotracker/predictor.py").is_file()
+
+    def track(self, images, marks):
+        if not self.available:
+            raise RuntimeError("The CoTracker3 source or checkpoint is missing. See the editor setup instructions.")
+        import torch
+        with self.lock:
+            if self.model is None:
+                with TRACKER_WEIGHTS.open("rb") as weights:
+                    if file_digest(weights, "sha256").hexdigest() != TRACKER_DIGEST:
+                        raise RuntimeError("The CoTracker3 checkpoint failed its checksum.")
+                sys.path.insert(0, str(TRACKER_SOURCE))
+                from cotracker.predictor import CoTrackerPredictor
+                if self.device == "cpu":
+                    torch.set_num_threads(4)
+                self.model = CoTrackerPredictor(checkpoint=str(TRACKER_WEIGHTS), offline=True, v2=False)
+                if self.device == "cpu":
+                    self.model.interp_shape = (256, 256)
+                self.model = self.model.eval().to(self.device)
+            pixels = np.stack([
+                np.asarray(Image.alpha_composite(Image.new("RGBA", image.size, "#dce3e8"), image).convert("RGB"))
+                for image in images
+            ])
+            video = torch.from_numpy(pixels).permute(0, 3, 1, 2)[None].float().to(self.device)
+            queries = torch.tensor([marks], dtype=torch.float32, device=self.device)
+            with torch.inference_mode():
+                tracks, visible = self.model(video, queries=queries, backward_tracking=True)
+            points = tracks[0].detach().cpu().numpy()
+            validity = visible[0].reshape(len(images), len(marks)).detach().cpu().numpy().astype(bool)
+        return combine_tracks(points, validity, marks, images[0].size)
+
+
+class EditorHandler(BaseHTTPRequestHandler):
+    def __init__(self, *args, demos, tracker, **kwargs):
+        self.demos = demos
+        self.tracker = tracker
+        super().__init__(*args, **kwargs)
+
+    def send_data(self, body, content_type, status=200, *, attachment=None):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        if attachment:
+            self.send_header("Content-Disposition", f'attachment; filename="{attachment}"')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_json(self, value, status=200):
+        self.send_data(json.dumps(value).encode(), "application/json", status)
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        files = {"/": ("index.html", "text/html; charset=utf-8"),
+                 "/editor.js": ("editor.js", "text/javascript; charset=utf-8"),
+                 "/editor.css": ("editor.css", "text/css; charset=utf-8")}
+        if path in files:
+            name, content_type = files[path]
+            self.send_data((APP / name).read_bytes(), content_type)
+        elif path == "/api/demos":
+            self.send_json({"demos": [demo["manifest"] for demo in self.demos.values()],
+                            "tracker_available": self.tracker.available})
+        elif path.startswith("/demo/"):
+            _, _, motion, filename, *rest = (path + "/").split("/")
+            demo = self.demos.get(motion)
+            asset = None
+            if demo and rest == [""]:
+                if filename == "reference.png":
+                    asset = demo["reference_path"]
+                elif filename.endswith(".png") and filename[:-4].isdigit():
+                    index = int(filename[:-4])
+                    if index < len(demo["paths"]):
+                        asset = demo["paths"][index]
+            if asset is None:
+                self.send_json({"error": "Demo image not found."}, 404)
+            else:
+                self.send_data(asset.read_bytes(), "image/png")
+        else:
+            self.send_json({"error": "Page not found."}, 404)
+
+    def do_POST(self):
+        if self.path not in ("/api/track", "/api/export"):
+            self.send_json({"error": "Unknown operation."}, 404)
+            return
+        try:
+            origin = self.headers.get("Origin")
+            if origin and urlsplit(origin).netloc != self.headers.get("Host"):
+                self.send_json({"error": "Open the editor from its local address."}, 403)
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= MAX_REQUEST_BYTES:
+                self.send_json({"error": "Request is empty or too large."}, 413)
+                return
+            payload = json.loads(self.rfile.read(length))
+            if not isinstance(payload, dict):
+                raise ValueError("Invalid request.")
+            if self.path == "/api/track":
+                self.track_request(payload)
+            else:
+                self.export_request(payload)
+        except (ValueError, KeyError, TypeError) as error:
+            self.send_json({"error": str(error)}, 400)
+        except (RuntimeError, ImportError) as error:
+            self.send_json({"error": str(error)}, 503)
+
+    def track_request(self, payload):
+        if payload.get("demo") in self.demos:
+            images = []
+            for path in self.demos[payload["demo"]]["paths"]:
+                with Image.open(path) as image:
+                    images.append(image.convert("RGBA"))
+        else:
+            frames = payload.get("frames")
+            if not isinstance(frames, list) or not 2 <= len(frames) <= MAX_FRAMES:
+                raise ValueError(f"Load between 2 and {MAX_FRAMES} frames to track.")
+            images = [read_png(frame)[1] for frame in frames]
+        if len({image.size for image in images}) != 1:
+            raise ValueError("All base frames must share a canvas size.")
+        marks = tracking_queries(payload.get("marks"), len(images), images[0].size)
+        self.send_json({"points": self.tracker.track(images, marks), "tracker": "CoTracker3"})
+
+    def export_request(self, payload):
+        frames = payload.get("frames")
+        if not isinstance(frames, list) or not 1 <= len(frames) <= MAX_FRAMES:
+            raise ValueError(f"Select between 1 and {MAX_FRAMES} equipment layers.")
+        output = io.BytesIO()
+        with ZipFile(output, "w", ZIP_DEFLATED) as archive:
+            for index, frame in enumerate(frames):
+                content, _ = read_png(frame)
+                archive.writestr(f"equipment/{index + 1:03d}.png", content)
+        self.send_data(output.getvalue(), "application/zip", attachment="equipment-layers.zip")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    args = parser.parse_args()
+    handler = partial(EditorHandler, demos=prepared_demos(), tracker=Tracker(args.device))
+    with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
+        print(f"Grip editor running at http://127.0.0.1:{server.server_port}/", flush=True)
+        server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141c1a">
+  <title>Grip Studio</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script src="/editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">⌖</span><h1>Grip Studio</h1></div>
+    <div class="header-actions">
+      <button id="export-frame" type="button" class="button subtle">Export frame</button>
+      <button id="export-zip" type="button" class="button accent">Export layers <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="workspace" aria-label="Sprite editor">
+      <aside class="project panel">
+        <h2>Project</h2>
+        <label class="field-label" for="demo">Example animation</label>
+        <select id="demo"><option value="">Select an example</option></select>
+        <div class="stack source-actions">
+          <label class="button file">Load base frames<input type="file" id="base-files" accept="image/png" multiple></label>
+          <label class="button file">Load equipment PNG<input type="file" id="reference-file" accept="image/png"></label>
+        </div>
+        <section class="reference-panel">
+          <div class="section-title"><h3>Equipment reference</h3><span id="reference-size"></span></div>
+          <button type="button" class="reference-thumb" id="reference-edit" aria-label="Show equipment reference">
+            <canvas id="reference-preview" width="96" height="96" aria-hidden="true"></canvas>
+          </button>
+          <div class="pair">
+            <button type="button" class="button compact" data-tool="reference-grip">Set grip</button>
+            <button type="button" class="button compact" data-tool="reference-tip">Set tip</button>
+          </div>
+        </section>
+        <div class="footer-tools">
+          <button class="text-button" type="button" id="save-marks">Save marks</button>
+          <label class="text-button file">Load marks<input type="file" id="marks-file" accept=".json,application/json"></label>
+        </div>
+      </aside>
+
+      <section class="viewport panel" aria-label="Frame preview">
+        <div class="viewport-header">
+          <div>
+            <div class="eyebrow" id="workspace-name">Animation</div>
+            <h2 id="frame-name">Load a frame to start</h2>
+          </div>
+          <div class="segmented" aria-label="Preview mode">
+            <button type="button" data-view="composite" aria-pressed="true">Composite</button>
+            <button type="button" data-view="base" aria-pressed="false">Base</button>
+            <button type="button" data-view="layer" aria-pressed="false">Layer</button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage-inner">
+            <canvas id="scene" width="96" height="96" aria-label="Sprite preview. Click to place the selected grip or blade mark." tabindex="0"></canvas>
+          </div>
+        </div>
+        <div class="viewport-footer">
+          <div id="canvas-hint">Mark the grip on the clean frame.</div>
+          <div class="segmented zoom-controls" aria-label="Canvas zoom">
+            <button type="button" data-zoom="fit" aria-pressed="true">Fit</button>
+            <button type="button" data-zoom="1" aria-pressed="false">100%</button>
+            <button type="button" data-zoom="2" aria-pressed="false">200%</button>
+            <button type="button" data-zoom="4" aria-pressed="false">400%</button>
+          </div>
+          <div class="coordinates"><span id="resolution">96 × 96</span><span id="cursor-position"></span></div>
+        </div>
+      </section>
+
+      <aside class="inspector panel">
+        <div class="section-title"><h2>Placement</h2><span class="frame-state" id="frame-state">No grip</span></div>
+        <div class="pair">
+          <button type="button" class="button" data-tool="grip" aria-pressed="true">Mark grip</button>
+          <button type="button" class="button" data-tool="direction" aria-pressed="false">Mark blade tip</button>
+        </div>
+        <button type="button" id="clear-mark" class="text-button">Clear this frame’s marks</button>
+        <div class="track-tools">
+          <div class="section-title"><h3>Grip tracking</h3><span id="tracker-state">Checking…</span></div>
+          <button type="button" id="run-tracker" class="button primary">Track with CoTracker3</button>
+          <button type="button" id="preview-track" class="button" aria-pressed="false">Preview tracked grips</button>
+          <button type="button" id="next-mark" class="button">Suggest next mark <span aria-hidden="true">→</span></button>
+          <p id="track-info" class="secondary-copy">Mark a grip to start a track.</p>
+        </div>
+        <section class="occlusion">
+          <div class="section-title"><h3>Occlusion</h3><button type="button" id="undo-stroke" class="text-button">Undo stroke</button></div>
+          <p class="secondary-copy">Paint over the layer where the hand or body should cover it.</p>
+          <div class="pair">
+            <button type="button" class="button" data-tool="hide" aria-pressed="false">Hide</button>
+            <button type="button" class="button" data-tool="reveal" aria-pressed="false">Reveal</button>
+          </div>
+          <label class="range-label">Brush <output id="brush-size">4 px</output><input type="range" min="1" max="18" value="4" id="brush"></label>
+        </section>
+      </aside>
+    </section>
+    <section class="timeline panel" aria-label="Frame timeline">
+      <div class="timeline-header">
+        <div class="section-title"><h2>Timeline</h2><span id="frame-count">0 frames</span></div>
+        <div class="timeline-actions">
+          <div class="legend"><span><i class="key-dot"></i> Marked</span><span><i class="review-dot"></i> Review</span></div>
+          <button type="button" class="button compact" id="previous-frame" aria-label="Previous frame">←</button>
+          <button type="button" class="button compact" id="next-frame" aria-label="Next frame">→</button>
+          <button type="button" class="button compact" id="play">Play</button>
+        </div>
+      </div>
+      <div id="frames" class="frames"></div>
+    </section>
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

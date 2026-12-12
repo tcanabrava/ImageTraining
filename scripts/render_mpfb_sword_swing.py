@@ -87,7 +87,7 @@ def swing_frames(motion, inbetweens):
     return frames, frame_times
 
 
-def body_visibility(body, camera, guides):
+def body_visibility(body, camera, guides, resolution=pilot.SIZE, projected=None):
     """Approximate visibility at the sword's plane using the posed body only."""
     graph = bpy.context.evaluated_depsgraph_get()
     tree = BVHTree.FromObject(body, graph)
@@ -97,21 +97,28 @@ def body_visibility(body, camera, guides):
     local_direction = (inverse_body.to_3x3() @ direction).normalized()
     normal = (guides["tip"] - guides["guard"]).cross(guides["blade_edge"] - guides["guard"]).normalized()
     denominator = direction.dot(normal)
-    size = 2 * pilot.SIZE
+    size = 2 * resolution
     visibility = np.ones((size, size), dtype=np.float32)
     if abs(denominator) < 1e-5:
         return visibility[::2, ::2].copy()
+    x_bounds = y_bounds = (0, size)
+    if projected is not None and resolution > pilot.SIZE:
+        # The guide extents plus margin cover the handle and blade on the editor canvas.
+        xy = np.array(list(projected.values()))
+        left, top = np.maximum(0, np.floor((xy.min(axis=0) - 0.08) * size).astype(int))
+        right, bottom = np.minimum(size, np.ceil((xy.max(axis=0) + 0.08) * size).astype(int))
+        x_bounds, y_bounds = (left, right), (top, bottom)
     # A small depth allowance keeps the near surface of the thickened blade visible.
-    for y in range(size):
+    for y in range(*y_bounds):
         screen_y = (0.5 - (y + 0.5) / size) * camera.data.ortho_scale
-        for x in range(size):
+        for x in range(*x_bounds):
             screen_x = ((x + 0.5) / size - 0.5) * camera.data.ortho_scale
             start = camera_matrix @ Vector((screen_x, screen_y, 0))
             sword_distance = (guides["grip"] - start).dot(normal) / denominator
             hit, _, _, _ = tree.ray_cast(inverse_body @ start, local_direction)
             if hit is not None and (body.matrix_world @ hit - start).dot(direction) < sword_distance - 0.016:
                 visibility[y, x] = 0
-    return visibility.reshape(pilot.SIZE, 2, pilot.SIZE, 2).mean(axis=(1, 3))
+    return visibility.reshape(resolution, 2, resolution, 2).mean(axis=(1, 3))
 
 
 def main():
@@ -119,12 +126,20 @@ def main():
     parser.add_argument("--geometry-only", action="store_true", help="Export guides for the existing swing renders.")
     parser.add_argument("--inbetweens", type=int, default=0, help="Render extra frames between swing poses.")
     parser.add_argument("--motion", choices=MOTIONS, default="swing")
+    parser.add_argument("--resolution", type=int, default=pilot.SIZE, help="Native render size in pixels.")
+    parser.add_argument("--editor-preview", action="store_true", help="Use studio lighting for interactive review.")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if args.inbetweens < 0:
         parser.error("--inbetweens cannot be negative")
+    if not 2 <= args.resolution <= 512:
+        parser.error("--resolution must be between 2 and 512")
     root = ROOT if args.motion == "swing" else ROOT.with_name(f"mpfb-sword-{args.motion}")
     if args.inbetweens:
         root = root.with_name(f"{root.name}-inbetweens-{args.inbetweens}")
+    if args.resolution != pilot.SIZE:
+        root = root.with_name(f"{root.name}-{args.resolution}px")
+    if args.editor_preview:
+        root = root.with_name(f"{root.name}-editor")
     motion = MOTIONS[args.motion]
     frames, frame_times = swing_frames(motion, args.inbetweens)
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
@@ -149,6 +164,16 @@ def main():
     wrap = pilot.material("Grip wrap", (0.095, 0.045, 0.028))
     anchor, pieces, points = sword("sword-crystal", rig, blade, metal, wrap, 1.09)
     clay, holdout, scene, camera = pilot.configure_scene(body)
+    scene.render.resolution_x = scene.render.resolution_y = args.resolution
+    if args.editor_preview:
+        scene.render.engine = "BLENDER_WORKBENCH"
+        scene.display.shading.light = "STUDIO"
+        scene.display.shading.color_type = "MATERIAL"
+        scene.display.shading.show_cavity = True
+        scene.display.shading.cavity_type = "BOTH"
+        scene.display.render_aa = "8"
+    elif args.resolution > pilot.SIZE:
+        scene.cycles.samples = 24
     camera.data.ortho_scale = 2.45
     camera.location = camera_location
     pilot.aim(camera, (0, 0, 0.94))
@@ -181,7 +206,7 @@ def main():
             point = world_to_camera_view(scene, camera, world)
             projected[label] = [round(point.x, 6), round(1 - point.y, 6)]
         (folder / "width-landmarks.json").write_text(json.dumps(projected) + "\n")
-        np.save(folder / "body-visibility.npy", body_visibility(body, camera, guides))
+        np.save(folder / "body-visibility.npy", body_visibility(body, camera, guides, args.resolution, projected))
         for obj in pieces:
             obj.hide_render = False
         if name == "neutral":
@@ -192,9 +217,14 @@ def main():
         if args.geometry_only:
             continue
         (folder / "landmarks.json").write_text(json.dumps(projected) + "\n")
-        body.data.materials[0] = holdout
-        scene.render.filepath = str(folder / "sword-crystal.png")
+        if args.editor_preview:
+            body.hide_render = True
+            scene.render.filepath = str(folder / "unoccluded-equipment.png")
+        else:
+            body.data.materials[0] = holdout
+            scene.render.filepath = str(folder / "sword-crystal.png")
         bpy.ops.render.render(write_still=True)
+        body.hide_render = False
 
     if args.geometry_only:
         return
@@ -203,7 +233,7 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(root / "scene.blend"))
     (root / "poses.json").write_text(json.dumps({
         "body_macro": macro, "poses": list(frames), "frame_times": frame_times, "key_poses": list(motion),
-        "motion": args.motion,
+        "motion": args.motion, "resolution": args.resolution, "editor_preview": args.editor_preview,
     }, indent=2) + "\n")
 
 

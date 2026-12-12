@@ -1,0 +1,977 @@
+{
+  "scope": "Two existing demo motions with visual grip marks. Blender blade guides are shared. The same annotated frames are excluded from both layouts.",
+  "motions": {
+    "diagonal": {
+      "four_marks": {
+        "frames": 15,
+        "tracker_used": 3,
+        "flagged": 12,
+        "mean": {
+          "interpolation": {
+            "mask_iou": 0.1945891024789575,
+            "grip_error_pixels": 3.6648552138502604
+          },
+          "editor": {
+            "mask_iou": 0.20963772389744195,
+            "grip_error_pixels": 3.5903143117487972
+          }
+        },
+        "frames_scored": [
+          {
+            "frame": "windup-to-raise-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.32432432432432434,
+                "grip_error_pixels": 1.2854906147211858
+              },
+              "editor": {
+                "mask_iou": 0.32432432432432434,
+                "grip_error_pixels": 1.2854906147211858
+              }
+            }
+          },
+          {
+            "frame": "windup-to-raise-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.17391304347826086,
+                "grip_error_pixels": 1.9587798964725227
+              },
+              "editor": {
+                "mask_iou": 0.17391304347826086,
+                "grip_error_pixels": 1.9587798964725227
+              }
+            }
+          },
+          {
+            "frame": "windup-to-raise-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.05263157894736842,
+                "grip_error_pixels": 3.1806523452289253
+              },
+              "editor": {
+                "mask_iou": 0.05263157894736842,
+                "grip_error_pixels": 3.1806523452289253
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.3114754098360656,
+                "grip_error_pixels": 5.6023318381650755
+              },
+              "editor": {
+                "mask_iou": 0.3114754098360656,
+                "grip_error_pixels": 5.6023318381650755
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.41333333333333333,
+                "grip_error_pixels": 6.085792439974031
+              },
+              "editor": {
+                "mask_iou": 0.41333333333333333,
+                "grip_error_pixels": 6.085792439974031
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.3010752688172043,
+                "grip_error_pixels": 6.6466529351180395
+              },
+              "editor": {
+                "mask_iou": 0.3010752688172043,
+                "grip_error_pixels": 6.6466529351180395
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.1484375,
+                "grip_error_pixels": 5.660966475385996
+              },
+              "editor": {
+                "mask_iou": 0.1484375,
+                "grip_error_pixels": 5.660966475385996
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.07142857142857142,
+                "grip_error_pixels": 4.428524518211456
+              },
+              "editor": {
+                "mask_iou": 0.07142857142857142,
+                "grip_error_pixels": 4.428524518211456
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.022058823529411766,
+                "grip_error_pixels": 4.079738305679653
+              },
+              "editor": {
+                "mask_iou": 0.022058823529411766,
+                "grip_error_pixels": 4.079738305679653
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.00847457627118644,
+                "grip_error_pixels": 4.128929642536823
+              },
+              "editor": {
+                "mask_iou": 0.00847457627118644,
+                "grip_error_pixels": 4.128929642536823
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 3.5184757986709663
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 3.5184757986709663
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.020618556701030927,
+                "grip_error_pixels": 2.5508180798354023
+              },
+              "editor": {
+                "mask_iou": 0.020618556701030927,
+                "grip_error_pixels": 2.5508180798354023
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-1",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.2328767123287671,
+                "grip_error_pixels": 2.088058436089496
+              },
+              "editor": {
+                "mask_iou": 0.3384615384615385,
+                "grip_error_pixels": 1.5880077426669936
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-2",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.3246753246753247,
+                "grip_error_pixels": 2.011190383557841
+              },
+              "editor": {
+                "mask_iou": 0.375,
+                "grip_error_pixels": 1.5818573572487222
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-3",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.5135135135135135,
+                "grip_error_pixels": 1.7464264981064899
+              },
+              "editor": {
+                "mask_iou": 0.5833333333333334,
+                "grip_error_pixels": 1.5576966863161676
+              }
+            }
+          }
+        ]
+      },
+      "six_marks_near_crossing": {
+        "frames": 15,
+        "tracker_used": 3,
+        "flagged": 12,
+        "mean": {
+          "interpolation": {
+            "mask_iou": 0.20447536452795637,
+            "grip_error_pixels": 3.2548514442395042
+          },
+          "editor": {
+            "mask_iou": 0.21528069896773844,
+            "grip_error_pixels": 3.233705349355259
+          }
+        },
+        "frames_scored": [
+          {
+            "frame": "windup-to-raise-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.29333333333333333,
+                "grip_error_pixels": 1.3680829636890637
+              },
+              "editor": {
+                "mask_iou": 0.29333333333333333,
+                "grip_error_pixels": 1.3680829636890637
+              }
+            }
+          },
+          {
+            "frame": "windup-to-raise-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.14492753623188406,
+                "grip_error_pixels": 2.2104772774077563
+              },
+              "editor": {
+                "mask_iou": 0.14492753623188406,
+                "grip_error_pixels": 2.2104772774077563
+              }
+            }
+          },
+          {
+            "frame": "windup-to-raise-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 3.445102497199505
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 3.445102497199505
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-1",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.3793103448275862,
+                "grip_error_pixels": 5.166811987040966
+              },
+              "editor": {
+                "mask_iou": 0.40350877192982454,
+                "grip_error_pixels": 5.573075007337125
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.009900990099009901,
+                "grip_error_pixels": 5.702682766464214
+              },
+              "editor": {
+                "mask_iou": 0.009900990099009901,
+                "grip_error_pixels": 5.702682766464214
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 6.836700179859306
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 6.836700179859306
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 6.225455419502174
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 6.225455419502174
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.06293706293706294,
+                "grip_error_pixels": 4.066970636530343
+              },
+              "editor": {
+                "mask_iou": 0.06293706293706294,
+                "grip_error_pixels": 4.066970636530343
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.4444444444444444,
+                "grip_error_pixels": 1.870895763377802
+              },
+              "editor": {
+                "mask_iou": 0.4444444444444444,
+                "grip_error_pixels": 1.870895763377802
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.4691358024691358,
+                "grip_error_pixels": 1.6297894170108278
+              },
+              "editor": {
+                "mask_iou": 0.4691358024691358,
+                "grip_error_pixels": 1.6297894170108278
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-2",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.21505376344086022,
+                "grip_error_pixels": 2.489839538122894
+              },
+              "editor": {
+                "mask_iou": 0.2087912087912088,
+                "grip_error_pixels": 2.0039297372945963
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.043478260869565216,
+                "grip_error_pixels": 2.476597329036052
+              },
+              "editor": {
+                "mask_iou": 0.043478260869565216,
+                "grip_error_pixels": 2.476597329036052
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-1",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.1891891891891892,
+                "grip_error_pixels": 1.8491598877157722
+              },
+              "editor": {
+                "mask_iou": 0.3333333333333333,
+                "grip_error_pixels": 1.6116152449842347
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.2948717948717949,
+                "grip_error_pixels": 1.8233100952279069
+              },
+              "editor": {
+                "mask_iou": 0.2948717948717949,
+                "grip_error_pixels": 1.8233100952279069
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.5205479452054794,
+                "grip_error_pixels": 1.6608959054079815
+              },
+              "editor": {
+                "mask_iou": 0.5205479452054794,
+                "grip_error_pixels": 1.6608959054079815
+              }
+            }
+          }
+        ]
+      }
+    },
+    "return-cut": {
+      "four_marks": {
+        "frames": 15,
+        "tracker_used": 6,
+        "flagged": 9,
+        "mean": {
+          "interpolation": {
+            "mask_iou": 0.30859233731458685,
+            "grip_error_pixels": 4.561994453305089
+          },
+          "editor": {
+            "mask_iou": 0.2393613138588985,
+            "grip_error_pixels": 4.638287986637845
+          }
+        },
+        "frames_scored": [
+          {
+            "frame": "windup-to-raise-1",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.7272727272727273,
+                "grip_error_pixels": 0.4958910562059023
+              },
+              "editor": {
+                "mask_iou": 0.7236842105263158,
+                "grip_error_pixels": 0.7892243889885149
+              }
+            }
+          },
+          {
+            "frame": "windup-to-raise-2",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.782608695652174,
+                "grip_error_pixels": 0.2724451828868032
+              },
+              "editor": {
+                "mask_iou": 0.5974025974025974,
+                "grip_error_pixels": 0.7310997569634581
+              }
+            }
+          },
+          {
+            "frame": "windup-to-raise-3",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.75,
+                "grip_error_pixels": 0.5769258536631914
+              },
+              "editor": {
+                "mask_iou": 0.5882352941176471,
+                "grip_error_pixels": 0.6193966797673034
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.18947368421052632,
+                "grip_error_pixels": 1.877666289438277
+              },
+              "editor": {
+                "mask_iou": 0.18947368421052632,
+                "grip_error_pixels": 1.877666289438277
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.008064516129032258,
+                "grip_error_pixels": 4.004700067601851
+              },
+              "editor": {
+                "mask_iou": 0.008064516129032258,
+                "grip_error_pixels": 4.004700067601851
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 6.550957842953674
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 6.550957842953674
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 11.317934406577152
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 11.317934406577152
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 12.047397503512197
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 12.047397503512197
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 11.982848832006198
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 11.982848832006198
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 8.619016284136736
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 8.619016284136736
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 5.4693929743326795
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 5.4693929743326795
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.3013698630136986,
+                "grip_error_pixels": 2.4978259620834007
+              },
+              "editor": {
+                "mask_iou": 0.3013698630136986,
+                "grip_error_pixels": 2.4978259620834007
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-1",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.7142857142857143,
+                "grip_error_pixels": 0.9386467664474455
+              },
+              "editor": {
+                "mask_iou": 0.475,
+                "grip_error_pixels": 0.7600709063371823
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-2",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.7183098591549296,
+                "grip_error_pixels": 0.8510192671964276
+              },
+              "editor": {
+                "mask_iou": 0.37777777777777777,
+                "grip_error_pixels": 1.1177490614696561
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-3",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.4375,
+                "grip_error_pixels": 0.9272485105343926
+              },
+              "editor": {
+                "mask_iou": 0.32941176470588235,
+                "grip_error_pixels": 1.1890388433993935
+              }
+            }
+          }
+        ]
+      },
+      "six_marks_near_crossing": {
+        "frames": 15,
+        "tracker_used": 9,
+        "flagged": 6,
+        "mean": {
+          "interpolation": {
+            "mask_iou": 0.44132053099742447,
+            "grip_error_pixels": 2.0955335739772947
+          },
+          "editor": {
+            "mask_iou": 0.366534031370243,
+            "grip_error_pixels": 2.152841572817332
+          }
+        },
+        "frames_scored": [
+          {
+            "frame": "windup-to-raise-1",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.6419753086419753,
+                "grip_error_pixels": 0.7294995007923294
+              },
+              "editor": {
+                "mask_iou": 0.7236842105263158,
+                "grip_error_pixels": 0.7770596961024486
+              }
+            }
+          },
+          {
+            "frame": "windup-to-raise-2",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.6266666666666667,
+                "grip_error_pixels": 0.6399557839851197
+              },
+              "editor": {
+                "mask_iou": 0.5974025974025974,
+                "grip_error_pixels": 0.7002547155304929
+              }
+            }
+          },
+          {
+            "frame": "windup-to-raise-3",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.6029411764705882,
+                "grip_error_pixels": 0.5579127879034953
+              },
+              "editor": {
+                "mask_iou": 0.5882352941176471,
+                "grip_error_pixels": 0.5924400171388375
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-1",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.7272727272727273,
+                "grip_error_pixels": 0.5547472304151273
+              },
+              "editor": {
+                "mask_iou": 0.5466666666666666,
+                "grip_error_pixels": 0.6420608921939907
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-2",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.7027027027027027,
+                "grip_error_pixels": 0.7811931303435765
+              },
+              "editor": {
+                "mask_iou": 0.5555555555555556,
+                "grip_error_pixels": 0.7637217646570832
+              }
+            }
+          },
+          {
+            "frame": "raise-to-start-3",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.654320987654321,
+                "grip_error_pixels": 0.7284376394251245
+              },
+              "editor": {
+                "mask_iou": 0.5287356321839081,
+                "grip_error_pixels": 0.8276229375524728
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.1652892561983471,
+                "grip_error_pixels": 2.6393564162831864
+              },
+              "editor": {
+                "mask_iou": 0.1652892561983471,
+                "grip_error_pixels": 2.6393564162831864
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0072992700729927005,
+                "grip_error_pixels": 4.820275262641334
+              },
+              "editor": {
+                "mask_iou": 0.0072992700729927005,
+                "grip_error_pixels": 4.820275262641334
+              }
+            }
+          },
+          {
+            "frame": "start-to-mid-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 6.479662970686145
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 6.479662970686145
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-1",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 5.420087099951252
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 5.420087099951252
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-2",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 3.7416962021158273
+              },
+              "editor": {
+                "mask_iou": 0.0,
+                "grip_error_pixels": 3.7416962021158273
+              }
+            }
+          },
+          {
+            "frame": "mid-to-follow-3",
+            "tracker_used": false,
+            "flagged": true,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.5666666666666667,
+                "grip_error_pixels": 1.9700454660971691
+              },
+              "editor": {
+                "mask_iou": 0.5666666666666667,
+                "grip_error_pixels": 1.9700454660971691
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-1",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.6805555555555556,
+                "grip_error_pixels": 0.8362018963965862
+              },
+              "editor": {
+                "mask_iou": 0.475,
+                "grip_error_pixels": 0.726798045906419
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-2",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.7941176470588235,
+                "grip_error_pixels": 0.6904645085621702
+              },
+              "editor": {
+                "mask_iou": 0.40229885057471265,
+                "grip_error_pixels": 1.0522426784755248
+              }
+            }
+          },
+          {
+            "frame": "follow-to-recover-3",
+            "tracker_used": true,
+            "flagged": false,
+            "scores": {
+              "interpolation": {
+                "mask_iou": 0.45,
+                "grip_error_pixels": 0.8434677140609768
+              },
+              "editor": {
+                "mask_iou": 0.3411764705882353,
+                "grip_error_pixels": 1.139299426927792
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
