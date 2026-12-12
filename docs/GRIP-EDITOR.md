@@ -16,7 +16,27 @@ the original 96 × 96 benchmark versions. Custom projects use PNG frames
 in filename order, all on the same canvas. Load the equipment as a
 separate PNG. Use **100%**, **200%**, or **400%** in the preview footer
 to inspect the grip at a chosen scale. Zooming preserves the original
-pixel coordinates of marks and strokes.
+pixel coordinates of marks and strokes. Turn on **Pan** or drag with the
+middle mouse button to move around a zoomed frame.
+
+## Inspect a finished review
+
+Select a native-resolution demo and click **Open finished review** to
+load all 21 editable grip marks and the saved occlusion strokes. The
+review opens with panning on and guides hidden. Choose a marking tool
+when you want to make a correction. You can
+also open the [diagonal review](http://127.0.0.1:8765/?review=diagonal)
+or the [return-cut review](http://127.0.0.1:8765/?review=return-cut)
+directly. These links require the review assets under
+`runs/grip-studio-high-resolution-review/`.
+
+Use **Composite** to see the current equipment layer over the clean
+character frame, and **Target** to see the separately rendered studio
+layer over the same base. The studio target uses approximate posed-body
+visibility for visual comparison. Use **Marks** to show the editing
+guides. **Undo edit** and **Redo edit** work for grip marks, blade tips,
+reference points, and brush strokes. The keyboard shortcuts are Ctrl+Z
+and Ctrl+Shift+Z, or Command+Z and Command+Shift+Z on macOS.
 
 Interpolated grip placement, manual editing, and exports work with the
 base Python dependencies. CoTracker3 uses PyTorch and the official

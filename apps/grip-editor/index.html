@@ -22,6 +22,7 @@
         <h2>Project</h2>
         <label class="field-label" for="demo">Example animation</label>
         <select id="demo"><option value="">Select an example</option></select>
+        <button type="button" class="button review-project" id="open-review" hidden>Open finished review</button>
         <div class="stack source-actions">
           <label class="button file">Load base frames<input type="file" id="base-files" accept="image/png" multiple></label>
           <label class="button file">Load equipment PNG<input type="file" id="reference-file" accept="image/png"></label>
@@ -52,6 +53,7 @@
             <button type="button" data-view="composite" aria-pressed="true">Composite</button>
             <button type="button" data-view="base" aria-pressed="false">Base</button>
             <button type="button" data-view="layer" aria-pressed="false">Layer</button>
+            <button type="button" data-view="target" aria-pressed="false" hidden>Target</button>
           </div>
         </div>
         <div class="stage" id="stage">
@@ -67,6 +69,10 @@
             <button type="button" data-zoom="2" aria-pressed="false">200%</button>
             <button type="button" data-zoom="4" aria-pressed="false">400%</button>
           </div>
+          <div class="inspection-tools">
+            <button type="button" class="button compact" id="show-guides" aria-pressed="true">Marks</button>
+            <button type="button" class="button compact" id="pan-tool" aria-pressed="false">Pan</button>
+          </div>
           <div class="coordinates"><span id="resolution">96 × 96</span><span id="cursor-position"></span></div>
         </div>
       </section>
@@ -78,6 +84,10 @@
           <button type="button" class="button" data-tool="direction" aria-pressed="false">Mark blade tip</button>
         </div>
         <button type="button" id="clear-mark" class="text-button">Clear this frame’s marks</button>
+        <div class="edit-actions">
+          <button type="button" id="undo-edit" class="text-button">Undo edit</button>
+          <button type="button" id="redo-edit" class="text-button">Redo edit</button>
+        </div>
         <div class="track-tools">
           <div class="section-title"><h3>Grip tracking</h3><span id="tracker-state">Checking…</span></div>
           <button type="button" id="run-tracker" class="button primary">Track with CoTracker3</button>

@@ -10,6 +10,7 @@ const state = {
   reference: null, marks: new Map(), bladeMarks: new Map(), strokes: new Map(),
   tracked: null, trackPreview: false, trackerAvailable: false, tracking: false, trackRevision: 0, loadRevision: 0,
   tool: "grip", view: "composite", zoom: "fit", brush: 4, activeStroke: null, playback: null,
+  showGuides: true, panMode: false, pan: null, undo: [], redo: [],
 };
 const toolHints = {
   grip: "Click the hand where the equipment should attach.",
@@ -85,6 +86,35 @@ function invalidateTrack() {
   state.trackPreview = false;
   state.trackRevision++;
 }
+function editSnapshot() {
+  return structuredClone({
+    marks: state.marks, bladeMarks: state.bladeMarks, strokes: state.strokes,
+    referenceGrip: state.reference?.grip, referenceTip: state.reference?.tip,
+  });
+}
+function rememberEdit() {
+  state.undo.push(editSnapshot());
+  if (state.undo.length > 40) state.undo.shift();
+  state.redo.length = 0;
+}
+function stepHistory(redo) {
+  const from = redo ? state.redo : state.undo;
+  const to = redo ? state.undo : state.redo;
+  const previous = from.pop();
+  if (!previous) return false;
+  to.push(editSnapshot());
+  if (JSON.stringify(entries(state.marks)) !== JSON.stringify(entries(previous.marks))) invalidateTrack();
+  state.marks = previous.marks;
+  state.bladeMarks = previous.bladeMarks;
+  state.strokes = previous.strokes;
+  if (state.reference) {
+    state.reference.grip = previous.referenceGrip ?? null;
+    state.reference.tip = previous.referenceTip ?? null;
+  }
+  refresh();
+  setStatus(redo ? "Edit redone." : "Edit undone.");
+  return true;
+}
 function replaceFrames(frames, name, demoId) {
   stopPlayback();
   invalidateTrack();
@@ -98,10 +128,16 @@ function replaceFrames(frames, name, demoId) {
   state.tool = "grip";
   state.view = "composite";
   state.zoom = "fit";
+  state.activeStroke = null;
+  state.pan = null;
+  state.panMode = false;
+  state.showGuides = true;
+  state.undo = [];
+  state.redo = [];
   makeTimeline();
 }
 
-async function loadDemo(id) {
+async function loadDemo(id, showReview = false) {
   const demo = state.demos.find((item) => item.id === id);
   if (!demo) return;
   const revision = ++state.loadRevision;
@@ -118,6 +154,23 @@ async function loadDemo(id) {
   setStatus("Example loaded with grip marks and blade guides. Click a frame to edit.");
   refresh();
   scrollToFrame();
+  if (showReview && demo.review) await openReview();
+}
+
+async function openReview() {
+  const demo = state.demos.find((item) => item.id === state.demoId);
+  if (!demo?.review || state.reference?.url !== demo.reference.url) return;
+  const revision = state.loadRevision;
+  const project = await (await request(demo.review.marks)).json();
+  if (state.demoId !== demo.id || revision !== state.loadRevision || state.reference?.url !== demo.reference.url) return;
+  stopPlayback();
+  restoreMarks(project);
+  state.tool = "grip";
+  state.panMode = true;
+  state.view = "composite";
+  state.showGuides = false;
+  setStatus("Finished review loaded. Use Target to compare with the separately rendered sword.");
+  refresh();
 }
 
 function enclosing(points, frame) {
@@ -267,6 +320,8 @@ function drawScene() {
   scene.parentElement.style.height = nativeScale ? `${image.height * nativeScale}px` : "";
   scene.style.aspectRatio = nativeScale ? `${image.width} / ${image.height}` : "";
   scene.classList.toggle("pixel-art", Math.max(image.width, image.height) <= 128);
+  scene.classList.toggle("pan", state.panMode);
+  scene.classList.toggle("panning", state.pan !== null);
   if (scene.width !== image.width || scene.height !== image.height) {
     scene.width = image.width;
     scene.height = image.height;
@@ -275,12 +330,27 @@ function drawScene() {
   sceneContext.imageSmoothingEnabled = false;
   if (reference) {
     sceneContext.drawImage(image, 0, 0);
-    drawMark(sceneContext, state.reference.grip, state.reference.tip, "#188060");
+    if (state.showGuides) drawMark(sceneContext, state.reference.grip, state.reference.tip, "#188060");
     return;
   }
   if (state.view !== "layer") sceneContext.drawImage(image, 0, 0);
+  if (state.view === "target") {
+    if (frame.targetImage) {
+      sceneContext.drawImage(frame.targetImage, 0, 0);
+    } else if (frame.target && !frame.targetLoading) {
+      frame.targetLoading = true;
+      loadImage(frame.target).then((target) => {
+        frame.targetImage = target;
+        if (currentFrame() === frame && state.view === "target") drawScene();
+      }).catch(() => {
+        frame.targetLoading = false;
+        if (currentFrame() === frame) setStatus("Could not load the review target.", true);
+      });
+    }
+    return;
+  }
   if (state.view !== "base") sceneContext.drawImage(equipmentFor(state.frame), 0, 0);
-  if (state.view === "layer" || state.playback !== null) return;
+  if (state.view === "layer" || state.playback !== null || !state.showGuides) return;
   const grip = gripAt(state.frame);
   const guide = guideAt(state.frame);
   const source = sourceGuide();
@@ -340,6 +410,15 @@ function makeTimeline() {
 function updateButtons() {
   const frame = currentFrame();
   const grip = gripAt(state.frame);
+  const demo = state.demos.find((item) => item.id === state.demoId);
+  const canReview = Boolean(demo?.review && state.reference?.url === demo.reference.url);
+  byId("open-review").hidden = !canReview;
+  byId("undo-edit").disabled = !state.undo.length;
+  byId("redo-edit").disabled = !state.redo.length;
+  byId("pan-tool").disabled = !frame && !state.reference;
+  byId("pan-tool").setAttribute("aria-pressed", String(state.panMode));
+  byId("show-guides").disabled = !frame && !state.reference;
+  byId("show-guides").setAttribute("aria-pressed", String(state.showGuides));
   byId("run-tracker").disabled = !state.trackerAvailable || !state.marks.size ||
     state.frames.length < 2 || state.tracking;
   byId("run-tracker").textContent = state.tracking ? "Tracking…" : "Track with CoTracker3";
@@ -359,11 +438,12 @@ function updateButtons() {
   byId("play").disabled = state.frames.length < 2;
   for (const button of document.querySelectorAll("[data-tool]")) {
     const tool = button.dataset.tool;
-    button.setAttribute("aria-pressed", String(state.tool === tool));
+    button.setAttribute("aria-pressed", String(!state.panMode && state.tool === tool));
     button.disabled = tool.startsWith("reference-") ? !state.reference :
       !frame || (["direction", "hide", "reveal"].includes(tool) && (!grip || !sourceGuide()));
   }
   for (const button of document.querySelectorAll("[data-view]")) {
+    if (button.dataset.view === "target") button.hidden = !canReview || !frame?.target;
     button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
   }
   for (const button of document.querySelectorAll("[data-zoom]")) {
@@ -392,8 +472,10 @@ function refresh() {
   const reviewCount = state.tracked?.filter((item) => item.needs_review).length || 0;
   byId("track-info").textContent = state.tracking ? "Comparing tracks from nearby marks…" :
     state.tracked ? `${reviewCount} frames flagged for review.` :
-      state.marks.size ? `${state.marks.size} marked frames. Interpolation is active.` : "Mark a grip to start a track.";
-  byId("canvas-hint").textContent = toolHints[state.tool];
+      frame && state.marks.size === state.frames.length ? "Every frame has a grip mark." :
+        state.marks.size ? `${state.marks.size} marked frames. Interpolation is active.` : "Mark a grip to start a track.";
+  byId("canvas-hint").textContent = state.panMode ? "Drag the canvas to pan." :
+    state.view === "target" ? "Review target. Switch to Composite to edit." : toolHints[state.tool];
   for (const [index, button] of [...byId("frames").children].entries()) {
     button.setAttribute("aria-current", String(state.frame === index));
     const flag = button.lastElementChild;
@@ -485,6 +567,7 @@ function restoreMarks(project) {
   const strokes = validateMap(project.strokes, (items) => Array.isArray(items) && items.every((stroke) =>
     typeof stroke?.erase === "boolean" && Number.isFinite(stroke.width) && stroke.width > 0 &&
     stroke.width <= 18 && Array.isArray(stroke.points) && stroke.points.every((point) => matchesPoint(point, ...size))));
+  rememberEdit();
   state.marks = marks;
   state.bladeMarks = blades;
   state.strokes = strokes;
@@ -495,10 +578,22 @@ function restoreMarks(project) {
 }
 
 scene.addEventListener("pointerdown", (event) => {
+  if (state.pan || state.activeStroke) return;
+  if (event.button === 1 || (event.button === 0 && state.panMode)) {
+    event.preventDefault();
+    const stage = byId("stage");
+    state.pan = {pointerId: event.pointerId, x: event.clientX, y: event.clientY,
+                 left: stage.scrollLeft, top: stage.scrollTop};
+    scene.setPointerCapture(event.pointerId);
+    drawScene();
+    return;
+  }
   if (event.button !== 0) return;
+  if (state.view === "target" && !referenceTool()) return;
   const point = activeCursor(event);
   if (!point) return;
   if (referenceTool() && state.reference) {
+    rememberEdit();
     if (state.tool === "reference-grip") {
       state.reference.grip = point;
       state.tool = state.reference.tip ? "grip" : "reference-tip";
@@ -508,44 +603,64 @@ scene.addEventListener("pointerdown", (event) => {
     }
     setStatus("Reference mark saved.");
   } else if (state.tool === "grip" && currentFrame()) {
+    rememberEdit();
     state.marks.set(state.frame, point);
     invalidateTrack();
     setStatus("Grip marked. Track again to update the surrounding frames.");
   } else if (state.tool === "direction" && gripAt(state.frame) && sourceGuide()) {
     const guide = direction(gripAt(state.frame), point);
     if (guide.length < 1) return;
+    rememberEdit();
     state.bladeMarks.set(state.frame, {angle: guide.angle, length: guide.length / sourceGuide().length});
     setStatus("Blade direction and length marked.");
   } else if (["hide", "reveal"].includes(state.tool) && gripAt(state.frame) && sourceGuide()) {
-    state.activeStroke = {frame: state.frame, erase: state.tool === "reveal", width: state.brush, points: [point]};
+    state.activeStroke = {frame: state.frame, pointerId: event.pointerId,
+                          erase: state.tool === "reveal", width: state.brush, points: [point]};
     scene.setPointerCapture(event.pointerId);
   }
   refresh();
 });
 scene.addEventListener("pointermove", (event) => {
+  if (state.pan?.pointerId === event.pointerId) {
+    byId("stage").scrollTo(
+      state.pan.left + state.pan.x - event.clientX,
+      state.pan.top + state.pan.y - event.clientY,
+    );
+    return;
+  }
   const point = activeCursor(event);
   const stroke = state.activeStroke;
-  if (!stroke || !point || distance(point, stroke.points.at(-1)) < 0.5) return;
+  if (!stroke || event.pointerId !== stroke.pointerId || !point || distance(point, stroke.points.at(-1)) < 0.5) return;
   stroke.points.push(point);
   drawScene();
 });
-function finishStroke() {
-  const stroke = state.activeStroke;
-  if (!stroke) return;
-  const strokes = state.strokes.get(stroke.frame) || [];
-  strokes.push(stroke);
-  state.strokes.set(stroke.frame, strokes);
+function finishPointer(event) {
+  if (state.pan?.pointerId === event.pointerId) {
+    state.pan = null;
+    drawScene();
+    return;
+  }
+  const active = state.activeStroke;
+  if (!active || event.pointerId !== active.pointerId) return;
+  const {frame, erase, width, points} = active;
+  rememberEdit();
+  const strokes = state.strokes.get(frame) || [];
+  strokes.push({erase, width, points});
+  state.strokes.set(frame, strokes);
   state.activeStroke = null;
   refresh();
 }
-scene.addEventListener("pointerup", finishStroke);
-scene.addEventListener("pointercancel", finishStroke);
+scene.addEventListener("pointerup", finishPointer);
+scene.addEventListener("pointercancel", finishPointer);
 scene.addEventListener("pointerleave", () => { byId("cursor-position").textContent = ""; });
 
 for (const button of document.querySelectorAll("[data-tool]")) {
   button.addEventListener("click", () => {
     stopPlayback();
     state.tool = button.dataset.tool;
+    state.panMode = false;
+    state.showGuides = true;
+    if (state.view === "target") state.view = "composite";
     if (["hide", "reveal"].includes(state.tool)) state.view = "composite";
     refresh();
   });
@@ -580,6 +695,19 @@ for (const button of document.querySelectorAll("[data-zoom]")) {
 }
 byId("demo").addEventListener("change", (event) => loadDemo(event.target.value).catch((error) =>
   setStatus(error.message, true)));
+byId("open-review").addEventListener("click", () => openReview().catch((error) =>
+  setStatus(error.message, true)));
+byId("pan-tool").addEventListener("click", () => {
+  stopPlayback();
+  state.panMode = !state.panMode;
+  refresh();
+});
+byId("show-guides").addEventListener("click", () => {
+  state.showGuides = !state.showGuides;
+  refresh();
+});
+byId("undo-edit").addEventListener("click", () => stepHistory(false));
+byId("redo-edit").addEventListener("click", () => stepHistory(true));
 byId("base-files").addEventListener("change", async (event) => {
   const files = [...event.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
   if (!files.length) return;
@@ -612,8 +740,13 @@ byId("reference-file").addEventListener("change", async (event) => {
     stopPlayback();
     state.reference = {...reference, grip: null, tip: null};
     state.bladeMarks.clear();
+    state.undo = [];
+    state.redo = [];
     state.frames.forEach((frame) => { delete frame.guide; });
     state.tool = "reference-grip";
+    state.view = "composite";
+    state.showGuides = true;
+    state.panMode = false;
     setStatus("Mark the grip and tip on the equipment image.");
     refresh();
   } catch (error) {
@@ -625,15 +758,19 @@ byId("reference-file").addEventListener("change", async (event) => {
 byId("reference-edit").addEventListener("click", () => {
   stopPlayback();
   state.tool = referenceTool() ? "grip" : "reference-grip";
+  state.panMode = false;
+  state.showGuides = true;
   refresh();
 });
 byId("clear-mark").addEventListener("click", () => {
+  rememberEdit();
   state.marks.delete(state.frame);
   state.bladeMarks.delete(state.frame);
   invalidateTrack();
   refresh();
 });
 byId("undo-stroke").addEventListener("click", () => {
+  rememberEdit();
   state.strokes.get(state.frame)?.pop();
   refresh();
 });
@@ -647,6 +784,9 @@ byId("next-mark").addEventListener("click", () => {
   stopPlayback();
   selectFrame(index);
   state.tool = "grip";
+  state.panMode = false;
+  state.view = "composite";
+  state.showGuides = true;
   setStatus(state.tracked?.[index]?.needs_review ?
     "Review this grip. The tracked points disagree or were hard to see." :
     "This frame is far from an existing grip mark.");
@@ -735,6 +875,11 @@ byId("marks-file").addEventListener("change", async (event) => {
   }
 });
 document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z" &&
+      !["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) {
+    if (stepHistory(event.shiftKey)) event.preventDefault();
+    return;
+  }
   if (event.altKey || event.ctrlKey || event.metaKey ||
       ["INPUT", "SELECT", "BUTTON"].includes(event.target.tagName)) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -754,8 +899,10 @@ request("/api/demos").then((response) => response.json()).then(async ({demos, tr
   state.trackerAvailable = available;
   for (const demo of demos) byId("demo").add(new Option(demo.name, demo.id));
   if (demos.length && !state.frames.length && state.loadRevision === 0) {
-    byId("demo").value = demos[0].id;
-    await loadDemo(demos[0].id);
+    const review = new URLSearchParams(location.search).get("review");
+    const selected = demos.find((demo) => demo.id === review && demo.review) || demos[0];
+    byId("demo").value = selected.id;
+    await loadDemo(selected.id, selected.id === review);
   } else {
     refresh();
   }

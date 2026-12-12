@@ -86,11 +86,23 @@ def prepared_demos(*, prefer_high_resolution=True):
                           "width": blade["width"] / source["width"]},
                 "grip": grip,
             })
+        review_root = WORKSPACE / "runs/grip-studio-high-resolution-review" / motion
+        review_marks = review_root / "grip-marks.json"
+        review_targets = [review_root / f"{index + 1:03d}-{pose}" / "target.png"
+                          for index, pose in enumerate(paths)]
+        review = None
+        if source_size == (384, 384) and review_marks.is_file() and all(path.is_file() for path in review_targets):
+            review = {"marks": f"/demo/{demo_id}/review.json"}
+            for index, frame in enumerate(frames):
+                frame["target"] = f"/demo/{demo_id}/{index}-target.png"
         result[demo_id] = {
             "paths": list(paths.values()), "reference_path": reference,
+            "review_marks": review_marks if review else None,
+            "review_targets": review_targets if review else [],
             "manifest": {
                 "id": demo_id, "name": f"{title} · {source_size[0]} px", "frames": frames,
                 "reference": {"url": f"/demo/{demo_id}/reference.png", "grip": src_grip, "tip": src_tip},
+                "review": review,
             },
         }
     return result
@@ -235,9 +247,17 @@ class EditorHandler(BaseHTTPRequestHandler):
             _, _, motion, filename, *rest = (path + "/").split("/")
             demo = self.demos.get(motion)
             asset = None
+            content_type = "image/png"
             if demo and rest == [""]:
                 if filename == "reference.png":
                     asset = demo["reference_path"]
+                elif filename == "review.json":
+                    asset = demo["review_marks"]
+                    content_type = "application/json"
+                elif filename.endswith("-target.png") and filename[:-11].isdigit():
+                    index = int(filename[:-11])
+                    if index < len(demo["review_targets"]):
+                        asset = demo["review_targets"][index]
                 elif filename.endswith(".png") and filename[:-4].isdigit():
                     index = int(filename[:-4])
                     if index < len(demo["paths"]):
@@ -245,7 +265,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             if asset is None:
                 self.send_json({"error": "Demo image not found."}, 404)
             else:
-                self.send_data(asset.read_bytes(), "image/png")
+                self.send_data(asset.read_bytes(), content_type)
         else:
             self.send_json({"error": "Page not found."}, 404)
 
