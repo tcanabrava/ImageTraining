@@ -348,6 +348,30 @@ PNG encoding. The canonical checkpoint loaded in 22.78 ms. These timings
 use a different host and scope from the Aion Qwen denoising logs.
 See `docs/benchmarks/single-icon-local-runtime.json`.
 
+== Non-footwear transfer
+
+Two frozen fitters trained on five poses of a single metal glove were tested
+on cuffs and lace wristwear. The test used the same body and south-facing
+walk, with a frame-derived reference for each design. On six cuff frames
+and seven lace frames, copying the reference scored mask IoU of 0.5321
+and 0.4333 respectively. The aligned fitter scored 0.3680 and 0.3860.
+The centered fitter scored 0.2391 and 0.2990. The centered fitter reduced
+lace foreground error from 0.4252 to 0.3031 relative to the copy baseline.
+The preview showed that the generated layers covered more of the hands than
+the narrow target bands. See `docs/benchmarks/lpc-wrist-unseen-probe.json`.
+
+The helmet probe trained on the LPC barbuta and flattop and held out the
+greathelm. All three designs came from the same artist and asset pack.
+The evaluation used one body and four walk directions, with a separate
+frame-derived reference for each direction. Integer translation by the
+displacement of the visible head reproduced the target helmet on all
+16 scored frames after excluding reference-identical poses. This result
+applies to a rigid item with aligned, view-specific references.
+The canonical fitter trained for 400 steps and reached mask IoU of
+0.8974. Copying the reference reached 0.9116, and head translation
+reached 1.0000. Foreground composite MAE was 0.1480, 0.1217, and 0.0000,
+respectively. See `docs/benchmarks/lpc-helmet-probe.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

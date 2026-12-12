@@ -1,0 +1,186 @@
+{
+  "revision": "86160e7507d6841259cff624a51a63c1d4847ee3",
+  "description": "Four-view LPC helmet probe on a shared body and walk; hold out greathelm design from training.",
+  "category": "helmet",
+  "animation": "walk",
+  "frame_size": [
+    64,
+    64
+  ],
+  "duration_ms": 100,
+  "reference_frame": 0,
+  "base_layers": [
+    "spritesheets/body/bodies/male/walk.png",
+    "spritesheets/head/heads/human/male/walk.png"
+  ],
+  "equipment": [
+    {
+      "id": "barbuta",
+      "design_id": "lpc-helmet-barbuta",
+      "split": "train",
+      "path": "spritesheets/hat/helmet/barbuta/male/walk.png"
+    },
+    {
+      "id": "flattop",
+      "design_id": "lpc-helmet-flattop",
+      "split": "train",
+      "path": "spritesheets/hat/helmet/flattop/male/walk.png"
+    },
+    {
+      "id": "greathelm",
+      "design_id": "lpc-helmet-greathelm",
+      "split": "val",
+      "path": "spritesheets/hat/helmet/greathelm/male/walk.png"
+    }
+  ],
+  "views": [
+    {
+      "name": "north",
+      "source_frames": [
+        [
+          64,
+          0
+        ],
+        [
+          128,
+          0
+        ],
+        [
+          192,
+          0
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          320,
+          0
+        ],
+        [
+          384,
+          0
+        ],
+        [
+          448,
+          0
+        ],
+        [
+          512,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "west",
+      "source_frames": [
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          64
+        ],
+        [
+          192,
+          64
+        ],
+        [
+          256,
+          64
+        ],
+        [
+          320,
+          64
+        ],
+        [
+          384,
+          64
+        ],
+        [
+          448,
+          64
+        ],
+        [
+          512,
+          64
+        ]
+      ]
+    },
+    {
+      "name": "south",
+      "source_frames": [
+        [
+          64,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          192,
+          128
+        ],
+        [
+          256,
+          128
+        ],
+        [
+          320,
+          128
+        ],
+        [
+          384,
+          128
+        ],
+        [
+          448,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ]
+    },
+    {
+      "name": "east",
+      "source_frames": [
+        [
+          64,
+          192
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          192,
+          192
+        ],
+        [
+          256,
+          192
+        ],
+        [
+          320,
+          192
+        ],
+        [
+          384,
+          192
+        ],
+        [
+          448,
+          192
+        ],
+        [
+          512,
+          192
+        ]
+      ]
+    }
+  ]
+}

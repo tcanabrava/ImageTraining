@@ -669,3 +669,29 @@ Both fitters exported transparent equipment-only PNGs. The base matched the
 glove pilot base byte-for-byte, and compositing the separate files reproduced
 the saved previews. See the [scores](benchmarks/lpc-wrist-unseen-probe.json)
 and `configs/lpc-wrist-probe.json` for the pinned LPC selection.
+
+### Transfer to a held-out LPC helmet
+
+The canonical transfer fitter trained on the barbuta and flattop and used
+the greathelm as a held-out design. All three are credited to bluecarrot16
+in the same LPC asset pack. The experiment used one body, four walk
+directions, and an aligned, frame-derived helmet reference per direction.
+After excluding the reference and frames identical to it, 16 target frames
+remained: two each for north and south and six each for east and west.
+
+An integer translation baseline shifted the reference by the clean body's
+head displacement. It estimated the head position from the top of the
+visible silhouette and the horizontal midpoint of its top 16 rows. The
+translation reproduced every target's visible pixels and placement. The
+separate RGBA sheets also reproduced the target composites over the
+byte-identical base PNGs for all four directions. This measures placement
+of a rigid sprite from view-specific references on one walking body.
+
+| Method | Alpha IoU ↑ | Boundary F1 ↑ | Foreground composite MAE ↓ |
+|---|---:|---:|---:|
+| Canonical fitter, 400 steps | 0.8974 | 0.4974 | 0.1480 |
+| Copy the reference | 0.9116 | 0.5537 | 0.1217 |
+| Translate with the head | 1.0000 | 1.0000 | 0.0000 |
+
+See the [scores](benchmarks/lpc-helmet-probe.json) and
+`configs/lpc-helmet-probe.json` for the pinned LPC selection.
