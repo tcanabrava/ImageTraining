@@ -5,8 +5,8 @@ First collected 2026-10-28. PDFs come from public research archives, publishers,
 ## Manuscript
 
 [Fitting equipment to existing 2D game spritesheets](research/paper-equipment-fitting.typ)
-reports the authored Universal LPC evaluations, the Blender equipment and
-keyframe studies, and the Grip Studio editing trial.
+reports the authored Universal LPC and Mana World evaluations, the Blender
+equipment and keyframe studies, and the Grip Studio editing trial.
 The [footwear results draft](research/paper-placement.typ) covers the earlier
 Qwen experiments. Build the equipment fitting manuscript from the repository root.
 
@@ -31,6 +31,14 @@ The app screenshot shows the
 [native diagonal review](../docs/GRIP-EDITOR.md#inspect-a-finished-review)
 with **Marks** enabled. The [overlay adjustment pilot](../docs/GRIP-EDITOR.md#overlay-adjustment-pilot)
 documents how to reproduce the scores for the two editing clips.
+
+The Mana World benchmark uses the committed source checksums and test split
+in `configs/mana-world-chop-transfer.json`. Its outputs include the body,
+equipment-only atlases, and composite previews for visual review.
+
+```sh
+PYTHONPATH=src python scripts/measure_mana_world_chop_transfer.py --fetch
+```
 
 ## Confirmed project scope
 

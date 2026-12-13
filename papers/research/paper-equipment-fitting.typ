@@ -16,6 +16,7 @@
 #let swing-calibration = json("/docs/benchmarks/lpc-tool-swing.json")
 #let swing = json("/docs/benchmarks/lpc-swing-two-point-marks.json")
 #let assistance = json("/docs/benchmarks/lpc-swing-mark-assistance.json")
+#let mana-transfer = json("/docs/benchmarks/mana-world-chop-transfer.json")
 #let blender-equipment = json("/docs/benchmarks/mpfb-equipment-variations.json")
 #let blender-examples = json("equipment-fitting-figures/blender-equipment-scores.json").samples
 #let original-sword = json("/docs/benchmarks/mpfb-sword-anchor-density.json")
@@ -69,9 +70,10 @@
   with manual destination points. On 384 Blender-rendered layers, supplying
   rig geometry and selecting from three reference poses reached
   #pct(blender-equipment.overall.reference_bank_depth) with approximate
-  visibility. Together these experiments show that the
-  same fitting workflow can reuse a track on a shared walk and accept
-  item-specific corrections when the authored swing differs.
+  visibility. On a second authored collection, The Mana World, fitting
+  two unseen items to a chop reached #pct(mana-transfer.mean_iou.same_action)
+  with a track from the same action and #pct(mana-transfer.mean_iou.other_action)
+  with a track from a different attack.
 ]
 
 #figure(
@@ -402,6 +404,59 @@ therefore differed even for the same body drawing.
   ],
 ) <fig-swing-layers>
 
+== Cross-action transfer on The Mana World
+
+We tested motion reuse on an independently authored collection from
+The Mana World @manaworld. The pinned protocol uses the male base body,
+both authored lateral directions, and a short sword for calibration.
+The test items are a longsword and a chopping axe. Each item contributes
+four chop cels per side. The original sprite definitions supply frame
+indices, offsets, and timing for reconstructing the benchmark layers.
+We leave palette substitutions disabled and score at the original pixel
+scale in a shared 160 × 160 canvas.
+
+Each item supplies one standing equipment reference per side, with a grip
+read on that reference. We calibrated two short-sword tracks in each
+direction by fitting the donor standing image to its four authored
+attack cels. One track comes from the same chop and the other from
+the regular attack. Both clips have four evenly spaced frames, so we
+transfer by frame phase while retaining the target clip's durations.
+The same reference, body, and renderer are used for each condition.
+Equipment is placed in front, using the transparency already present
+in the artwork.
+The longsword and axe chop layers are held out of both track fits.
+We render the predictions first, then use the held-out layers for
+scoring and for a separate silhouette-search diagnostic.
+
+#let mean-cels(values) = values.fold(0.0, (total, score) => total + score) / values.len()
+#figure(result-table(
+  (1.3fr, 1fr, 1fr, 1fr, 1fr),
+  table.header([Item and facing], [Standing art], [Same action], [Other attack], [Target search]),
+  ..(
+    ("Longsword, left", "sword-long-left"), ("Longsword, right", "sword-long-right"),
+    ("Axe, left", "axe-chop-left"), ("Axe, right", "axe-chop-right"),
+  ).map(((label, key)) => {
+    let scores = mana-transfer.results.at(key).visible_iou
+    (label, pct(mean-cels(scores.static_stand.values())), pct(mean-cels(scores.same_action.values())),
+     pct(mean-cels(scores.other_action.values())), pct(mean-cels(scores.target_search.values())))
+  }).flatten(),
+  [Overall], pct(mana-transfer.mean_iou.static_stand), pct(mana-transfer.mean_iou.same_action),
+  pct(mana-transfer.mean_iou.other_action), pct(mana-transfer.mean_iou.target_search),
+), caption: [
+  Mean visible IoU on 16 chop cels in The Mana World.
+  Target search uses each scored silhouette to estimate placement
+  from the same standing artwork.
+]) <tab-mana-transfer>
+
+The same-action track improved overlap for every item and direction
+relative to the other attack. Its fit was stronger on the longsword than
+the axe. In both directions one axe phase had zero overlap even with
+the same-action track. The higher target-search score shows that the
+standing artwork can attain substantially better alignment with
+different per-frame transforms. This paired test isolates the effect
+of the action used for calibration on those items. Both tracks are
+calibrated within The Mana World artwork.
+
 == Blender equipment across bodies, views, and poses
 
 We rendered four swords, four axes, four shields, and four armor designs
@@ -582,10 +637,11 @@ the item drawing, while the intended destination endpoint can be beyond
 the body. This explains why measuring the reference points and estimating
 the target trajectory require different evidence.
 
-The authored tests cover one asset family, three rigid tools, matched
-walk animations on two body templates, and one swing family. Their
-means describe those conditions. The references come from the same
-asset family and include poses of the tested designs. The LPC shaft
+The authored tests cover two asset collections. The LPC tests cover
+three rigid tools, matched walks on two body templates, and a
+swing. The Mana World test covers two held-out items with one donor
+and a fixed chop animation. Their means describe those conditions.
+Each item supplies reference artwork from its own collection. The LPC shaft
 detector uses palette assumptions. The per-cel layer flags in the
 swing were supplied, and the rigid renderer's binary occlusion cannot
 model partial interleaving within a single frame without additional
@@ -597,9 +653,9 @@ study uses rig guides and simulated marks. The two-motion editing trial
 shows how visual annotations affect the fit, with artist time and
 variation between annotators still unmeasured.
 
-The most direct confirmation would freeze the fitting choices and
-evaluate on independently authored sprites, holding out complete clips
-and designs. Target-guided comparisons can quantify how much room remains
+Broader confirmation would hold out more complete clips and designs and
+include a test in which calibration and fitting come from different
+asset collections. Target-guided comparisons can quantify how much room remains
 for placement improvements. An evaluation of assistance would give
 artists the same reference and annotation budget and measure time,
 correction counts, and overlay quality.
@@ -609,7 +665,9 @@ correction counts, and overlay quality.
 Fitting the equipment as its own image layer makes registration and
 visibility directly inspectable on the original character. In the tested
 walk, motion reuse transferred to other tools and to a second body with
-limited calibration. The tested swing benefited from item-specific
+limited calibration. The independent Mana World comparison shows that
+the action used to calibrate the track substantially affects transfer.
+The tested LPC swing benefited from item-specific
 correspondences, and a small synthetic study showed that their timing
 can matter even at the same marking budget. These results identify where
 reusable profiles can reduce placement work and where stronger
@@ -623,6 +681,10 @@ the LPC source selection and mark configurations, and per-cel benchmark
 records under `docs/benchmarks`. The LPC evaluation scripts replay the
 walk and swing conditions from the pinned artwork. The source configurations
 record the timing, calibration cels, and item-specific marks.
+The Mana World protocol also records source checksums and was committed
+before held-out scoring. Its script exports the unchanged body atlas,
+an independent equipment PNG for each fitting condition, the authored
+target, and the per-cel scores.
 The Blender result panels in @fig-blender-equipment and @fig-blender-marks
 use the saved benchmark renders. The LPC panels in @fig-layers and
 @fig-swing-layers use the pinned artwork and exported spritesheets.

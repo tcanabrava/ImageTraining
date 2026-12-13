@@ -1126,6 +1126,37 @@ on this LPC palette. Destination proposals need a separate evaluation
 with hand tracking and tool-specific motion. See
 `docs/benchmarks/lpc-swing-mark-assistance.json`.
 
+== Cross-action transfer on The Mana World
+
+We ran the rigid-motion workflow on independently authored artwork from
+The Mana World, pinned at `fe76a0ca87ba41034c4aba4faa3e13650d57c540`.
+The split and the marked grips on standing references were committed
+before scoring. We fitted one short-sword track from the chop and another
+from the regular attack. Each track received four donor cels per side.
+Both tracks were applied by frame phase to the same longsword and
+axe chop animations. The 16 test layers remained out of calibration,
+and their native timing was retained. Both authored lateral views were
+used directly.
+
+#tbl(
+  columns: (auto, auto),
+  [Placement condition], [Mean visible IoU],
+  [Standing art], [0.0055],
+  [Track from the regular attack], [0.0618],
+  [Track from the same chop], [0.4526],
+  [Search against scored target silhouettes], [0.8318],
+)
+
+The matched action helped on both items and both sides. On the axe,
+one phase in each direction still had zero overlap with the matched
+track. The search diagnostic used the same reference artwork and
+reached 0.8207 mean IoU on the axe in each direction. This shows room
+for better item-specific placement, even with a track from the same
+action. Each item supplied its own standing reference. Both donor
+tracks came from the same short-sword design. See
+`docs/benchmarks/mana-world-chop-transfer.json` and the
+#link("https://github.com/themanaworld/tmwa-client-data/blob/fe76a0ca87ba41034c4aba4faa3e13650d57c540/license.md")[pinned art credits].
+
 = What the papers say about the route
 
 == Support for the current direction

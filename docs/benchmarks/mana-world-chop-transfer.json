@@ -1,0 +1,367 @@
+{
+  "repository": "themanaworld/tmwa-client-data",
+  "source_revision": "fe76a0ca87ba41034c4aba4faa3e13650d57c540",
+  "protocol": {
+    "reference_selection": "First authored standing equipment drawing of each item and side. Approximate pivots were read from those standing drawings before scoring.",
+    "split": "Two authored lateral directions. Each donor track is registered on all four short-sword frames of its own action. Both test items are scored on all four distinct chop cels per side. Test chop equipment is not used to fit a track.",
+    "placement": "Reuse translation and rotation by frame phase with a consistent marked grip. Both donor motions have four evenly spaced frames. Keep the new clip timing and use its original body pixels for all composites.",
+    "controls": "Copy standing equipment unchanged and transfer a short-sword track from the same chop. Transfer a second track from the short-sword regular attack. After predictions, search each test silhouette with the same standing artwork as a target-guided diagnostic."
+  },
+  "credits": {
+    "graphics/sprites/model/male.png": "`graphics/sprites/model/male.png` | Modanung, Skipy, Talaroc, Wombat, Nami, Wushin | GPLv2",
+    "graphics/sprites/equipment/weapons/sword-short.png": "`graphics/sprites/equipment/weapons/sword-short.png` | ChefChelios, Wushin | GPLv2, CC BY-SA 3.0",
+    "graphics/sprites/equipment/weapons/sword-long.png": "`graphics/sprites/equipment/weapons/sword-long.png` | ChefChelios, Wushin | GPLv2",
+    "graphics/sprites/equipment/weapons/axe-chop.png": "`graphics/sprites/equipment/weapons/axe-chop.png` | :grey_question:, Wombat, Wushin | GPLv2"
+  },
+  "donor_calibration": {
+    "left": {
+      "same_action": [
+        {
+          "iou": 0.9736842105263158,
+          "pose": [
+            0,
+            -9,
+            -92
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.6875,
+          "pose": [
+            -3,
+            -8,
+            -68
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.6956521739130435,
+          "pose": [
+            12,
+            -25,
+            -130
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.6666666666666666,
+          "pose": [
+            -12,
+            -2,
+            -22
+          ],
+          "reference": "stand"
+        }
+      ],
+      "other_action": [
+        {
+          "iou": 0.6956521739130435,
+          "pose": [
+            -3,
+            -8,
+            -40
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.6666666666666666,
+          "pose": [
+            -1,
+            -9,
+            -22
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 1.0,
+          "pose": [
+            -7,
+            -8,
+            -2
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.9736842105263158,
+          "pose": [
+            -14,
+            -7,
+            -2
+          ],
+          "reference": "stand"
+        }
+      ]
+    },
+    "right": {
+      "same_action": [
+        {
+          "iou": 1.0,
+          "pose": [
+            2,
+            -9,
+            88
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.7083333333333334,
+          "pose": [
+            5,
+            -8,
+            68
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.7111111111111111,
+          "pose": [
+            -10,
+            -25,
+            134
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.7083333333333334,
+          "pose": [
+            14,
+            -1,
+            32
+          ],
+          "reference": "stand"
+        }
+      ],
+      "other_action": [
+        {
+          "iou": 0.7111111111111111,
+          "pose": [
+            4,
+            -8,
+            44
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.7391304347826086,
+          "pose": [
+            2,
+            -9,
+            24
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 0.9736842105263158,
+          "pose": [
+            7,
+            -8,
+            -2
+          ],
+          "reference": "stand"
+        },
+        {
+          "iou": 1.0,
+          "pose": [
+            14,
+            -7,
+            -2
+          ],
+          "reference": "stand"
+        }
+      ]
+    }
+  },
+  "scored_cels": 16,
+  "mean_iou": {
+    "static_stand": 0.005481030476940163,
+    "same_action": 0.4525730119851394,
+    "other_action": 0.06184651424674213,
+    "target_search": 0.8317704681255866
+  },
+  "results": {
+    "sword-long-left": {
+      "body_cels": [
+        94,
+        95,
+        96,
+        97
+      ],
+      "target_cels": [
+        94,
+        95,
+        96,
+        97
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "visible_iou": {
+        "static_stand": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.020942408376963352
+        },
+        "same_action": {
+          "0": 0.7719298245614035,
+          "1": 0.4296875,
+          "2": 0.5619834710743802,
+          "3": 0.5511811023622047
+        },
+        "other_action": {
+          "0": 0.004901960784313725,
+          "1": 0.0935672514619883,
+          "2": 0.0,
+          "3": 0.23417721518987342
+        },
+        "target_search": {
+          "0": 1.0,
+          "1": 0.7523809523809524,
+          "2": 0.7924528301886793,
+          "3": 0.8301886792452831
+        }
+      }
+    },
+    "axe-chop-left": {
+      "body_cels": [
+        94,
+        95,
+        96,
+        97
+      ],
+      "target_cels": [
+        94,
+        95,
+        96,
+        97
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "visible_iou": {
+        "static_stand": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.03076923076923077
+        },
+        "same_action": {
+          "0": 0.5859375,
+          "1": 0.0,
+          "2": 0.4397163120567376,
+          "3": 0.09836065573770492
+        },
+        "other_action": {
+          "0": 0.004830917874396135,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.1043956043956044
+        },
+        "target_search": {
+          "0": 0.9333333333333333,
+          "1": 0.5855855855855856,
+          "2": 0.8125,
+          "3": 0.9514563106796117
+        }
+      }
+    },
+    "sword-long-right": {
+      "body_cels": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "target_cels": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "visible_iou": {
+        "static_stand": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.020833333333333332
+        },
+        "same_action": {
+          "0": 0.7652173913043478,
+          "1": 0.4375,
+          "2": 0.7169811320754716,
+          "3": 0.6923076923076923
+        },
+        "other_action": {
+          "0": 0.015463917525773196,
+          "1": 0.13580246913580246,
+          "2": 0.0,
+          "3": 0.1951219512195122
+        },
+        "target_search": {
+          "0": 0.9901960784313726,
+          "1": 0.7452830188679245,
+          "2": 0.8018867924528302,
+          "3": 0.8301886792452831
+        }
+      }
+    },
+    "axe-chop-right": {
+      "body_cels": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "target_cels": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "visible_iou": {
+        "static_stand": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.015151515151515152
+        },
+        "same_action": {
+          "0": 0.6776859504132231,
+          "1": 0.0,
+          "2": 0.48175182481751827,
+          "3": 0.030927835051546393
+        },
+        "other_action": {
+          "0": 0.0048543689320388345,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.19642857142857142
+        },
+        "target_search": {
+          "0": 0.9333333333333333,
+          "1": 0.5855855855855856,
+          "2": 0.8125,
+          "3": 0.9514563106796117
+        }
+      }
+    }
+  }
+}
