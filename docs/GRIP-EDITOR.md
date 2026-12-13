@@ -29,8 +29,11 @@ example** loads the corrected LPC walk when the files from the
 
 Choose a frame on the timeline and use the arrow buttons to nudge the
 equipment on that frame. With the preview focused, the keyboard arrows
-also nudge. Hold Shift for five pixels. **Reset frame** restores the
-loaded offset. Load a different equipment PNG to apply the edited motion
+also nudge. Hold Shift for five pixels. For a body that needs the same
+position correction throughout the walk, nudge one frame into place and
+choose **Apply shift to all frames**. **Undo edit** reverses the shared
+shift in one step. **Reset frame** restores that frame's shared placement.
+Load a different equipment PNG to apply the edited motion
 to that item, or **Save motion profile** to reuse it from the CLI or editor.
 
 **Export frame** saves the selected transparent layer. **Export layers**

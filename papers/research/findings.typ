@@ -940,6 +940,34 @@ the clean body atlas, aligned item reference, and corrected profile.
 It produced an equipment-only RGBA atlas and preserved the original
 frame layout and timing. See `docs/benchmarks/lpc-tool-motion-corrections.json`.
 
+== Retargeting the rigid motion to a second character body
+
+The corrected male LPC walk was applied to the female LPC walk with
+independently authored thin-body tool layers as targets. The renderer
+kept the original complete item art, per-frame angles, and walk timing,
+and cut the hidden pixels using the new body. One approved west-facing
+axe reference calibrated a constant shift of one pixel left and one
+pixel down. The east profile mirrored the horizontal shift. The hammer
+and pickaxe used the same placement without item-specific side labels.
+
+#tbl(
+  columns: (auto, auto, auto, auto, auto),
+  [Item], [Reused motion], [New front art only], [One shared shift], [Dense correction],
+  [Axe], [0.6614], [0.6826], [0.8083], [0.9108],
+  [Hammer], [0.6926], [0.7088], [0.8119], [0.8746],
+  [Pickaxe], [0.5926], [0.6292], [0.7377], [0.8347],
+)
+
+Each score uses six frames per side. The dense correction fitted
+positions on all west-facing axe frames, so its axe score comes from
+the mirrored east check. Using two approved poses to choose one shared
+shift returned the same offset as using one pose. Interpolating two
+independent shifts reduced mean IoU to 0.7603, 0.7888, and 0.6949 for
+the axe, hammer, and pickaxe respectively. This experiment transfers
+across bodies within the same authored eight-frame walk and tool set.
+See `docs/benchmarks/lpc-tool-body-transfer.json` and the
+#link("https://opengameart.org/content/lpc-hand-tools")[LPC Hand Tools artwork and credits].
+
 = What the papers say about the route
 
 == Support for the current direction

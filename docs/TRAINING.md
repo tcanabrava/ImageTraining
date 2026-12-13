@@ -119,6 +119,21 @@ only that frame. Positive angles rotate counterclockwise. Use the profile
 with the same character, view, and frame timing. Enable `behind_body` for a
 fully rear-layer item whose pixels are hidden wherever the body is opaque.
 
+The cross-body check reuses the saved west-facing profile on the LPC
+female walk. Prepare the second body and rerun the comparison after
+generating the profiles above.
+
+```bash
+PYTHONPATH=src python -m equipment_fitter fetch-lpc \
+  --selection configs/lpc-rigid-tool-walk-female.json --output data/lpc-tool-walk-female
+PYTHONPATH=src python scripts/measure_lpc_tool_body_transfer.py
+```
+
+In Grip Studio, load the new base sheet with the original profile, nudge
+one frame into place, then use **Apply shift to all frames** to carry the
+correction through the cycle. This changes positions in the saved profile
+while preserving angles and timing.
+
 ## Reference appearance diagnostic
 
 Run an existing checkpoint through the same benchmark without further training:

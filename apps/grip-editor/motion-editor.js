@@ -5,7 +5,7 @@ const scene = byId("scene");
 const context = scene.getContext("2d");
 const state = {
   motion: null, base: null, reference: null, frames: [], frame: 0, originalOffsets: [], undo: [],
-  layer: null, preview: null, view: "composite", exporting: false,
+  sharedShift: [0, 0], layer: null, preview: null, view: "composite", exporting: false,
 };
 const loadRevisions = {motion: 0, base: 0, reference: 0};
 const moves = {left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]};
@@ -99,6 +99,19 @@ function pixel(value) {
   return value - lower === 0.5 ? lower + Math.abs(lower % 2) : Math.round(value);
 }
 
+function shiftedOffset(offset, shift) {
+  return offset.map((value, axis) => shift[axis] ? pixel(value) + shift[axis] : value);
+}
+
+function sharedOffset(index) {
+  return shiftedOffset(state.originalOffsets[index], state.sharedShift);
+}
+
+function frameShift(index) {
+  const expected = sharedOffset(index);
+  return state.motion.frames[index].offset_px.map((value, axis) => pixel(value) - pixel(expected[axis]));
+}
+
 function refresh() {
   const frame = state.frames[state.frame];
   const record = frame && state.motion.frames[state.frame];
@@ -115,7 +128,8 @@ function refresh() {
   byId("export-motion").disabled = !compatible || state.exporting;
   byId("save-motion").disabled = !state.motion;
   byId("undo-motion").disabled = !state.undo.length;
-  byId("reset-motion").disabled = !edited;
+  byId("reset-motion").disabled = !record || !record.offset_px.some((value, axis) => value !== sharedOffset(state.frame)[axis]);
+  byId("apply-motion-shift").disabled = !compatible || !frameShift(state.frame).some(Boolean);
   byId("previous-frame").disabled = !frame || state.frame === 0;
   byId("next-frame").disabled = !frame || state.frame === state.frames.length - 1;
   for (const button of document.querySelectorAll("[data-move]")) button.disabled = !compatible;
@@ -172,6 +186,7 @@ async function preview() {
 function setInputs(updates) {
   if (updates.motion) {
     state.originalOffsets = updates.motion.frames.map(({offset_px}) => [...offset_px]);
+    state.sharedShift = [0, 0];
     state.undo = [];
   }
   for (const [key, value] of Object.entries(updates)) {
@@ -199,10 +214,16 @@ function selectFrame(index) {
   preview();
 }
 
+function rememberOffsets(indices) {
+  state.undo.push({frame: state.frame, sharedShift: state.sharedShift,
+    offsets: indices.map((index) => [index, state.motion.frames[index].offset_px])});
+  if (state.undo.length > 40) state.undo.shift();
+}
+
 function setOffset(offset) {
   const record = state.motion.frames[state.frame];
   if (offset.every((value, axis) => value === record.offset_px[axis])) return;
-  state.undo.push({index: state.frame, offset: record.offset_px});
+  rememberOffsets([state.frame]);
   record.offset_px = offset;
   preview();
 }
@@ -210,7 +231,7 @@ function setOffset(offset) {
 function nudge(direction, step) {
   if (!ready()) return;
   const offset = state.motion.frames[state.frame].offset_px;
-  setOffset(offset.map((value, axis) => moves[direction][axis] ? pixel(value) + moves[direction][axis] * step : value));
+  setOffset(shiftedOffset(offset, moves[direction].map((delta) => delta * step)));
 }
 
 function download(blob, name) {
@@ -280,12 +301,25 @@ scene.addEventListener("keydown", (event) => {
 });
 byId("previous-frame").addEventListener("click", () => selectFrame(state.frame - 1));
 byId("next-frame").addEventListener("click", () => selectFrame(state.frame + 1));
-byId("reset-motion").addEventListener("click", () => setOffset([...state.originalOffsets[state.frame]]));
+byId("reset-motion").addEventListener("click", () => setOffset(sharedOffset(state.frame)));
+byId("apply-motion-shift").addEventListener("click", () => {
+  if (!ready()) return;
+  const shift = frameShift(state.frame);
+  if (!shift.some(Boolean)) return;
+  rememberOffsets(state.motion.frames.map((_, index) => index));
+  state.sharedShift = state.sharedShift.map((value, axis) => value + shift[axis]);
+  state.motion.frames.forEach((record, index) => {
+    if (index !== state.frame) record.offset_px = shiftedOffset(record.offset_px, shift);
+  });
+  status(`Applied ${shift[0]} px X and ${shift[1]} px Y to the whole motion.`);
+  preview();
+});
 byId("undo-motion").addEventListener("click", () => {
   const edit = state.undo.pop();
   if (!edit) return;
-  state.motion.frames[edit.index].offset_px = edit.offset;
-  state.frame = edit.index;
+  for (const [index, offset] of edit.offsets) state.motion.frames[index].offset_px = offset;
+  state.sharedShift = edit.sharedShift;
+  state.frame = edit.frame;
   preview();
 });
 byId("save-motion").addEventListener("click", () => {

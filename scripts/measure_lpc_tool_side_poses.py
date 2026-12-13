@@ -52,7 +52,7 @@ def axis_warp(sprite, origin, axis, destination, new_axis):
 
 
 def loop_interpolate(times, anchors, values):
-    return np.column_stack([np.interp(times[:-1], times[anchors], column, period=times[-1])
+    return np.column_stack([np.interp(times[:-1], times[list(anchors)], column, period=times[-1])
                             for column in zip(*values, strict=True)])
 
 
