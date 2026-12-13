@@ -118,6 +118,11 @@ base, item PNG, and profile JSON. The profile stores a two-component
 only that frame. Positive angles rotate counterclockwise. Use the profile
 with the same character, view, and frame timing. Enable `behind_body` for a
 fully rear-layer item whose pixels are hidden wherever the body is opaque.
+When Grip Studio matches the distance between two marks, the profile
+adds a per-frame `axis_scale` and `axis_degrees`. The latter specifies the
+axis in the displayed reference artwork, measured clockwise from the
+horizontal. The exporter applies the stretch along that axis before
+turning the item into its target pose.
 For swings that pass in front of the body, a frame record can override
 `behind_body`. The profile-level setting supplies the default for frames
 without an override.

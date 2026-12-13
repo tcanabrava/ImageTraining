@@ -1,7 +1,7 @@
 """Apply a reusable 2D equipment motion profile to an unchanged base atlas."""
 
 import json
-from math import isfinite
+from math import atan2, cos, degrees, hypot, isfinite, radians, sin
 from pathlib import Path
 import re
 
@@ -35,6 +35,18 @@ def pose_layer(sprite, center, pose):
     return result
 
 
+def stretched_pose_layer(sprite, center, pose, scale, axis):
+    dx, dy, angle = pose
+    c, s = cos(radians(angle)), sin(radians(angle))
+    direction = np.array([cos(radians(axis)), sin(radians(axis))])
+    inverse_stretch = np.eye(2) + (1 / scale - 1) * np.outer(direction, direction)
+    inverse = inverse_stretch @ np.array([[c, -s], [s, c]])
+    center = np.asarray(center)
+    offset = center - inverse @ (center + [dx, dy])
+    transform = np.column_stack((inverse, offset)).ravel()
+    return sprite.transform(sprite.size, Image.Transform.AFFINE, transform, Image.Resampling.NEAREST)
+
+
 def reference_center(image, size, grip):
     if image.size != size or image.getchannel("A").getbbox() is None:
         raise ValueError("Every equipment reference must be nonempty and match one frame's size")
@@ -42,6 +54,47 @@ def reference_center(image, size, grip):
             any(type(value) not in (int, float) or not 0 <= value < limit for value, limit in zip(grip, size))):
         raise ValueError("A source grip is outside the reference frame")
     return tuple(grip)
+
+
+def fit_motion_marks(motion, record, source_marks, target_marks, *, match_length=False):
+    """Use two corresponding image points to reposition and rotate the selected artwork."""
+    width, height = motion["frame_size"]
+    size = (width, height)
+    for pair in (source_marks, target_marks):
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2 or any(
+            not isinstance(point, (list, tuple)) or len(point) != 2 or any(
+                type(value) not in (int, float) or not 0 <= value < limit for value, limit in zip(point, size)
+            ) for point in pair
+        ):
+            raise ValueError("Set both marks within the frame")
+    (sx, sy), (su, sv) = source_marks
+    (tx, ty), (tu, tv) = target_marks
+    source_length, desired_length = hypot(su - sx, sv - sy), hypot(tu - tx, tv - ty)
+    if min(source_length, desired_length) < 1:
+        raise ValueError("Separate the grip and tip marks by at least one pixel")
+    if type(match_length) is not bool:
+        raise ValueError("Match length must be a boolean")
+
+    x, y = motion["source_grip_px"]
+    if motion["mirror_reference"]:
+        x = width - x
+    pivot, authored_angle = (x, y), 0
+    if record.get("pose_reference") is not None:
+        artwork = motion["pose_references"][record["pose_reference"]]
+        pivot, authored_angle = artwork["grip_px"], artwork["angle_degrees"]
+    axis = atan2(sv - sy, su - sx)
+    angle = axis - atan2(tv - ty, tu - tx)
+    a, b = sx - pivot[0], sy - pivot[1]
+    fit = {}
+    if match_length:
+        scale = desired_length / source_length
+        ux, uy = cos(axis), sin(axis)
+        extension = (a * ux + b * uy) * (scale - 1)
+        a, b = a + extension * ux, b + extension * uy
+        fit = {"axis_scale": scale, "axis_degrees": degrees(axis)}
+    dx, dy = a * cos(angle) + b * sin(angle), -a * sin(angle) + b * cos(angle)
+    direction = (authored_angle + degrees(angle) + 180) % 360 - 180
+    return {**fit, "offset_px": [tx - x - dx, ty - y - dy], "angle_degrees": direction}
 
 
 def render_equipment_atlas(base, reference, motion, pose_references=None):
@@ -102,7 +155,14 @@ def render_equipment_atlas(base, reference, motion, pose_references=None):
         art, pivot, authored_angle = prepared[slot]
         dx, dy, angle = pose
         anchored_pose = (dx + (center[0] - pivot[0]), dy + (center[1] - pivot[1]), angle - authored_angle)
-        layer = pose_layer(art, pivot, anchored_pose)
+        if "axis_scale" in record:
+            scale, axis = record["axis_scale"], record.get("axis_degrees")
+            if (type(scale) not in (int, float) or not isfinite(scale) or scale <= 0 or not isfinite(1 / scale)
+                    or type(axis) not in (int, float) or not isfinite(axis)):
+                raise ValueError(f"Frame {index} has an invalid length adjustment")
+            layer = stretched_pose_layer(art, pivot, anchored_pose, scale, axis)
+        else:
+            layer = pose_layer(art, pivot, anchored_pose)
         if rear:
             layer = behind_body(layer, visible_pixels(frame(base, motion, index, size)))
         equipment.paste(layer, (left, top))

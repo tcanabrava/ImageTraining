@@ -48,6 +48,13 @@ rotate the current drawing around its grip. The buttons turn one degree
 at a time, or ten with Shift. Positive angles turn counterclockwise.
 The saved angle applies to this frame's artwork and can be undone or reset.
 
+**Fit with grip and tip** aligns two corresponding points in one edit.
+Mark a grip and tip on the equipment reference, then mark the desired
+points on the target frame. The points can be any two matching features
+along the shaft. Enable **Match marked length** to stretch only along that
+axis. The editor remembers the reference marks for that artwork during
+the session. Click the reference pane again to replace that pair.
+
 To keep different artwork for a pose, select the frame and use **Add
 frame-aligned pose PNG**. Use an equipment-only image placed on that frame's
 canvas. The editor records the current grip and rotation for the new

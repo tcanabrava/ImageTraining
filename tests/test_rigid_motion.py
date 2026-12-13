@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from equipment_fitter.data import rgba
-from equipment_fitter.rigid_motion import export_rigid_motion, render_equipment_atlas
+from equipment_fitter.rigid_motion import export_rigid_motion, fit_motion_marks, render_equipment_atlas
 
 
 def test_motion_export_preserves_original_base_and_frame_layout(tmp_path):
@@ -71,3 +71,35 @@ def test_pose_reference_preserves_grip_and_uses_its_authored_angle():
     assert result.crop((6, 0, 12, 6)).getbbox() == (3, 2, 4, 4)
     with pytest.raises(ValueError, match="needs the pose reference 'raised'"):
         render_equipment_atlas(base, reference, motion)
+
+
+def test_two_marks_align_an_artwork_point_away_from_its_pivot():
+    base = Image.new("RGBA", (6, 6))
+    reference = Image.new("RGBA", (6, 6), (0, 0, 0, 1))
+    artwork = Image.new("RGBA", (6, 6))
+    artwork.putpixel((3, 3), (190, 130, 70, 255))
+    artwork.putpixel((5, 3), (110, 150, 210, 255))
+    record = {"xy": [0, 0], "duration_ms": 100, "offset_px": [0, 0], "angle_degrees": 0, "pose_reference": "raised"}
+    motion = {"schema_version": 1, "frame_size": [6, 6], "source_grip_px": [1.5, 2.5],
+              "mirror_reference": True, "behind_body": False, "frames": [record],
+              "pose_references": {"raised": {"grip_px": [4.5, 3.5], "angle_degrees": 80}}}
+    source = [[3.5, 3.5], [5.5, 3.5]]
+    target = [[2.5, 4.5], [2.5, 2.5]]
+    fit = fit_motion_marks(motion, record, source, target)
+    assert fit["offset_px"] == pytest.approx([-2, 1])
+    assert fit["angle_degrees"] == pytest.approx(170)
+    record.update(fit)
+    result = render_equipment_atlas(base, reference, motion, {"raised": artwork})
+    assert result.getpixel((2, 4)) == artwork.getpixel((3, 3))
+    assert result.getpixel((2, 2)) == artwork.getpixel((5, 3))
+    with pytest.raises(ValueError, match="at least one pixel"):
+        fit_motion_marks(motion, record, source, [target[0], target[0]])
+
+    farther_tip = [target[0], [2.5, 1.5]]
+    scaled = fit_motion_marks(motion, record, source, farther_tip, match_length=True)
+    assert scaled["axis_scale"] == pytest.approx(1.5)
+    assert scaled["axis_degrees"] == 0
+    record.update(scaled)
+    stretched = render_equipment_atlas(base, reference, motion, {"raised": artwork})
+    assert stretched.getpixel((2, 4)) == artwork.getpixel((3, 3))
+    assert stretched.getpixel((2, 1)) == artwork.getpixel((5, 3))

@@ -1060,6 +1060,34 @@ edits while preserving the original art selection and frame timing.
 Grip Studio exposes editable per-frame rotation around the supplied grip.
 See `docs/benchmarks/lpc-swing-pose-corrections.json`.
 
+== Fitting a swing from two marked points
+
+We marked corresponding points along the shaft on each approved drawing
+and on the 12 authored target cels. The marks were read visually before
+scoring. When the far shaft endpoint was hidden on the south hammer, we
+used the head socket as the second point. The fitter used the two target
+marks to place and orient the selected drawing. It retained the same
+artwork slots, layer order, and timing as the nearest-reference baseline.
+The target silhouette was used only to score this fit.
+
+#tbl(
+  columns: (auto, auto),
+  [Fitting condition], [Mean IoU],
+  [Nearest-reference starting fit], [0.1530],
+  [Two marks, rigid], [0.5081],
+  [Two marks, affine renderer with unit length], [0.5073],
+  [Two marks, stretch along the marked axis], [0.5697],
+  [Target silhouette search for position and rotation], [0.6490],
+)
+
+Matching length helped the west axe most, increasing its mean IoU from
+0.3775 with rigid marks to 0.5187. The west pickaxe scored 0.7601 with
+rigid marks and 0.7251 with length matching. Grip Studio therefore lets
+the artist choose whether to match the marked distance. The saved pose
+applies both points in one edit and preserves the approved artwork and
+the clean body file. The marks provide placement supervision for the
+scored cels. See `docs/benchmarks/lpc-swing-two-point-marks.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

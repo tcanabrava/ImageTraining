@@ -5,7 +5,8 @@ const scene = byId("scene");
 const context = scene.getContext("2d");
 const state = {
   motion: null, base: null, reference: null, frames: [], frame: 0, originalOffsets: [], originalAngles: [], originalLayering: [], undo: [],
-  originalArtwork: [], poseImages: new Map(), sharedShift: [0, 0], layer: null, preview: null, view: "composite", exporting: false,
+  originalArtwork: [], originalStretch: [], poseImages: new Map(), sharedShift: [0, 0], layer: null, preview: null, view: "composite", exporting: false,
+  guide: null, guideMarks: new Map(),
 };
 const loadRevisions = {motion: 0, base: 0, reference: 0};
 const moves = {left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]};
@@ -52,6 +53,7 @@ function validateMotion(motion) {
       !motion.frames.every((record) => point(record?.xy) && record.xy.every((n) => Number.isInteger(n) && n >= 0) &&
         Number.isInteger(record.duration_ms) && record.duration_ms > 0 && point(record.offset_px) &&
         Number.isFinite(record.angle_degrees) && (record.behind_body === undefined || typeof record.behind_body === "boolean") &&
+        (record.axis_scale === undefined || (Number.isFinite(record.axis_scale) && record.axis_scale > 0 && Number.isFinite(record.axis_degrees))) &&
         (record.pose_reference == null || (typeof record.pose_reference === "string" && Object.hasOwn(slots, record.pose_reference))))) {
     throw new Error("Choose a valid version 1 rigid motion profile.");
   }
@@ -129,12 +131,12 @@ function pixel(value) {
   return value - lower === 0.5 ? lower + Math.abs(lower % 2) : Math.round(value);
 }
 
-function shiftedOffset(offset, shift) {
-  return offset.map((value, axis) => shift[axis] ? pixel(value) + shift[axis] : value);
+function shiftedOffset(offset, shift, continuous = false) {
+  return offset.map((value, axis) => shift[axis] ? (continuous ? value : pixel(value)) + shift[axis] : value);
 }
 
 function sharedOffset(index) {
-  return shiftedOffset(state.originalOffsets[index], state.sharedShift);
+  return shiftedOffset(state.originalOffsets[index], state.sharedShift, state.originalStretch[index].axis_scale !== undefined);
 }
 
 function frameShift(index) {
@@ -152,11 +154,15 @@ function refresh() {
   const layerEdited = record && frameBehindBody(record) !== (state.originalLayering[state.frame] ?? state.motion.behind_body);
   const artworkEdited = record && (record.pose_reference ?? null) !== (state.originalArtwork[state.frame] ?? null);
   const angleEdited = record && record.angle_degrees !== state.originalAngles[state.frame];
-  const edited = record && (layerEdited || artworkEdited || angleEdited || record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]));
+  const lengthEdited = record && (record.axis_scale !== state.originalStretch[state.frame].axis_scale ||
+    record.axis_degrees !== state.originalStretch[state.frame].axis_degrees);
+  const edited = record && (layerEdited || artworkEdited || angleEdited || lengthEdited ||
+    record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]));
   const compatible = ready();
   byId("frame-name").textContent = frame ? `Frame ${String(state.frame + 1).padStart(2, "0")}` : "Load a base and motion profile";
   byId("frame-count").textContent = `${state.frames.length} frames`;
-  byId("frame-offset").textContent = record ? `X ${pixel(record.offset_px[0])} px · Y ${pixel(record.offset_px[1])} px` : "";
+  const length = record?.axis_scale === undefined ? "" : ` · Length ${Math.round(100 * record.axis_scale)}%`;
+  byId("frame-offset").textContent = record ? `X ${pixel(record.offset_px[0])} px · Y ${pixel(record.offset_px[1])} px${length}` : "";
   byId("frame-state").hidden = !edited;
   byId("resolution").textContent = frame ? `${frame.width} × ${frame.height} · ${record.duration_ms} ms` : "";
   byId("canvas-hint").textContent = compatible ? (frameBehindBody(record) ? "Behind-body layer" : "Front layer") :
@@ -166,11 +172,12 @@ function refresh() {
   byId("export-motion").disabled = !ready(state.motion?.frames) || state.exporting;
   byId("save-motion").disabled = !state.motion;
   byId("undo-motion").disabled = !state.undo.length;
-  byId("reset-motion").disabled = !record || (!layerEdited && !artworkEdited && !angleEdited &&
+  byId("reset-motion").disabled = !record || (!layerEdited && !artworkEdited && !angleEdited && !lengthEdited &&
     !record.offset_px.some((value, axis) => value !== sharedOffset(state.frame)[axis]));
   const angleField = byId("frame-angle");
   angleField.disabled = !compatible;
   if (document.activeElement !== angleField) angleField.value = record ? String(record.angle_degrees) : "";
+  byId("open-motion-guides").disabled = !compatible;
   byId("add-pose-file").disabled = !referenceReady();
   updateArtworkChoices(record);
   byId("frame-behind-body").disabled = !compatible;
@@ -236,11 +243,14 @@ function setInputs(updates, poseImages = new Map()) {
     state.originalAngles = updates.motion.frames.map(({angle_degrees}) => angle_degrees);
     state.originalLayering = updates.motion.frames.map(({behind_body}) => behind_body);
     state.originalArtwork = updates.motion.frames.map(({pose_reference}) => pose_reference);
+    state.originalStretch = updates.motion.frames.map(({axis_scale, axis_degrees}) => ({axis_scale, axis_degrees}));
     state.sharedShift = [0, 0];
     state.undo = [];
+    state.guideMarks.clear();
     for (const art of state.poseImages.values()) art.image.close();
     state.poseImages = poseImages;
   }
+  if (updates.reference) state.guideMarks.delete("");
   for (const [key, value] of Object.entries(updates)) {
     if (key !== "motion") state[key]?.image.close();
     state[key] = value;
@@ -282,8 +292,8 @@ function setOffset(offset) {
 
 function nudge(direction, step) {
   if (!ready()) return;
-  const offset = state.motion.frames[state.frame].offset_px;
-  setOffset(shiftedOffset(offset, moves[direction].map((delta) => delta * step)));
+  const record = state.motion.frames[state.frame];
+  setOffset(shiftedOffset(record.offset_px, moves[direction].map((delta) => delta * step), record.axis_scale !== undefined));
 }
 
 function setAngle(angle) {
@@ -294,6 +304,115 @@ function setAngle(angle) {
   record.angle_degrees = angle;
   preview();
 }
+
+function paintGuide(canvas, image, points, {mirrored = false, overlay = null} = {}) {
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const ctx = canvas.getContext("2d");
+  if (mirrored) {
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(image, 0, 0);
+  ctx.resetTransform();
+  if (overlay) {
+    ctx.globalAlpha = 0.45;
+    ctx.drawImage(overlay, 0, 0);
+    ctx.globalAlpha = 1;
+  }
+  const radius = Math.max(2, canvas.width / 60);
+  ctx.strokeStyle = "#1a2724";
+  ctx.lineWidth = Math.max(1, radius / 2);
+  if (points.length === 2) {
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    ctx.lineTo(...points[1]);
+    ctx.stroke();
+  }
+  points.forEach(([x, y], index) => {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = index ? "#ffd072" : "#b7ed9f";
+    ctx.fill();
+    ctx.stroke();
+  });
+}
+
+function drawMotionGuides() {
+  const guide = state.guide;
+  if (!guide) return;
+  const source = guide.slot ? state.poseImages.get(guide.slot).image : state.reference.image;
+  paintGuide(byId("motion-guide-source"), source, guide.source, {mirrored: !guide.slot && state.motion.mirror_reference});
+  paintGuide(byId("motion-guide-target"), state.frames[guide.index], guide.target, {overlay: state.layer?.image});
+  const pointName = (points) => points.length ? "tip" : "grip";
+  byId("motion-guides-hint").textContent = guide.source.length < 2 ?
+    `Mark the ${pointName(guide.source)} on the equipment reference.` : guide.target.length < 2 ?
+      `Mark where the ${pointName(guide.target)} should land on the target frame.` :
+      "Apply the fit, or click either canvas to replace that side’s marks.";
+  byId("apply-motion-guides").disabled = guide.source.length !== 2 || guide.target.length !== 2;
+}
+
+function clearLength(record) {
+  delete record.axis_scale;
+  delete record.axis_degrees;
+}
+
+byId("open-motion-guides").addEventListener("click", () => {
+  if (!ready()) return;
+  const record = state.motion.frames[state.frame];
+  const slot = record.pose_reference ?? "";
+  state.guide = {index: state.frame, slot, source: [...(state.guideMarks.get(slot) ?? [])], target: []};
+  byId("motion-guide-length").checked = record.axis_scale !== undefined;
+  byId("motion-guides").showModal();
+  drawMotionGuides();
+});
+
+for (const name of ["source", "target"]) {
+  byId(`motion-guide-${name}`).addEventListener("click", (event) => {
+    const guide = state.guide;
+    if (!guide || guide.applying) return;
+    const canvas = event.currentTarget;
+    const bounds = canvas.getBoundingClientRect();
+    const point = [(event.clientX - bounds.left) * canvas.width / bounds.width,
+      (event.clientY - bounds.top) * canvas.height / bounds.height];
+    if (!point.every((value, axis) => value >= 0 && value < (axis ? canvas.height : canvas.width))) return;
+    if (guide[name].length === 2) guide[name] = [];
+    guide[name].push(point);
+    drawMotionGuides();
+  });
+}
+
+byId("cancel-motion-guides").addEventListener("click", () => byId("motion-guides").close());
+byId("motion-guides").addEventListener("close", (event) => {
+  if (!event.currentTarget.open) state.guide = null;
+});
+byId("apply-motion-guides").addEventListener("click", async () => {
+  const guide = state.guide;
+  if (!guide || guide.applying || guide.source.length !== 2 || guide.target.length !== 2) return;
+  guide.applying = true;
+  byId("apply-motion-guides").disabled = true;
+  const frame = state.motion.frames[guide.index];
+  try {
+    const response = await renderRequest("/api/motion-align", {
+      motion: state.motion, frame, source_marks: guide.source, target_marks: guide.target,
+      match_length: byId("motion-guide-length").checked,
+    });
+    const fit = JSON.parse(await response.text());
+    if (state.guide !== guide || !byId("motion-guides").open) return;
+    rememberFrames([guide.index]);
+    clearLength(frame);
+    Object.assign(frame, fit);
+    state.guideMarks.set(guide.slot, guide.source);
+    byId("motion-guides").close();
+    status("Grip and tip fit applied to this frame.");
+    preview();
+  } catch (error) {
+    if (state.guide !== guide || !byId("motion-guides").open) return;
+    guide.applying = false;
+    byId("apply-motion-guides").disabled = false;
+    byId("motion-guides-hint").textContent = error.message;
+  }
+});
 
 function download(blob, name) {
   const link = document.createElement("a");
@@ -326,6 +445,7 @@ for (const key of ["motion", "base", "reference"]) {
         }
         state.poseImages.get(slot)?.image.close();
         state.poseImages.set(slot, value);
+        state.guideMarks.delete(slot);
         preview();
       } else {
         byId(`${key}-filename`).textContent = file.name;
@@ -344,6 +464,7 @@ byId("frame-artwork").addEventListener("change", (event) => {
   const record = state.motion.frames[state.frame];
   if (event.target.value) record.pose_reference = event.target.value;
   else delete record.pose_reference;
+  clearLength(record);
   byId("reference-target").value = event.target.value;
   preview();
 });
@@ -373,6 +494,7 @@ byId("add-pose-file").addEventListener("change", async (event) => {
     motion.pose_references[slot] = {grip_px: grip, angle_degrees: record.angle_degrees};
     state.poseImages.set(slot, art);
     record.pose_reference = slot;
+    clearLength(record);
     updateArtworkChoices(motion.frames[state.frame]);
     byId("reference-target").value = slot;
     status(`Added ${file.name} as ${slot} on frame ${index + 1}.`);
@@ -457,6 +579,9 @@ byId("reset-motion").addEventListener("click", () => {
   rememberFrames([state.frame]);
   record.offset_px = sharedOffset(state.frame);
   record.angle_degrees = state.originalAngles[state.frame];
+  clearLength(record);
+  const originalStretch = state.originalStretch[state.frame];
+  if (originalStretch.axis_scale !== undefined) Object.assign(record, originalStretch);
   if (state.originalLayering[state.frame] === undefined) delete record.behind_body;
   else record.behind_body = state.originalLayering[state.frame];
   if (state.originalArtwork[state.frame] === undefined) delete record.pose_reference;
@@ -470,7 +595,7 @@ byId("apply-motion-shift").addEventListener("click", () => {
   rememberFrames(state.motion.frames.map((_, index) => index));
   state.sharedShift = state.sharedShift.map((value, axis) => value + shift[axis]);
   state.motion.frames.forEach((record, index) => {
-    if (index !== state.frame) record.offset_px = shiftedOffset(record.offset_px, shift);
+    if (index !== state.frame) record.offset_px = shiftedOffset(record.offset_px, shift, record.axis_scale !== undefined);
   });
   status(`Applied ${shift[0]} px X and ${shift[1]} px Y to the whole motion.`);
   preview();

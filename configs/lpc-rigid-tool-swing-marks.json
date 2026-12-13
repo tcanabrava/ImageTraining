@@ -1,0 +1,31 @@
+{
+  "method": "Approximate hand-read shaft endpoints on the approved source art and the authored target cels. For the south hammer the head socket replaces the far shaft endpoint when it is hidden. Marks were recorded before scoring.",
+  "west": {
+    "axe": {
+      "reference": {"cel-5": [[41, 69.5], [61, 50]], "cel-3": [[45.5, 75.5], [28, 72.5]]},
+      "target": {"4": [[40, 63], [28, 54]], "1": [[50, 81], [34, 85]]}
+    },
+    "hammer": {
+      "reference": {"cel-5": [[41, 69.5], [60.5, 50]], "cel-0": [[54, 77.5], [38, 77.5]]},
+      "target": {"4": [[44, 74], [44, 46]], "1": [[51, 80], [30, 85]]}
+    },
+    "pickaxe": {
+      "reference": {"cel-5": [[41, 69.5], [61, 50]], "cel-3": [[44, 75], [27, 70]]},
+      "target": {"4": [[43, 74], [43, 46]], "1": [[50, 81], [38, 94]]}
+    }
+  },
+  "south": {
+    "axe": {
+      "reference": {"cel-5": [[84, 78], [92.5, 51]], "cel-3": [[70, 74], [79.5, 88]]},
+      "target": {"4": [[78, 79.5], [97.5, 60]], "1": [[72, 71.5], [68.5, 87.5]]}
+    },
+    "hammer": {
+      "reference": {"cel-5": [[84, 79], [86.5, 58.5]], "cel-0": [[73, 79], [66.5, 73.5]]},
+      "target": {"4": [[82, 82], [84, 60]], "1": [[68, 78], [61.5, 80]]}
+    },
+    "pickaxe": {
+      "reference": {"cel-5": [[82, 75], [101.5, 55]], "cel-3": [[76, 82], [56, 62]]},
+      "target": {"4": [[81, 78], [93, 54]], "1": [[74, 76.5], [51, 84]]}
+    }
+  }
+}

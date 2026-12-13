@@ -22,7 +22,7 @@ from headwear_fit import estimate_tracks, model_instance
 
 WORKSPACE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORKSPACE / "src"))
-from equipment_fitter.rigid_motion import motion_layout, render_equipment_atlas, valid_pose_reference_name
+from equipment_fitter.rigid_motion import fit_motion_marks, motion_layout, render_equipment_atlas, valid_pose_reference_name
 
 APP = WORKSPACE / "apps/grip-editor"
 CACHE = WORKSPACE / "data/cache/cotracker3"
@@ -383,7 +383,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             self.send_json({"error": "Page not found."}, 404)
 
     def do_POST(self):
-        if self.path not in ("/api/track", "/api/headwear", "/api/export", "/api/motion-preview", "/api/motion-export"):
+        if self.path not in ("/api/track", "/api/headwear", "/api/export", "/api/motion-preview", "/api/motion-export", "/api/motion-align"):
             self.send_json({"error": "Unknown operation."}, 404)
             return
         try:
@@ -402,6 +402,9 @@ class EditorHandler(BaseHTTPRequestHandler):
                 self.track_request(payload, headwear=self.path == "/api/headwear")
             elif self.path in ("/api/motion-preview", "/api/motion-export"):
                 self.motion_request(payload, preview=self.path == "/api/motion-preview")
+            elif self.path == "/api/motion-align":
+                self.send_json(fit_motion_marks(payload["motion"], payload["frame"], payload["source_marks"], payload["target_marks"],
+                                                 match_length=payload.get("match_length", False)))
             else:
                 self.export_request(payload)
         except (ValueError, KeyError, TypeError, OverflowError) as error:

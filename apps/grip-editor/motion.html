@@ -76,6 +76,7 @@
           <input id="frame-angle" type="number" step="any" inputmode="decimal" disabled>
           <button type="button" class="button compact" data-turn="-1" aria-label="Turn clockwise">↷</button>
         </div>
+        <button id="open-motion-guides" type="button" class="button motion-shift" disabled>Fit with grip and tip</button>
         <label id="frame-artwork-label" class="field-label" for="frame-artwork" hidden>Frame artwork</label>
         <select id="frame-artwork" hidden><option value="">Default artwork</option></select>
         <label class="fit-option"><input id="frame-behind-body" type="checkbox" disabled> Behind body on this frame</label>
@@ -98,5 +99,24 @@
     </section>
     <div id="status" role="status" aria-live="polite"></div>
   </main>
+  <dialog id="motion-guides" aria-labelledby="motion-guides-title">
+    <h2 id="motion-guides-title">Fit with grip and tip</h2>
+    <p id="motion-guides-hint" class="secondary-copy" role="status"></p>
+    <div class="motion-guide-panes">
+      <section aria-label="Reference marks">
+        <h3>Equipment reference</h3>
+        <canvas id="motion-guide-source" aria-label="Mark the grip and tip on the reference artwork"></canvas>
+      </section>
+      <section aria-label="Desired marks">
+        <h3>Target frame</h3>
+        <canvas id="motion-guide-target" aria-label="Mark where the grip and tip should land on the character"></canvas>
+      </section>
+    </div>
+    <div class="motion-guide-actions">
+      <label class="fit-option"><input id="motion-guide-length" type="checkbox"> Match marked length</label>
+      <button id="cancel-motion-guides" type="button" class="button">Cancel</button>
+      <button id="apply-motion-guides" type="button" class="button primary" disabled>Apply fit</button>
+    </div>
+  </dialog>
 </body>
 </html>
