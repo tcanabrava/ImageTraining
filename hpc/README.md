@@ -171,8 +171,9 @@ separate predicted and target equipment layers.
 
 The [campaign manifest](../configs/equipment-campaign.json) defines three
 weapon conditions with three seeds each. It reuses the already submitted
-uniform seed-42 checkpoint, so the array adds eight weapon jobs and one
-visibility job.
+uniform seed-42 checkpoint, so these conditions add eight weapon jobs.
+The campaign also includes one visibility job and a paired handedness
+experiment at seed 42.
 
 | Condition | Training change |
 | --- | --- |
@@ -180,12 +181,16 @@ visibility job.
 | Hard poses | Draw half of each batch from poses with the largest projected grip and endpoint changes or strong foreshortening. Draw the rest uniformly. |
 | Pixel mix | Sample poses uniformly and reduce 35% of body/reference pairs to a hard-alpha 48 × 48 rendering before restoring the network input size. |
 | Pre-cut visibility | Mix isolated equipment masks with partially clipped inputs. Calibrate on paired isolated and already-cut masks. |
+| Both hands | Add an explicit anatomical hand input and reflect half of the training pairs, guides, and labels to the opposite side. |
+| Both hands with identity pairs | Use the same hand input and mirroring, and use each target frame as its own marked reference on 15% of examples. |
 
-The weapon jobs use the same split, architecture, and 1,400 updates.
+The weapon jobs use the same data split and 1,400 updates. The handed
+models add hand inputs to the same backbone.
 The visibility job uses 900 updates and retains the existing placement
 checkpoint for evaluation. Each array task requests one V100 and a
 40-minute limit, with at most two tasks active concurrently. The maximum
-reservation across the nine new tasks is six GPU-hours. The weapon
+reservation across the eleven new tasks is seven hours and 20 minutes
+of GPU time. The weapon
 pack has 12,288 training and 384 validation examples. The visibility
 pack has 6,144 training and 768 validation examples.
 
@@ -210,6 +215,10 @@ sbatch --test-only --array=0 hpc/equipment-campaign.sbatch
 sbatch hpc/equipment-campaign.sbatch
 ```
 
+To launch only the new handedness pair, use
+`sbatch --array=9-10%2 hpc/equipment-campaign.sbatch`. If that pair was
+submitted separately, use indices 0–8 for the remaining campaign.
+
 Copy the checkpoints under `runs/equipment-campaign/` back to the same
 relative path locally. Save the original seed-42 weapon checkpoint
 separately and pass it with `--prior`.
@@ -226,8 +235,10 @@ the same independently authored LPC axe. The visibility candidate
 uses the original placement on all 384 rendered cases and the three
 LPC designs. The summary records any missing checkpoints, and the
 review directories preserve the original base images and equipment
-overlays. The test frames are reserved for reporting. Checkpoint
-selection uses validation only. A Qwen comparison can use the same
+overlays. The handedness trials also score reflected Blender inputs
+with the left hand selected, and the LPC probe reports source-frame
+grip and endpoint bias. The test frames are reserved for reporting.
+Checkpoint selection uses validation only. A Qwen comparison can use the same
 placement guides once these experiments establish a weapon baseline.
 
 ## Workspace SSH access

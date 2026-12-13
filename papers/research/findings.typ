@@ -814,6 +814,24 @@ and removed the source-frame bias. Mean IoU reached 0.4244, compared
 with 0.6120 for the existing fitter. These results concern one
 character and one axe design.
 
+== Handedness and source-frame identity experiment
+
+Iris array `6525420` compares two 1,400-update runs with the same seed
+and training split. In both runs, half the body pairs are mirrored in
+expectation. The hand label, grip, and projected axis are transformed
+together. The second run also uses the target body as its own reference
+in 15% of training pairs, with the supplied grip and endpoint as the
+desired output. These pairs teach the model to preserve the user’s marks
+when the reference and target match.
+
+The evaluation scores swords and axes on the original and mirrored
+Blender holdouts with fixed reference selection and visibility weights.
+It also scores the six authored LPC axe frames and measures how far the
+predicted grip and endpoint drift from the supplied source marks on an
+identical pair. A second LPC score subtracts this measured drift before
+fitting. Mirroring tests consistency under reflection. The LPC case tests
+transfer to one authored sprite and equipment design.
+
 = What the papers say about the route
 
 == Support for the current direction

@@ -12,6 +12,8 @@
     {"id": "pixel-42", "task": "weapon", "seed": 42, "sampling": "uniform", "pixelized": true},
     {"id": "pixel-43", "task": "weapon", "seed": 43, "sampling": "uniform", "pixelized": true},
     {"id": "pixel-44", "task": "weapon", "seed": 44, "sampling": "uniform", "pixelized": true},
-    {"id": "precut-visibility", "task": "visibility"}
+    {"id": "precut-visibility", "task": "visibility"},
+    {"id": "handed-42", "task": "weapon", "seed": 42, "sampling": "uniform", "handed": true},
+    {"id": "handed-identity-42", "task": "weapon", "seed": 42, "sampling": "uniform", "handed": true, "identity_mix": 0.15}
   ]
 }

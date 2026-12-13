@@ -76,6 +76,10 @@ def run_job(args, config):
         mix = config["pixel_mix"] if row.get("pixelized") else 0
         options += ["--training", str(args.training), "--steps", str(args.steps or config["weapon_steps"]),
                     "--seed", str(row["seed"]), "--sampling", row["sampling"], "--pixel-mix", str(mix)]
+        if row.get("handed"):
+            options.append("--handed")
+        if row.get("identity_mix"):
+            options += ["--identity-mix", str(row["identity_mix"])]
     else:
         entry = "train_equipment_campaign_visibility.py"
         options += ["--pack", str(args.pack), "--steps", str(args.steps or config["visibility_steps"])]
@@ -127,10 +131,21 @@ def evaluate(args, config):
             evaluate_weapons(scoring)
             comparison = json.loads((destination / "comparison.json").read_text())
             lpc = lpc_probe(args.lpc, destination / "lpc", baseline, weights)
-            condition = "pixel-mix" if job.get("pixelized") else job["sampling"]
+            if job.get("handed"):
+                condition = "handed-identity" if job.get("identity_mix") else "handed"
+                mirrored = SimpleNamespace(holdout=args.holdout, output=destination / "mirrored", device="cpu",
+                                           checkpoint=checkpoint, baseline=args.baseline, limit=args.limit,
+                                           mirror_holdout=True)
+                mirrored.output.mkdir(parents=True, exist_ok=True)
+                evaluate_weapons(mirrored)
+                left_comparison = json.loads((mirrored.output / "comparison.json").read_text())
+            else:
+                condition = "pixel-mix" if job.get("pixelized") else job["sampling"]
             results[name] = {"task": task, "condition": condition, "seed": job["seed"],
                              "checkpoint": str(checkpoint), "training": comparison["training"],
                              "blender": comparison["by_category"], "lpc_axe": lpc["axe"]}
+            if job.get("handed"):
+                results[name]["blender_mirrored"] = left_comparison["by_category"]
         else:
             visibility, placement = build_visibility_model(), PlacementModel()
             visibility.load_state_dict(weights["visibility"])

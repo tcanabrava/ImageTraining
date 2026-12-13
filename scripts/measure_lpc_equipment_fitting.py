@@ -15,7 +15,7 @@ from mpfb_equipment_learning import (
     BODY_SIZE, PlacementModel, apply_visibility, attachment_code, build_visibility_model,
     image_channels, native_guide, scaled_guide,
 )
-from train_mpfb_weapon_guides import SIZE as WEAPON_SIZE, WeaponGuides, correct_guide
+from train_mpfb_weapon_guides import SIZE as WEAPON_SIZE, correct_guide, predict_points, weapon_from_state
 
 
 ROOT = Path("data/lpc-equipment-placement-holdout")
@@ -28,6 +28,8 @@ SOURCES = {
     "plate": ("armor", {"origin": [32, 41, 4.5], "axes": [[0, -15, 0], [9, 0, 0], [0, 0, -0.13]]}),
 }
 ORTHO_SCALE = 2.85
+# The supplied grip mark is on the character's left in the south-facing source.
+ATTACHMENT_HAND = "left"
 
 
 def pose_image(image, resolution=BODY_SIZE):
@@ -48,9 +50,7 @@ def probe(root, output, weights, weapon_weights=None):
     thresholds = weights["report"]["visibility"]["thresholds"]
     weapon = None
     if weapon_weights:
-        weapon = WeaponGuides()
-        weapon.load_state_dict(weapon_weights["model"])
-        weapon.eval()
+        weapon = weapon_from_state(weapon_weights, torch.device("cpu"))
     report = {}
     for sample in data["samples"]:
         name = sample["id"]
@@ -62,6 +62,13 @@ def probe(root, output, weights, weapon_weights=None):
         reference = frame(targets, sample, reference_index, size)
         source = scaled_guide(source_guide, size[0], ORTHO_SCALE).unsqueeze(0)
         code = attachment_code(category, 0).unsqueeze(0)
+        weapon_source = source[:, :2, :2]
+        if weapon is not None and category == "axe":
+            weapon_reference = pose_image(frame(base, sample, reference_index, size), WEAPON_SIZE)
+            self_grip, self_endpoint = predict_points(weapon, weapon_reference, weapon_reference,
+                                                      weapon_source, ATTACHMENT_HAND)
+            grip_bias = self_grip - weapon_source[:, 0]
+            endpoint_bias = self_endpoint - weapon_source.sum(dim=1)
         results = []
         for index in scored_indices(targets, sample, size):
             body = frame(base, sample, index, size)
@@ -75,16 +82,22 @@ def probe(root, output, weights, weapon_weights=None):
                       "placement": silhouette_iou(moved, target), "fitted": silhouette_iou(fitted, target)}
             extra_layers = ()
             if weapon is not None and category == "axe":
-                ref_body = frame(base, sample, reference_index, size)
-                _, grip, endpoint = weapon(pose_image(body, WEAPON_SIZE), pose_image(ref_body, WEAPON_SIZE),
-                                           source[:, :2, :2])
+                grip, endpoint = predict_points(weapon, pose_image(body, WEAPON_SIZE), weapon_reference,
+                                                weapon_source, ATTACHMENT_HAND)
                 proposed = correct_guide(guide, grip[0].numpy() * size[0], endpoint[0].numpy() * size[0])
                 moved_weapon = affine_fit(reference, source_guide, proposed)
                 fitted_weapon = apply_visibility(visibility, body, moved_weapon, category, torch.device("cpu"),
                                                  thresholds[category]["threshold"])
                 scores["weapon_placement"] = silhouette_iou(moved_weapon, target)
                 scores["weapon_fitted"] = silhouette_iou(fitted_weapon, target)
-                extra_layers = (("weapon-equipment.png", fitted_weapon),)
+                anchored = correct_guide(guide, (grip - grip_bias)[0].numpy() * size[0],
+                                         (endpoint - endpoint_bias)[0].numpy() * size[0])
+                moved_anchored = affine_fit(reference, source_guide, anchored)
+                fitted_anchored = apply_visibility(visibility, body, moved_anchored, category, torch.device("cpu"),
+                                                   thresholds[category]["threshold"])
+                scores["anchored_placement"] = silhouette_iou(moved_anchored, target)
+                scores["anchored_fitted"] = silhouette_iou(fitted_anchored, target)
+                extra_layers = (("weapon-equipment.png", fitted_weapon), ("anchored-equipment.png", fitted_anchored))
             results.append(scores)
             dest = output / name / f"{index:02}"
             dest.mkdir(parents=True, exist_ok=True)
@@ -94,6 +107,10 @@ def probe(root, output, weights, weapon_weights=None):
                         **{method: round(mean(row[method] for row in results), 6)
                            for method in results[0] if method != "frame"},
                         "results": results}
+        if weapon is not None and category == "axe":
+            report[name]["attachment_hand"] = ATTACHMENT_HAND
+            report[name]["self_grip_error_px"] = round(float(grip_bias.norm()) * size[0], 4)
+            report[name]["self_endpoint_error_px"] = round(float(endpoint_bias.norm()) * size[0], 4)
     shutil.copyfile(root / "CREDITS.csv", output / "CREDITS.csv")
     shutil.copyfile(root / "provenance.json", output / "provenance.json")
     return report

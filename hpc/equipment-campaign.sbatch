@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=equipment-campaign
 #SBATCH --partition=gpu
-#SBATCH --array=0-8%2
+#SBATCH --array=0-10%2
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --gpus=1
