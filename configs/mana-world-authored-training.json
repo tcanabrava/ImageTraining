@@ -1,0 +1,69 @@
+{
+  "parent_protocol": "configs/mana-world-chop-transfer.json",
+  "train_items": [
+    "axe-stab",
+    "dagger-setzer",
+    "polearm-blunt",
+    "polearm-chop",
+    "polearm-spear",
+    "sword-beheader"
+  ],
+  "validation_items": [
+    "polearm-stab",
+    "sword-sandcutter"
+  ],
+  "actions": [
+    "walk",
+    "attack",
+    "attack_sword_stab",
+    "attack_2hand",
+    "attack_spear"
+  ],
+  "views": [
+    "left",
+    "right",
+    "down",
+    "up"
+  ],
+  "training_reference_grip_px": [
+    80.0,
+    102.0
+  ],
+  "training_candidates_per_frame": 26,
+  "candidate_offsets": [
+    -8,
+    -4,
+    0,
+    4,
+    8
+  ],
+  "candidate_angles": [
+    -60,
+    -30,
+    -15,
+    0,
+    15,
+    30,
+    60
+  ],
+  "training_seed": 42,
+  "selection_rule": "Train on distinct authored equipment layers and standing references. Exclude all pinned chop items, the chop action, and any exact clean body frame reused by the locked chop evaluation. Select checkpoints and acceptance margin on complete validation designs. Use identical rendering and candidate sets in validation and the locked test.",
+  "sha256": {
+    "graphics/sprites/equipment/weapons/axe-stab.xml": "2b2373f0ef665cb04f4df117026ac6a3b245efd2b66b209da8fa5783bb8eb71a",
+    "graphics/sprites/equipment/weapons/axe-stab.png": "c58381e6c22d9498052cbdb993ccb623c4d02e838ef1d5d1395d1867d6b1e8ce",
+    "graphics/sprites/equipment/weapons/dagger-setzer.xml": "f74514bea7198c5b5ae996183cfcb4b67d8bef68407e2460959a84fe45ef426f",
+    "graphics/sprites/equipment/weapons/dagger-setzer.png": "fb568b8b02316ad9f6e68347168617b91f032b3f8459963d6394649bca7a3d38",
+    "graphics/sprites/equipment/weapons/polearm-blunt.xml": "9d5933c2264decb3431c72e4bc5006f41ddc97b64e0cca35c5878f68d53ef4dd",
+    "graphics/sprites/equipment/weapons/polearm-blunt.png": "86abd26d5e0cf57549dc152520da25eb204c00468b5a2e1874f01e8077479e0c",
+    "graphics/sprites/equipment/weapons/polearm-chop.xml": "1efef56b2437367f15f6d6c0fad88d6420e827d06f342ec854bcf15bfe8a5b18",
+    "graphics/sprites/equipment/weapons/polearm-chop.png": "d2a541f2280d8bab0ad9f6c45b3a50d926f28b1a3558bc11c89b4ee1cd57d0d9",
+    "graphics/sprites/equipment/weapons/polearm-spear.xml": "9ab25d3e4697043b5ddfc9c8e99709f18b61a342e15a67c021932609b6cc9bdc",
+    "graphics/sprites/equipment/weapons/polearm-spear.png": "61113c208ac81e8ad200c768f933fc6aed72a392224f6491b27416d854f855bc",
+    "graphics/sprites/equipment/weapons/sword-beheader.xml": "b7384a0e12f9a421d717710196f9f13fb931e1ceb637a9e2a32939001f586fe9",
+    "graphics/sprites/equipment/weapons/sword-beheader.png": "30676dbb7f30a586cda0a7f688d8f9b04844b88023f48d20e0ea8b1881181bd2",
+    "graphics/sprites/equipment/weapons/polearm-stab.xml": "bbb023f6065b85045037efe8b432847613b80a2626176a891d0debf8cc25a8c9",
+    "graphics/sprites/equipment/weapons/polearm-stab.png": "de8cbb79a67cf14192ccc5672015e9c041c07a5008970165dccc8d7a150bd1b9",
+    "graphics/sprites/equipment/weapons/sword-sandcutter.xml": "32755abed9cc1df8bb94cf72cb61bfaf870dee78604a7534a9bc62f3616add02",
+    "graphics/sprites/equipment/weapons/sword-sandcutter.png": "06b585e1987a4f32311646a0fe2bf561e000edaccbbdf2a7792d0b9a78bbc82e"
+  }
+}

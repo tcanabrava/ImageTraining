@@ -1226,6 +1226,42 @@ synthetic and authored art. The `placement-training-plan.json` record
 under `docs/benchmarks` includes the checkpoints used, per-motion scores,
 and results for each seed.
 
+== Learning to rank placements on authored Mana World cels
+
+We reconstructed 223 authored body-and-equipment correspondences from
+six Mana World designs and 80 validation correspondences from two
+other designs. The training correspondences contain 72 unique clean
+frames from one body template. The importer used the published XML
+timelines, recorded attribution, and rejected mismatched durations,
+empty equipment cels, and exact duplicates. The original chop action,
+its three gear designs, and its exact clean body frames were excluded
+from the constructed corpus.
+
+We trained two small CNNs for 500 updates to predict visible IoU from
+the clean body and a rigid placement candidate. The authored condition
+used the original equipment masks as supervision. In the control,
+we replaced each training target with the standing artwork rigidly
+registered to that mask. Both conditions used the same training
+candidate poses and the same authored validation targets. Validation
+used complete gear designs, with actions available in training.
+
+#tbl(
+  columns: (auto, auto, auto),
+  [Selection rule], [Validation designs], [Held-out chop],
+  [Starting transferred motion], [0.2818], [0.4526],
+  [Ranker with authored labels], [0.2915], [0.3089],
+  [Ranker with rigid reconstruction labels], [0.3015], [0.3560],
+  [Best candidate using the scored silhouette], [0.4536], [0.5952],
+)
+
+The two models ranked the same 175 candidates per test cel. The
+candidate-search condition uses the target silhouette after predictions.
+The authored-label ranker changed seven of 16 held-out cels, improving
+one and worsening four. The rigid-label ranker changed four cels,
+worsening three. Candidate coverage left room for an improvement,
+while ranking from the clean body and candidate alpha failed to transfer
+to the unseen action. See `docs/benchmarks/mana-world-authored-ranker.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

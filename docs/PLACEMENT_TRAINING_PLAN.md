@@ -91,3 +91,56 @@ done
 python scripts/run_equipment_campaign.py --config configs/placement-visibility-pilot.json \
   --evaluate --threads 3 --artifacts "$pilot" --output "$pilot/visibility-evaluation"
 ```
+
+## Authored correspondence follow-up
+
+The [pinned Mana World selection](../configs/mana-world-authored-training.json)
+uses the XML animation sequences to pair the clean body, standing equipment
+reference, and rendered equipment layer. It contains 223 training
+correspondences across six gear designs and 80 validation correspondences
+across two other designs. The training correspondences contain 72 unique
+clean body frames from one body template. The importer keeps attribution
+and checks hashes, timing, empty cels, and reused body artwork. It excludes
+the chop action and all three items from the locked chop protocol. It also
+checks the clean body cels for exact duplicates of the reserved chop.
+
+The first model ranks rigid placements from the clean character and the
+candidate equipment alpha. Training perturbs the fitted static reference
+around known poses. One condition scores these candidates against the
+authored equipment silhouette. The paired control scores them against a
+rigid reconstruction of the standing artwork aligned to that silhouette.
+Both conditions use the same authored bodies and pose registrations.
+This tests the role of authored shapes in training the ranker.
+
+Validation uses a separate gear design and a track from a training item in
+the same action. It selects a checkpoint and a confidence margin for
+changing the starting fit. For the chop test, both models use the same
+saved donor track and the same 175 candidates per frame. The fitted
+equipment is exported before scoring the reserved target. Searching the
+same candidates against the target is a separate diagnostic.
+
+| Placement policy | Validation designs, familiar actions | Reserved chop cels |
+|---|---:|---:|
+| Starting transferred motion | 28.18% | 45.26% |
+| Ranker trained against authored masks | 29.15% | 30.89% |
+| Ranker trained against rigidly fitted references | 30.15% | 35.60% |
+| Best candidate chosen using the scored silhouette | 45.36% | 59.52% |
+
+Each ranker trained for 500 CPU updates and selected step 200. The
+authored ranker changed seven of the 16 reserved frames, with one
+improvement and four regressions. The rigid-label control changed four
+frames, with three regressions and zero improvements. The fixed grid
+contained better placements than the transferred motion, but the
+learned ranking did not carry over to the unseen action. The validation
+set changes equipment designs and shares body poses with training, so its
+small improvements do not establish action transfer. The [benchmark
+record](benchmarks/mana-world-authored-ranker.json) includes the corpus
+split, model hashes, and scores per cel.
+
+```sh
+export PYTHONPATH=src
+python scripts/prepare_mana_world_correspondences.py --fetch
+python scripts/train_authored_pose_ranker.py --supervision authored
+python scripts/train_authored_pose_ranker.py --supervision rigid \
+  --output runs/mana-world-rigid-ranker
+```

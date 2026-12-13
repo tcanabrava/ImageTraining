@@ -1,0 +1,503 @@
+{
+  "source_revision": "fe76a0ca87ba41034c4aba4faa3e13650d57c540",
+  "comparison": {
+    "authored": "Original authored body and equipment mask pairs score the training candidates.",
+    "rigid": "Same body frames, candidate grids, and training pose fits. Candidate training scores use the rigidly aligned standing reference as target.",
+    "steps": 500,
+    "seed": 42,
+    "compute": "local CPU, three PyTorch threads per run",
+    "checkpoint_selection": "Whole validation designs with known actions. Maximize visible overlap after margin-gated reranking.",
+    "holdout": "All 16 lateral chop cels from the earlier Mana World benchmark. Both test designs, the calibration donor, the chop action, and exact clean chop frame pixels are excluded from the corpus.",
+    "candidate_search": "Best overlap attainable in the identical 175-candidate grid when the authored silhouette is used for selection."
+  },
+  "corpus": {
+    "splits": {
+      "train": {
+        "distinct_equipment_designs": [
+          "axe-stab",
+          "dagger-setzer",
+          "polearm-blunt",
+          "polearm-chop",
+          "polearm-spear",
+          "sword-beheader"
+        ],
+        "clips": 44,
+        "correspondences": 223,
+        "unique_clean_frame_pixels": 72,
+        "frames_by_action": {
+          "walk": 143,
+          "attack": 32,
+          "attack_sword_stab": 16,
+          "attack_2hand": 16,
+          "attack_spear": 16
+        }
+      },
+      "validation": {
+        "distinct_equipment_designs": [
+          "polearm-stab",
+          "sword-sandcutter"
+        ],
+        "clips": 16,
+        "correspondences": 80,
+        "unique_clean_frame_pixels": 56,
+        "frames_by_action": {
+          "walk": 48,
+          "attack_2hand": 16,
+          "attack": 16
+        }
+      }
+    },
+    "excluded_action": "attack_chop",
+    "excluded_items": [
+      "sword-short",
+      "sword-long",
+      "axe-chop"
+    ],
+    "skipped": {
+      "unsupported_clip": 92,
+      "empty_target": 17,
+      "unmatched_timeline": 4
+    },
+    "credits": {
+      "graphics/sprites/equipment/weapons/axe-stab.png": "`graphics/sprites/equipment/weapons/axe-stab.png` | :grey_question:, Wombat, Wushin, Varuna | GPLv2",
+      "graphics/sprites/equipment/weapons/dagger-setzer.png": "`graphics/sprites/equipment/weapons/dagger-setzer.png` | :grey_question:, TMW-Br Team | GPLv2",
+      "graphics/sprites/equipment/weapons/polearm-blunt.png": "`graphics/sprites/equipment/weapons/polearm-blunt.png` | :grey_question:, Wombat, Wushin | GPLv2",
+      "graphics/sprites/equipment/weapons/polearm-chop.png": "`graphics/sprites/equipment/weapons/polearm-chop.png` | :grey_question:, Wombat, Wushin | GPLv2",
+      "graphics/sprites/equipment/weapons/polearm-spear.png": "`graphics/sprites/equipment/weapons/polearm-spear.png` | :grey_question:, Wombat, Wushin | GPLv2",
+      "graphics/sprites/equipment/weapons/sword-beheader.png": "`graphics/sprites/equipment/weapons/sword-beheader.png` | HoraK-FDF | GPLv2, CC BY-SA 4.0",
+      "graphics/sprites/equipment/weapons/polearm-stab.png": "`graphics/sprites/equipment/weapons/polearm-stab.png` | :grey_question:, Wombat, Wushin, Varuna | GPLv2",
+      "graphics/sprites/equipment/weapons/sword-sandcutter.png": "`graphics/sprites/equipment/weapons/sword-sandcutter.png` | ?, TMW-Br Team, HoraK-FDF | GPLv2",
+      "graphics/sprites/model/male.png": "`graphics/sprites/model/male.png` | Modanung, Skipy, Talaroc, Wombat, Nami, Wushin | GPLv2"
+    }
+  },
+  "models": {
+    "authored": {
+      "supervision": "authored",
+      "means": {
+        "baseline_iou": 0.4525730119851394,
+        "ranked_iou": 0.3088500182621991,
+        "candidate_search_iou": 0.5951569107537433
+      },
+      "changed": 7,
+      "scored_cels": 16,
+      "training_candidates": 5798,
+      "validation_candidates": 14000,
+      "selected_step": 200,
+      "selection_margin": 0.1,
+      "validation_grid_oracle": 0.45360738039016724,
+      "validation_trace": [
+        {
+          "step": 1,
+          "training_loss": 0.34694093465805054,
+          "validation_iou": {
+            "0.0": 0.03495537489652634,
+            "0.025": 0.2813221216201782,
+            "0.05": 0.28183844685554504,
+            "0.1": 0.28183844685554504,
+            "0.2": 0.28183844685554504,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 100,
+          "training_loss": 0.07090453058481216,
+          "validation_iou": {
+            "0.0": 0.09144692122936249,
+            "0.025": 0.17924728989601135,
+            "0.05": 0.25943028926849365,
+            "0.1": 0.28183844685554504,
+            "0.2": 0.28183844685554504,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 200,
+          "training_loss": 0.05694793909788132,
+          "validation_iou": {
+            "0.0": 0.1216733455657959,
+            "0.025": 0.14215558767318726,
+            "0.05": 0.18208980560302734,
+            "0.1": 0.2914632558822632,
+            "0.2": 0.2885076701641083,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 300,
+          "training_loss": 0.042119842022657394,
+          "validation_iou": {
+            "0.0": 0.13463863730430603,
+            "0.025": 0.1456768959760666,
+            "0.05": 0.15496109426021576,
+            "0.1": 0.2542915642261505,
+            "0.2": 0.2899910807609558,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 400,
+          "training_loss": 0.06029561161994934,
+          "validation_iou": {
+            "0.0": 0.15954092144966125,
+            "0.025": 0.16986572742462158,
+            "0.05": 0.1788819134235382,
+            "0.1": 0.21664109826087952,
+            "0.2": 0.2909058928489685,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 500,
+          "training_loss": 0.09679149836301804,
+          "validation_iou": {
+            "0.0": 0.15572233498096466,
+            "0.025": 0.1711822897195816,
+            "0.05": 0.18046006560325623,
+            "0.1": 0.19679886102676392,
+            "0.2": 0.2730962038040161,
+            "1.0": 0.28183844685554504
+          }
+        }
+      ],
+      "results": {
+        "sword-long-left": [
+          {
+            "source_cel": 94,
+            "baseline_iou": 0.7719298245614035,
+            "ranked_iou": 0.7719298245614035,
+            "candidate_search_iou": 0.7719298245614035,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 95,
+            "baseline_iou": 0.4296875,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.5775862068965517,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 96,
+            "baseline_iou": 0.5619834710743802,
+            "ranked_iou": 0.5619834710743802,
+            "candidate_search_iou": 0.5619834710743802,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 97,
+            "baseline_iou": 0.5511811023622047,
+            "ranked_iou": 0.5511811023622047,
+            "candidate_search_iou": 0.5634920634920635,
+            "candidate_changed": false
+          }
+        ],
+        "axe-chop-left": [
+          {
+            "source_cel": 94,
+            "baseline_iou": 0.5859375,
+            "ranked_iou": 0.5859375,
+            "candidate_search_iou": 0.5859375,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 95,
+            "baseline_iou": 0.0,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.3968253968253968,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 96,
+            "baseline_iou": 0.4397163120567376,
+            "ranked_iou": 0.4397163120567376,
+            "candidate_search_iou": 0.5748031496062992,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 97,
+            "baseline_iou": 0.09836065573770492,
+            "ranked_iou": 0.09836065573770492,
+            "candidate_search_iou": 0.4357142857142857,
+            "candidate_changed": false
+          }
+        ],
+        "sword-long-right": [
+          {
+            "source_cel": 103,
+            "baseline_iou": 0.7652173913043478,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.7652173913043478,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 104,
+            "baseline_iou": 0.4375,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.5726495726495726,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 105,
+            "baseline_iou": 0.7169811320754716,
+            "ranked_iou": 0.7169811320754716,
+            "candidate_search_iou": 0.7169811320754716,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 106,
+            "baseline_iou": 0.6923076923076923,
+            "ranked_iou": 0.6923076923076923,
+            "candidate_search_iou": 0.6923076923076923,
+            "candidate_changed": false
+          }
+        ],
+        "axe-chop-right": [
+          {
+            "source_cel": 103,
+            "baseline_iou": 0.6776859504132231,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.6776859504132231,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 104,
+            "baseline_iou": 0.0,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.3968253968253968,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 105,
+            "baseline_iou": 0.48175182481751827,
+            "ranked_iou": 0.48175182481751827,
+            "candidate_search_iou": 0.5984251968503937,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 106,
+            "baseline_iou": 0.030927835051546393,
+            "ranked_iou": 0.04145077720207254,
+            "candidate_search_iou": 0.6341463414634146,
+            "candidate_changed": true
+          }
+        ]
+      },
+      "checkpoint_sha256": "ef902a39cef6ce1af7882870e3204f00e1b8dfcdb1df0b0eba0cd042659ff0a0",
+      "improved_cels": 1,
+      "worsened_cels": 4
+    },
+    "rigid": {
+      "supervision": "rigid",
+      "means": {
+        "baseline_iou": 0.4525730119851394,
+        "ranked_iou": 0.35601842133431294,
+        "candidate_search_iou": 0.5951569107537433
+      },
+      "changed": 4,
+      "scored_cels": 16,
+      "training_candidates": 5798,
+      "validation_candidates": 14000,
+      "selected_step": 200,
+      "selection_margin": 0.1,
+      "validation_grid_oracle": 0.45360738039016724,
+      "validation_trace": [
+        {
+          "step": 1,
+          "training_loss": 0.3619108200073242,
+          "validation_iou": {
+            "0.0": 0.03495537489652634,
+            "0.025": 0.2813221216201782,
+            "0.05": 0.28183844685554504,
+            "0.1": 0.28183844685554504,
+            "0.2": 0.28183844685554504,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 100,
+          "training_loss": 0.08429425954818726,
+          "validation_iou": {
+            "0.0": 0.09092128276824951,
+            "0.025": 0.22930988669395447,
+            "0.05": 0.28148144483566284,
+            "0.1": 0.28183844685554504,
+            "0.2": 0.28183844685554504,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 200,
+          "training_loss": 0.07632781565189362,
+          "validation_iou": {
+            "0.0": 0.14554139971733093,
+            "0.025": 0.15832214057445526,
+            "0.05": 0.18970224261283875,
+            "0.1": 0.30153143405914307,
+            "0.2": 0.2945849299430847,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 300,
+          "training_loss": 0.040586918592453,
+          "validation_iou": {
+            "0.0": 0.14301294088363647,
+            "0.025": 0.14271226525306702,
+            "0.05": 0.1531897485256195,
+            "0.1": 0.2245076596736908,
+            "0.2": 0.2930726110935211,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 400,
+          "training_loss": 0.08584810793399811,
+          "validation_iou": {
+            "0.0": 0.15861378610134125,
+            "0.025": 0.18039138615131378,
+            "0.05": 0.18776258826255798,
+            "0.1": 0.22819221019744873,
+            "0.2": 0.26343396306037903,
+            "1.0": 0.28183844685554504
+          }
+        },
+        {
+          "step": 500,
+          "training_loss": 0.11073038727045059,
+          "validation_iou": {
+            "0.0": 0.17233747243881226,
+            "0.025": 0.19076643884181976,
+            "0.05": 0.19170290231704712,
+            "0.1": 0.2355053722858429,
+            "0.2": 0.26500552892684937,
+            "1.0": 0.28183844685554504
+          }
+        }
+      ],
+      "results": {
+        "sword-long-left": [
+          {
+            "source_cel": 94,
+            "baseline_iou": 0.7719298245614035,
+            "ranked_iou": 0.7719298245614035,
+            "candidate_search_iou": 0.7719298245614035,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 95,
+            "baseline_iou": 0.4296875,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.5775862068965517,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 96,
+            "baseline_iou": 0.5619834710743802,
+            "ranked_iou": 0.5619834710743802,
+            "candidate_search_iou": 0.5619834710743802,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 97,
+            "baseline_iou": 0.5511811023622047,
+            "ranked_iou": 0.5511811023622047,
+            "candidate_search_iou": 0.5634920634920635,
+            "candidate_changed": false
+          }
+        ],
+        "axe-chop-left": [
+          {
+            "source_cel": 94,
+            "baseline_iou": 0.5859375,
+            "ranked_iou": 0.5859375,
+            "candidate_search_iou": 0.5859375,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 95,
+            "baseline_iou": 0.0,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.3968253968253968,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 96,
+            "baseline_iou": 0.4397163120567376,
+            "ranked_iou": 0.4397163120567376,
+            "candidate_search_iou": 0.5748031496062992,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 97,
+            "baseline_iou": 0.09836065573770492,
+            "ranked_iou": 0.09836065573770492,
+            "candidate_search_iou": 0.4357142857142857,
+            "candidate_changed": false
+          }
+        ],
+        "sword-long-right": [
+          {
+            "source_cel": 103,
+            "baseline_iou": 0.7652173913043478,
+            "ranked_iou": 0.7652173913043478,
+            "candidate_search_iou": 0.7652173913043478,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 104,
+            "baseline_iou": 0.4375,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.5726495726495726,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 105,
+            "baseline_iou": 0.7169811320754716,
+            "ranked_iou": 0.7169811320754716,
+            "candidate_search_iou": 0.7169811320754716,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 106,
+            "baseline_iou": 0.6923076923076923,
+            "ranked_iou": 0.6923076923076923,
+            "candidate_search_iou": 0.6923076923076923,
+            "candidate_changed": false
+          }
+        ],
+        "axe-chop-right": [
+          {
+            "source_cel": 103,
+            "baseline_iou": 0.6776859504132231,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.6776859504132231,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 104,
+            "baseline_iou": 0.0,
+            "ranked_iou": 0.0,
+            "candidate_search_iou": 0.3968253968253968,
+            "candidate_changed": true
+          },
+          {
+            "source_cel": 105,
+            "baseline_iou": 0.48175182481751827,
+            "ranked_iou": 0.48175182481751827,
+            "candidate_search_iou": 0.5984251968503937,
+            "candidate_changed": false
+          },
+          {
+            "source_cel": 106,
+            "baseline_iou": 0.030927835051546393,
+            "ranked_iou": 0.030927835051546393,
+            "candidate_search_iou": 0.6341463414634146,
+            "candidate_changed": false
+          }
+        ]
+      },
+      "checkpoint_sha256": "5e57e7e99563dbb87a7c35fae45a176ae9dd48ab15d8f0a8fb9661952e653160",
+      "improved_cels": 0,
+      "worsened_cels": 3
+    }
+  }
+}
