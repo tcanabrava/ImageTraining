@@ -5,7 +5,8 @@ First collected 2026-10-28. PDFs come from public research archives, publishers,
 ## Manuscript
 
 [Fitting equipment to existing 2D game spritesheets](research/paper-equipment-fitting.typ)
-reports the authored LPC evaluations and the synthetic keyframe placement study.
+reports the authored Universal LPC evaluations, the Blender equipment and
+keyframe studies, and the Grip Studio editing trial.
 The [footwear results draft](research/paper-placement.typ) covers the earlier
 Qwen experiments. Build the equipment fitting manuscript from the repository root.
 
@@ -13,15 +14,23 @@ Qwen experiments. Build the equipment fitting manuscript from the repository roo
 typst compile --root . papers/research/paper-equipment-fitting.typ /tmp/paper-equipment-fitting.pdf
 ```
 
-The paper reads the checked-in benchmark summaries and figure panels. To
-regenerate the panels after replaying the
+The paper reads the checked-in benchmark summaries and figure panels.
+Regenerate the result panels after replaying the
 [LPC walk and swing experiments](../docs/TRAINING.md#apply-a-reusable-rigid-motion),
-run `measure_lpc_swing_pose_corrections.py` and `measure_lpc_swing_marks.py`
-under `scripts/`, then run the figure script.
+the swing corrections and marks scripts, and the Blender variation and
+keyframe benchmarks. The figure script uses the saved review layers
+from `measure_mpfb_equipment_variations.py` and
+`measure_mpfb_sword_anchor_density.py`. The latter runs on the backhand and
+overhead render directories for the keyframe panel.
 
 ```sh
 PYTHONPATH=src python scripts/render_equipment_paper_figures.py
 ```
+
+The app screenshot shows the
+[native diagonal review](../docs/GRIP-EDITOR.md#inspect-a-finished-review)
+with **Marks** enabled. The [overlay adjustment pilot](../docs/GRIP-EDITOR.md#overlay-adjustment-pilot)
+documents how to reproduce the scores for the two editing clips.
 
 ## Confirmed project scope
 

@@ -1,0 +1,112 @@
+{
+  "scope": "Two new synthetic clips and body profiles. Six visual marks per clip, chosen by one assistant. The windup corrections were selected for each guide mode from composite previews with targets hidden. Measures on the same 15 unmarked frames per clip. No human annotation times were collected.",
+  "source_script": "scripts/measure_grip_overlay_trial.py",
+  "motions": {
+    "inside-sweep": {
+      "scored_frames": 15,
+      "frames_using_hand_track": {
+        "shared_guides": 0,
+        "visual_guides": 0
+      },
+      "mean": {
+        "shared_guides": {
+          "ordinary": {
+            "grip_error_pixels": 6.5088229628504015,
+            "mask_iou": 0.3598419101782511
+          },
+          "seated_frame": {
+            "grip_error_pixels": 6.647867719002123,
+            "mask_iou": 0.3528797394229394
+          },
+          "shifted": {
+            "grip_error_pixels": 8.383522480745572,
+            "mask_iou": 0.3132353127271156
+          },
+          "tracked_hand": {
+            "grip_error_pixels": 8.383522480745572,
+            "mask_iou": 0.3132353127271156
+          },
+          "exact_grip": {
+            "grip_error_pixels": 0.0,
+            "mask_iou": 0.7856444983592947
+          }
+        },
+        "visual_guides": {
+          "ordinary": {
+            "grip_error_pixels": 6.5088229628504015,
+            "mask_iou": 0.1229430971608037
+          },
+          "seated_frame": {
+            "grip_error_pixels": 6.779104813049166,
+            "mask_iou": 0.12362034380593392
+          },
+          "shifted": {
+            "grip_error_pixels": 9.464444673168122,
+            "mask_iou": 0.08371356391471153
+          },
+          "tracked_hand": {
+            "grip_error_pixels": 9.464444673168122,
+            "mask_iou": 0.08371356391471153
+          },
+          "exact_grip": {
+            "grip_error_pixels": 0.0,
+            "mask_iou": 0.21202511857861098
+          }
+        }
+      }
+    },
+    "high-cross": {
+      "scored_frames": 15,
+      "frames_using_hand_track": {
+        "shared_guides": 4,
+        "visual_guides": 4
+      },
+      "mean": {
+        "shared_guides": {
+          "ordinary": {
+            "grip_error_pixels": 6.0249214427209505,
+            "mask_iou": 0.46635417538471563
+          },
+          "seated_frame": {
+            "grip_error_pixels": 6.206276122391263,
+            "mask_iou": 0.46261073018219356
+          },
+          "shifted": {
+            "grip_error_pixels": 7.88853855521928,
+            "mask_iou": 0.42279598185395834
+          },
+          "tracked_hand": {
+            "grip_error_pixels": 7.4480900767766265,
+            "mask_iou": 0.4310231591110715
+          },
+          "exact_grip": {
+            "grip_error_pixels": 0.0,
+            "mask_iou": 0.8054747081416148
+          }
+        },
+        "visual_guides": {
+          "ordinary": {
+            "grip_error_pixels": 6.0249214427209505,
+            "mask_iou": 0.2485485176284899
+          },
+          "seated_frame": {
+            "grip_error_pixels": 6.279320710414304,
+            "mask_iou": 0.24676150592842222
+          },
+          "shifted": {
+            "grip_error_pixels": 8.780873037384126,
+            "mask_iou": 0.22646180719756007
+          },
+          "tracked_hand": {
+            "grip_error_pixels": 8.30820470357164,
+            "mask_iou": 0.22929212248014183
+          },
+          "exact_grip": {
+            "grip_error_pixels": 0.0,
+            "mask_iou": 0.3430766594887057
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "samples": [
+    {
+      "name": "arming-sword",
+      "category": "sword",
+      "body": "lean",
+      "view": "quarter",
+      "pose": "cross-body",
+      "folder": "lean/quarter/cross-body/arming-sword",
+      "selected_reference": "guard-reference",
+      "target_pixels": 1230,
+      "unoccluded_pixels": 1288,
+      "unoccluded_bank_iou": 0.8643410852713178,
+      "visible_iou": {
+        "translation": 0.12966360856269113,
+        "neutral_projection": 0.6925694838343732,
+        "reference_bank": 0.8866559485530546,
+        "reference_bank_depth": 0.8866559485530546
+      }
+    },
+    {
+      "name": "bearded-axe",
+      "category": "axe",
+      "body": "lean",
+      "view": "quarter",
+      "pose": "cross-body",
+      "folder": "lean/quarter/cross-body/bearded-axe",
+      "selected_reference": "guard-reference",
+      "target_pixels": 1094,
+      "unoccluded_pixels": 1164,
+      "unoccluded_bank_iou": 0.8118556701030928,
+      "visible_iou": {
+        "translation": 0.09415584415584416,
+        "neutral_projection": 0.4745762711864407,
+        "reference_bank": 0.8402527075812274,
+        "reference_bank_depth": 0.8417721518987342
+      }
+    },
+    {
+      "name": "heater-shield",
+      "category": "shield",
+      "body": "lean",
+      "view": "quarter",
+      "pose": "cross-body",
+      "folder": "lean/quarter/cross-body/heater-shield",
+      "selected_reference": "guard-reference",
+      "target_pixels": 3838,
+      "unoccluded_pixels": 4308,
+      "unoccluded_bank_iou": 0.9832183908045977,
+      "visible_iou": {
+        "translation": 0.6862745098039216,
+        "neutral_projection": 0.8431026884089907,
+        "reference_bank": 0.8786273606632888,
+        "reference_bank_depth": 0.9638706417382517
+      }
+    },
+    {
+      "name": "plate-harness",
+      "category": "armor",
+      "body": "lean",
+      "view": "quarter",
+      "pose": "cross-body",
+      "folder": "lean/quarter/cross-body/plate-harness",
+      "selected_reference": "guard-reference",
+      "target_pixels": 8327,
+      "unoccluded_pixels": 9662,
+      "unoccluded_bank_iou": 0.9559498317528297,
+      "visible_iou": {
+        "translation": 0.645467773688265,
+        "neutral_projection": 0.8376737004632012,
+        "reference_bank": 0.8359222302232281,
+        "reference_bank_depth": 0.6856878826383274
+      }
+    }
+  ]
+}

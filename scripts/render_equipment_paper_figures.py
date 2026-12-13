@@ -1,13 +1,15 @@
-"""Build publication panels from the existing LPC benchmark outputs."""
+"""Build publication panels from the existing LPC and Blender benchmark outputs."""
 
 import csv
 import json
+from math import isclose
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from equipment_fitter.data import frame, rgba
+from equipment_fitter.data import frame, rgba, save_json
 from measure_lpc_tool_swing import CONFIG, tile
+from measure_mpfb_equipment_variations import silhouette_iou
 
 
 OUTPUT = Path("papers/research/equipment-fitting-figures")
@@ -15,6 +17,8 @@ WALK = Path("runs/lpc-tool-motion-corrections")
 TRANSFER = Path("runs/lpc-tool-body-transfer")
 SWING = Path("runs/lpc-tool-swing")
 MARKS = Path("runs/lpc-swing-marks")
+BLENDER_REVIEW = Path("runs/mpfb-equipment-variations-576/evaluation/review")
+SWORD_POSE = "start-to-mid-2"
 
 
 def walk_frame(dataset, sample_id, overlay, index):
@@ -52,35 +56,70 @@ def swing_panel():
     return rows
 
 
-def panel(rows):
+def blender_gear_panel():
+    designs = (("sword", "arming-sword"), ("axe", "bearded-axe"),
+               ("shield", "heater-shield"), ("armor", "plate-harness"))
+    columns, examples = [], []
+    for category, name in designs:
+        folder = BLENDER_REVIEW / category / name
+        clean, equipment, target = (rgba(folder / f"{asset}.png") for asset in ("base", "equipment", "target"))
+        row = json.loads((folder / "scores.json").read_text())
+        score = silhouette_iou(equipment, target)
+        if not isclose(score, row["visible_iou"]["reference_bank_depth"]):
+            raise ValueError(f"{name} review image does not reproduce the archived visible IoU")
+        # Keep the head, hands, and all equipment while omitting the lower legs.
+        layers = (equipment, Image.alpha_composite(clean, equipment), Image.alpha_composite(clean, target))
+        columns.append(tuple(image.crop((0, 0, image.width, 381)) for image in layers))
+        examples.append(row)
+    return tuple(zip(*columns, strict=True)), examples
+
+
+def blender_sword_panel():
+    rows = []
+    for motion in ("backhand", "overhead"):
+        folder = Path(f"runs/mpfb-sword-{motion}-inbetweens-3/anchor-placement-review") / SWORD_POSE
+        clean, outer, middle, target = (rgba(folder / f"{name}.png")
+                                       for name in ("base", "away-from-crossing", "equipment", "target"))
+        layers = (Image.alpha_composite(clean, outer), middle, Image.alpha_composite(clean, middle),
+                  Image.alpha_composite(clean, target))
+        rows.append(tuple(image.crop((0, 0, image.width, 49)) for image in layers))
+    return rows
+
+
+def panel(rows, *, zoom=4, checker_edge=4):
     # Crop all cells together to keep the same registration and scale in a panel.
     bounds = [image.getbbox() for row in rows for image in row]
-    left = min(box[0] for box in bounds) - 3
-    top = min(box[1] for box in bounds) - 3
-    right = max(box[2] for box in bounds) + 3
-    bottom = max(box[3] for box in bounds) + 3
+    padding = max(3, checker_edge // 2)
+    left = min(box[0] for box in bounds) - padding
+    top = min(box[1] for box in bounds) - padding
+    right = max(box[2] for box in bounds) + padding
+    bottom = max(box[3] for box in bounds) + padding
     width, height = right - left, bottom - top
-    gap = 2
+    gap = checker_edge // 2
     columns = len(rows[0])
     output = Image.new("RGB", (columns * width + (columns - 1) * gap,
                                len(rows) * height + (len(rows) - 1) * gap), "white")
     checker = Image.new("RGBA", (width, height), "#f5f6f7")
     draw = ImageDraw.Draw(checker)
-    for y in range(0, height, 4):
-        for x in range(0, width, 4):
-            if (x + y) % 8 == 0:
-                draw.rectangle((x, y, x + 3, y + 3), fill="#e7ebee")
+    for y in range(0, height, checker_edge):
+        for x in range(0, width, checker_edge):
+            if (x + y) % (2 * checker_edge) == 0:
+                draw.rectangle((x, y, x + checker_edge - 1, y + checker_edge - 1), fill="#e7ebee")
     for row_index, row in enumerate(rows):
         for column_index, image in enumerate(row):
             cell = Image.alpha_composite(checker, image.crop((left, top, right, bottom)))
             output.paste(cell, (column_index * (width + gap), row_index * (height + gap)))
-    return output.resize((output.width * 4, output.height * 4), Image.Resampling.NEAREST)
+    return output.resize((output.width * zoom, output.height * zoom), Image.Resampling.NEAREST)
 
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     panel(walk_panel()).save(OUTPUT / "walk-layers.png")
     panel(swing_panel()).save(OUTPUT / "swing-corrections.png")
+    gear, examples = blender_gear_panel()
+    panel(gear, zoom=1, checker_edge=24).save(OUTPUT / "blender-equipment.png")
+    save_json(OUTPUT / "blender-equipment-scores.json", {"samples": examples})
+    panel(blender_sword_panel(), zoom=2, checker_edge=8).save(OUTPUT / "blender-keyframes.png")
     entries = {}
     figure_tools = {"tools/hammer/male/walk.png", "tools/hammer/bg.png", "tools/hammer/fg.png",
                     "tools/pickaxe/male/walk.png"}

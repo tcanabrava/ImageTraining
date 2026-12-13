@@ -16,8 +16,11 @@
 #let swing-calibration = json("/docs/benchmarks/lpc-tool-swing.json")
 #let swing = json("/docs/benchmarks/lpc-swing-two-point-marks.json")
 #let assistance = json("/docs/benchmarks/lpc-swing-mark-assistance.json")
+#let blender-equipment = json("/docs/benchmarks/mpfb-equipment-variations.json")
+#let blender-examples = json("equipment-fitting-figures/blender-equipment-scores.json").samples
 #let original-sword = json("/docs/benchmarks/mpfb-sword-anchor-density.json")
 #let replicate-swords = json("/docs/benchmarks/mpfb-sword-anchor-replication.json")
+#let studio-trial = json("/docs/benchmarks/grip-editor-overlay-trial.json")
 
 #let pct(value) = {
   let tenths = int(calc.round(value * 1000))
@@ -36,6 +39,12 @@
   align: center,
   ..labels.pos().map(label => text(size: 8.5pt, fill: muted, weight: "semibold", label)),
 )
+#let walk-example = walk.scores.at("hammer-west").two_frame_edits
+#let second-body-example = (
+  body-transfer.results.at("pickaxe-west").one_frame_shift.per_frame_iou
+    .at(body-transfer.scored_frames.position(index => index == 5))
+)
+#let swing-hammer = swing.results.west.hammer.scores
 
 #align(center)[
   #text(size: 26pt, weight: "bold", fill: ink)[Fitting equipment to existing#linebreak()2D game spritesheets]
@@ -46,7 +55,7 @@
   *Abstract.* We study how to fit equipment artwork across the poses and views
   of an existing 2D character animation. The system exports an aligned RGBA
   spritesheet containing only the equipment. The source character art and
-  animation timing are preserved. Our interactive method combines reusable
+  animation timing are preserved. Our Grip Studio editor combines reusable
   motion profiles, pose-specific source drawings, per-frame occlusion, and
   sparse placement corrections. In a Liberated Pixel Cup walk, a track
   calibrated on an axe achieved #pct(walk.means.at("hammer-west").baseline.iou)
@@ -57,20 +66,29 @@
   Two target-guided point correspondences and length matching increased
   mean IoU to #pct(swing.mean_iou.two_marks_with_length). Automatically detecting
   reference endpoints retained #pct(assistance.mean_iou.automatic_reference)
-  with manual destination points. Together these experiments show that the
+  with manual destination points. On 384 Blender-rendered layers, supplying
+  rig geometry and selecting from three reference poses reached
+  #pct(blender-equipment.overall.reference_bank_depth) with approximate
+  visibility. Together these experiments show that the
   same fitting workflow can reuse a track on a shared walk and accept
   item-specific corrections when the authored swing differs.
 ]
 
 #figure(
   block(width: 110mm)[
-    #panel-headings([Walk 1], [Walk 3], [Walk 6], [Second body, walk 5])
+    #panel-headings(
+      [Walk 1#linebreak()#pct(walk-example.at("1"))],
+      [Walk 3#linebreak()#pct(walk-example.at("3"))],
+      [Walk 6#linebreak()#pct(walk-example.at("6"))],
+      [Second body, walk 5#linebreak()#pct(second-body-example)],
+    )
     #v(3pt)
     #image("equipment-fitting-figures/walk-layers.png", width: 100%,
       alt: "The clean character frames, fitted equipment alone, and composites. Three hammer walk frames and one pickaxe frame on a second body.")
   ],
   caption: [
-    Aligned equipment on two LPC bodies. From top to bottom, the rows show
+    Aligned equipment on two Universal LPC bodies. Scores are visible IoU
+    for the pictured frames. From top to bottom, the rows show
     the supplied character pixels, the fitted equipment pixels over a
     transparency checkerboard, and their composite at the same origin.
     The three hammer poses share an axe-derived motion profile with two
@@ -81,12 +99,10 @@
 
 = Introduction
 
-Game artists often have an approved character animation before they add a
-new tool or accessory. To equip the character, they need artwork that follows
-the poses already drawn, stays registered at sprite resolution, and goes
-behind the appropriate parts of the body. The deliverable in this work is a
-second PNG. An artist can open the original sheet, add the new PNG at the
-same origin, and inspect every combined frame, as shown in @fig-layers.
+Game artists often add equipment after the character animation is drawn.
+Our deliverable is a second PNG, aligned at sprite resolution so that they
+can open the original sheet, add the new layer at the same origin, and
+inspect every combined frame (@fig-layers).
 
 We study fitting from a small set of equipment references. The inputs describe
 the appearance of the item, the clean animation, and any supplied placement
@@ -183,6 +199,46 @@ destination-side experiment interpolates the two detected point
 coordinates across the approved same-item cels. Both suggestions are
 evaluated as separate sources of placement information.
 
+= Grip Studio
+
+Grip Studio is the browser-based editor we built for this fitting workflow.
+An artist loads a clean spritesheet or frame sequence and a separate equipment
+reference. The timeline preserves the original frame order. The preview
+switches between the base, the transparent fitted layer, and the composite
+at the same coordinates. A separately authored or rendered target can be
+shown when available, as in the Blender review project in @fig-studio.
+Zoom and pan let the artist inspect small alignment and visibility errors
+while edits retain native pixel coordinates.
+
+#figure(
+  image("equipment-fitting-figures/grip-studio.png", width: 100%,
+    alt: "The running Grip Studio app shows a sword reference, a 384-pixel Blender frame with grip and tip guides, tracking and occlusion controls, and the frame timeline."),
+  caption: [
+    Grip Studio running the 384 × 384 Blender diagonal-swing review.
+    The independent reference is at left and the marked composite is in
+    the center. Placement, track review, and visibility editing are at
+    right. The frame timeline and layer export belong to the same project.
+    This screenshot illustrates the editor using a prepared review.
+  ],
+) <fig-studio>
+
+The handheld workspace lets an artist mark grip and blade tip on the
+reference and selected frames, then refine the overlay in position,
+direction, and length. The remaining grips come from interpolation
+or an optional CoTracker3 pass @karaev2024cotracker. Missing or disagreeing
+tracks flag frames for review and fall back to interpolation. The user
+can inspect the flagged frames and add a new mark. Hide and reveal strokes
+edit equipment alpha where the body should cover it. The rigid-motion
+workspace adds alternate source drawings, frame-specific front or rear
+placement, and a shared translation correction for a reused track.
+
+The app saves editable marks or motion profiles and exports a transparent
+PNG for one frame or an equipment-only sheet and layout for a motion
+profile. The rigid-motion workspace shares its preview and export
+renderer with the command-line tool. The review loop is
+to fit, composite over the original frame, correct visible errors, and
+export the equipment separately.
+
 = Evaluation
 
 == Data, supervision, and metric
@@ -200,6 +256,13 @@ alpha mask $G$, thresholded at 128, it is $|P ∩ G| / |P ∪ G|$.
 Means weight each distinct scored cel equally within a condition. We report
 the groups as descriptive paired comparisons. Cels from one animation share
 artwork and movement, and mirrored views share a placement track.
+
+The Blender studies provide separate renders for the body, equipment,
+visibility matte, and rig guides. We use these for a 384-layer comparison
+across equipment categories, a three-motion test of keyframe layout, and
+a two-motion editing trial with real visual annotations. Each places and
+scores a separate transparent equipment layer. The availability of target
+rig geometry differs by experiment and is specified with the results.
 
 Inputs differ by condition. A reused walk track was calibrated on axe
 artwork. The swing baseline uses approved cels outside the scored set and
@@ -330,11 +393,72 @@ therefore differed even for the same body drawing.
   ],
   caption: [
     West-facing hammer, scored cels 4 and 1. The fitted layer uses manual
-    target correspondences and length matching. The missing painted motion
-    streak in the lower fitted composite is visible in the authored
-    example at right.
+    target correspondences and length matching. Visible IoU for cel 4
+    (top) rises from #pct(swing-hammer.baseline.at("4")) to
+    #pct(swing-hammer.two_marks_with_length.at("4")). For cel 1 (bottom)
+    it rises from #pct(swing-hammer.baseline.at("1")) to
+    #pct(swing-hammer.two_marks_with_length.at("1")). The authored
+    example at right includes a painted motion streak absent in the fit.
   ],
 ) <fig-swing-layers>
+
+== Blender equipment across bodies, views, and poses
+
+We rendered four swords, four axes, four shields, and four armor designs
+on two MakeHuman body profiles, in two orthographic views and six test
+poses. This yields 384 test layers at 576 × 576 pixels. Each design,
+body, and view has three separate source poses. The comparison supplies
+rig-projected attachment origins and axes to estimate how much can be
+recovered from known placement. We compare translation, an affine warp
+from the neutral reference, a warp from the closest available reference
+orientation, and the same warp with approximate visibility computed
+from the posed body's depth.
+
+#figure(result-table(
+  (1fr, 1fr, 1fr, 1fr, 1fr),
+  table.header([Equipment], [Translation], [Neutral warp], [Three references], [With body depth]),
+  ..(
+    ("Swords", blender-equipment.by_category.sword),
+    ("Axes", blender-equipment.by_category.axe),
+    ("Shields", blender-equipment.by_category.shield),
+    ("Armor", blender-equipment.by_category.armor),
+    ("Overall", blender-equipment.overall),
+  ).map(((label, row)) => (
+    label, pct(row.translation), pct(row.neutral_projection), pct(row.reference_bank),
+    pct(row.reference_bank_depth),
+  )).flatten(),
+), caption: [Mean visible IoU on the 384 Blender layers. Each category contains 96 layers. All conditions use supplied rig geometry.]) <tab-blender-equipment>
+
+#figure(
+  block(width: 128mm)[
+    #panel-headings(..blender-examples.zip(
+      ("Arming sword", "Bearded axe", "Heater shield", "Plate harness"),
+      exact: true,
+    ).map(((row, label)) => [#label#linebreak()#pct(row.visible_iou.reference_bank_depth)]))
+    #v(3pt)
+    #image("equipment-fitting-figures/blender-equipment.png", width: 100%,
+      alt: "Four types of equipment rendered in Blender, with fitted equipment alone above the fitted and ground-truth composites.")
+  ],
+  caption: [
+    Blender cross-body pose on the lean body, quarter view. Rows show
+    the fitted equipment in isolation, the fitted composite, and the
+    Blender target composite. Scores above each column are the pictured
+    layer's visible IoU after depth masking. The shared pose was chosen
+    independently of scores. The crop retains the complete equipment layer.
+  ],
+) <fig-blender-equipment>
+
+The orientation-selected references improved overall mean IoU from
+#pct(blender-equipment.overall.neutral_projection) to
+#pct(blender-equipment.overall.reference_bank). The depth mask brought
+shields to #pct(blender-equipment.by_category.shield.reference_bank_depth),
+but lowered armor from #pct(blender-equipment.by_category.armor.reference_bank)
+to #pct(blender-equipment.by_category.armor.reference_bank_depth).
+The discontinuities in the fitted armor of @fig-blender-equipment show
+where an approximate depth plane can remove parts of a curved surface.
+Across the benchmark,
+#blender-equipment.overall.at_least_90.reference_bank_depth of 384 layers
+reached 90% IoU or higher.
 
 == Allocating a fixed number of keyframe marks
 
@@ -375,6 +499,77 @@ one-pixel perturbation. This result measures where grip measurements
 matter under the given blade geometry. Automatically selecting
 destination keyframes from real sprite art remains a separate experiment.
 
+#let shown-sword-score(motion, position) = (
+  replicate-swords.at(motion).exact_mark_frame_scores.at("six_marks_" + position + "_crossing")
+    .find(row => row.frame == "start-to-mid-2").mask_iou
+)
+#figure(
+  block(width: 141mm)[
+    #panel-headings([Outer marks], [Middle marks, layer], [Middle marks, composite], [Blender target])
+    #v(3pt)
+    #image("equipment-fitting-figures/blender-keyframes.png", width: 100%,
+      alt: "Backhand and overhead Blender frames compare a sword fitted from outer-phase and middle-phase grip marks, including the transparent layer.")
+  ],
+  caption: [
+    Two unmarked Blender frames using the same six-mark budget. For
+    the pictured backhand frame (top), fitting with outer and middle
+    marks scored #pct(shown-sword-score("backhand", "away_from")) and
+    #pct(shown-sword-score("backhand", "near")).
+    The pictured overhead frame (bottom) scored
+    #pct(shown-sword-score("overhead", "away_from")) and
+    #pct(shown-sword-score("overhead", "near")).
+    Blade geometry was supplied. The images are crops from the original
+    96 × 96 renders. Scores use the full canvas.
+  ],
+) <fig-blender-marks>
+
+== Editing trial in Grip Studio
+
+One annotator placed six visual grips on each of two new 384 × 384
+Blender clips, inside sweep and high cross. The annotator inspected
+and corrected the windup overlay with the target layers hidden. We
+replayed the edits and scored 15 unmarked frames per clip. The
+comparison uses either shared Blender blade guides or visually marked
+blade guides, with the same held-out frames in all conditions.
+
+#let studio-score(motion, guides, variant) = studio-trial.motions.at(motion).mean.at(guides).at(variant).mask_iou
+#figure(result-table(
+  (1.65fr, 1fr, 1fr, 1fr, 1fr),
+  table.header([Grip placement], [Inside sweep#linebreak()Rig guide],
+    [High cross#linebreak()Rig guide], [Inside sweep#linebreak()Visual guide], [High cross#linebreak()Visual guide]),
+  ..(
+    ("Six visual grips", "ordinary"),
+    ("Adjust windup only", "seated_frame"),
+    ("Apply shift to all marks", "shifted"),
+    ("Apply shift and track hand", "tracked_hand"),
+    ("Exact rig grips", "exact_grip"),
+  ).map(((label, variant)) => (
+    label,
+    pct(studio-score("inside-sweep", "shared_guides", variant)),
+    pct(studio-score("high-cross", "shared_guides", variant)),
+    pct(studio-score("inside-sweep", "visual_guides", variant)),
+    pct(studio-score("high-cross", "visual_guides", variant)),
+  )).flatten(),
+), caption: [
+  Mean visible IoU on unmarked frames in the Grip Studio pilot.
+  The exact-grip condition is a diagnostic that supplies the Blender
+  grip in every scored frame. Visual guides come from blade tips
+  placed during the editing trial.
+]) <tab-studio>
+
+Applying one windup correction across the full clip reduced overlap in
+both motions. Hand tracking improved over that shifted fit on high
+cross, where the tracking checks passed on four frames, and was unused
+on inside sweep. The shared-guide trial with exact grips reached
+#pct(studio-score("inside-sweep", "shared_guides", "exact_grip")) and
+#pct(studio-score("high-cross", "shared_guides", "exact_grip")).
+With visual blade guides those exact-grip scores were
+#pct(studio-score("inside-sweep", "visual_guides", "exact_grip")) and
+#pct(studio-score("high-cross", "visual_guides", "exact_grip")).
+This identifies direction and projected blade length as separate
+sources of fitting error. The trial uses one annotator, and editing
+time was not recorded.
+
 = Discussion and limitations
 
 The walk and swing experiments show where the availability of equipment
@@ -396,9 +591,11 @@ swing were supplied, and the rigid renderer's binary occlusion cannot
 model partial interleaving within a single frame without additional
 masks. Thin shafts can lose substantial IoU after small displacements.
 IoU measures visible overlap and is insensitive to color or the perceived
-quality of motion. The synthetic annotation study uses rig guides and
-simulated marks. Artist time and accuracy with the production workflow
-remain unmeasured.
+quality of motion. The Blender category comparison receives target
+attachment geometry and body depth. The synthetic keyframe placement
+study uses rig guides and simulated marks. The two-motion editing trial
+shows how visual annotations affect the fit, with artist time and
+variation between annotators still unmeasured.
 
 The most direct confirmation would freeze the fitting choices and
 evaluate on independently authored sprites, holding out complete clips
@@ -418,6 +615,7 @@ can matter even at the same marking budget. These results identify where
 reusable profiles can reduce placement work and where stronger
 destination guidance is needed.
 
+#pagebreak(weak: true)
 = Reproducibility and artwork attribution
 
 The repository includes the shared renderer and Grip Studio interface,
@@ -425,12 +623,16 @@ the LPC source selection and mark configurations, and per-cel benchmark
 records under `docs/benchmarks`. The LPC evaluation scripts replay the
 walk and swing conditions from the pinned artwork. The source configurations
 record the timing, calibration cels, and item-specific marks.
-@fig-layers and @fig-swing-layers are
-crops and nearest-neighbor enlargements of the benchmark PNGs. The
-figure generator reads the base and fitted equipment separately and
-composites them only for the preview panels.
+The Blender result panels in @fig-blender-equipment and @fig-blender-marks
+use the saved benchmark renders. The LPC panels in @fig-layers and
+@fig-swing-layers use the pinned artwork and exported spritesheets.
+The figure generator reads the base and fitted equipment separately and
+composites them for presentation. @fig-studio shows the running local
+editor with the native-resolution diagonal review loaded. The parameters
+and command for replaying the editing trial are documented in the
+repository's Grip Studio guide.
 
-Artwork in both figures comes from the pinned LPC collection @lpc.
+The two pixel-art figures use artwork from the pinned LPC collection @lpc.
 The body and head art credit Benjamin K. Smith (BenCreating),
 bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman,
 Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano,
