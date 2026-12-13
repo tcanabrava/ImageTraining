@@ -277,5 +277,60 @@
         }
       ]
     }
+  },
+  "followup_controls": {
+    "blender": {
+      "sword": {
+        "frames": 96,
+        "reselect_reference": 0.2232246881728102,
+        "reference_anchored": 0.2095568594608845,
+        "exact_grip_learned_axis": 0.2901605417069896,
+        "learned_grip_exact_axis": 0.46632117629880593
+      },
+      "axe": {
+        "frames": 96,
+        "reselect_reference": 0.20117112420831657,
+        "reference_anchored": 0.19221336739374278,
+        "exact_grip_learned_axis": 0.2584736963167758,
+        "learned_grip_exact_axis": 0.37480973797668005
+      }
+    },
+    "lpc_axe_reference": {
+      "frames": 6,
+      "grip_bias_px": [
+        -20.070032119750977,
+        4.1363525390625
+      ],
+      "endpoint_bias_px": [
+        -21.085472106933594,
+        6.587512969970703
+      ],
+      "iou": {
+        "baseline": 0.6119777023532448,
+        "raw": 0.036097637505337336,
+        "anchored": 0.16952031713950572,
+        "anchored_grip_only": 0.22005488131870654
+      }
+    },
+    "lpc_axe_mirrored": {
+      "frames": 6,
+      "grip_bias_px": [
+        4.399433135986328,
+        3.5955123901367188
+      ],
+      "endpoint_bias_px": [
+        8.191459655761719,
+        6.274574279785156
+      ],
+      "iou": {
+        "mirrored": 0.2847466135260555,
+        "mirrored_anchored": 0.4244310103851692,
+        "mirrored_grip_only": 0.37936389660465625
+      }
+    },
+    "protocol": {
+      "blender": "Held-out benchmark frames. The exact-axis control uses Blender's projected grip-to-end vector with the model's predicted grip. The exact-grip control uses Blender's grip with the predicted vector. Both keep reference selection and visibility fixed.",
+      "lpc": "Six existing LPC axe frames. Compare the unchanged source frame with itself to estimate coordinate bias, then subtract that bias from the target predictions. Mirroring the body images and source guides is an exploratory control selected after inspecting the side mismatch. The corresponding outputs are reflected back before fitting. Only the source reference supplies annotated points."
+    }
   }
 }

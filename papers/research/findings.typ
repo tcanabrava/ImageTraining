@@ -793,6 +793,27 @@ The six independently authored LPC axe frames fell from 0.6120 to
 Blender test. The LPC probe shows a substantial remaining style gap.
 See `docs/benchmarks/mpfb-weapon-guides-iris.json`.
 
+A follow-up kept the learned grip and supplied Blender's projected
+grip-to-end vector. IoU rose from 0.2229 to 0.4663 for swords and
+from 0.2021 to 0.3748 for axes. Keeping the learned vector and
+supplying the exact grip yielded 0.2902 and 0.2585, respectively.
+Both controls held the selected reference and visibility model fixed.
+Selecting a reference from the corrected learned guides instead of
+the original pose estimate changed either mean IoU by under 0.001.
+Better prediction of projected orientation and length offers the
+largest gain measured in these controls.
+
+On the LPC axe source frame, running the same image as both reference
+and target put the grip about 20 pixels left of its supplied mark on
+the 64 × 64 canvas. Subtracting the source-frame prediction bias
+increased the six-frame mean IoU from 0.0361 to 0.1695. The weapon
+renderer attaches to the right wrist, while the LPC source was
+marked on the other side of the image. An exploratory test mirrored
+the clean images and source guides, reflected the predictions back,
+and removed the source-frame bias. Mean IoU reached 0.4244, compared
+with 0.6120 for the existing fitter. These results concern one
+character and one axe design.
+
 = What the papers say about the route
 
 == Support for the current direction
