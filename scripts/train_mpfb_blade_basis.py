@@ -141,7 +141,7 @@ def frame_scores(layer, mask, grip, guide, truth):
             "angle_degrees": abs(float(angle)), "length_pixels": abs(float(np.linalg.norm(a) - np.linalg.norm(b)))}
 
 
-def evaluate(model, motion, marks):
+def evaluate(model, motion, marks, *, extra_fit=None):
     root = Path(f"runs/mpfb-sword-{motion}-inbetweens-3-384px-editor")
     renders = root / "renders"
     frames = json.loads((root / "poses.json").read_text())["poses"][1:]
@@ -156,6 +156,10 @@ def evaluate(model, motion, marks):
     visual = manual_blade_guides(source, anchors, marks["blade_tips"], frames, times)
     predictions = predict(model, images, priors)
     smoothed = smooth_trajectory(predictions)
+    alternatives = {}
+    if extra_fit is not None:
+        visual_vectors = np.array([visual[name]["tip"] for name in frames])
+        alternatives = extra_fit(priors, visual_vectors, predictions, times)
     rows = []
     for index in indices:
         frame = frames[index]
@@ -174,6 +178,9 @@ def evaluate(model, motion, marks):
             "smoothed_fit": (smooth_grip, smooth_guide),
             "blender_guides": (truth["grip"], truth),
         }
+        for key, alternative in alternatives.items():
+            point, vector, width = alternative[index, :2], alternative[index, 2:4], alternative[index, 4]
+            fits[key] = (point, predicted_guide(vector, width))
         layers = {key: warp_profile(reference, source, guide, point) for key, (point, guide) in fits.items()}
         scores = {key: frame_scores(layers[key], mask, point, guide, truth) for key, (point, guide) in fits.items()}
         out = OUTPUT / motion / frame
@@ -181,6 +188,8 @@ def evaluate(model, motion, marks):
         (out / "base.png").write_bytes((folder / "base.png").read_bytes())
         for key in ("visual", "learned_fit", "learned_blade", "blended_grip", "smoothed_fit"):
             layers[key].save(out / f"{key}.png")
+        for name in alternatives:
+            layers[name].save(out / f"{name}-equipment.png")
         target.save(out / "target.png")
         if frame == "start-to-mid-2":
             save_review(OUTPUT / motion, images[index], (

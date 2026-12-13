@@ -74,10 +74,12 @@ class PackedMasks(Dataset):
 def train(args):
     device = select_device(args.device)
     visibility = build_visibility_model().to(device)
-    train_set, validation = [PackedMasks(args.pack, split, use_precut=True) for split in KINDS]
+    train_set = PackedMasks(args.pack, "train", use_precut=not args.isolated_only)
+    validation = PackedMasks(args.pack, "validation", use_precut=True)
     report = optimize(visibility, train_set, validation, args.steps, 12, device, "visibility")
     report["thresholds"] = visibility_thresholds(visibility, validation, device)
     report["validation_includes_precut_pairs"] = True
+    report["training_includes_precut_examples"] = not args.isolated_only
     args.output.mkdir(parents=True, exist_ok=True)
     state = {"visibility": {key: value.cpu() for key, value in visibility.state_dict().items()}, "report": report}
     torch.save(state, args.output / "visibility.pt")
@@ -92,6 +94,7 @@ def main():
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--steps", type=int, default=900)
+    parser.add_argument("--isolated-only", action="store_true", help="Train only on uncut equipment inputs.")
     args = parser.parse_args()
     if min(args.threads, args.steps) < 1:
         parser.error("Threads and steps must be positive.")

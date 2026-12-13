@@ -1,0 +1,7 @@
+{
+  "visibility_steps": 240,
+  "jobs": [
+    {"id": "visibility-isolated", "task": "visibility", "isolated_only": true},
+    {"id": "visibility-precut", "task": "visibility"}
+  ]
+}

@@ -1182,6 +1182,50 @@ the original output pixel for pixel. The test used silhouette-fitted
 edits to isolate the effect of propagation from annotation error.
 See `docs/benchmarks/mana-world-sparse-corrections.json`.
 
+== Controlled CPU training pilots for improved fitting
+
+We ran twelve training jobs in three small experiments. The test protocols,
+source papers, and commands are in `docs/PLACEMENT_TRAINING_PLAN.md`.
+
+We froze the grip predictor and image features of the handed identity
+checkpoint. We trained an axis head for 320 steps in each run, comparing
+endpoint supervision with a grip-relative objective for direction and
+length, at seeds 42 and 43. The direction-and-length runs averaged
+0.1753 and 0.1436 visible IoU on the 96 Blender sword and 96 axe layers.
+The starting checkpoint reached 0.1790 and 0.1396 respectively.
+The updated runs averaged 0.6178 on the six LPC axe cels after correcting
+reference-frame drift, compared with 0.5965 for their starting checkpoint
+and 0.6120 for the existing placement model. The two updated seeds
+scored 0.6246 and 0.6109. The checkpoint comparison confirmed that only
+axis weights changed.
+
+The second experiment trained small networks to blend the frozen
+Blender blade predictor with an interpolated guide from six marks.
+Both models trained on simulated noisy marks from five clips and used
+the same three calibration clips. Three seeds per model averaged
+0.4124 mean visible IoU for framewise blending and 0.4095 for blending
+with neighboring predictions. The existing three-frame smoother reached
+0.4103 on the same 30 unmarked frames. Framewise blending improved
+inside sweep from 0.3580 to 0.4335 and reduced high cross from 0.4626
+to 0.3914. Both test clips use the crystal sword and visual marks from
+the prior overlay trial.
+
+The visibility pilot compared 240 updates on isolated equipment with
+240 updates that also included partially pre-cut layers. Both runs
+used paired validation and kept placement fixed. Mean visible IoU on
+the 384 Blender layers was 0.3993 on isolated training and 0.3979 on
+mixed training. Plain placement scored 0.3970. Both trained masks
+selected a zero cutoff for armor on validation. That preserved the
+placement-only scores of 0.9692 and 0.9492 on the two authored
+LPC armor probes, where the original mask had reduced the scores to
+0.8220 and 0.8166. Mixed training did not improve the test mean over
+the matched isolated-only run.
+
+These pilots identify tradeoffs between motion clips and between
+synthetic and authored art. The `placement-training-plan.json` record
+under `docs/benchmarks` includes the checkpoints used, per-motion scores,
+and results for each seed.
+
 = What the papers say about the route
 
 == Support for the current direction

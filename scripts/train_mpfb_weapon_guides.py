@@ -2,6 +2,7 @@
 
 import argparse
 from functools import lru_cache
+from hashlib import file_digest
 import json
 from pathlib import Path
 import shutil
@@ -153,7 +154,7 @@ def reflect_guides(guides):
     return torch.stack((origin, axis), dim=1)
 
 
-def loss_terms(model, batch, device, pixel_mix=0.0, identity_mix=0.0, hand=None):
+def loss_terms(model, batch, device, pixel_mix=0.0, identity_mix=0.0, hand=None, axis_loss="endpoint"):
     body, ref, source, target = (item.to(device) for item in batch)
     body, ref = body.float() / 255, ref.float() / 255
     if identity_mix:
@@ -181,7 +182,17 @@ def loss_terms(model, batch, device, pixel_mix=0.0, identity_mix=0.0, hand=None)
     heat_loss = -(response * logits.flatten(1).log_softmax(dim=1)).sum(dim=1).mean()
     grip_loss = (grip - target[:, 0]).abs().mean()
     endpoint_loss = (endpoint - target.sum(dim=1)).abs().mean()
-    return 0.23 * heat_loss + 8 * grip_loss + 6 * endpoint_loss, grip_loss, endpoint_loss
+    axis_objective = 6 * endpoint_loss
+    if axis_loss == "direction-length":
+        predicted_axis = endpoint - grip
+        expected_axis = target[:, 1]
+        predicted_length = predicted_axis.norm(dim=-1).clamp_min(0.003)
+        expected_length = expected_axis.norm(dim=-1).clamp_min(0.003)
+        cosine = F.cosine_similarity(predicted_axis, expected_axis, dim=-1, eps=0.003)
+        direction_loss = ((1 - cosine) * (expected_length / 0.15).clamp(max=1)).mean()
+        length_loss = F.smooth_l1_loss(predicted_length.log(), expected_length.log(), beta=0.2)
+        axis_objective = 6 * (predicted_axis - expected_axis).abs().mean() + 0.2 * direction_loss + 0.1 * length_loss
+    return 0.23 * heat_loss + 8 * grip_loss + axis_objective, grip_loss, endpoint_loss
 
 
 def train(args):
@@ -191,7 +202,17 @@ def train(args):
         raise ValueError("Both weapon training and validation cohorts are required.")
     device = select_device(args.device)
     model = WeaponGuides(hand_conditioned=args.handed).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=0.0014, weight_decay=0.001)
+    initialization = None
+    if args.axis_initialize:
+        checkpoint = torch.load(args.axis_initialize, map_location=device, weights_only=True)
+        if checkpoint["report"].get("hand_conditioned", False) != args.handed:
+            raise ValueError("The initialized checkpoint and --handed must use the same hand conditioning.")
+        model.load_state_dict(checkpoint["model"])
+        model.requires_grad_(False)
+        model.axis.requires_grad_(True)
+        with args.axis_initialize.open("rb") as source:
+            initialization = {"checkpoint": str(args.axis_initialize), "sha256": file_digest(source, "sha256").hexdigest()}
+    optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=0.0014, weight_decay=0.001)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.steps, eta_min=0.00015)
     rng = np.random.default_rng(args.seed)
     difficult = np.flatnonzero(train_set.difficulty >= np.quantile(train_set.difficulty, 2 / 3))
@@ -205,7 +226,8 @@ def train(args):
             indices[:args.batch_size // 2] = rng.choice(difficult, size=args.batch_size // 2)
         batch = torch.utils.data.default_collate([train_set[index] for index in indices])
         optimizer.zero_grad(set_to_none=True)
-        loss, _, _ = loss_terms(model, batch, device, pixel_mix=args.pixel_mix, identity_mix=args.identity_mix)
+        loss, _, _ = loss_terms(model, batch, device, pixel_mix=args.pixel_mix, identity_mix=args.identity_mix,
+                                axis_loss=args.axis_loss)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5, error_if_nonfinite=True)
         optimizer.step()
@@ -226,13 +248,16 @@ def train(args):
                           "endpoint_error": end, "by_hand": by_hand})
             print(f"{step}/{args.steps} train {float(loss.detach()):.4f}, validation {validation_loss:.4f}, "
                   f"grip {grip:.4f}, axis end {end:.4f}", flush=True)
-            if validation_loss < best_loss:
-                best_loss = validation_loss
+            selection_metric = end if initialization else validation_loss
+            if selection_metric < best_loss:
+                best_loss = selection_metric
                 best_weights = {name: tensor.detach().cpu().clone() for name, tensor in model.state_dict().items()}
     report = {"device": str(device), "seed": args.seed, "sampling": args.sampling, "pixel_mix": args.pixel_mix,
               "hand_conditioned": args.handed, "identity_mix": args.identity_mix,
               "training_examples": len(train_set), "validation_examples": len(validation),
-              "best_step": min(trace, key=lambda row: row["validation_loss"])["step"], "trace": trace}
+              "axis_loss": args.axis_loss, "axis_only_initialization": initialization,
+              "best_step": min(trace, key=lambda row: row["endpoint_error" if initialization else "validation_loss"])["step"],
+              "trace": trace}
     torch.save({"model": best_weights, "report": report}, args.output / "weapon-guides.pt")
     (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
 
@@ -356,6 +381,8 @@ def main():
     parser.add_argument("--pixel-mix", type=float, default=0.0)
     parser.add_argument("--handed", action="store_true", help="Condition on the anatomical hand and train with mirrors.")
     parser.add_argument("--identity-mix", type=float, default=0.0, help="Probability of identical-frame training pairs.")
+    parser.add_argument("--axis-loss", choices=("endpoint", "direction-length"), default="endpoint")
+    parser.add_argument("--axis-initialize", type=Path, help="Initialize from a checkpoint and train only its axis head.")
     parser.add_argument("--mirror-holdout", action="store_true", help="Evaluate a reflected body with its left hand selected.")
     parser.add_argument("--oracle-controls", action="store_true", help="Score exact Blender grip and axis controls.")
     parser.add_argument("--checkpoint", type=Path, help="Evaluate a trained weapon checkpoint.")

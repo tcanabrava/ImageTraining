@@ -1,0 +1,93 @@
+# Training to improve equipment placement
+
+The current workflow fits equipment onto a supplied animation as its own RGBA sheet. The original character is the reference for the fit and the base layer for review. The highest priority is placement on unmarked frames. On The Mana World chop, propagating a correction from one approved frame lowered overlap on the other frames. On the Blender weapon benchmark, supplying the projected weapon axis improved fitting more than supplying the grip alone.
+
+## Experiments for the current data
+
+| Priority | Training experiment | Comparison and test data |
+|---|---|---|
+| 1 | Freeze the current grip predictor and refine the weapon axis head. Compare endpoint supervision with a grip-relative objective for direction and projected length. The point-guided correspondence work in [MangaNinja](https://arxiv.org/abs/2501.08332) motivates explicit controls over the geometry that governs fitting. | Same starting checkpoint, seed, optimizer steps, and augmentations. Score 192 reserved Blender weapon layers and six authored LPC axe cels. The single LPC clip is a transfer check, with its own results. |
+| 2 | Train a model to combine the visual marks with a frozen image-based guide predictor. Compare a framewise model with one that also sees the neighboring estimates. Use noisy simulated grip and tip marks on complete Blender clips. This adapts the trajectory supervision in [AnimeRun](https://arxiv.org/abs/2211.05709) and [CoTracker3](https://arxiv.org/abs/2410.11831) to equipment placement. | Equal mark budget and renderer for both models. Fit on five synthetic clips, select on three clips from a separate body, and score 30 unmarked frames from two further clips with the previously recorded visual marks. Compare against interpolation, the frozen image-based fit, and its three-frame average. |
+| 3 | Train a visibility predictor on isolated equipment. Compare with the same model trained on a mixture of isolated and partially pre-cut layers. [LayerInbetween](https://researchportal.hkust.edu.hk/en/publications/layerinbetween-occlusion-aware-stroke-correspondence-and-inbetwee/) treats visibility explicitly during animation. Here the experiment tests preserving cutouts that an artist already drew. | Keep placement fixed. Select checkpoints and alpha thresholds using the same paired Blender validation cases. Score the final visible layers on reserved Blender cases and on the authored LPC axe and two armor examples. Include placement without an extra alpha mask to measure whether masking helps. |
+
+Use unmarked-frame visible IoU as the primary fitting measure. Inspect grip and endpoint errors for the weapon runs and track how many held-out frames improve or worsen. Use the same body frame and geometry when comparing masks. Report synthetic and authored results at their respective native sizes without pooling them.
+
+## Larger training runs after these comparisons
+
+1. **Expand correspondence data.** Render body-only clips with projected grips and axes, multiple source drawings, depth, and visible equipment as separate labels. Match authored LPC and Mana World examples wherever the original layers are available. Reserve whole bodies, designs, motion families, and an asset collection before training. Use the independent asset collection to test whether synthetic pixelization and authored training reduce the style gap.
+2. **Learn reference selection and part-specific warping.** Use paired source and target features to select an equipment drawing suited to the pose. For deformable equipment, train bounded part warps before estimating visibility. Hold the placement guides fixed in the first comparison so changes in shape and appearance can be measured. [DACoN](https://arxiv.org/abs/2509.14685) uses multiple references and combines semantic and high-resolution features. [GP-VTON](https://arxiv.org/abs/2303.13756) learns local warps for garment parts.
+3. **Test a layer-generation model on the remaining failures.** Where reference selection and bounded warps cannot represent a change of view, train an RGBA output conditioned on the approved equipment and fixed clean frames. Compare it with the best geometric fit under the same guides and reference budget. Measure visible overlap, item appearance, frame-to-frame stability, and preservation of the untouched base layer. [LayerAnimate](https://arxiv.org/abs/2501.08295) motivates separate control for each animation layer.
+
+## Results of the local CPU pilots
+
+| Axis model | Blender sword | Blender axe | LPC axe, direct | LPC axe, source-anchored |
+|---|---:|---:|---:|---:|
+| Starting hand-conditioned identity checkpoint | 17.90% | 13.96% | 44.15% | 59.65% |
+| Endpoint fine-tuning, two-seed mean | 17.66% | 14.24% | 44.85% | 61.59% |
+| Direction and length fine-tuning, two-seed mean | 17.53% | 14.36% | 45.89% | 61.78% |
+
+Both fine-tuned variants improved the Blender axe mean slightly while the sword mean fell. An earlier unconditioned checkpoint still leads this series on the synthetic weapon test at 22.29% for swords and 20.21% for axes. On the authored LPC axe, the source-anchored direction-and-length runs scored 62.46% and 61.09%. The existing placement fitter scored 61.20%, so the improvement over the existing fitter is small and varies by seed. The source-anchored variant still requires a marked reference frame.
+
+| Six-mark guide method | Inside sweep | High cross | Pooled |
+|---|---:|---:|---:|
+| Interpolated visual marks | 12.29% | 24.85% | 18.57% |
+| Frozen per-frame guide predictor | 33.09% | 41.12% | 37.11% |
+| Existing three-frame smoothing | 35.80% | 46.26% | 41.03% |
+| Trained framewise fusion, three-seed mean | 43.35% | 39.14% | 41.24% |
+| Trained temporal fusion, three-seed mean | 42.80% | 39.10% | 40.95% |
+
+Fusion improved the inside sweep relative to smoothing and reduced IoU on the high cross. The neighboring predictions did not improve the average over the framewise model. These two evaluation clips share the crystal sword used for the frozen prediction model, and the fusion training uses simulated marks. A larger run needs more motion families, equipment designs, and actual user annotations.
+
+| Visibility method with the same placement | Blender, 384 layers | LPC axe | LPC legion armor | LPC plate armor |
+|---|---:|---:|---:|---:|
+| Placement with no additional masking | 39.70% | 61.20% | 96.92% | 94.92% |
+| Original visibility checkpoint | 40.67% | 61.20% | 82.20% | 81.66% |
+| Isolated-only training | 39.93% | 61.20% | 96.92% | 94.92% |
+| Mixed pre-cut training | 39.79% | 60.98% | 96.92% | 94.92% |
+
+Both new visibility checkpoints selected a zero cutoff for armor on paired validation, preserving the already cut LPC layers. The gain over the original checkpoint came from preserving the placement, and the pre-cut augmentation did not outperform the matched isolated-only control. The original checkpoint still scored higher on the Blender mean with its longer training budget.
+
+On the means across seeds, no training recipe improved both held-out Blender motions or both weapon categories. The next larger placement experiment is to hold out entire authored motion families and compare training with authored correspondences against an otherwise identical synthetic-only model. Treat visibility as a separate stage and evaluate both isolated and pre-cut input before selecting a policy. Detailed seeds, metrics, and evaluation scope are in [the benchmark record](benchmarks/placement-training-plan.json).
+
+## Reproduce the pilots
+
+From the repository root, with the rendered data and checkpoints documented in [training](TRAINING.md), run the paired axis experiments in Bash or Zsh.
+
+```sh
+export PYTHONPATH=src
+trial_dir=runs/placement-training-replay
+initial=runs/equipment-campaign/handed-identity-42/weapon-guides.pt
+baseline=runs/mpfb-equipment-fitting-full/equipment-fit.pt
+for objective in endpoint direction-length; do
+  for seed in 42 43; do
+    result="$trial_dir/axis-$objective-$seed"
+    python scripts/train_mpfb_weapon_guides.py --axis-initialize "$initial" \
+      --handed --identity-mix 0.15 --pixel-mix 0.35 --axis-loss "$objective" \
+      --seed "$seed" --steps 320 --batch-size 12 --threads 3 --output "$result"
+    python scripts/train_mpfb_weapon_guides.py --checkpoint "$result/weapon-guides.pt" \
+      --baseline "$baseline" --threads 2 --output "$result"
+    python scripts/measure_lpc_equipment_fitting.py --checkpoint "$baseline" \
+      --weapon-checkpoint "$result/weapon-guides.pt" --output "$result/lpc"
+  done
+done
+```
+
+Train and score the two fusion models with three seeds each.
+
+```sh
+PYTHONPATH=src python scripts/train_sparse_sword_fusion.py \
+  --output runs/placement-training-replay/sparse-fusion
+```
+
+Train each visibility condition and score both with the placement checkpoint fixed.
+
+```sh
+export PYTHONPATH=src
+pilot=runs/placement-training-replay
+for index in 0 1; do
+  python scripts/run_equipment_campaign.py --config configs/placement-visibility-pilot.json \
+    --index "$index" --threads 2 --artifacts "$pilot"
+done
+python scripts/run_equipment_campaign.py --config configs/placement-visibility-pilot.json \
+  --evaluate --threads 3 --artifacts "$pilot" --output "$pilot/visibility-evaluation"
+```

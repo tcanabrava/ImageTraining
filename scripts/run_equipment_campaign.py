@@ -83,6 +83,8 @@ def run_job(args, config):
     else:
         entry = "train_equipment_campaign_visibility.py"
         options += ["--pack", str(args.pack), "--steps", str(args.steps or config["visibility_steps"])]
+        if row.get("isolated_only"):
+            options.append("--isolated-only")
     output.mkdir(parents=True, exist_ok=True)
     runtime = {"job": row, "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
                "array_index": args.index, "arguments": options}
@@ -114,10 +116,11 @@ def evaluate(args, config):
     args.output.mkdir(parents=True, exist_ok=True)
     existing_lpc = lpc_probe(args.lpc, args.output / "baseline-lpc", baseline)
     results, missing = {}, []
-    prior = {**config["prior_weapon_run"], "task": "weapon"}
-    for job in [prior, *config["jobs"]]:
+    prior = config.get("prior_weapon_run")
+    jobs = ([{**prior, "task": "weapon"}] if prior else []) + config["jobs"]
+    for job in jobs:
         name, task = job["id"], job["task"]
-        checkpoint = (args.prior if name == prior["id"] else
+        checkpoint = (args.prior if prior and name == prior["id"] else
                       args.artifacts / name / ("weapon-guides.pt" if task == "weapon" else "visibility.pt"))
         if not checkpoint or not checkpoint.is_file():
             missing.append(name)
