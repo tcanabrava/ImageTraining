@@ -1,0 +1,39 @@
+{
+  "repository": "themanaworld/tmwa-client-data",
+  "revision": "fe76a0ca87ba41034c4aba4faa3e13650d57c540",
+  "canvas": 160,
+  "anchor": [80, 128],
+  "variant": 0,
+  "body_xml": "graphics/sprites/model/male.xml",
+  "body_actions": "graphics/sprites/model/neutral.xml",
+  "weapon_folder": "graphics/sprites/equipment/weapons",
+  "reference_action": "stand",
+  "donor": "sword-short",
+  "same_action": "attack_chop",
+  "other_action": "attack",
+  "views": ["left", "right"],
+  "test_items": ["sword-long", "axe-chop"],
+  "reference_grip_px": {
+    "sword-short": {"left": [80.5, 101.5], "right": [79.5, 101.5]},
+    "sword-long": {"left": [80.5, 101.5], "right": [79.5, 101.5]},
+    "axe-chop": {"left": [81.5, 101.5], "right": [78.5, 101.5]}
+  },
+  "protocol": {
+    "reference_selection": "First authored standing equipment drawing of each item and side. Approximate pivots were read from those standing drawings before scoring.",
+    "split": "Two authored lateral directions. Each donor track is registered on all four short-sword frames of its own action. Both test items are scored on all four distinct chop cels per side. Test chop equipment is not used to fit a track.",
+    "placement": "Reuse translation and rotation by frame phase with a consistent marked grip. Both donor motions have four evenly spaced frames. Keep the new clip timing and use its original body pixels for all composites.",
+    "controls": "Copy standing equipment unchanged and transfer a short-sword track from the same chop. Transfer a second track from the short-sword regular attack. After predictions, search each test silhouette with the same standing artwork as a target-guided diagnostic."
+  },
+  "sha256": {
+    "license.md": "bcb21897f08889b6f72fd68b3602ce255a0a9eb72bf637dde479a8ad44fca6d5",
+    "graphics/sprites/model/male.png": "d64064fd96c12121533320c0d2df373cec78b7546deb816ccb2454a2c0bd64b4",
+    "graphics/sprites/model/male.xml": "2afed8dc814310c2b7aef165e32700d5dcfe9c0fcc785ad5ff352346db350669",
+    "graphics/sprites/model/neutral.xml": "e57767ee62f54a8ef62402ceae72ff15786185bc8f15693b123e3401e6bdae80",
+    "graphics/sprites/equipment/weapons/sword-short.xml": "caa64e085c626cc906767db5877eb74c1523d8d22040c1153e8a8ca71fe9177a",
+    "graphics/sprites/equipment/weapons/sword-short.png": "ffeb05a1074f56a04ac68a76aeda7e9e494bc212cba132611b20f24978608983",
+    "graphics/sprites/equipment/weapons/sword-long.xml": "9fc30e3e6169828c8ca5dabd68ba8fa1a2366bbcdf65ef664110437c374407ec",
+    "graphics/sprites/equipment/weapons/sword-long.png": "ee742ad0406b19e4a3888ca7c08baa69293dca6096ddf26932e558ebb33d0eac",
+    "graphics/sprites/equipment/weapons/axe-chop.xml": "b40f81ebb13786c3d64c48a00e99db5a9fa1cf3b19a40af2e2f86f377bbba2e5",
+    "graphics/sprites/equipment/weapons/axe-chop.png": "b71b0933e971e2196b9584af54e353aa9fc6e92bc26bcf04236b7c423546f105"
+  }
+}
