@@ -4,7 +4,7 @@ const byId = (id) => document.getElementById(id);
 const scene = byId("scene");
 const context = scene.getContext("2d");
 const state = {
-  motion: null, base: null, reference: null, frames: [], frame: 0, originalOffsets: [], originalLayering: [], undo: [],
+  motion: null, base: null, reference: null, frames: [], frame: 0, originalOffsets: [], originalAngles: [], originalLayering: [], undo: [],
   originalArtwork: [], poseImages: new Map(), sharedShift: [0, 0], layer: null, preview: null, view: "composite", exporting: false,
 };
 const loadRevisions = {motion: 0, base: 0, reference: 0};
@@ -151,7 +151,8 @@ function refresh() {
   const record = frame && state.motion.frames[state.frame];
   const layerEdited = record && frameBehindBody(record) !== (state.originalLayering[state.frame] ?? state.motion.behind_body);
   const artworkEdited = record && (record.pose_reference ?? null) !== (state.originalArtwork[state.frame] ?? null);
-  const edited = record && (layerEdited || artworkEdited || record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]));
+  const angleEdited = record && record.angle_degrees !== state.originalAngles[state.frame];
+  const edited = record && (layerEdited || artworkEdited || angleEdited || record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]));
   const compatible = ready();
   byId("frame-name").textContent = frame ? `Frame ${String(state.frame + 1).padStart(2, "0")}` : "Load a base and motion profile";
   byId("frame-count").textContent = `${state.frames.length} frames`;
@@ -165,7 +166,11 @@ function refresh() {
   byId("export-motion").disabled = !ready(state.motion?.frames) || state.exporting;
   byId("save-motion").disabled = !state.motion;
   byId("undo-motion").disabled = !state.undo.length;
-  byId("reset-motion").disabled = !record || (!layerEdited && !artworkEdited && !record.offset_px.some((value, axis) => value !== sharedOffset(state.frame)[axis]));
+  byId("reset-motion").disabled = !record || (!layerEdited && !artworkEdited && !angleEdited &&
+    !record.offset_px.some((value, axis) => value !== sharedOffset(state.frame)[axis]));
+  const angleField = byId("frame-angle");
+  angleField.disabled = !compatible;
+  if (document.activeElement !== angleField) angleField.value = record ? String(record.angle_degrees) : "";
   byId("add-pose-file").disabled = !referenceReady();
   updateArtworkChoices(record);
   byId("frame-behind-body").disabled = !compatible;
@@ -173,7 +178,7 @@ function refresh() {
   byId("apply-motion-shift").disabled = !compatible || !frameShift(state.frame).some(Boolean);
   byId("previous-frame").disabled = !frame || state.frame === 0;
   byId("next-frame").disabled = !frame || state.frame === state.frames.length - 1;
-  for (const button of document.querySelectorAll("[data-move]")) button.disabled = !compatible;
+  for (const button of document.querySelectorAll("[data-move], [data-turn]")) button.disabled = !compatible;
   for (const button of document.querySelectorAll("[data-view]")) {
     button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
   }
@@ -228,6 +233,7 @@ async function preview() {
 function setInputs(updates, poseImages = new Map()) {
   if (updates.motion) {
     state.originalOffsets = updates.motion.frames.map(({offset_px}) => [...offset_px]);
+    state.originalAngles = updates.motion.frames.map(({angle_degrees}) => angle_degrees);
     state.originalLayering = updates.motion.frames.map(({behind_body}) => behind_body);
     state.originalArtwork = updates.motion.frames.map(({pose_reference}) => pose_reference);
     state.sharedShift = [0, 0];
@@ -278,6 +284,15 @@ function nudge(direction, step) {
   if (!ready()) return;
   const offset = state.motion.frames[state.frame].offset_px;
   setOffset(shiftedOffset(offset, moves[direction].map((delta) => delta * step)));
+}
+
+function setAngle(angle) {
+  if (!ready() || !Number.isFinite(angle)) return;
+  const record = state.motion.frames[state.frame];
+  if (angle === record.angle_degrees) return;
+  rememberFrames([state.frame]);
+  record.angle_degrees = angle;
+  preview();
 }
 
 function download(blob, name) {
@@ -405,6 +420,23 @@ for (const button of document.querySelectorAll("[data-view]")) {
 for (const button of document.querySelectorAll("[data-move]")) {
   button.addEventListener("click", (event) => nudge(button.dataset.move, event.shiftKey ? 5 : 1));
 }
+for (const button of document.querySelectorAll("[data-turn]")) {
+  button.addEventListener("click", (event) => {
+    const record = state.motion.frames[state.frame];
+    setAngle(record.angle_degrees + Number(button.dataset.turn) * (event.shiftKey ? 10 : 1));
+  });
+}
+byId("frame-angle").addEventListener("change", (event) => {
+  if (!ready()) return;
+  setAngle(event.target.valueAsNumber);
+  event.target.value = state.motion.frames[state.frame].angle_degrees;
+});
+byId("frame-angle").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    event.target.blur();
+  }
+});
 scene.addEventListener("keydown", (event) => {
   const direction = event.key.startsWith("Arrow") && event.key.slice(5).toLowerCase();
   if (!moves[direction] || event.ctrlKey || event.altKey || event.metaKey) return;
@@ -424,6 +456,7 @@ byId("reset-motion").addEventListener("click", () => {
   const record = state.motion.frames[state.frame];
   rememberFrames([state.frame]);
   record.offset_px = sharedOffset(state.frame);
+  record.angle_degrees = state.originalAngles[state.frame];
   if (state.originalLayering[state.frame] === undefined) delete record.behind_body;
   else record.behind_body = state.originalLayering[state.frame];
   if (state.originalArtwork[state.frame] === undefined) delete record.pose_reference;

@@ -43,6 +43,11 @@ Use **Behind body on this frame** when an item crosses in front of the
 character during a motion. The change is stored with that frame, and
 **Undo edit** restores its previous layer order.
 
+Enter a value under **Rotation (degrees)** or use the turn buttons to
+rotate the current drawing around its grip. The buttons turn one degree
+at a time, or ten with Shift. Positive angles turn counterclockwise.
+The saved angle applies to this frame's artwork and can be undone or reset.
+
 To keep different artwork for a pose, select the frame and use **Add
 frame-aligned pose PNG**. Use an equipment-only image placed on that frame's
 canvas. The editor records the current grip and rotation for the new

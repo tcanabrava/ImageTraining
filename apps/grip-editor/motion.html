@@ -60,8 +60,8 @@
           <span id="resolution" class="coordinates"></span>
         </div>
       </section>
-      <aside class="inspector panel" aria-label="Frame position">
-        <div class="section-title"><h2>Frame position</h2><span id="frame-state" class="frame-state" hidden>Edited</span></div>
+      <aside class="inspector panel" aria-label="Frame placement">
+        <div class="section-title"><h2>Frame placement</h2><span id="frame-state" class="frame-state" hidden>Edited</span></div>
         <p class="secondary-copy">Focus the preview to nudge with arrow keys. Hold Shift to move five pixels.</p>
         <div class="fit-row motion-nudge" role="group" aria-label="Nudge equipment">
           <button type="button" class="button compact" data-move="left" aria-label="Move left">←</button>
@@ -70,6 +70,12 @@
           <button type="button" class="button compact" data-move="right" aria-label="Move right">→</button>
         </div>
         <div id="frame-offset" class="secondary-copy"></div>
+        <label id="frame-angle-label" class="field-label" for="frame-angle">Rotation (degrees)</label>
+        <div class="fit-row motion-rotation" role="group" aria-labelledby="frame-angle-label">
+          <button type="button" class="button compact" data-turn="1" aria-label="Turn counterclockwise">↶</button>
+          <input id="frame-angle" type="number" step="any" inputmode="decimal" disabled>
+          <button type="button" class="button compact" data-turn="-1" aria-label="Turn clockwise">↷</button>
+        </div>
         <label id="frame-artwork-label" class="field-label" for="frame-artwork" hidden>Frame artwork</label>
         <select id="frame-artwork" hidden><option value="">Default artwork</option></select>
         <label class="fit-option"><input id="frame-behind-body" type="checkbox" disabled> Behind body on this frame</label>

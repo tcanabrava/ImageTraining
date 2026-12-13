@@ -1034,6 +1034,32 @@ grip and applies only the difference between its authored angle and the
 desired angle. The CLI and Grip Studio replayed the diagnostic profile
 with identical equipment-only pixels.
 
+== Separating swing rotation error from position error
+
+We held the nearest approved artwork and body layer order fixed, then
+searched each of the 12 scored swing cels for corrections to its current
+rotation and position. The rotation search allowed up to 90 degrees in
+one-degree steps. The position search allowed up to 12 pixels on each
+axis. Both searches scored against the authored target silhouette.
+
+#tbl(
+  columns: (auto, auto, auto, auto, auto, auto),
+  [View], [Item], [Starting fit], [Rotation], [Position], [Both],
+  [West], [Axe], [0.3974], [0.4738], [0.4654], [0.6321],
+  [West], [Hammer], [0.0633], [0.1282], [0.4900], [0.5833],
+  [West], [Pickaxe], [0.1733], [0.2259], [0.3948], [0.7708],
+  [South], [Axe], [0.1232], [0.5061], [0.3297], [0.7275],
+  [South], [Hammer], [0.1129], [0.3197], [0.4090], [0.5560],
+  [South], [Pickaxe], [0.0477], [0.1828], [0.3582], [0.6240],
+)
+
+The front-facing axe gained more from rotation. The side-facing hammer
+gained more from positioning the grip. Correcting both gave the largest
+gain in each condition. The corrected profiles replay these diagnostic
+edits while preserving the original art selection and frame timing.
+Grip Studio exposes editable per-frame rotation around the supplied grip.
+See `docs/benchmarks/lpc-swing-pose-corrections.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

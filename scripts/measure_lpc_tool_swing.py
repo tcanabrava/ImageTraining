@@ -75,26 +75,35 @@ def collect_cels(body, assets, order, row, size):
     return cels
 
 
-def fit_silhouette(candidates, target, valid, grip):
-    """Use linear zero-padded correlation to evaluate shifts for each angle."""
+def translation_scores(target, valid, xs, ys):
+    """Score integer shifts with linear zero-padded silhouette correlation."""
     target_mask = visible_pixels(target)
     if not target_mask.any():
         raise ValueError("An empty cel cannot calibrate a swing pose")
     shape = tuple(2 * side for side in target_mask.shape)
-    offsets = np.arange(-SEARCH_RADIUS, SEARCH_RADIUS + 1)
-    window = np.ix_(offsets % shape[0], offsets % shape[1])
+    window = np.ix_(ys % shape[0], xs % shape[1])
     target_frequency = np.fft.rfft2(target_mask, s=shape, axes=(0, 1))
     visible_frequency = np.fft.rfft2(valid, s=shape, axes=(0, 1))
     target_area = target_mask.sum()
+
+    def score(rotated):
+        frequency = np.fft.rfft2(visible_pixels(rotated), s=shape, axes=(0, 1)).conj()
+        overlap = np.rint(np.fft.irfft2(target_frequency * frequency, s=shape, axes=(0, 1))[window])
+        visible_area = np.rint(np.fft.irfft2(visible_frequency * frequency, s=shape, axes=(0, 1))[window])
+        return overlap / (target_area + visible_area - overlap)
+
+    return score
+
+
+def fit_silhouette(candidates, target, valid, grip):
+    offsets = np.arange(-SEARCH_RADIUS, SEARCH_RADIUS + 1)
+    score = translation_scores(target, valid, offsets, offsets)
 
     def sweep(sprite, angles):
         best = (-1, 0, 0, 0)
         for angle in angles:
             rotated = sprite.rotate(angle, Image.Resampling.NEAREST, center=grip)
-            frequency = np.fft.rfft2(visible_pixels(rotated), s=shape, axes=(0, 1)).conj()
-            overlap = np.rint(np.fft.irfft2(target_frequency * frequency, s=shape, axes=(0, 1))[window])
-            visible_area = np.rint(np.fft.irfft2(visible_frequency * frequency, s=shape, axes=(0, 1))[window])
-            scores = overlap / (target_area + visible_area - overlap)
+            scores = score(rotated)
             row, col = np.unravel_index(scores.argmax(), scores.shape)
             if scores[row, col] > best[0]:
                 best = (float(scores[row, col]), int(offsets[col]), int(offsets[row]), angle)
