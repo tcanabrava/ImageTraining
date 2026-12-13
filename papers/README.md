@@ -38,6 +38,7 @@ equipment-only atlases, and composite previews for visual review.
 
 ```sh
 PYTHONPATH=src python scripts/measure_mana_world_chop_transfer.py --fetch
+PYTHONPATH=src python scripts/measure_mana_world_sparse_corrections.py
 ```
 
 ## Confirmed project scope

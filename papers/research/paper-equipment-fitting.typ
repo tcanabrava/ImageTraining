@@ -17,6 +17,7 @@
 #let swing = json("/docs/benchmarks/lpc-swing-two-point-marks.json")
 #let assistance = json("/docs/benchmarks/lpc-swing-mark-assistance.json")
 #let mana-transfer = json("/docs/benchmarks/mana-world-chop-transfer.json")
+#let mana-corrections = json("/docs/benchmarks/mana-world-sparse-corrections.json")
 #let blender-equipment = json("/docs/benchmarks/mpfb-equipment-variations.json")
 #let blender-examples = json("equipment-fitting-figures/blender-equipment-scores.json").samples
 #let original-sword = json("/docs/benchmarks/mpfb-sword-anchor-density.json")
@@ -456,6 +457,60 @@ standing artwork can attain substantially better alignment with
 different per-frame transforms. This paired test isolates the effect
 of the action used for calibration on those items. Both tracks are
 calibrated within The Mana World artwork.
+
+=== Sparse corrections on the chop
+
+We tested whether correcting one pose helps predict the other cels.
+For each item and direction we took each of the four cels as the
+sole approved example in turn. We fitted its authored silhouette to
+simulate the edit and measured the other three cels. We tested a
+shared position shift, a shared position and rotation correction, and
+a variant that rotates the positional correction with the equipment
+while keeping the angular correction constant. The same-action and
+other-attack tracks were tested separately. The test yields 48 scored
+predictions per method per track over 16 distinct source cels.
+
+An exploratory follow-up tested every pair of approved cels. We
+interpolated the position and rotation corrections over playback
+time. One condition held the nearest correction outside the approved
+interval. The other kept the original poses outside that interval.
+The two-approval conditions also produce 48 predictions per method
+per track, with the approved cels excluded from scoring.
+
+#figure(result-table(
+  (1.7fr, 1fr, 1fr),
+  table.header([Edits applied to unmarked cels], [Same-action track], [Other-attack track]),
+  ..(
+    ("Starting fit", "one_approval", "baseline"),
+    ("One approval, shared position", "one_approval", "shared_position"),
+    ("One approval, shared position and rotation", "one_approval", "shared_pose"),
+    ("One approval, shift rotates with item", "one_approval", "rotating_position_and_shared_angle"),
+    ("Two approvals, interpolate and hold", "two_approvals", "interpolate_and_hold"),
+    ("Two approvals, interpolate within bracket", "two_approvals", "interpolate_within"),
+  ).map(((label, group, method)) => {
+    let scores = mana-corrections.means.at(group)
+    (label, pct(scores.same_action.at(method).mean_iou), pct(scores.other_action.at(method).mean_iou))
+  }).flatten(),
+), caption: [Mean visible IoU on the unmarked Mana World chop cels. The same cels repeat across the approval splits.]) <tab-mana-corrections>
+
+The full one-frame correction raised mean IoU on the approved cels
+from #pct(mana-corrections.approved_frame_mean_iou.same_action.baseline)
+to #pct(mana-corrections.approved_frame_mean_iou.same_action.shared_pose)
+for the same-action track. Applying that correction across the clip
+lowered the mean on unmarked cels. Restricting the two-approval
+interpolation to the bracket preserved the poses outside it. Within the
+bracket, the same-action mean fell from
+#pct(mana-corrections.means.bracketed_only.same_action.baseline.mean_iou)
+to #pct(mana-corrections.means.bracketed_only.same_action.interpolate_within.mean_iou).
+These cels needed different corrections at different phases.
+
+Applying the edits only to the approved cels improved the complete
+same-action clip from #pct(mana-transfer.mean_iou.same_action) to
+#pct(mana-corrections.approved_only_whole_clip_mean_iou.same_action.one_approval)
+with one approval and
+#pct(mana-corrections.approved_only_whole_clip_mean_iou.same_action.two_approvals)
+with two. Those whole-clip scores include the edited cels. We verified
+that every unmarked cel stayed pixel-identical to the starting fit.
 
 == Blender equipment across bodies, views, and poses
 

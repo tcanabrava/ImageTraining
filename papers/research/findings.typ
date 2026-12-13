@@ -1157,6 +1157,31 @@ tracks came from the same short-sword design. See
 `docs/benchmarks/mana-world-chop-transfer.json` and the
 #link("https://github.com/themanaworld/tmwa-client-data/blob/fe76a0ca87ba41034c4aba4faa3e13650d57c540/license.md")[pinned art credits].
 
+== Testing sparse corrections on the Mana World chop
+
+We took each frame of each Mana World test clip as the sole approved
+frame in turn and scored the other three. We simulated an accurate
+edit by fitting to the approved frame's authored silhouette. For the
+same-action track, mean IoU on unmarked cels fell from 0.4526 to 0.3311
+with a position shift across the clip, 0.2866 with a shared position
+and angle correction, and 0.3030 when the shift rotated with the
+equipment. The shared position and angle correction reached 0.8318
+on the approved cels themselves. Each mean uses 48 predictions across
+16 distinct source cels.
+
+An exploratory follow-up approved each pair of frames. Holding the
+correction outside the approved interval reduced unmarked-cel IoU
+to 0.3013. Restricting the interpolation to the interval yielded
+0.4223. On the bracketed cels alone, the original scores averaged
+0.3835 and the interpolated fits averaged 0.2926.
+
+Applying edits only to the approved frames raised whole-clip mean
+IoU to 0.5474 with one approval and 0.6422 with two. These means
+include the edited frames. Every unmarked equipment cel matched
+the original output pixel for pixel. The test used silhouette-fitted
+edits to isolate the effect of propagation from annotation error.
+See `docs/benchmarks/mana-world-sparse-corrections.json`.
+
 = What the papers say about the route
 
 == Support for the current direction
