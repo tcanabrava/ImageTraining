@@ -1088,6 +1088,44 @@ applies both points in one edit and preserves the approved artwork and
 the clean body file. The marks provide placement supervision for the
 scored cels. See `docs/benchmarks/lpc-swing-two-point-marks.json`.
 
+== Automating the swing marks
+
+We tested whether the four clicks used for a two-point correction could
+be replaced with suggestions. A reference-only heuristic selected the
+wood-colored pixels, fitted the shaft axis, and identified the head
+end from nearby non-wood pixels. Across the 24 reference marks used in
+the benchmark, the median distance from the hand-read point was
+0.82 pixels. The largest error was 5.07 pixels at the head end of
+the partly hidden shaft on the front-facing hammer.
+
+#tbl(
+  columns: (auto, auto),
+  [Fitting condition on all 12 held-out cels], [Mean IoU],
+  [Nearest-reference starting fit], [0.1530],
+  [Manual reference and manual destination marks], [0.5697],
+  [Detected reference marks and manual destination marks], [0.5301],
+  [Detected reference marks and interpolated destination marks], [0.0859],
+)
+
+For the interpolation condition, we detected the shaft endpoints in
+approved cels of the same tool and interpolated both point coordinates
+over the clip timeline. Rendering retained the starting profile's
+per-cel layer order. The authored target overlays were used only for
+scoring this condition. The manual-destination conditions received
+points read from those overlays.
+
+We also applied the axe's marked destination pairs to the hammer and
+pickaxe while retaining their own manual reference points. The scored
+body cels were pixel-identical across tools within each view. Across the
+eight hammer and pickaxe cels, this transfer scored 0.1193 mean IoU,
+compared with 0.0993 for their starting fit and 0.5897 with their own
+manual destinations. On these swings, the equipment design and motion
+are needed to interpret the target direction from the same body pose.
+Shaft detection is suitable for testing as an editable reference suggestion
+on this LPC palette. Destination proposals need a separate evaluation
+with hand tracking and tool-specific motion. See
+`docs/benchmarks/lpc-swing-mark-assistance.json`.
+
 = What the papers say about the route
 
 == Support for the current direction
