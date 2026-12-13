@@ -15,6 +15,7 @@ from mpfb_equipment_learning import (
     BODY_SIZE, PlacementModel, apply_visibility, attachment_code, build_visibility_model,
     image_channels, native_guide, scaled_guide,
 )
+from train_mpfb_weapon_guides import SIZE as WEAPON_SIZE, WeaponGuides, correct_guide
 
 
 ROOT = Path("data/lpc-equipment-placement-holdout")
@@ -29,13 +30,13 @@ SOURCES = {
 ORTHO_SCALE = 2.85
 
 
-def pose_image(image):
-    downsampled = image.resize((BODY_SIZE, BODY_SIZE), Image.Resampling.BILINEAR)
+def pose_image(image, resolution=BODY_SIZE):
+    downsampled = image.resize((resolution, resolution), Image.Resampling.BILINEAR)
     return torch.from_numpy(image_channels(downsampled)).float().unsqueeze(0) / 255
 
 
 @torch.no_grad()
-def probe(root, output, weights):
+def probe(root, output, weights, weapon_weights=None):
     data = json.loads((root / "dataset.json").read_text())
     size = tuple(data["frame_size"])
     placement = PlacementModel()
@@ -45,6 +46,11 @@ def probe(root, output, weights):
     placement.eval()
     visibility.eval()
     thresholds = weights["report"]["visibility"]["thresholds"]
+    weapon = None
+    if weapon_weights:
+        weapon = WeaponGuides()
+        weapon.load_state_dict(weapon_weights["model"])
+        weapon.eval()
     report = {}
     for sample in data["samples"]:
         name = sample["id"]
@@ -65,15 +71,28 @@ def probe(root, output, weights):
             moved = affine_fit(reference, source_guide, guide)
             fitted = apply_visibility(visibility, body, moved, category, torch.device("cpu"),
                                       thresholds[category]["threshold"])
-            results.append({"frame": index, "static": silhouette_iou(reference, target),
-                            "placement": silhouette_iou(moved, target), "fitted": silhouette_iou(fitted, target)})
+            scores = {"frame": index, "static": silhouette_iou(reference, target),
+                      "placement": silhouette_iou(moved, target), "fitted": silhouette_iou(fitted, target)}
+            extra_layers = ()
+            if weapon is not None and category == "axe":
+                ref_body = frame(base, sample, reference_index, size)
+                _, grip, endpoint = weapon(pose_image(body, WEAPON_SIZE), pose_image(ref_body, WEAPON_SIZE),
+                                           source[:, :2, :2])
+                proposed = correct_guide(guide, grip[0].numpy() * size[0], endpoint[0].numpy() * size[0])
+                moved_weapon = affine_fit(reference, source_guide, proposed)
+                fitted_weapon = apply_visibility(visibility, body, moved_weapon, category, torch.device("cpu"),
+                                                 thresholds[category]["threshold"])
+                scores["weapon_placement"] = silhouette_iou(moved_weapon, target)
+                scores["weapon_fitted"] = silhouette_iou(fitted_weapon, target)
+                extra_layers = (("weapon-equipment.png", fitted_weapon),)
+            results.append(scores)
             dest = output / name / f"{index:02}"
             dest.mkdir(parents=True, exist_ok=True)
-            for filename, image in (("base.png", body), ("equipment.png", fitted), ("target.png", target)):
+            for filename, image in (("base.png", body), ("equipment.png", fitted), ("target.png", target)) + extra_layers:
                 image.save(dest / filename)
         report[name] = {"category": category, "frames": len(results),
                         **{method: round(mean(row[method] for row in results), 6)
-                           for method in ("static", "placement", "fitted")},
+                           for method in results[0] if method != "frame"},
                         "results": results}
     shutil.copyfile(root / "CREDITS.csv", output / "CREDITS.csv")
     shutil.copyfile(root / "provenance.json", output / "provenance.json")
@@ -84,11 +103,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=ROOT)
     parser.add_argument("--checkpoint", type=Path, default=PILOT / "equipment-fit.pt")
+    parser.add_argument("--weapon-checkpoint", type=Path)
     parser.add_argument("--output", type=Path, default=PILOT / "lpc-probe")
     args = parser.parse_args()
     torch.set_num_threads(3)
     state = torch.load(args.checkpoint, weights_only=True, map_location="cpu")
-    report = probe(args.dataset, args.output, state)
+    weapon = torch.load(args.weapon_checkpoint, weights_only=True, map_location="cpu") if args.weapon_checkpoint else None
+    report = probe(args.dataset, args.output, state, weapon)
     (args.output / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({name: {key: value for key, value in group.items() if key != "results"}
                       for name, group in report.items()}, indent=2))

@@ -88,14 +88,20 @@ class Examples(Dataset):
     def __init__(self, root, rows, split, size, scale):
         banks = reference_banks(rows)
         self.examples = []
+        difficulty = []
         for row in rows:
             if row["split"] != split or row["reference"] or row["category"] not in WEAPONS:
                 continue
             ref = neutral_reference(banks[match_key(row)])
             # The first row holds the mount and the second the main axis vector.
             source = scaled_guide(ref["parts"][0], size, scale)[:2, :2].contiguous()
-            target = scaled_guide(row["parts"][0], size, scale)[:2, :2].contiguous()
+            target_guide = scaled_guide(row["parts"][0], size, scale)
+            target = target_guide[:2, :2].contiguous()
             self.examples.append((base_path(root, row), base_path(root, ref), source, target))
+            grip_travel, endpoint_shift = (target - source).cumsum(dim=0).norm(dim=1)
+            foreshortening = 1 - target[1].norm() / target_guide[1].norm()
+            difficulty.append(float(grip_travel + endpoint_shift + 0.3 * foreshortening))
+        self.difficulty = np.array(difficulty)
 
     def __len__(self):
         return len(self.examples)
@@ -105,9 +111,22 @@ class Examples(Dataset):
         return clean_body(body), clean_body(reference), source, target
 
 
-def loss_terms(model, batch, device):
+def pixelize(images):
+    reduced = F.interpolate(images, size=(48, 48), mode="area")
+    gray, alpha = reduced.split(1, dim=1)
+    alpha = (alpha >= 0.5).to(images.dtype)
+    gray = gray.mul(15).round().div(15) * alpha
+    return F.interpolate(torch.cat((gray, alpha), dim=1), size=images.shape[-2:], mode="nearest")
+
+
+def loss_terms(model, batch, device, pixel_mix=0.0):
     body, ref, source, target = (item.to(device) for item in batch)
-    logits, grip, endpoint = model(body.float() / 255, ref.float() / 255, source)
+    body, ref = body.float() / 255, ref.float() / 255
+    if pixel_mix:
+        chosen = torch.rand(len(body), 1, 1, 1, device=device) < pixel_mix
+        body = torch.where(chosen, pixelize(body), body)
+        ref = torch.where(chosen, pixelize(ref), ref)
+    logits, grip, endpoint = model(body, ref, source)
     response = marker_map(target[:, 0], model.heatmap_grid, sigma=0.018).flatten(1)
     response = response / response.sum(dim=1, keepdim=True).clamp_min(1e-8)
     heat_loss = -(response * logits.flatten(1).log_softmax(dim=1)).sum(dim=1).mean()
@@ -125,16 +144,19 @@ def train(args):
     model = WeaponGuides().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0014, weight_decay=0.001)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.steps, eta_min=0.00015)
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(args.seed)
+    difficult = np.flatnonzero(train_set.difficulty >= np.quantile(train_set.difficulty, 2 / 3))
     # Evaluate all reserved validation poses for checkpoint selection.
     batches = list(torch.utils.data.DataLoader(validation, batch_size=args.batch_size))
     best_loss, best_weights, trace = float("inf"), None, []
     for step in range(1, args.steps + 1):
         model.train()
         indices = rng.integers(len(train_set), size=args.batch_size)
+        if args.sampling == "hard-poses":
+            indices[:args.batch_size // 2] = rng.choice(difficult, size=args.batch_size // 2)
         batch = torch.utils.data.default_collate([train_set[index] for index in indices])
         optimizer.zero_grad(set_to_none=True)
-        loss, _, _ = loss_terms(model, batch, device)
+        loss, _, _ = loss_terms(model, batch, device, pixel_mix=args.pixel_mix)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5, error_if_nonfinite=True)
         optimizer.step()
@@ -150,7 +172,8 @@ def train(args):
             if validation_loss < best_loss:
                 best_loss = validation_loss
                 best_weights = {name: tensor.detach().cpu().clone() for name, tensor in model.state_dict().items()}
-    report = {"device": str(device), "training_examples": len(train_set), "validation_examples": len(validation),
+    report = {"device": str(device), "seed": args.seed, "sampling": args.sampling, "pixel_mix": args.pixel_mix,
+              "training_examples": len(train_set), "validation_examples": len(validation),
               "best_step": min(trace, key=lambda row: row["validation_loss"])["step"], "trace": trace}
     torch.save({"model": best_weights, "report": report}, args.output / "weapon-guides.pt")
     (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -253,14 +276,19 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--steps", type=int, default=1400)
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--sampling", choices=("uniform", "hard-poses"), default="uniform")
+    parser.add_argument("--pixel-mix", type=float, default=0.0)
     parser.add_argument("--checkpoint", type=Path, help="Evaluate a trained weapon checkpoint.")
     parser.add_argument("--baseline", type=Path, default=BASELINE)
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     if min(args.threads, args.steps, args.batch_size) < 1:
         parser.error("Threads, steps, and batch size must be positive.")
+    if args.seed < 0 or not 0 <= args.pixel_mix <= 1:
+        parser.error("Seed must be nonnegative and pixel mix must be between zero and one.")
     args.output.mkdir(parents=True, exist_ok=True)
-    torch.manual_seed(42)
+    torch.manual_seed(args.seed)
     torch.set_num_threads(args.threads)
     if args.checkpoint:
         evaluate(args)

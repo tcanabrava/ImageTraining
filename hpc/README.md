@@ -167,6 +167,69 @@ It measures the original fitter, moving only the grip, and fitting both
 predicted guides. The review ZIP contains original base PNGs and
 separate predicted and target equipment layers.
 
+## Equipment training campaign
+
+The [campaign manifest](../configs/equipment-campaign.json) defines three
+weapon conditions with three seeds each. It reuses the already submitted
+uniform seed-42 checkpoint, so the array adds eight weapon jobs and one
+visibility job.
+
+| Condition | Training change |
+| --- | --- |
+| Uniform | Sample poses uniformly at the original training resolution. |
+| Hard poses | Draw half of each batch from poses with the largest projected grip and endpoint changes or strong foreshortening. Draw the rest uniformly. |
+| Pixel mix | Sample poses uniformly and reduce 35% of body/reference pairs to a hard-alpha 48 × 48 rendering before restoring the network input size. |
+| Pre-cut visibility | Mix isolated equipment masks with partially clipped inputs. Calibrate on paired isolated and already-cut masks. |
+
+The weapon jobs use the same split, architecture, and 1,400 updates.
+The visibility job uses 900 updates and retains the existing placement
+checkpoint for evaluation. Each array task requests one V100 and a
+40-minute limit, with at most two tasks active concurrently. The maximum
+reservation across the nine new tasks is six GPU-hours. The weapon
+pack has 12,288 training and 384 validation examples. The visibility
+pack has 6,144 training and 768 validation examples.
+
+From the local repository, build the compact visibility inputs using
+the layered renders and verify the campaign inputs.
+
+```sh
+PYTHONPATH=src python scripts/train_equipment_campaign_visibility.py \
+    --source runs/mpfb-equipment-training-full
+PYTHONPATH=src python scripts/run_equipment_campaign.py --check
+```
+
+In the Iris scratch workspace, use the staged source files and campaign
+manifest. Make the clean-frame data available at
+`runs/mpfb-equipment-training-full/` and the visibility archive at
+`data/equipment-campaign/visibility.npz`. Submission uses the array
+setting in the batch script.
+
+```sh
+mkdir -p logs
+sbatch --test-only --array=0 hpc/equipment-campaign.sbatch
+sbatch hpc/equipment-campaign.sbatch
+```
+
+Copy the checkpoints under `runs/equipment-campaign/` back to the same
+relative path locally. Save the original seed-42 weapon checkpoint
+separately and pass it with `--prior`.
+
+```sh
+PYTHONPATH=src python scripts/run_equipment_campaign.py --evaluate \
+    --prior runs/mpfb-weapon-guides-iris-6525069/weapon-guides.pt
+```
+
+The evaluation reports the 192 rendered sword and axe comparisons,
+paired improvements and regressions, and mean IoU and standard
+deviation across completed seeds. Each weapon candidate also runs on
+the same independently authored LPC axe. The visibility candidate
+uses the original placement on all 384 rendered cases and the three
+LPC designs. The summary records any missing checkpoints, and the
+review directories preserve the original base images and equipment
+overlays. The test frames are reserved for reporting. Checkpoint
+selection uses validation only. A Qwen comparison can use the same
+placement guides once these experiments establish a weapon baseline.
+
 ## Workspace SSH access
 
 `hpc/ssh.config` uses your existing `iris-cluster` entry in `~/.ssh/config`.

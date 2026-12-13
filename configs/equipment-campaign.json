@@ -1,0 +1,17 @@
+{
+  "weapon_steps": 1400,
+  "visibility_steps": 900,
+  "pixel_mix": 0.35,
+  "prior_weapon_run": {"id": "uniform-42", "seed": 42, "sampling": "uniform", "pixel_mix": 0.0},
+  "jobs": [
+    {"id": "uniform-43", "task": "weapon", "seed": 43, "sampling": "uniform"},
+    {"id": "uniform-44", "task": "weapon", "seed": 44, "sampling": "uniform"},
+    {"id": "hard-42", "task": "weapon", "seed": 42, "sampling": "hard-poses"},
+    {"id": "hard-43", "task": "weapon", "seed": 43, "sampling": "hard-poses"},
+    {"id": "hard-44", "task": "weapon", "seed": 44, "sampling": "hard-poses"},
+    {"id": "pixel-42", "task": "weapon", "seed": 42, "sampling": "uniform", "pixelized": true},
+    {"id": "pixel-43", "task": "weapon", "seed": 43, "sampling": "uniform", "pixelized": true},
+    {"id": "pixel-44", "task": "weapon", "seed": 44, "sampling": "uniform", "pixelized": true},
+    {"id": "precut-visibility", "task": "visibility"}
+  ]
+}
