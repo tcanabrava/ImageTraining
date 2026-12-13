@@ -26,6 +26,8 @@ the matching base spritesheet, and an aligned equipment PNG the size of
 one frame. The profile supplies the frame cells and timing. **Open hammer
 example** loads the corrected LPC walk when the files from the
 [rigid motion experiment](TRAINING.md#apply-a-reusable-rigid-motion) are available.
+**Open axe swing test** loads the 128-pixel swing benchmark after running
+`PYTHONPATH=src python scripts/measure_lpc_tool_swing.py`.
 
 Choose a frame on the timeline and use the arrow buttons to nudge the
 equipment on that frame. With the preview focused, the keyboard arrows
@@ -35,6 +37,9 @@ choose **Apply shift to all frames**. **Undo edit** reverses the shared
 shift in one step. **Reset frame** restores that frame's shared placement.
 Load a different equipment PNG to apply the edited motion
 to that item, or **Save motion profile** to reuse it from the CLI or editor.
+Use **Behind body on this frame** when an item crosses in front of the
+character during a motion. The change is stored with that frame, and
+**Undo edit** restores its previous layer order.
 
 **Export frame** saves the selected transparent layer. **Export layers**
 saves a ZIP with the equipment-only atlas and its frame layout and timing.

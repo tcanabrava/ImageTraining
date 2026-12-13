@@ -4,7 +4,7 @@ const byId = (id) => document.getElementById(id);
 const scene = byId("scene");
 const context = scene.getContext("2d");
 const state = {
-  motion: null, base: null, reference: null, frames: [], frame: 0, originalOffsets: [], undo: [],
+  motion: null, base: null, reference: null, frames: [], frame: 0, originalOffsets: [], originalLayering: [], undo: [],
   sharedShift: [0, 0], layer: null, preview: null, view: "composite", exporting: false,
 };
 const loadRevisions = {motion: 0, base: 0, reference: 0};
@@ -47,7 +47,7 @@ function validateMotion(motion) {
       !Array.isArray(motion.frames) || !motion.frames.length || motion.frames.length > 120 ||
       !motion.frames.every((record) => point(record?.xy) && record.xy.every((n) => Number.isInteger(n) && n >= 0) &&
         Number.isInteger(record.duration_ms) && record.duration_ms > 0 && point(record.offset_px) &&
-        Number.isFinite(record.angle_degrees))) {
+        Number.isFinite(record.angle_degrees) && (record.behind_body === undefined || typeof record.behind_body === "boolean"))) {
     throw new Error("Choose a valid version 1 rigid motion profile.");
   }
   return motion;
@@ -112,23 +112,30 @@ function frameShift(index) {
   return state.motion.frames[index].offset_px.map((value, axis) => pixel(value) - pixel(expected[axis]));
 }
 
+function frameBehindBody(record) {
+  return record?.behind_body ?? state.motion?.behind_body;
+}
+
 function refresh() {
   const frame = state.frames[state.frame];
   const record = frame && state.motion.frames[state.frame];
-  const edited = record && record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]);
+  const layerEdited = record && frameBehindBody(record) !== (state.originalLayering[state.frame] ?? state.motion.behind_body);
+  const edited = record && (layerEdited || record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]));
   const compatible = ready();
   byId("frame-name").textContent = frame ? `Frame ${String(state.frame + 1).padStart(2, "0")}` : "Load a base and motion profile";
   byId("frame-count").textContent = `${state.frames.length} frames`;
   byId("frame-offset").textContent = record ? `X ${pixel(record.offset_px[0])} px · Y ${pixel(record.offset_px[1])} px` : "";
   byId("frame-state").hidden = !edited;
   byId("resolution").textContent = frame ? `${frame.width} × ${frame.height} · ${record.duration_ms} ms` : "";
-  byId("canvas-hint").textContent = compatible ? (state.motion.behind_body ? "Behind-body layer" : "Front layer") :
+  byId("canvas-hint").textContent = compatible ? (frameBehindBody(record) ? "Behind-body layer" : "Front layer") :
     "Load a compatible motion profile, base sheet, and equipment PNG.";
   byId("export-frame").disabled = !state.layer;
   byId("export-motion").disabled = !compatible || state.exporting;
   byId("save-motion").disabled = !state.motion;
   byId("undo-motion").disabled = !state.undo.length;
-  byId("reset-motion").disabled = !record || !record.offset_px.some((value, axis) => value !== sharedOffset(state.frame)[axis]);
+  byId("reset-motion").disabled = !record || (!layerEdited && !record.offset_px.some((value, axis) => value !== sharedOffset(state.frame)[axis]));
+  byId("frame-behind-body").disabled = !compatible;
+  byId("frame-behind-body").checked = Boolean(frameBehindBody(record));
   byId("apply-motion-shift").disabled = !compatible || !frameShift(state.frame).some(Boolean);
   byId("previous-frame").disabled = !frame || state.frame === 0;
   byId("next-frame").disabled = !frame || state.frame === state.frames.length - 1;
@@ -186,6 +193,7 @@ async function preview() {
 function setInputs(updates) {
   if (updates.motion) {
     state.originalOffsets = updates.motion.frames.map(({offset_px}) => [...offset_px]);
+    state.originalLayering = updates.motion.frames.map(({behind_body}) => behind_body);
     state.sharedShift = [0, 0];
     state.undo = [];
   }
@@ -214,16 +222,16 @@ function selectFrame(index) {
   preview();
 }
 
-function rememberOffsets(indices) {
+function rememberFrames(indices) {
   state.undo.push({frame: state.frame, sharedShift: state.sharedShift,
-    offsets: indices.map((index) => [index, state.motion.frames[index].offset_px])});
+    records: indices.map((index) => [index, {...state.motion.frames[index]}])});
   if (state.undo.length > 40) state.undo.shift();
 }
 
 function setOffset(offset) {
   const record = state.motion.frames[state.frame];
   if (offset.every((value, axis) => value === record.offset_px[axis])) return;
-  rememberOffsets([state.frame]);
+  rememberFrames([state.frame]);
   record.offset_px = offset;
   preview();
 }
@@ -264,12 +272,12 @@ for (const key of ["motion", "base", "reference"]) {
   });
 }
 
-byId("motion-example").addEventListener("click", async () => {
+async function loadExample(path, labels) {
   const revisions = Object.fromEntries(Object.keys(loadRevisions).map((key) => [key, ++loadRevisions[key]]));
   try {
     const assets = await Promise.all(["base.png", "reference.png", "motion.json"].map(async (name) => {
-      const response = await fetch(`/motion-example/${name}`);
-      if (!response.ok) throw new Error("The hammer example is unavailable.");
+      const response = await fetch(`${path}/${name}`);
+      if (!response.ok) throw new Error("The motion example is unavailable.");
       return name.endsWith(".json") ? validateMotion(await response.json()) :
         loadPng(await response.blob(), name, name === "base.png" ? 4096 : 512);
     }));
@@ -277,15 +285,22 @@ byId("motion-example").addEventListener("click", async () => {
     if (Object.keys(revisions).some((key) => revisions[key] !== loadRevisions[key])) {
       base.image.close(); reference.image.close(); return;
     }
-    byId("base-filename").textContent = "LPC walk · west";
-    byId("reference-filename").textContent = "Hammer";
-    byId("motion-filename").textContent = "Corrected west-facing motion";
-    status("Hammer example loaded.");
+    byId("base-filename").textContent = labels.base;
+    byId("reference-filename").textContent = labels.reference;
+    byId("motion-filename").textContent = labels.motion;
+    status(`${labels.reference} example loaded.`);
     setInputs({base, reference, motion});
   } catch (error) {
     if (Object.keys(revisions).every((key) => revisions[key] === loadRevisions[key])) status(error.message, true);
   }
-});
+}
+
+byId("motion-example").addEventListener("click", () => loadExample("/motion-example", {
+  base: "LPC walk · west", reference: "Hammer", motion: "Corrected west-facing motion",
+}));
+byId("swing-example").addEventListener("click", () => loadExample("/motion-example/swing", {
+  base: "LPC swing · west", reference: "Axe", motion: "Three calibrated swing poses",
+}));
 
 for (const button of document.querySelectorAll("[data-view]")) {
   button.addEventListener("click", () => { state.view = button.dataset.view; refresh(); });
@@ -301,12 +316,26 @@ scene.addEventListener("keydown", (event) => {
 });
 byId("previous-frame").addEventListener("click", () => selectFrame(state.frame - 1));
 byId("next-frame").addEventListener("click", () => selectFrame(state.frame + 1));
-byId("reset-motion").addEventListener("click", () => setOffset(sharedOffset(state.frame)));
+byId("frame-behind-body").addEventListener("change", (event) => {
+  if (!ready()) return;
+  rememberFrames([state.frame]);
+  state.motion.frames[state.frame].behind_body = event.target.checked;
+  preview();
+});
+byId("reset-motion").addEventListener("click", () => {
+  if (!state.motion || !state.frames.length) return;
+  const record = state.motion.frames[state.frame];
+  rememberFrames([state.frame]);
+  record.offset_px = sharedOffset(state.frame);
+  if (state.originalLayering[state.frame] === undefined) delete record.behind_body;
+  else record.behind_body = state.originalLayering[state.frame];
+  preview();
+});
 byId("apply-motion-shift").addEventListener("click", () => {
   if (!ready()) return;
   const shift = frameShift(state.frame);
   if (!shift.some(Boolean)) return;
-  rememberOffsets(state.motion.frames.map((_, index) => index));
+  rememberFrames(state.motion.frames.map((_, index) => index));
   state.sharedShift = state.sharedShift.map((value, axis) => value + shift[axis]);
   state.motion.frames.forEach((record, index) => {
     if (index !== state.frame) record.offset_px = shiftedOffset(record.offset_px, shift);
@@ -317,7 +346,7 @@ byId("apply-motion-shift").addEventListener("click", () => {
 byId("undo-motion").addEventListener("click", () => {
   const edit = state.undo.pop();
   if (!edit) return;
-  for (const [index, offset] of edit.offsets) state.motion.frames[index].offset_px = offset;
+  for (const [index, record] of edit.records) state.motion.frames[index] = record;
   state.sharedShift = edit.sharedShift;
   state.frame = edit.frame;
   preview();
@@ -347,6 +376,7 @@ byId("export-motion").addEventListener("click", async () => {
 });
 
 refresh();
-fetch("/api/motion-example").then((response) => response.json()).then(({available}) => {
+fetch("/api/motion-example").then((response) => response.json()).then(({available, swing_available}) => {
   byId("motion-example").hidden = !available;
+  byId("swing-example").hidden = !swing_available;
 }).catch(() => {});

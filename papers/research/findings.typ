@@ -968,6 +968,45 @@ across bodies within the same authored eight-frame walk and tool set.
 See `docs/benchmarks/lpc-tool-body-transfer.json` and the
 #link("https://opengameart.org/content/lpc-hand-tools")[LPC Hand Tools artwork and credits].
 
+== Rigid motion on an independently authored LPC swing
+
+The tool swing fits use 128 × 128 cells, with the original 64 × 64 body cel
+centered in each. We followed the pinned LPC custom animation map. It maps
+the axe and pickaxe to ten display cells and the hammer to nine. The test
+scores two distinct source cels, 4 and 1, for each item in west and south.
+Repeating a cel in the animation affects timing and contributes one score
+at most. Authored foreground and background layers define the visible
+targets. Their front or behind assignments were available to the fitter.
+#link("https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/86160e7507d6841259cff624a51a63c1d4847ee3/sources/custom-animations.ts")[Pinned animation map].
+
+#tbl(
+  columns: (auto, auto, auto, auto, auto, auto),
+  [View], [Item], [Three axe poses], [Rigid search], [Length search], [Swing references],
+  [West], [Axe], [0.3318], [0.5497], [0.6240], [0.6955],
+  [West], [Hammer], [0.1678], [0.6132], [0.6289], [0.5922],
+  [West], [Pickaxe], [0.1308], [0.7689], [0.7689], [0.7232],
+  [South], [Axe], [0.1235], [0.5436], [0.5521], [0.7213],
+  [South], [Hammer], [0.1101], [0.5379], [0.5461], [0.5776],
+  [South], [Pickaxe], [0.0487], [0.6806], [0.6806], [0.6304],
+)
+
+The first condition fits the axe on three approved poses, interpolates
+the track, and applies it to each item's walk reference. The three search
+columns fit directly to each scored target. The last column also selects
+from artwork on approved swing cels, excluding the two scored cels. These
+are diagnostic scores. The fitted axe track from all five distinct cels
+transferred at 0.2144 to the west hammer and 0.1449 to the west pickaxe.
+The visible shapes include changes in projection and painted motion
+trails. A track calibrated on one design provided weak alignment across
+these swings even though they reuse the same character poses.
+
+The measured west axe cels are mostly behind the body. Source cel 1 is
+in front. The rigid profile now stores an optional layer-order override
+per frame. Grip Studio can preview and edit that override independently
+of position and uses the same rendering path for export. See
+`docs/benchmarks/lpc-tool-swing.json` and the
+#link("https://opengameart.org/content/lpc-hand-tools")[LPC Hand Tools artwork and credits].
+
 = What the papers say about the route
 
 == Support for the current direction

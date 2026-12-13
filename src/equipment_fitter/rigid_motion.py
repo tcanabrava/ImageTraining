@@ -66,8 +66,11 @@ def render_equipment_atlas(base, reference, motion):
         pose = (*record["offset_px"], record["angle_degrees"])
         if len(pose) != 3 or any(type(value) not in (int, float) or not isfinite(value) for value in pose):
             raise ValueError(f"Frame {index} has an invalid pose")
+        rear = record.get("behind_body", motion["behind_body"])
+        if type(rear) is not bool:
+            raise ValueError(f"Frame {index} behind-body setting must be a boolean")
         layer = pose_layer(reference, center, pose)
-        if motion["behind_body"]:
+        if rear:
             layer = behind_body(layer, visible_pixels(frame(base, motion, index, size)))
         equipment.paste(layer, (left, top))
     return equipment

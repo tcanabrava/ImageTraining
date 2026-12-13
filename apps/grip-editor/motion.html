@@ -26,6 +26,7 @@
       <aside class="project panel" aria-label="Motion project">
         <h2>Project</h2>
         <button id="motion-example" class="button review-project" type="button" hidden>Open hammer example</button>
+        <button id="swing-example" class="button review-project" type="button" hidden>Open axe swing test</button>
         <div class="stack source-actions">
           <label class="button file">Load motion profile<input id="motion-file" type="file" accept=".json,application/json"></label>
           <output id="motion-filename" class="motion-filename"></output>
@@ -65,6 +66,7 @@
           <button type="button" class="button compact" data-move="right" aria-label="Move right">→</button>
         </div>
         <div id="frame-offset" class="secondary-copy"></div>
+        <label class="fit-option"><input id="frame-behind-body" type="checkbox" disabled> Behind body on this frame</label>
         <button id="apply-motion-shift" type="button" class="button motion-shift" disabled>Apply shift to all frames</button>
         <div class="edit-actions">
           <button id="undo-motion" type="button" class="text-button" disabled>Undo edit</button>

@@ -41,6 +41,10 @@ MOTION_EXAMPLE = {
     "reference.png": WORKSPACE / "runs/lpc-tool-motion-corrections/references/hammer.png",
     "motion.json": WORKSPACE / "runs/lpc-tool-motion-corrections/profiles/six_corrections-west.json",
 }
+SWING_EXAMPLE = {
+    name: WORKSPACE / "runs/lpc-tool-swing/axe-west" / name
+    for name in ("base.png", "reference.png", "motion.json")
+}
 
 
 def prepared_demos(*, prefer_high_resolution=True, annotation_trial=None):
@@ -331,9 +335,11 @@ class EditorHandler(BaseHTTPRequestHandler):
             name, content_type = files[path]
             self.send_data((APP / name).read_bytes(), content_type)
         elif path == "/api/motion-example":
-            self.send_json({"available": all(file.is_file() for file in MOTION_EXAMPLE.values())})
+            self.send_json({"available": all(file.is_file() for file in MOTION_EXAMPLE.values()),
+                            "swing_available": all(file.is_file() for file in SWING_EXAMPLE.values())})
         elif path.startswith("/motion-example/"):
-            asset = MOTION_EXAMPLE.get(path.removeprefix("/motion-example/"))
+            name = path.removeprefix("/motion-example/")
+            asset = SWING_EXAMPLE.get(name.removeprefix("swing/")) if name.startswith("swing/") else MOTION_EXAMPLE.get(name)
             if asset is None or not asset.is_file():
                 self.send_json({"error": "Motion example is unavailable."}, 404)
             else:

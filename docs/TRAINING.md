@@ -118,6 +118,9 @@ base, item PNG, and profile JSON. The profile stores a two-component
 only that frame. Positive angles rotate counterclockwise. Use the profile
 with the same character, view, and frame timing. Enable `behind_body` for a
 fully rear-layer item whose pixels are hidden wherever the body is opaque.
+For swings that pass in front of the body, a frame record can override
+`behind_body`. The profile-level setting supplies the default for frames
+without an override.
 
 The cross-body check reuses the saved west-facing profile on the LPC
 female walk. Prepare the second body and rerun the comparison after

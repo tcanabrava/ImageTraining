@@ -1,0 +1,926 @@
+{
+  "selection": {
+    "revision": "86160e7507d6841259cff624a51a63c1d4847ee3",
+    "body_layers": [
+      "spritesheets/body/bodies/male/slash.png",
+      "spritesheets/head/heads/human/male/slash.png"
+    ],
+    "views": {
+      "west": 1,
+      "south": 2
+    },
+    "tools": {
+      "axe": {
+        "cels": [
+          5,
+          5,
+          4,
+          4,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "references": [
+          5,
+          3,
+          0
+        ]
+      },
+      "hammer": {
+        "cels": [
+          5,
+          5,
+          4,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "references": [
+          5,
+          0
+        ]
+      },
+      "pickaxe": {
+        "cels": [
+          5,
+          5,
+          4,
+          4,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "references": [
+          5,
+          3,
+          0
+        ]
+      }
+    },
+    "score_cels": [
+      4,
+      1
+    ],
+    "frame_size": 128,
+    "frame_duration_ms": 100,
+    "reference_grip_px": [
+      72,
+      78
+    ]
+  },
+  "translation_search_radius_px": 44,
+  "longitudinal_stretches": [
+    1,
+    0.55,
+    0.7,
+    0.85,
+    1.15,
+    1.3,
+    1.5
+  ],
+  "means": {
+    "west": {
+      "axe": {
+        "one_axe_pose": 0.008264462809917356,
+        "two_axe_poses": 0.09637920816685465,
+        "three_axe_poses": 0.33176829268292685,
+        "rigid_grid_search": 0.5496655518394649,
+        "reference_bank_grid_search": 0.6955337690631809,
+        "longitudinal_grid_search": 0.6240464210355461
+      },
+      "hammer": {
+        "one_axe_pose": 0.036585365853658534,
+        "two_axe_poses": 0.03355704697986577,
+        "three_axe_poses": 0.16781246331059135,
+        "dense_axe_motion": 0.2143633129184264,
+        "rigid_grid_search": 0.6132437846117591,
+        "reference_bank_grid_search": 0.5921828908554572,
+        "longitudinal_grid_search": 0.6288920056100982
+      },
+      "pickaxe": {
+        "one_axe_pose": 0.04084435076962381,
+        "two_axe_poses": 0.03272655322516818,
+        "three_axe_poses": 0.13080389474531262,
+        "dense_axe_motion": 0.14493000552587953,
+        "rigid_grid_search": 0.7689089936280947,
+        "reference_bank_grid_search": 0.7231948261157964,
+        "longitudinal_grid_search": 0.7689089936280947
+      }
+    },
+    "south": {
+      "axe": {
+        "one_axe_pose": 0.07999379800582034,
+        "two_axe_poses": 0.3468085106382979,
+        "three_axe_poses": 0.12350450329345342,
+        "rigid_grid_search": 0.5436190783113116,
+        "reference_bank_grid_search": 0.7212730221244064,
+        "longitudinal_grid_search": 0.5521320093457944
+      },
+      "hammer": {
+        "one_axe_pose": 0.031545741324921134,
+        "two_axe_poses": 0.027136956277396877,
+        "three_axe_poses": 0.1100993986992269,
+        "dense_axe_motion": 0.09837996003425635,
+        "rigid_grid_search": 0.5379276775480082,
+        "reference_bank_grid_search": 0.5776110862317758,
+        "longitudinal_grid_search": 0.5460577188621928
+      },
+      "pickaxe": {
+        "one_axe_pose": 0.18309859154929578,
+        "two_axe_poses": 0.08258258258258258,
+        "three_axe_poses": 0.04874383940377449,
+        "dense_axe_motion": 0.09065498360208687,
+        "rigid_grid_search": 0.6805636858234909,
+        "reference_bank_grid_search": 0.6303702782417113,
+        "longitudinal_grid_search": 0.6805636858234909
+      }
+    }
+  },
+  "layer_order_means": {
+    "west": {
+      "axe": {
+        "front_entire_clip": 0.8511932402362422,
+        "behind_entire_clip": 0.9888888888888889,
+        "authored_frame_order": 1.0
+      },
+      "hammer": {
+        "front_entire_clip": 0.8150887573964497,
+        "behind_entire_clip": 0.9888724035608308,
+        "authored_frame_order": 1.0
+      },
+      "pickaxe": {
+        "front_entire_clip": 0.8257924067663778,
+        "behind_entire_clip": 1.0,
+        "authored_frame_order": 1.0
+      }
+    },
+    "south": {
+      "axe": {
+        "front_entire_clip": 1.0,
+        "behind_entire_clip": 0.7277517198248906,
+        "authored_frame_order": 1.0
+      },
+      "hammer": {
+        "front_entire_clip": 1.0,
+        "behind_entire_clip": 0.5407073331381733,
+        "authored_frame_order": 1.0
+      },
+      "pickaxe": {
+        "front_entire_clip": 1.0,
+        "behind_entire_clip": 0.48085602395384713,
+        "authored_frame_order": 1.0
+      }
+    }
+  },
+  "results": {
+    "west": {
+      "axe": {
+        "one_axe_pose": {
+          "4": 0.01652892561983471,
+          "1": 0.0
+        },
+        "two_axe_poses": {
+          "4": 0.03806228373702422,
+          "1": 0.15469613259668508
+        },
+        "three_axe_poses": {
+          "4": 0.38,
+          "1": 0.28353658536585363
+        },
+        "rigid_grid_search": {
+          "5": {
+            "iou": 0.8108108108108109,
+            "pose": [
+              -21,
+              -15,
+              -146
+            ],
+            "reference": "walk"
+          },
+          "4": {
+            "iou": 0.5608695652173913,
+            "pose": [
+              -31,
+              -27,
+              2
+            ],
+            "reference": "walk"
+          },
+          "3": {
+            "iou": 0.6178861788617886,
+            "pose": [
+              -33,
+              -14,
+              28
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.5384615384615384,
+            "pose": [
+              -30,
+              -5,
+              40
+            ],
+            "reference": "walk"
+          },
+          "0": {
+            "iou": 0.810126582278481,
+            "pose": [
+              -16,
+              -1,
+              -28
+            ],
+            "reference": "walk"
+          }
+        },
+        "layer_order": {
+          "front_entire_clip": {
+            "5": 0.3316582914572864,
+            "4": 0.9945652173913043,
+            "3": 0.9369369369369369,
+            "1": 1.0,
+            "0": 0.9928057553956835
+          },
+          "behind_entire_clip": {
+            "5": 1.0,
+            "4": 1.0,
+            "3": 1.0,
+            "1": 0.9444444444444444,
+            "0": 1.0
+          },
+          "authored_frame_order": {
+            "5": 1.0,
+            "4": 1.0,
+            "3": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          }
+        },
+        "reference_bank_grid_search": {
+          "4": {
+            "iou": 0.7058823529411765,
+            "pose": [
+              -5,
+              0,
+              -24
+            ],
+            "reference": 3
+          },
+          "1": {
+            "iou": 0.6851851851851852,
+            "pose": [
+              5,
+              7,
+              4
+            ],
+            "reference": 3
+          }
+        },
+        "longitudinal_grid_search": {
+          "4": {
+            "iou": 0.6639344262295082,
+            "pose": [
+              -28,
+              -28,
+              8
+            ],
+            "reference": 1.3
+          },
+          "1": {
+            "iou": 0.5841584158415841,
+            "pose": [
+              -27,
+              -8,
+              42
+            ],
+            "reference": 1.3
+          }
+        }
+      },
+      "hammer": {
+        "one_axe_pose": {
+          "4": 0.07317073170731707,
+          "1": 0.0
+        },
+        "two_axe_poses": {
+          "4": 0.06711409395973154,
+          "1": 0.0
+        },
+        "three_axe_poses": {
+          "4": 0.18541033434650456,
+          "1": 0.15021459227467812
+        },
+        "dense_axe_motion": {
+          "4": 0.16332378223495703,
+          "1": 0.26540284360189575
+        },
+        "rigid_grid_search": {
+          "5": {
+            "iou": 0.8269230769230769,
+            "pose": [
+              -21,
+              -15,
+              -146
+            ],
+            "reference": "walk"
+          },
+          "4": {
+            "iou": 0.7739130434782608,
+            "pose": [
+              -27,
+              -16,
+              -96
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.45257452574525747,
+            "pose": [
+              -27,
+              2,
+              0
+            ],
+            "reference": "walk"
+          },
+          "0": {
+            "iou": 0.9127906976744186,
+            "pose": [
+              -17,
+              -2,
+              -12
+            ],
+            "reference": "walk"
+          }
+        },
+        "layer_order": {
+          "front_entire_clip": {
+            "5": 0.2603550295857988,
+            "4": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          },
+          "behind_entire_clip": {
+            "5": 1.0,
+            "4": 1.0,
+            "1": 0.9554896142433235,
+            "0": 1.0
+          },
+          "authored_frame_order": {
+            "5": 1.0,
+            "4": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          }
+        },
+        "reference_bank_grid_search": {
+          "4": {
+            "iou": 0.7035398230088495,
+            "pose": [
+              -31,
+              1,
+              -94
+            ],
+            "reference": 0
+          },
+          "1": {
+            "iou": 0.4808259587020649,
+            "pose": [
+              -10,
+              -1,
+              14
+            ],
+            "reference": 0
+          }
+        },
+        "longitudinal_grid_search": {
+          "4": {
+            "iou": 0.7739130434782608,
+            "pose": [
+              -27,
+              -16,
+              -96
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.4838709677419355,
+            "pose": [
+              -38,
+              -9,
+              70
+            ],
+            "reference": 1.3
+          }
+        }
+      },
+      "pickaxe": {
+        "one_axe_pose": {
+          "4": 0.0784313725490196,
+          "1": 0.003257328990228013
+        },
+        "two_axe_poses": {
+          "4": 0.05714285714285714,
+          "1": 0.008310249307479225
+        },
+        "three_axe_poses": {
+          "4": 0.1453287197231834,
+          "1": 0.11627906976744186
+        },
+        "dense_axe_motion": {
+          "4": 0.14098360655737704,
+          "1": 0.14887640449438203
+        },
+        "rigid_grid_search": {
+          "5": {
+            "iou": 0.8545454545454545,
+            "pose": [
+              -21,
+              -15,
+              -148
+            ],
+            "reference": "walk"
+          },
+          "4": {
+            "iou": 0.9101123595505618,
+            "pose": [
+              -27,
+              -16,
+              -100
+            ],
+            "reference": "walk"
+          },
+          "3": {
+            "iou": 0.774869109947644,
+            "pose": [
+              -29,
+              -5,
+              -26
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.6277056277056277,
+            "pose": [
+              -24,
+              3,
+              32
+            ],
+            "reference": "walk"
+          },
+          "0": {
+            "iou": 0.8841463414634146,
+            "pose": [
+              -17,
+              -2,
+              -10
+            ],
+            "reference": "walk"
+          }
+        },
+        "layer_order": {
+          "front_entire_clip": {
+            "5": 0.25125628140703515,
+            "4": 0.9611111111111111,
+            "3": 0.9550561797752809,
+            "1": 0.9615384615384616,
+            "0": 1.0
+          },
+          "behind_entire_clip": {
+            "5": 1.0,
+            "4": 1.0,
+            "3": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          },
+          "authored_frame_order": {
+            "5": 1.0,
+            "4": 1.0,
+            "3": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          }
+        },
+        "reference_bank_grid_search": {
+          "4": {
+            "iou": 0.8439306358381503,
+            "pose": [
+              -30,
+              1,
+              -92
+            ],
+            "reference": 0
+          },
+          "1": {
+            "iou": 0.6024590163934426,
+            "pose": [
+              -5,
+              -19,
+              60
+            ],
+            "reference": 3
+          }
+        },
+        "longitudinal_grid_search": {
+          "4": {
+            "iou": 0.9101123595505618,
+            "pose": [
+              -27,
+              -16,
+              -100
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.6277056277056277,
+            "pose": [
+              -24,
+              3,
+              32
+            ],
+            "reference": "walk"
+          }
+        }
+      }
+    },
+    "south": {
+      "axe": {
+        "one_axe_pose": {
+          "4": 0.14052287581699346,
+          "1": 0.019464720194647202
+        },
+        "two_axe_poses": {
+          "4": 0.49361702127659574,
+          "1": 0.2
+        },
+        "three_axe_poses": {
+          "4": 0.014450867052023121,
+          "1": 0.23255813953488372
+        },
+        "rigid_grid_search": {
+          "5": {
+            "iou": 0.6161137440758294,
+            "pose": [
+              19,
+              -10,
+              -122
+            ],
+            "reference": "walk"
+          },
+          "4": {
+            "iou": 0.6355140186915887,
+            "pose": [
+              16,
+              -4,
+              -160
+            ],
+            "reference": "walk"
+          },
+          "3": {
+            "iou": 0.3980263157894737,
+            "pose": [
+              14,
+              4,
+              -12
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.4517241379310345,
+            "pose": [
+              5,
+              1,
+              -6
+            ],
+            "reference": "walk"
+          },
+          "0": {
+            "iou": 0.6030150753768844,
+            "pose": [
+              1,
+              -4,
+              68
+            ],
+            "reference": "walk"
+          }
+        },
+        "layer_order": {
+          "front_entire_clip": {
+            "5": 1.0,
+            "4": 1.0,
+            "3": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          },
+          "behind_entire_clip": {
+            "5": 0.9807692307692307,
+            "4": 0.9817073170731707,
+            "3": 0.7083333333333334,
+            "1": 0.5512820512820513,
+            "0": 0.4166666666666667
+          },
+          "authored_frame_order": {
+            "5": 1.0,
+            "4": 1.0,
+            "3": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          }
+        },
+        "reference_bank_grid_search": {
+          "4": {
+            "iou": 0.8033707865168539,
+            "pose": [
+              -5,
+              -5,
+              -30
+            ],
+            "reference": 5
+          },
+          "1": {
+            "iou": 0.6391752577319587,
+            "pose": [
+              -4,
+              -4,
+              -20
+            ],
+            "reference": 3
+          }
+        },
+        "longitudinal_grid_search": {
+          "4": {
+            "iou": 0.6355140186915887,
+            "pose": [
+              16,
+              -4,
+              -160
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.46875,
+            "pose": [
+              12,
+              1,
+              -6
+            ],
+            "reference": 1.5
+          }
+        }
+      },
+      "hammer": {
+        "one_axe_pose": {
+          "4": 0.06309148264984227,
+          "1": 0.0
+        },
+        "two_axe_poses": {
+          "4": 0.03353658536585366,
+          "1": 0.020737327188940093
+        },
+        "three_axe_poses": {
+          "4": 0.20640569395017794,
+          "1": 0.013793103448275862
+        },
+        "dense_axe_motion": {
+          "4": 0.0058997050147492625,
+          "1": 0.19086021505376344
+        },
+        "rigid_grid_search": {
+          "5": {
+            "iou": 0.5598086124401914,
+            "pose": [
+              16,
+              -9,
+              -114
+            ],
+            "reference": "walk"
+          },
+          "4": {
+            "iou": 0.6009389671361502,
+            "pose": [
+              13,
+              -8,
+              -106
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.47491638795986624,
+            "pose": [
+              -7,
+              -9,
+              52
+            ],
+            "reference": "walk"
+          },
+          "0": {
+            "iou": 0.5671641791044776,
+            "pose": [
+              5,
+              1,
+              -42
+            ],
+            "reference": "walk"
+          }
+        },
+        "layer_order": {
+          "front_entire_clip": {
+            "5": 1.0,
+            "4": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          },
+          "behind_entire_clip": {
+            "5": 0.984375,
+            "4": 0.9571428571428572,
+            "1": 0.22131147540983606,
+            "0": 0.0
+          },
+          "authored_frame_order": {
+            "5": 1.0,
+            "4": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          }
+        },
+        "reference_bank_grid_search": {
+          "4": {
+            "iou": 0.7337662337662337,
+            "pose": [
+              -2,
+              3,
+              6
+            ],
+            "reference": 5
+          },
+          "1": {
+            "iou": 0.421455938697318,
+            "pose": [
+              10,
+              -14,
+              170
+            ],
+            "reference": 5
+          }
+        },
+        "longitudinal_grid_search": {
+          "4": {
+            "iou": 0.6009389671361502,
+            "pose": [
+              13,
+              -8,
+              -106
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.49117647058823527,
+            "pose": [
+              -6,
+              -11,
+              48
+            ],
+            "reference": 1.3
+          }
+        }
+      },
+      "pickaxe": {
+        "one_axe_pose": {
+          "4": 0.36619718309859156,
+          "1": 0.0
+        },
+        "two_axe_poses": {
+          "4": 0.16516516516516516,
+          "1": 0.0
+        },
+        "three_axe_poses": {
+          "4": 0.0903954802259887,
+          "1": 0.0070921985815602835
+        },
+        "dense_axe_motion": {
+          "4": 0.10826210826210826,
+          "1": 0.07304785894206549
+        },
+        "rigid_grid_search": {
+          "5": {
+            "iou": 0.6908212560386473,
+            "pose": [
+              20,
+              -10,
+              -142
+            ],
+            "reference": "walk"
+          },
+          "4": {
+            "iou": 0.7035398230088495,
+            "pose": [
+              16,
+              -10,
+              -130
+            ],
+            "reference": "walk"
+          },
+          "3": {
+            "iou": 0.7378640776699029,
+            "pose": [
+              -3,
+              -6,
+              -58
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.6575875486381323,
+            "pose": [
+              -7,
+              0,
+              6
+            ],
+            "reference": "walk"
+          },
+          "0": {
+            "iou": 0.6330275229357798,
+            "pose": [
+              4,
+              0,
+              -10
+            ],
+            "reference": "walk"
+          }
+        },
+        "layer_order": {
+          "front_entire_clip": {
+            "5": 1.0,
+            "4": 1.0,
+            "3": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          },
+          "behind_entire_clip": {
+            "5": 1.0,
+            "4": 0.905940594059406,
+            "3": 0.10465116279069768,
+            "1": 0.13333333333333333,
+            "0": 0.2603550295857988
+          },
+          "authored_frame_order": {
+            "5": 1.0,
+            "4": 1.0,
+            "3": 1.0,
+            "1": 1.0,
+            "0": 1.0
+          }
+        },
+        "reference_bank_grid_search": {
+          "4": {
+            "iou": 0.705607476635514,
+            "pose": [
+              0,
+              5,
+              16
+            ],
+            "reference": 5
+          },
+          "1": {
+            "iou": 0.5551330798479087,
+            "pose": [
+              0,
+              1,
+              60
+            ],
+            "reference": 3
+          }
+        },
+        "longitudinal_grid_search": {
+          "4": {
+            "iou": 0.7035398230088495,
+            "pose": [
+              16,
+              -10,
+              -130
+            ],
+            "reference": "walk"
+          },
+          "1": {
+            "iou": 0.6575875486381323,
+            "pose": [
+              -7,
+              0,
+              6
+            ],
+            "reference": "walk"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "revision": "86160e7507d6841259cff624a51a63c1d4847ee3",
+  "body_layers": ["spritesheets/body/bodies/male/slash.png", "spritesheets/head/heads/human/male/slash.png"],
+  "views": {"west": 1, "south": 2},
+  "tools": {
+    "axe": {"cels": [5, 5, 4, 4, 3, 1, 0, 0, 0, 0], "references": [5, 3, 0]},
+    "hammer": {"cels": [5, 5, 4, 4, 1, 0, 0, 0, 0], "references": [5, 0]},
+    "pickaxe": {"cels": [5, 5, 4, 4, 3, 1, 0, 0, 0, 0], "references": [5, 3, 0]}
+  },
+  "score_cels": [4, 1],
+  "frame_size": 128,
+  "frame_duration_ms": 100,
+  "reference_grip_px": [72, 78]
+}
