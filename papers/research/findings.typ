@@ -732,6 +732,42 @@ areas already authored as visible in the armor layers. This probe uses
 one LPC character and one walk cycle. See
 `docs/benchmarks/mpfb-equipment-fitting-pilot.json`.
 
+== Expanded equipment training and weapon placement controls
+
+The expanded run used 6,144 layered training examples, 768 separate
+validation examples, and 3,072 distinct clean training frames with
+attachment labels. The architecture matched the pilot. The dataset
+covered more bodies, views, and poses, and the placement optimizer ran
+for 1,600 steps compared with the pilot's 700. These changes were tested
+together.
+
+On the same 384 reserved equipment cases scored at 96 × 96, mean visible IoU
+increased from 0.3390 in the pilot to 0.4081. The frozen U-Net scored
+0.2737. The expanded fit improved by at least 0.02 IoU on 276 cases
+relative to the U-Net and on 242 relative to the pilot. The fitting
+model received the same source attachment guides as in the pilot.
+At 576 × 576, mean attachment error fell from 18.11 to 10.68 pixels.
+Scores were 0.0985 for swords, 0.0926 for axes, 0.6973 for shields, and
+0.7382 for armor. Validation selected the final placement checkpoint
+and selected step 400 of 900 for visibility.
+
+For swords and axes, mean grip error was approximately 15 pixels,
+while the projected end of the item axis missed by 39.84 and 34.41
+pixels, respectively. Supplying the exact grip alone yielded 0.2532
+and 0.2288 IoU. In a separate control, two exact screen-space marks
+fixed both the grip and axis endpoint. The selected reference view
+and estimated thickness stayed fixed. The resulting IoU was 0.7143
+for swords and 0.5625 for axes. Both points came from Blender and
+the test measures the potential value of predicting those guides.
+
+On the 18 authored Universal LPC test frames, static placements
+averaged 0.8265 IoU. The expanded model averaged 0.8435 before masking
+and 0.7502 with the learned mask. Most of the loss came from cutting
+the two already occluded armor overlays. This probe indicates that
+the visibility stage needs validation with authored, pre-cut art
+separately from isolated render layers. See
+`docs/benchmarks/mpfb-equipment-fitting-full.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

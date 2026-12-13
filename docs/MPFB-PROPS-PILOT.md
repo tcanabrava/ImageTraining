@@ -348,6 +348,12 @@ The mesh variants and held-out examples share underlying procedural design
 families. The historical U-Net comparison uses the same 96 × 96 scoring
 grid, and the placement model receives exact guides for the reference art.
 
+The [expanded run](benchmarks/mpfb-equipment-fitting-full.json) used
+`--placement-steps 1600 --mask-steps 900` and the full training renders.
+It averaged 40.81% IoU on the common 96 × 96 grid. The weapon controls
+compare the learned fit, a simulated grip mark, and two simulated
+screen-space marks that fix both grip and projected axis endpoint.
+
 The LPC probe reserves an authored axe and two armor designs from the
 pinned Universal LPC revision. It uses marks made on one source image per
 design, with a planar approximation for the reference depth. It measures

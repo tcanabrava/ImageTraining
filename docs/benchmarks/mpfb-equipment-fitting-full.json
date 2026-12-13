@@ -1,0 +1,492 @@
+{
+  "training": {
+    "render_size": 384,
+    "unique_clean_training_frames": 3072,
+    "training_profiles": [
+      "train-00",
+      "train-01",
+      "train-02",
+      "train-03",
+      "train-04",
+      "train-05",
+      "train-06",
+      "train-07"
+    ],
+    "validation_profiles": [
+      "validation-08",
+      "validation-09"
+    ],
+    "placement": {
+      "training_examples": 43008,
+      "validation_examples": 1344,
+      "best_step": 1600,
+      "trace": [
+        {
+          "step": 1,
+          "training_loss": 0.5064949989318848,
+          "validation_loss": 0.5444244692722956,
+          "gradient_norm": 0.7833381295204163
+        },
+        {
+          "step": 100,
+          "training_loss": 0.3459031581878662,
+          "validation_loss": 0.2686290293931961,
+          "gradient_norm": 1.1516883373260498
+        },
+        {
+          "step": 200,
+          "training_loss": 0.25286227464675903,
+          "validation_loss": 0.23629910498857498,
+          "gradient_norm": 1.463603138923645
+        },
+        {
+          "step": 300,
+          "training_loss": 0.20257708430290222,
+          "validation_loss": 0.20708724111318588,
+          "gradient_norm": 1.1202579736709595
+        },
+        {
+          "step": 400,
+          "training_loss": 0.17662639915943146,
+          "validation_loss": 0.17535713066657385,
+          "gradient_norm": 0.8476112484931946
+        },
+        {
+          "step": 500,
+          "training_loss": 0.18397852778434753,
+          "validation_loss": 0.17752027263243994,
+          "gradient_norm": 1.1967653036117554
+        },
+        {
+          "step": 600,
+          "training_loss": 0.1727588176727295,
+          "validation_loss": 0.1844295784831047,
+          "gradient_norm": 1.0518479347229004
+        },
+        {
+          "step": 700,
+          "training_loss": 0.15196964144706726,
+          "validation_loss": 0.15818682809670767,
+          "gradient_norm": 1.0092244148254395
+        },
+        {
+          "step": 800,
+          "training_loss": 0.1393251270055771,
+          "validation_loss": 0.1725549871722857,
+          "gradient_norm": 0.8585608005523682
+        },
+        {
+          "step": 900,
+          "training_loss": 0.1685360074043274,
+          "validation_loss": 0.12424314270416896,
+          "gradient_norm": 0.8637735843658447
+        },
+        {
+          "step": 1000,
+          "training_loss": 0.1671845018863678,
+          "validation_loss": 0.1316484548151493,
+          "gradient_norm": 0.9351317882537842
+        },
+        {
+          "step": 1100,
+          "training_loss": 0.15519462525844574,
+          "validation_loss": 0.14115804433822632,
+          "gradient_norm": 0.8324737548828125
+        },
+        {
+          "step": 1200,
+          "training_loss": 0.12383909523487091,
+          "validation_loss": 0.1164805827041467,
+          "gradient_norm": 0.6785780191421509
+        },
+        {
+          "step": 1300,
+          "training_loss": 0.10598022490739822,
+          "validation_loss": 0.11088289692997932,
+          "gradient_norm": 0.9758935570716858
+        },
+        {
+          "step": 1400,
+          "training_loss": 0.13166992366313934,
+          "validation_loss": 0.10712680965662003,
+          "gradient_norm": 1.091181755065918
+        },
+        {
+          "step": 1500,
+          "training_loss": 0.09661037474870682,
+          "validation_loss": 0.10548488547404607,
+          "gradient_norm": 0.8609251379966736
+        },
+        {
+          "step": 1600,
+          "training_loss": 0.1353699117898941,
+          "validation_loss": 0.10511479899287224,
+          "gradient_norm": 0.8074764609336853
+        }
+      ]
+    },
+    "visibility": {
+      "training_examples": 6144,
+      "validation_examples": 768,
+      "best_step": 400,
+      "trace": [
+        {
+          "step": 1,
+          "training_loss": 0.8011926412582397,
+          "validation_loss": 0.8036469146609306,
+          "gradient_norm": 7.420699119567871
+        },
+        {
+          "step": 100,
+          "training_loss": 0.652681827545166,
+          "validation_loss": 0.604460246860981,
+          "gradient_norm": 0.5597552061080933
+        },
+        {
+          "step": 200,
+          "training_loss": 0.603760838508606,
+          "validation_loss": 0.5762413144111633,
+          "gradient_norm": 0.8148900866508484
+        },
+        {
+          "step": 300,
+          "training_loss": 0.5204886794090271,
+          "validation_loss": 0.5908958986401558,
+          "gradient_norm": 1.461431622505188
+        },
+        {
+          "step": 400,
+          "training_loss": 0.5415037870407104,
+          "validation_loss": 0.5321110859513283,
+          "gradient_norm": 1.5029608011245728
+        },
+        {
+          "step": 500,
+          "training_loss": 0.43788057565689087,
+          "validation_loss": 0.5396379269659519,
+          "gradient_norm": 1.1973693370819092
+        },
+        {
+          "step": 600,
+          "training_loss": 0.40832793712615967,
+          "validation_loss": 0.5660694595426321,
+          "gradient_norm": 1.9596482515335083
+        },
+        {
+          "step": 700,
+          "training_loss": 0.5129027962684631,
+          "validation_loss": 0.5629533566534519,
+          "gradient_norm": 1.5557425022125244
+        },
+        {
+          "step": 800,
+          "training_loss": 0.30343490839004517,
+          "validation_loss": 0.5723240673542023,
+          "gradient_norm": 1.4640910625457764
+        },
+        {
+          "step": 900,
+          "training_loss": 0.37169620394706726,
+          "validation_loss": 0.5710313450545073,
+          "gradient_norm": 1.713679552078247
+        }
+      ],
+      "thresholds": {
+        "sword": {
+          "threshold": 0.4,
+          "validation_iou": 0.971998,
+          "uncut_validation_iou": 0.953347
+        },
+        "axe": {
+          "threshold": 0.25,
+          "validation_iou": 0.961855,
+          "uncut_validation_iou": 0.939487
+        },
+        "shield": {
+          "threshold": 0.25,
+          "validation_iou": 0.939884,
+          "uncut_validation_iou": 0.924358
+        },
+        "armor": {
+          "threshold": 0.25,
+          "validation_iou": 0.788503,
+          "uncut_validation_iou": 0.764794
+        }
+      }
+    }
+  },
+  "canvas": 576,
+  "overall": {
+    "frames": 384,
+    "visible_iou": {
+      "static_reference": 0.249299,
+      "learned_placement": 0.396967,
+      "learned_fit": 0.406655,
+      "simulated_anchor_fit": 0.512528,
+      "rig_placement": 0.777321,
+      "rig_fit": 0.795106,
+      "visibility_control": 0.917827
+    },
+    "unoccluded_iou": {
+      "static_reference": 0.290298,
+      "learned_placement": 0.447663,
+      "rig_placement": 0.83953
+    },
+    "anchor_error_px": 10.681,
+    "learned_fit_at_96": 0.408119,
+    "at_least_90": 2
+  },
+  "by_category": {
+    "sword": {
+      "frames": 96,
+      "visible_iou": {
+        "static_reference": 0.046173,
+        "learned_placement": 0.095404,
+        "learned_fit": 0.098493,
+        "simulated_anchor_fit": 0.253173,
+        "rig_placement": 0.753232,
+        "rig_fit": 0.772055,
+        "visibility_control": 0.950835
+      },
+      "unoccluded_iou": {
+        "static_reference": 0.051193,
+        "learned_placement": 0.108726,
+        "rig_placement": 0.772639
+      },
+      "anchor_error_px": 15.171,
+      "learned_fit_at_96": 0.101313,
+      "at_least_90": 0
+    },
+    "axe": {
+      "frames": 96,
+      "visible_iou": {
+        "static_reference": 0.032213,
+        "learned_placement": 0.088341,
+        "learned_fit": 0.092607,
+        "simulated_anchor_fit": 0.228814,
+        "rig_placement": 0.663426,
+        "rig_fit": 0.679769,
+        "visibility_control": 0.93677
+      },
+      "unoccluded_iou": {
+        "static_reference": 0.03692,
+        "learned_placement": 0.099309,
+        "rig_placement": 0.688162
+      },
+      "anchor_error_px": 15.3027,
+      "learned_fit_at_96": 0.092025,
+      "at_least_90": 0
+    },
+    "shield": {
+      "frames": 96,
+      "visible_iou": {
+        "static_reference": 0.234331,
+        "learned_placement": 0.683977,
+        "learned_fit": 0.697281,
+        "simulated_anchor_fit": 0.822998,
+        "rig_placement": 0.903847,
+        "rig_fit": 0.922236,
+        "visibility_control": 0.948882
+      },
+      "unoccluded_iou": {
+        "static_reference": 0.251101,
+        "learned_placement": 0.723027,
+        "rig_placement": 0.965748
+      },
+      "anchor_error_px": 7.5416,
+      "learned_fit_at_96": 0.698116,
+      "at_least_90": 2
+    },
+    "armor": {
+      "frames": 96,
+      "visible_iou": {
+        "static_reference": 0.68448,
+        "learned_placement": 0.720148,
+        "learned_fit": 0.73824,
+        "simulated_anchor_fit": 0.745128,
+        "rig_placement": 0.788779,
+        "rig_fit": 0.806364,
+        "visibility_control": 0.834823
+      },
+      "unoccluded_iou": {
+        "static_reference": 0.821978,
+        "learned_placement": 0.859589,
+        "rig_placement": 0.93157
+      },
+      "anchor_error_px": 4.7089,
+      "learned_fit_at_96": 0.741024,
+      "at_least_90": 0
+    }
+  },
+  "matched_frozen_probe": {
+    "frames": 384,
+    "learned_fit": 0.408119,
+    "frozen_unet": 0.273661,
+    "improved_by_two_points": 276,
+    "declined_by_two_points": 38
+  },
+  "matched_pilot_probe": {
+    "frames": 384,
+    "mean_delta_at_96": 0.069103,
+    "improved_by_two_points": 242,
+    "declined_by_two_points": 39
+  },
+  "independent_lpc_probe": {
+    "axe": {
+      "category": "axe",
+      "frames": 6,
+      "static": 0.563308,
+      "placement": 0.611978,
+      "fitted": 0.611978,
+      "results": [
+        {
+          "frame": 1,
+          "static": 0.5141700404858299,
+          "placement": 0.8730964467005076,
+          "fitted": 0.8730964467005076
+        },
+        {
+          "frame": 2,
+          "static": 0.5141700404858299,
+          "placement": 0.6952380952380952,
+          "fitted": 0.6952380952380952
+        },
+        {
+          "frame": 3,
+          "static": 0.5141700404858299,
+          "placement": 0.9114583333333334,
+          "fitted": 0.9114583333333334
+        },
+        {
+          "frame": 5,
+          "static": 0.7235023041474654,
+          "placement": 0.4307692307692308,
+          "fitted": 0.4307692307692308
+        },
+        {
+          "frame": 6,
+          "static": 0.3903345724907063,
+          "placement": 0.31899641577060933,
+          "fitted": 0.31899641577060933
+        },
+        {
+          "frame": 7,
+          "static": 0.7235023041474654,
+          "placement": 0.4423076923076923,
+          "fitted": 0.4423076923076923
+        }
+      ]
+    },
+    "legion": {
+      "category": "armor",
+      "frames": 6,
+      "static": 0.967836,
+      "placement": 0.969176,
+      "fitted": 0.822021,
+      "results": [
+        {
+          "frame": 1,
+          "static": 0.9956140350877193,
+          "placement": 0.9956140350877193,
+          "fitted": 0.8421052631578947
+        },
+        {
+          "frame": 2,
+          "static": 0.9078947368421053,
+          "placement": 0.9118942731277533,
+          "fitted": 0.8
+        },
+        {
+          "frame": 3,
+          "static": 0.9956140350877193,
+          "placement": 0.9956140350877193,
+          "fitted": 0.8508771929824561
+        },
+        {
+          "frame": 5,
+          "static": 0.9956140350877193,
+          "placement": 0.9956140350877193,
+          "fitted": 0.8289473684210527
+        },
+        {
+          "frame": 6,
+          "static": 0.9166666666666666,
+          "placement": 0.920704845814978,
+          "fitted": 0.78125
+        },
+        {
+          "frame": 7,
+          "static": 0.9956140350877193,
+          "placement": 0.9956140350877193,
+          "fitted": 0.8289473684210527
+        }
+      ]
+    },
+    "plate": {
+      "category": "armor",
+      "frames": 6,
+      "static": 0.948442,
+      "placement": 0.949211,
+      "fitted": 0.816584,
+      "results": [
+        {
+          "frame": 2,
+          "static": 0.8530465949820788,
+          "placement": 0.8623188405797102,
+          "fitted": 0.7664233576642335
+        },
+        {
+          "frame": 3,
+          "static": 0.9961389961389961,
+          "placement": 0.9922779922779923,
+          "fitted": 0.8532818532818532
+        },
+        {
+          "frame": 4,
+          "static": 0.9961389961389961,
+          "placement": 0.9922779922779923,
+          "fitted": 0.8725868725868726
+        },
+        {
+          "frame": 5,
+          "static": 0.9961389961389961,
+          "placement": 0.9961389961389961,
+          "fitted": 0.8532818532818532
+        },
+        {
+          "frame": 6,
+          "static": 0.8530465949820788,
+          "placement": 0.8561151079136691,
+          "fitted": 0.7122302158273381
+        },
+        {
+          "frame": 7,
+          "static": 0.9961389961389961,
+          "placement": 0.9961389961389961,
+          "fitted": 0.8416988416988417
+        }
+      ]
+    }
+  },
+  "weapon_guide_probe": {
+    "canvas": 576,
+    "two_screen_guides": "Use the exact screen projections of the grip and main axis end, retaining the chosen reference and estimated thickness.",
+    "known_axes": "Use exact 3D projected axes and their matching source view while retaining the learned attachment position.",
+    "by_category": {
+      "sword": {
+        "frames": 96,
+        "anchor_error_px": 15.170956,
+        "axis_end_error_px": 39.841178,
+        "two_screen_guides_iou": 0.714344,
+        "known_axes_iou": 0.173627
+      },
+      "axe": {
+        "frames": 96,
+        "anchor_error_px": 15.302708,
+        "axis_end_error_px": 34.411925,
+        "two_screen_guides_iou": 0.562516,
+        "known_axes_iou": 0.199838
+      }
+    }
+  }
+}
