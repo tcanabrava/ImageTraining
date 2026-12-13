@@ -11,6 +11,7 @@ const state = {
   tracked: null, trackPreview: false, trackerAvailable: false, tracking: false, trackRevision: 0, loadRevision: 0,
   tool: "grip", view: "composite", zoom: "fit", brush: 4, activeStroke: null, playback: null,
   showGuides: true, panMode: false, pan: null, undo: [], redo: [],
+  adjustment: null,
 };
 const toolHints = {
   grip: "Click the hand where the equipment should attach.",
@@ -130,6 +131,7 @@ function replaceFrames(frames, name, demoId) {
   state.zoom = "fit";
   state.activeStroke = null;
   state.pan = null;
+  state.adjustment = null;
   state.panMode = false;
   state.showGuides = true;
   state.undo = [];
@@ -151,7 +153,8 @@ async function loadDemo(id, showReview = false) {
   state.reference = {...demo.reference, image: referenceImage};
   frames.forEach((frame, i) => { if (frame.grip) state.marks.set(i, frame.grip); });
   state.frame = Math.max(0, frames.findIndex((frame) => frame.name === "start-to-mid-2"));
-  setStatus("Example loaded with grip marks and blade guides. Click a frame to edit.");
+  setStatus(state.marks.size ? "Example loaded with grip marks and blade guides. Click a frame to edit." :
+    "Unmarked clip loaded. Mark the grip on a frame to start.");
   refresh();
   scrollToFrame();
   if (showReview && demo.review) await openReview();
@@ -237,6 +240,72 @@ function guideAt(index) {
   };
 }
 
+function beginAdjustment() {
+  const grip = gripAt(state.frame);
+  const guide = guideAt(state.frame);
+  if (!grip || !guide) return;
+  stopPlayback();
+  state.adjustment = {origin: grip, grip: [...grip], guide: {...guide}, originalGuide: guide};
+  state.tool = "grip";
+  state.panMode = false;
+  state.view = "composite";
+  state.showGuides = false;
+  byId("shift-other-grips").checked = false;
+  setZoom(state.zoom === "fit" ? "2" : state.zoom);
+  scene.focus({preventScroll: true});
+}
+
+const fitMoves = {
+  left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1],
+};
+function adjustFit(action, steps = 1) {
+  const draft = state.adjustment;
+  if (!draft) return;
+  if (fitMoves[action]) {
+    const [dx, dy] = fitMoves[action];
+    const image = currentFrame().image;
+    const point = [draft.grip[0] + dx * steps, draft.grip[1] + dy * steps];
+    if (matchesPoint(point, image.width, image.height)) draft.grip = point;
+  } else if (action === "turn-left" || action === "turn-right") {
+    draft.guide.angle += (action === "turn-left" ? -1 : 1) * Math.PI / 180;
+  } else {
+    const factor = action === "shorter" ? 1 / 1.02 : 1.02;
+    draft.guide.length = Math.max(1 / sourceGuide().length, draft.guide.length * factor);
+  }
+  drawScene();
+}
+
+function finishAdjustment(apply) {
+  const draft = state.adjustment;
+  if (!draft) return;
+  if (apply) {
+    const marks = new Map(state.marks);
+    if (byId("shift-other-grips").checked) {
+      const shift = draft.grip.map((point, axis) => point - draft.origin[axis]);
+      for (const [index, point] of marks) {
+        marks.set(index, point.map((value, axis) => value + shift[axis]));
+      }
+    }
+    marks.set(state.frame, draft.grip);
+    const image = currentFrame().image;
+    if ([...marks.values()].some((point) => !matchesPoint(point, image.width, image.height))) {
+      setStatus("This shift moves a grip outside the canvas. Reduce the shift or apply it to this frame only.", true);
+      return;
+    }
+    rememberEdit();
+    state.marks = marks;
+    const {angle, length} = draft.guide;
+    if (angle !== draft.originalGuide.angle || length !== draft.originalGuide.length) {
+      state.bladeMarks.set(state.frame, {angle, length});
+    }
+    invalidateTrack();
+  }
+  state.adjustment = null;
+  setStatus(apply ? "Overlay adjustment saved." : "Overlay adjustment cancelled.");
+  refresh();
+  byId("adjust-fit").focus({preventScroll: true});
+}
+
 function paintMask(context, stroke) {
   if (!stroke.points.length) return;
   context.globalCompositeOperation = stroke.erase ? "destination-out" : "source-over";
@@ -256,12 +325,12 @@ function paintMask(context, stroke) {
   stroke.points.slice(1).forEach((point) => context.lineTo(...point));
   context.stroke();
 }
-function equipmentFor(index) {
+function equipmentFor(index, placement = null) {
   const frame = state.frames[index];
   const output = canvasFor(frame.image.width, frame.image.height);
-  const grip = gripAt(index);
+  const grip = placement?.grip ?? gripAt(index);
   const source = sourceGuide();
-  const target = guideAt(index);
+  const target = placement?.guide ?? guideAt(index);
   if (!grip || !source || !target) return output;
   const context = output.getContext("2d");
   context.imageSmoothingEnabled = Math.max(output.width, output.height) > 128;
@@ -349,10 +418,10 @@ function drawScene() {
     }
     return;
   }
-  if (state.view !== "base") sceneContext.drawImage(equipmentFor(state.frame), 0, 0);
+  if (state.view !== "base") sceneContext.drawImage(equipmentFor(state.frame, state.adjustment), 0, 0);
   if (state.view === "layer" || state.playback !== null || !state.showGuides) return;
-  const grip = gripAt(state.frame);
-  const guide = guideAt(state.frame);
+  const grip = state.adjustment?.grip ?? gripAt(state.frame);
+  const guide = state.adjustment?.guide ?? guideAt(state.frame);
   const source = sourceGuide();
   const tip = grip && guide && source ? [
     grip[0] + Math.cos(guide.angle) * guide.length * source.length,
@@ -410,40 +479,51 @@ function makeTimeline() {
 function updateButtons() {
   const frame = currentFrame();
   const grip = gripAt(state.frame);
+  const adjusting = Boolean(state.adjustment);
   const demo = state.demos.find((item) => item.id === state.demoId);
   const canReview = Boolean(demo?.review && state.reference?.url === demo.reference.url);
   byId("open-review").hidden = !canReview;
-  byId("undo-edit").disabled = !state.undo.length;
-  byId("redo-edit").disabled = !state.redo.length;
+  byId("open-review").disabled = adjusting;
+  byId("demo").disabled = adjusting;
+  byId("base-files").disabled = adjusting;
+  byId("reference-file").disabled = adjusting;
+  byId("undo-edit").disabled = adjusting || !state.undo.length;
+  byId("redo-edit").disabled = adjusting || !state.redo.length;
+  byId("adjust-fit").hidden = adjusting;
+  byId("adjust-fit").disabled = !grip || !sourceGuide() || Boolean(state.activeStroke);
+  byId("fit-controls").hidden = !adjusting;
+  byId("inspector").classList.toggle("adjusting", adjusting);
+  byId("shift-other-grips").disabled = state.marks.size <= Number(state.marks.has(state.frame));
   byId("pan-tool").disabled = !frame && !state.reference;
   byId("pan-tool").setAttribute("aria-pressed", String(state.panMode));
   byId("show-guides").disabled = !frame && !state.reference;
   byId("show-guides").setAttribute("aria-pressed", String(state.showGuides));
-  byId("run-tracker").disabled = !state.trackerAvailable || !state.marks.size ||
+  byId("run-tracker").disabled = adjusting || !state.trackerAvailable || !state.marks.size ||
     state.frames.length < 2 || state.tracking;
   byId("run-tracker").textContent = state.tracking ? "Tracking…" : "Track with CoTracker3";
-  byId("preview-track").disabled = !state.tracked;
+  byId("preview-track").disabled = adjusting || !state.tracked;
   byId("preview-track").setAttribute("aria-pressed", String(state.trackPreview));
-  byId("next-mark").disabled = !frame || state.marks.size >= state.frames.length;
-  byId("clear-mark").disabled = !state.marks.has(state.frame) && !state.bladeMarks.has(state.frame);
-  byId("undo-stroke").disabled = !state.strokes.get(state.frame)?.length;
-  byId("export-frame").disabled = !grip || !sourceGuide() || Boolean(state.activeStroke);
-  byId("export-zip").disabled = !frame || !sourceGuide() || state.marks.size === 0 ||
+  byId("next-mark").disabled = adjusting || !frame || state.marks.size >= state.frames.length;
+  byId("clear-mark").disabled = adjusting || (!state.marks.has(state.frame) && !state.bladeMarks.has(state.frame));
+  byId("undo-stroke").disabled = adjusting || !state.strokes.get(state.frame)?.length;
+  byId("export-frame").disabled = adjusting || !grip || !sourceGuide() || Boolean(state.activeStroke);
+  byId("export-zip").disabled = adjusting || !frame || !sourceGuide() || state.marks.size === 0 ||
     Boolean(state.activeStroke) || state.exporting;
-  byId("save-marks").disabled = !frame || !state.reference;
-  byId("marks-file").disabled = !frame || !state.reference;
-  byId("reference-edit").disabled = !state.reference;
-  byId("previous-frame").disabled = !frame || state.frame === 0;
-  byId("next-frame").disabled = !frame || state.frame === state.frames.length - 1;
-  byId("play").disabled = state.frames.length < 2;
+  byId("save-marks").disabled = adjusting || !frame || !state.reference;
+  byId("marks-file").disabled = adjusting || !frame || !state.reference;
+  byId("reference-edit").disabled = adjusting || !state.reference;
+  byId("previous-frame").disabled = adjusting || !frame || state.frame === 0;
+  byId("next-frame").disabled = adjusting || !frame || state.frame === state.frames.length - 1;
+  byId("play").disabled = adjusting || state.frames.length < 2;
+  byId("frames").inert = adjusting;
   for (const button of document.querySelectorAll("[data-tool]")) {
     const tool = button.dataset.tool;
-    button.setAttribute("aria-pressed", String(!state.panMode && state.tool === tool));
-    button.disabled = tool.startsWith("reference-") ? !state.reference :
-      !frame || (["direction", "hide", "reveal"].includes(tool) && (!grip || !sourceGuide()));
+    button.setAttribute("aria-pressed", String(!adjusting && !state.panMode && state.tool === tool));
+    button.disabled = adjusting || (tool.startsWith("reference-") ? !state.reference :
+      !frame || (["direction", "hide", "reveal"].includes(tool) && (!grip || !sourceGuide())));
   }
   for (const button of document.querySelectorAll("[data-view]")) {
-    if (button.dataset.view === "target") button.hidden = !canReview || !frame?.target;
+    if (button.dataset.view === "target") button.hidden = adjusting || !canReview || !frame?.target;
     button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
   }
   for (const button of document.querySelectorAll("[data-zoom]")) {
@@ -475,7 +555,8 @@ function refresh() {
       frame && state.marks.size === state.frames.length ? "Every frame has a grip mark." :
         state.marks.size ? `${state.marks.size} marked frames. Interpolation is active.` : "Mark a grip to start a track.";
   byId("canvas-hint").textContent = state.panMode ? "Drag the canvas to pan." :
-    state.view === "target" ? "Review target. Switch to Composite to edit." : toolHints[state.tool];
+    state.adjustment ? "Arrow keys move 1 px. Shift moves 5 px." :
+      state.view === "target" ? "Review target. Switch to Composite to edit." : toolHints[state.tool];
   for (const [index, button] of [...byId("frames").children].entries()) {
     button.setAttribute("aria-current", String(state.frame === index));
     const flag = button.lastElementChild;
@@ -491,7 +572,7 @@ function scrollToFrame() {
   byId("frames").children[state.frame]?.scrollIntoView({block: "nearest", inline: "nearest"});
 }
 function selectFrame(index) {
-  if (!state.frames.length) return;
+  if (!state.frames.length || state.adjustment) return;
   state.frame = Math.max(0, Math.min(index, state.frames.length - 1));
   state.activeStroke = null;
   if (referenceTool()) state.tool = "grip";
@@ -588,7 +669,7 @@ scene.addEventListener("pointerdown", (event) => {
     drawScene();
     return;
   }
-  if (event.button !== 0) return;
+  if (event.button !== 0 || state.adjustment) return;
   if (state.view === "target" && !referenceTool()) return;
   const point = activeCursor(event);
   if (!point) return;
@@ -672,26 +753,33 @@ for (const button of document.querySelectorAll("[data-view]")) {
     refresh();
   });
 }
+function setZoom(zoom) {
+  stopPlayback();
+  state.zoom = zoom;
+  refresh();
+  const stage = byId("stage");
+  if (zoom === "fit") {
+    stage.scrollTo(0, 0);
+    return;
+  }
+  const focus = (referenceTool() ? state.reference?.grip : state.adjustment?.grip ?? gripAt(state.frame)) ||
+    [scene.width / 2, scene.height / 2];
+  const sceneRect = scene.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
+  const scale = Number(zoom);
+  stage.scrollTo(
+    stage.scrollLeft + sceneRect.left - stageRect.left + focus[0] * scale - stage.clientWidth / 2,
+    stage.scrollTop + sceneRect.top - stageRect.top + focus[1] * scale - stage.clientHeight / 2,
+  );
+}
 for (const button of document.querySelectorAll("[data-zoom]")) {
-  button.addEventListener("click", () => {
-    stopPlayback();
-    state.zoom = button.dataset.zoom;
-    refresh();
-    const stage = byId("stage");
-    if (state.zoom === "fit") {
-      stage.scrollTo(0, 0);
-      return;
-    }
-    const focus = (referenceTool() ? state.reference?.grip : gripAt(state.frame)) ||
-      [scene.width / 2, scene.height / 2];
-    const sceneRect = scene.getBoundingClientRect();
-    const stageRect = stage.getBoundingClientRect();
-    const scale = Number(state.zoom);
-    stage.scrollTo(
-      stage.scrollLeft + sceneRect.left - stageRect.left + focus[0] * scale - stage.clientWidth / 2,
-      stage.scrollTop + sceneRect.top - stageRect.top + focus[1] * scale - stage.clientHeight / 2,
-    );
-  });
+  button.addEventListener("click", () => setZoom(button.dataset.zoom));
+}
+byId("adjust-fit").addEventListener("click", beginAdjustment);
+byId("cancel-fit").addEventListener("click", () => finishAdjustment(false));
+byId("apply-fit").addEventListener("click", () => finishAdjustment(true));
+for (const button of document.querySelectorAll("[data-fit]")) {
+  button.addEventListener("click", () => adjustFit(button.dataset.fit));
 }
 byId("demo").addEventListener("change", (event) => loadDemo(event.target.value).catch((error) =>
   setStatus(error.message, true)));
@@ -875,6 +963,17 @@ byId("marks-file").addEventListener("change", async (event) => {
   }
 });
 document.addEventListener("keydown", (event) => {
+  if (state.adjustment) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      finishAdjustment(false);
+    } else if (event.key.startsWith("Arrow") && !event.altKey && !event.ctrlKey && !event.metaKey &&
+               !["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) {
+      event.preventDefault();
+      adjustFit(event.key.slice(5).toLowerCase(), event.shiftKey ? 5 : 1);
+    }
+    return;
+  }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z" &&
       !["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) {
     if (stepHistory(event.shiftKey)) event.preventDefault();

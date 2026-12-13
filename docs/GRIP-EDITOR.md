@@ -38,6 +38,13 @@ guides. **Undo edit** and **Redo edit** work for grip marks, blade tips,
 reference points, and brush strokes. The keyboard shortcuts are Ctrl+Z
 and Ctrl+Shift+Z, or Command+Z and Command+Shift+Z on macOS.
 
+After placing a grip, use **Adjust overlay** to inspect and seat the
+equipment on the composite. The arrow controls move it one native pixel
+at a time. Hold Shift with an arrow key for five pixels. The turn and
+length controls adjust the projected direction and length. **Apply**
+saves the change as one undoable edit. **Apply grip shift to other marks**
+is optional and translates the other grip marks by the same amount.
+
 Interpolated grip placement, manual editing, and exports work with the
 base Python dependencies. CoTracker3 uses PyTorch and the official
 pinned source at
@@ -95,6 +102,60 @@ The tracker flagged 39 of 60 cases. The editor keeps interpolation
 active when tracking completes and displays tracked placements on
 request. The reported overlap uses the shared research warp with
 Blender blade guides. See the [scores](benchmarks/grip-editor-tracking.json).
+
+## Native-resolution grip marking check
+
+Run `PYTHONPATH=src python scripts/measure_grip_editor_native_marks.py`
+after rendering both 384 × 384 clips. The comparison measures the same
+13 unmarked frames per motion with the same blade guides. The old marks
+are scaled from the 96 × 96 frames. The new marks were placed visually
+on the clean native frames.
+
+| Grip inputs | Diagonal IoU | Return cut IoU |
+|---|---:|---:|
+| Six scaled marks from 96 × 96 | 0.1905 | 0.4986 |
+| Six visual marks at 384 × 384 | 0.1913 | 0.4288 |
+| Eight visual marks at 384 × 384 | 0.1970 | 0.4107 |
+| Six native marks with a simulated correction | 0.3694 | 0.5165 |
+| Exact grip supplied on eight frames | 0.5622 | 0.5620 |
+| Exact grip supplied on every frame | 0.7451 | 0.8153 |
+
+The simulated correction is a post-hoc check. It measures the offset
+from the visual mark to the exact Blender grip on the windup frame and
+applies that offset to every visual mark in the clip. This tests whether
+one accurately corrected mark might improve the fit on other frames.
+The script writes per-frame results and review images with separate
+base, equipment, and target PNGs under `runs/grip-native-marks/`.
+
+## Overlay adjustment pilot
+
+Render the 384 × 384 studio versions of `inside-sweep` and `high-cross`
+using the command below and substituting those motion names. Start the
+editor with `--annotation-trial shared-guides` to compare editing methods
+with the same projected blade guides, or `--annotation-trial manual-guides`
+to supply the blade tips visually. Both trial modes omit prepared marks
+and keep target layers out of the editor.
+
+Run `PYTHONPATH=src python scripts/measure_grip_overlay_trial.py` to
+replay the recorded annotations and score the same 15 unmarked frames
+per clip. One assistant marked the clean frames and adjusted the windup
+overlays without viewing the targets. The pilot used six marked frames
+in each condition and did not measure human editing time.
+
+| Placement method | Inside sweep, shared blade guides | High cross, shared blade guides | Inside sweep, visual blade guides | High cross, visual blade guides |
+|---|---:|---:|---:|---:|
+| Six ordinary grip marks | 0.3598 | 0.4664 | 0.1229 | 0.2485 |
+| Adjust windup only | 0.3529 | 0.4626 | 0.1236 | 0.2468 |
+| Apply the windup shift to all marks | 0.3132 | 0.4228 | 0.0837 | 0.2265 |
+| Apply the shift and track three hand points | 0.3132 | 0.4310 | 0.0837 | 0.2293 |
+| Supply exact grips on every frame | 0.7856 | 0.8055 | 0.2120 | 0.3431 |
+
+The tracked variant uses a wrist point and two knuckle points from the
+windup. The track passed the visibility and agreement checks on zero
+inside-sweep frames and four high-cross frames. The last row uses the
+rig grips to measure the remaining error from the blade guides and
+rendering. The script writes per-frame results and layer comparisons
+under `runs/grip-overlay-trial/`.
 
 ## Rendering the larger examples
 

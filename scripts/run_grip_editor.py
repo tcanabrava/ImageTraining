@@ -24,24 +24,28 @@ TRACKER_SOURCE = CACHE / "co-tracker-82e02e8029753ad4ef13cf06be7f4fc5facdda4d"
 TRACKER_WEIGHTS = CACHE / "scaled_offline.pth"
 TRACKER_DIGEST = "2670d4562ed69326dda775a26e54883925cd11b6fc9b24cb7aa9f8078bce7834"
 DEMO_MOTIONS = {"diagonal": "Diagonal swing", "return-cut": "Return cut"}
+TRIAL_MOTIONS = {"inside-sweep": "Inside sweep", "high-cross": "High cross"}
 MAX_FRAMES = 120
 MAX_DIMENSION = 512
 MAX_REQUEST_BYTES = 48 * 1024 * 1024
 
 
-def prepared_demos(*, prefer_high_resolution=True):
+def prepared_demos(*, prefer_high_resolution=True, annotation_trial=None):
     result = {}
     marks_path = WORKSPACE / "configs/mpfb-sword-fresh-grip-marks.json"
     marks = json.loads(marks_path.read_text()) if marks_path.is_file() else {}
     clips = []
-    for motion, title in DEMO_MOTIONS.items():
+    motions = TRIAL_MOTIONS if annotation_trial else DEMO_MOTIONS
+    for motion, title in motions.items():
         root = WORKSPACE / f"runs/mpfb-sword-{motion}-inbetweens-3"
         selected = root
-        if prefer_high_resolution:
+        if annotation_trial:
+            selected = root.with_name(f"{root.name}-384px-editor")
+        elif prefer_high_resolution:
             candidates = (root.with_name(f"{root.name}-384px-editor"), root.with_name(f"{root.name}-384px"), root)
             selected = next((candidate for candidate in candidates if (candidate / "poses.json").is_file()), root)
         clips.append((motion, motion, title, selected))
-        if selected != root:
+        if selected != root and not annotation_trial:
             clips.append((motion, f"{motion}-96", title, root))
     for motion, demo_id, title, root in clips:
         source_manifest = root / "poses.json"
@@ -77,21 +81,21 @@ def prepared_demos(*, prefer_high_resolution=True):
         frames = []
         for index, (pose, path) in enumerate(paths.items()):
             blade = guide(path.parent)
-            grip = marks.get(motion, {}).get(pose)
+            grip = None if annotation_trial else marks.get(motion, {}).get(pose)
             if grip is not None and source_size != (96, 96):
                 grip = [position * side for position, side in zip(blade["grip"], source_size)]
-            frames.append({
-                "name": pose, "url": f"/demo/{demo_id}/{index}.png",
-                "guide": {"angle": blade["angle"], "length": blade["length"] / source["length"],
-                          "width": blade["width"] / source["width"]},
-                "grip": grip,
-            })
+            frame = {"name": pose, "url": f"/demo/{demo_id}/{index}.png", "grip": grip}
+            if annotation_trial != "manual-guides":
+                frame["guide"] = {"angle": blade["angle"], "length": blade["length"] / source["length"],
+                                  "width": blade["width"] / source["width"]}
+            frames.append(frame)
         review_root = WORKSPACE / "runs/grip-studio-high-resolution-review" / motion
         review_marks = review_root / "grip-marks.json"
         review_targets = [review_root / f"{index + 1:03d}-{pose}" / "target.png"
                           for index, pose in enumerate(paths)]
         review = None
-        if source_size == (384, 384) and review_marks.is_file() and all(path.is_file() for path in review_targets):
+        if (not annotation_trial and source_size == (384, 384) and review_marks.is_file()
+                and all(path.is_file() for path in review_targets)):
             review = {"marks": f"/demo/{demo_id}/review.json"}
             for index, frame in enumerate(frames):
                 frame["target"] = f"/demo/{demo_id}/{index}-target.png"
@@ -173,8 +177,9 @@ def combine_tracks(tracks, visible, marks, size):
 
 
 class Tracker:
-    def __init__(self, device):
+    def __init__(self, device, resolution=None):
         self.device = device
+        self.resolution = resolution
         self.model = None
         self.lock = threading.Lock()
 
@@ -183,6 +188,10 @@ class Tracker:
         return TRACKER_WEIGHTS.is_file() and (TRACKER_SOURCE / "cotracker/predictor.py").is_file()
 
     def track(self, images, marks):
+        points, visible = self.track_points(images, marks)
+        return combine_tracks(points, visible, marks, images[0].size)
+
+    def track_points(self, images, marks):
         if not self.available:
             raise RuntimeError("The CoTracker3 source or checkpoint is missing. See the editor setup instructions.")
         import torch
@@ -198,6 +207,8 @@ class Tracker:
                 self.model = CoTrackerPredictor(checkpoint=str(TRACKER_WEIGHTS), offline=True, v2=False)
                 if self.device == "cpu":
                     self.model.interp_shape = (256, 256)
+                if self.resolution is not None:
+                    self.model.interp_shape = self.resolution
                 self.model = self.model.eval().to(self.device)
             pixels = np.stack([
                 np.asarray(Image.alpha_composite(Image.new("RGBA", image.size, "#dce3e8"), image).convert("RGB"))
@@ -209,7 +220,7 @@ class Tracker:
                 tracks, visible = self.model(video, queries=queries, backward_tracking=True)
             points = tracks[0].detach().cpu().numpy()
             validity = visible[0].reshape(len(images), len(marks)).detach().cpu().numpy().astype(bool)
-        return combine_tracks(points, validity, marks, images[0].size)
+        return points, validity
 
 
 class EditorHandler(BaseHTTPRequestHandler):
@@ -326,8 +337,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--annotation-trial", choices=("shared-guides", "manual-guides"),
+                        help="Serve unmarked trial clips without review targets.")
     args = parser.parse_args()
-    handler = partial(EditorHandler, demos=prepared_demos(), tracker=Tracker(args.device))
+    demos = prepared_demos(annotation_trial=args.annotation_trial)
+    handler = partial(EditorHandler, demos=demos, tracker=Tracker(args.device))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         print(f"Grip editor running at http://127.0.0.1:{server.server_port}/", flush=True)
         server.serve_forever()

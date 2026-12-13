@@ -111,6 +111,13 @@ select {
 .zoom-controls button { padding: 5px 6px; }
 .inspection-tools,.edit-actions { display: flex; align-items: center; gap: 8px; }
 .edit-actions .text-button { padding-top: 2px; padding-bottom: 3px; }
+#adjust-fit { width: 100%; margin-top: 8px; }
+.fit-controls { display: grid; gap: 7px; padding: 8px; margin-top: 8px; background: #edf2ed; border-radius: 7px; }
+.fit-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.fit-row button { padding-inline: 3px; }
+.fit-option { display: flex; align-items: center; gap: 4px; font-size: 11px; }
+.fit-option input { accent-color: var(--green); }
+.inspector.adjusting > .track-tools, .inspector.adjusting > .occlusion { display: none; }
 .inspector > .pair { margin-top: 12px; }
 .frame-state {
   color: #1d6450; background: #e7f4e8; font-size: 10px; font-weight: 650;

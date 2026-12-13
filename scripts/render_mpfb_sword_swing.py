@@ -61,11 +61,31 @@ RETURN_CUT = {
     "follow": (-54, -58, 18, -23, -0.45),
     "recover": (-12, -43, 31, -17, -0.32),
 }
+INSIDE_SWEEP = {
+    "neutral": (0, 0, 0, 0, 0),
+    "windup": (12, -64, 34, -18, -0.25),
+    "raise": (-43, -54, 51, -14, -0.49),
+    "start": (-54, -20, 54, -6, -0.33),
+    "mid": (-31, 26, 34, 9, 0.13),
+    "follow": (10, 64, 27, 24, 0.43),
+    "recover": (4, 51, 42, 17, 0.18),
+}
+HIGH_CROSS = {
+    "neutral": (0, 0, 0, 0, 0),
+    "windup": (-15, 57, 34, 19, 0.32),
+    "raise": (-47, 45, 54, 12, 0.30),
+    "start": (-73, 16, 43, 6, 0.11),
+    "mid": (-64, -22, 33, -10, -0.13),
+    "follow": (-11, -68, 23, -23, -0.43),
+    "recover": (9, -49, 39, -15, -0.17),
+}
 MOTIONS = {"swing": SWING, "backhand": BACKHAND, "overhead": OVERHEAD,
-           "diagonal": DIAGONAL, "return-cut": RETURN_CUT}
+           "diagonal": DIAGONAL, "return-cut": RETURN_CUT, "inside-sweep": INSIDE_SWEEP, "high-cross": HIGH_CROSS}
 FRESH_PROFILES = {
     "diagonal": ({"height": 0.49, "weight": 0.48, "muscle": 0.77, "gender": 0.44}, (-2.4, -4.4, 1.28)),
     "return-cut": ({"height": 0.71, "weight": 0.53, "muscle": 0.38, "gender": 0.64}, (-0.85, -4.7, 1.37)),
+    "inside-sweep": ({"height": 0.56, "weight": 0.58, "muscle": 0.59, "gender": 0.48}, (-2.0, -4.5, 1.40)),
+    "high-cross": ({"height": 0.66, "weight": 0.42, "muscle": 0.64, "gender": 0.58}, (-0.65, -4.8, 1.32)),
 }
 
 

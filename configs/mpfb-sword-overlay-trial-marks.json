@@ -1,0 +1,52 @@
+{
+  "inside-sweep": {
+    "grips": {
+      "windup": [128.5, 184.5],
+      "raise": [150.5, 164.5],
+      "start": [183.5, 135.5],
+      "mid": [224.5, 143.5],
+      "follow": [240.5, 162.5],
+      "recover": [230.5, 163.5]
+    },
+    "windup_overlay_shift": [2, -1],
+    "windup_hand_points": [
+      [134.5, 175.5],
+      [122.5, 183.5],
+      [130.5, 188.5]
+    ],
+    "blade_tips": {
+      "windup": [91.5, 133.5],
+      "raise": [173.5, 84.5],
+      "start": [200.5, 57.5],
+      "mid": [210.5, 65.5],
+      "follow": [286.5, 104.5],
+      "recover": [262.5, 95.5]
+    },
+    "windup_visual_guide_shift": [-2, -4]
+  },
+  "high-cross": {
+    "grips": {
+      "windup": [236.5, 128.5],
+      "raise": [225.5, 102.5],
+      "start": [197.5, 74.5],
+      "mid": [135.5, 102.5],
+      "follow": [120.5, 167.5],
+      "recover": [124.5, 169.5]
+    },
+    "windup_overlay_shift": [0, -3],
+    "windup_hand_points": [
+      [225.5, 132.5],
+      [241.5, 126.5],
+      [237.5, 133.5]
+    ],
+    "blade_tips": {
+      "windup": [240.5, 49.5],
+      "raise": [233.5, 26.5],
+      "start": [207.5, 4.5],
+      "mid": [135.5, 26.5],
+      "follow": [69.5, 127.5],
+      "recover": [81.5, 123.5]
+    },
+    "windup_visual_guide_shift": [0, -4]
+  }
+}

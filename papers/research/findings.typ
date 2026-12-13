@@ -578,6 +578,35 @@ and tied interpolation in three. The clips had been used for the
 simulated-mark experiment and the blade guides were rig-projected.
 See `docs/benchmarks/mpfb-grip-gate-manual.json`.
 
+On the same two motions, placing six visual grip marks directly on
+384 × 384 frames reached mean IoU of 0.1913 for the diagonal swing and
+0.4288 for the return cut. Scaling the original six low-resolution
+marks to the same canvas reached 0.1905 and 0.4986. In a post-hoc check,
+we used the exact Blender grip on the windup frame to estimate a
+constant offset for the visual marks. This increased overlap on the
+unmarked frames to 0.3694 and 0.5165. Exact grips on eight keyframes
+reached 0.5622 and 0.5620, and exact grips on every frame reached
+0.7451 and 0.8153. All conditions used the same projected blade
+geometry and were scored on the same 13 frames per motion. The
+correction simulates an accurately corrected first mark and remains
+to be tested with an artist's correction. See
+`scripts/measure_grip_editor_native_marks.py`.
+
+On two newly rendered 384 × 384 motions, an assistant marked six grips
+and selected a windup adjustment while viewing the fitted overlay on
+the clean body. The target layers were hidden during editing. With
+shared Blender blade guides, the ordinary marks scored 0.3598 and
+0.4664. Adjusting just the windup scored 0.3529 and 0.4626. Applying
+the windup shift to all marks scored 0.3132 and 0.4228. Tracking a
+wrist point and two knuckle points from the windup contributed to four
+of 15 high-cross frames and zero inside-sweep frames. Its mean IoU
+was 0.3132 and 0.4310. With visually supplied blade tips and exact
+grips on every frame, mean IoU was 0.2120 and 0.3431. Exact grips with
+Blender blade guides scored 0.7856 and 0.8055. Each condition used the
+same 15 unmarked frames per clip. The pilot used one assistant and
+did not measure human editing time. See
+`scripts/measure_grip_overlay_trial.py`.
+
 = What the papers say about the route
 
 == Support for the current direction
