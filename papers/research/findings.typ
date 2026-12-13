@@ -909,6 +909,37 @@ one body and one walk cycle. The test establishes transfer across these
 designs on that shared animation. See `docs/benchmarks/lpc-tool-side-poses.json`
 and the #link("https://opengameart.org/content/lpc-hand-tools")[LPC Hand Tools artwork and credits].
 
+== Transferring precise position corrections to other tools
+
+We fitted integer translations within two pixels of the existing motion
+on selected west-facing axe frames. This simulated an approved per-frame
+position correction with the previous rotation and body mask fixed.
+Frames 2 and 6 were selected as the midpoints of the two strokes. The
+six-correction condition used all six scored west-facing axe frames as
+calibration. The east-facing export mirrored the west-facing motion.
+
+#tbl(
+  columns: (auto, auto, auto, auto, auto),
+  [Item], [Baseline], [Two edits], [Two with interpolation], [Six edits],
+  [Axe east], [0.7891], [0.8345], [0.8268], [0.9158],
+  [Hammer], [0.7807], [0.8128], [0.8004], [0.8781],
+  [Pickaxe], [0.7486], [0.7762], [0.7448], [0.8389],
+)
+
+Each score uses six frames per view. The hammer and pickaxe use their
+front-facing artwork and the transferred axe motion. Neither supplies
+side-frame labels for fitting. The axe east result is a mirrored check
+of the same design and walk. On the four uncorrected axe west frames,
+interpolation reduced mean IoU from 0.8000 to 0.7885. Applying corrections
+only on the two edited frames preserved the 0.8000 score on the other
+four. The six-edit condition demonstrates reuse of a fully corrected
+walk across items on the same body.
+
+The `fit-rigid-motion` command exported a full target-free cycle from
+the clean body atlas, aligned item reference, and corrected profile.
+It produced an equipment-only RGBA atlas and preserved the original
+frame layout and timing. See `docs/benchmarks/lpc-tool-motion-corrections.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

@@ -93,6 +93,32 @@ The next research stage must address reference normalization and appearance
 conditioning, and train/evaluate with independent illustrations. This baseline
 does not automatically infer frame layout or animation timing from a PNG.
 
+## Apply a reusable rigid motion
+
+For rigid equipment on an already calibrated animation, the CPU exporter
+reuses the same placement with a different equipment PNG. The reference
+uses the native frame dimensions and places its grip at the source grip
+specified in the motion profile.
+
+```bash
+PYTHONPATH=src python -m equipment_fitter fetch-lpc \
+  --selection configs/lpc-rigid-tool-walk.json --output data/lpc-rigid-tool-walk
+PYTHONPATH=src python scripts/measure_lpc_tool_motion_corrections.py
+PYTHONPATH=src python -m equipment_fitter fit-rigid-motion \
+  --base data/lpc-rigid-tool-walk/west/base.png \
+  --reference runs/lpc-tool-motion-corrections/references/hammer.png \
+  --motion runs/lpc-tool-motion-corrections/profiles/six_corrections-west.json \
+  --output runs/hammer-motion-export
+```
+
+The output contains the transparent `equipment.png` atlas and a `layout.json`
+with the base frame cells and durations. Reusing the profile takes only the
+base, item PNG, and profile JSON. The profile stores a two-component
+`offset_px` and an `angle_degrees` per frame. Edit a frame's offset to nudge
+only that frame. Positive angles rotate counterclockwise. Use the profile
+with the same character, view, and frame timing. Enable `behind_body` for a
+fully rear-layer item whose pixels are hidden wherever the body is opaque.
+
 ## Reference appearance diagnostic
 
 Run an existing checkpoint through the same benchmark without further training:

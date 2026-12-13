@@ -39,6 +39,9 @@ def main() -> None:
     infer.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     infer.add_argument("--threads", type=int, default=4)
     infer.add_argument("--alpha-mode", choices=["binary", "soft"], default="binary")
+    motion = commands.add_parser("fit-rigid-motion", help="Apply a saved item motion to one equipment reference PNG")
+    for name in ("base", "reference", "motion", "output"):
+        motion.add_argument("--" + name, type=Path, required=True)
     pilot = commands.add_parser("pilot", help="Offline train, export predictions, and create previews")
     pilot.add_argument("--manifest", type=Path, required=True)
     pilot.add_argument("--config", type=Path, required=True)
@@ -68,6 +71,10 @@ def main() -> None:
             report = infer(args.checkpoint, args.base, args.reference, args.reference_base,
                            args.layout, args.output, args.device, args.threads, args.alpha_mode)
             print(json.dumps(report, indent=2))
+        elif args.command == "fit-rigid-motion":
+            from .rigid_motion import export_rigid_motion
+            export_rigid_motion(args.base, args.reference, args.motion, args.output)
+            print(args.output / "equipment.png")
         elif args.command == "pilot":
             from .pilot import run_pilot
             run_pilot(args.manifest, args.config, args.output, args.device)

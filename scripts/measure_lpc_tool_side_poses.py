@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 from equipment_fitter.data import frame, rgba, save_json, scored_indices
+from equipment_fitter.rigid_motion import behind_body, pose_layer, visible_pixels
 from measure_lpc_grip_translation import displacements, premultiplied, shifted
 from measure_mpfb_equipment_variations import silhouette_iou
 
@@ -17,18 +18,6 @@ from measure_mpfb_equipment_variations import silhouette_iou
 CONFIG = Path("configs/lpc-tool-side-poses.json")
 SEARCH_RADIUS = 8
 ANGLES = sorted(range(-36, 37, 2), key=abs)
-
-
-def visible_pixels(layer):
-    return np.asarray(layer.getchannel("A")) >= 128
-
-
-def behind_body(layer, hidden):
-    alpha = np.array(layer.getchannel("A"))
-    alpha[hidden] = 0
-    result = layer.copy()
-    result.putalpha(Image.fromarray(alpha))
-    return result
 
 
 def register_pose(sprite, center, hidden, target, approximate_shift, *, radius=SEARCH_RADIUS, angles=ANGLES):
@@ -48,12 +37,6 @@ def register_pose(sprite, center, hidden, target, approximate_shift, *, radius=S
             best_iou = float(scores[winner])
             best_pose = [*shifts[winner].tolist(), angle]
     return best_pose, best_iou
-
-
-def pose_layer(sprite, center, pose):
-    dx, dy, angle = pose
-    layer = sprite.rotate(float(angle), Image.Resampling.NEAREST, center=center)
-    return shifted(layer, (round(dx), round(dy)))
 
 
 def axis_warp(sprite, origin, axis, destination, new_axis):
