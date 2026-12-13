@@ -252,3 +252,58 @@ in `configs/mpfb-sword-fresh-grip-marks.json`, measured in pixels from
 the upper left of each enlarged clean keyframe. The gates, scored
 frames, and supplied blade guides match the simulated-mark comparison.
 The separate review ZIP is in `runs/mpfb-grip-gate-manual/`.
+
+## Sword, axe, shield, and armor variations
+
+The collection has 16 original designs built as Blender meshes. It
+includes an arming sword, leaf sword, falchion, and longsword; a bearded
+axe, double-crescent axe, broad axe, and hatchet; round, kite, heater,
+and pavise shields; and plate, brigandine, mail, and lamellar armor.
+Armor uses independently mounted torso, shoulder, and, where present,
+upper-leg pieces. The renderer attaches handheld equipment to the
+right wrist and shields to the left forearm.
+
+Use the isolated MPFB profile from the [pose pilot](MPFB-PILOT.md).
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 4 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_equipment_variations.py
+python scripts/measure_mpfb_equipment_variations.py
+```
+
+Each design has three same-design references for each body and view.
+The evaluation uses six separate poses, two bodies, and two camera
+views. It compares moving the neutral sprite by its attachment point,
+warping the neutral sprite with projected rig axes, choosing the
+closest of three references by rig orientation, and estimating
+occlusion against independently projected body depth. The last three
+methods warp each armor piece separately. Reference selection and
+visibility use geometry available from Blender. These scores
+characterize fitting with supplied geometry. A separate experiment
+would be needed to measure fitting from drawn frames or user marks.
+
+The [benchmark summary](benchmarks/mpfb-equipment-variations.json)
+reports mean silhouette IoU against Blender's visible equipment layer,
+per design and category. The scoring run also writes the complete
+per-frame results and layer pairs under
+`runs/mpfb-equipment-variations-576/evaluation/`. For a representative
+case of every design, open `equipment-review.zip`. Open the original
+`base.png`, then add `equipment.png` above it at 576 × 576 pixels. Toggle
+`target.png` in the same position to see the rendered target.
+
+The original rigid-prop U-Net can be evaluated on the same poses
+after the geometry scorer finishes.
+
+```sh
+PYTHONPATH=src python scripts/measure_mpfb_equipment_checkpoint.py
+```
+
+The probe uses the existing 400-step checkpoint at its native 96 × 96
+input size. It uses the clean neutral body and aligned, unoccluded
+neutral gear as the reference pair. The static reference and geometry
+comparison are both scored on the same 96 × 96 targets. The checkpoint
+was trained on the original sword, shield, and helmet pilot and is
+frozen for this test on the 16 new designs. The
+[checkpoint benchmark summary](benchmarks/mpfb-equipment-frozen-prop.json)
+reports the results. The per-frame scores are in
+`runs/mpfb-equipment-variations-576/checkpoint-probe/`.

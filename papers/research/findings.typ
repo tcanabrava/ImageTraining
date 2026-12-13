@@ -647,6 +647,51 @@ with one view reached 0.9021 on the reserved set. Measurements used
 unoccluded synthetic targets and the same two helmet designs. See
 `docs/benchmarks/mpfb-headwear-projection.json`.
 
+== Sword, axe, shield, and armor variants
+
+Sixteen new mesh designs covered four swords, four axes, four shields,
+and four sets of stylized medieval armor. Every design was evaluated
+on two MakeHuman body profiles, two camera views, and six test poses.
+Each body and view had three separate source poses of the same
+equipment. The test covered 384 native 576 × 576 layers. Blender
+rendered the clean body and ground-truth equipment separately, with
+occluded equipment removed using a render matte. Fitting used the
+projected attachment point and axes from the rig. The final method
+also estimated visibility from the posed body's depth.
+
+#tbl(
+  columns: (auto, auto, auto, auto, auto),
+  [Equipment], [Translation], [Neutral warp], [Three references], [With body depth],
+  [Swords], [13.24%], [67.79%], [75.32%], [76.63%],
+  [Axes], [8.78%], [57.81%], [66.34%], [68.23%],
+  [Shields], [71.20%], [89.25%], [90.38%], [94.85%],
+  [Armor], [71.42%], [78.54%], [78.88%], [75.60%],
+  [Overall], [41.16%], [73.35%], [77.73%], [78.83%],
+)
+
+Each cell is mean visible silhouette IoU at alpha ≥ 128. All four
+shield designs averaged above 90% with the estimated visibility mask.
+Axes gained 8.53 percentage points from the reference bank and reached
+68.82% when compared with fully visible targets. Armor's unoccluded
+score was 93.16% with three references. Comparing to visible targets
+reduced it to 78.88%, and the approximate depth mask reduced it by a
+further 3.28 points. The mask treats curved parts as planes, and these
+results isolate visibility handling as a larger problem for armor
+than for the handheld blades. See
+`docs/benchmarks/mpfb-equipment-variations.json`.
+
+The frozen 400-step U-Net from the original rigid-prop pilot was
+evaluated on the same poses at its trained input size of 96 × 96.
+With a clean body and an aligned, same-design neutral reference, mean
+visible IoU was 4.31% for swords, 3.36% for axes, 44.78% for shields,
+and 57.01% for armor. Overall it achieved 27.37%, compared with 25.11%
+for copying the neutral reference and 78.56% for projecting the rig
+and resizing its output to the same evaluation grid. The checkpoint
+had previously seen swords and shields. Axes and armor were new
+categories, and the test also changed pose, camera framing, and body
+profile. The rig-assisted scores measure fitting when the attachment
+geometry is supplied. See `docs/benchmarks/mpfb-equipment-frozen-prop.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

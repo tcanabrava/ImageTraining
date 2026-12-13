@@ -1,0 +1,243 @@
+{
+  "canvas": 96,
+  "checkpoint": "runs/mpfb-props-pilot/fitted/training/last.pt",
+  "checkpoint_step": 400,
+  "checkpoint_sha256": "843a3f44249795192ab1dea10bb29e5a4bf2d4eb5d8cd354a0763bc41c8f4cfc",
+  "reference": "Unoccluded neutral equipment and clean neutral body from the same body and view.",
+  "metric": "Mean per-frame visible alpha IoU at alpha >= 128 after resizing inputs and targets.",
+  "overall": {
+    "frames": 384,
+    "static_reference": 0.251127,
+    "frozen_unet": 0.273661,
+    "rig_projection_depth": 0.785589,
+    "at_least_90": {
+      "static_reference": 1,
+      "frozen_unet": 0,
+      "rig_projection_depth": 140
+    }
+  },
+  "by_category": {
+    "sword": {
+      "frames": 96,
+      "static_reference": 0.045485,
+      "frozen_unet": 0.043126,
+      "rig_projection_depth": 0.774202,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 26
+      }
+    },
+    "axe": {
+      "frames": 96,
+      "static_reference": 0.034566,
+      "frozen_unet": 0.033605,
+      "rig_projection_depth": 0.657188,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 14
+      }
+    },
+    "shield": {
+      "frames": 96,
+      "static_reference": 0.23717,
+      "frozen_unet": 0.447823,
+      "rig_projection_depth": 0.950688,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 90
+      }
+    },
+    "armor": {
+      "frames": 96,
+      "static_reference": 0.687286,
+      "frozen_unet": 0.570088,
+      "rig_projection_depth": 0.760277,
+      "at_least_90": {
+        "static_reference": 1,
+        "frozen_unet": 0,
+        "rig_projection_depth": 10
+      }
+    }
+  },
+  "by_design": {
+    "arming-sword": {
+      "frames": 24,
+      "static_reference": 0.048561,
+      "frozen_unet": 0.038877,
+      "rig_projection_depth": 0.818751,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 10
+      }
+    },
+    "leaf-sword": {
+      "frames": 24,
+      "static_reference": 0.049338,
+      "frozen_unet": 0.04865,
+      "rig_projection_depth": 0.778173,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 5
+      }
+    },
+    "curved-falchion": {
+      "frames": 24,
+      "static_reference": 0.043881,
+      "frozen_unet": 0.045794,
+      "rig_projection_depth": 0.763149,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 5
+      }
+    },
+    "tapered-longsword": {
+      "frames": 24,
+      "static_reference": 0.040161,
+      "frozen_unet": 0.039183,
+      "rig_projection_depth": 0.736738,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 6
+      }
+    },
+    "bearded-axe": {
+      "frames": 24,
+      "static_reference": 0.030783,
+      "frozen_unet": 0.034296,
+      "rig_projection_depth": 0.654083,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 3
+      }
+    },
+    "double-crescent-axe": {
+      "frames": 24,
+      "static_reference": 0.035233,
+      "frozen_unet": 0.036779,
+      "rig_projection_depth": 0.689178,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 5
+      }
+    },
+    "broad-axe": {
+      "frames": 24,
+      "static_reference": 0.029337,
+      "frozen_unet": 0.036104,
+      "rig_projection_depth": 0.635009,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 4
+      }
+    },
+    "small-hatchet": {
+      "frames": 24,
+      "static_reference": 0.042912,
+      "frozen_unet": 0.027242,
+      "rig_projection_depth": 0.650483,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 2
+      }
+    },
+    "round-boss-shield": {
+      "frames": 24,
+      "static_reference": 0.240471,
+      "frozen_unet": 0.470359,
+      "rig_projection_depth": 0.954787,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 24
+      }
+    },
+    "kite-shield": {
+      "frames": 24,
+      "static_reference": 0.219368,
+      "frozen_unet": 0.425971,
+      "rig_projection_depth": 0.94298,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 22
+      }
+    },
+    "heater-shield": {
+      "frames": 24,
+      "static_reference": 0.21369,
+      "frozen_unet": 0.422609,
+      "rig_projection_depth": 0.944859,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 21
+      }
+    },
+    "pavise-shield": {
+      "frames": 24,
+      "static_reference": 0.275152,
+      "frozen_unet": 0.472353,
+      "rig_projection_depth": 0.960125,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 23
+      }
+    },
+    "plate-harness": {
+      "frames": 24,
+      "static_reference": 0.682823,
+      "frozen_unet": 0.554112,
+      "rig_projection_depth": 0.813611,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 3
+      }
+    },
+    "brigandine-vest": {
+      "frames": 24,
+      "static_reference": 0.673551,
+      "frozen_unet": 0.552393,
+      "rig_projection_depth": 0.704797,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 2
+      }
+    },
+    "mail-hauberk": {
+      "frames": 24,
+      "static_reference": 0.683026,
+      "frozen_unet": 0.586911,
+      "rig_projection_depth": 0.726775,
+      "at_least_90": {
+        "static_reference": 1,
+        "frozen_unet": 0,
+        "rig_projection_depth": 2
+      }
+    },
+    "lamellar-coat": {
+      "frames": 24,
+      "static_reference": 0.709742,
+      "frozen_unet": 0.586937,
+      "rig_projection_depth": 0.795927,
+      "at_least_90": {
+        "static_reference": 0,
+        "frozen_unet": 0,
+        "rig_projection_depth": 3
+      }
+    }
+  }
+}
