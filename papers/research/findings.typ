@@ -607,6 +607,19 @@ same 15 unmarked frames per clip. The pilot used one assistant and
 did not measure human editing time. See
 `scripts/measure_grip_overlay_trial.py`.
 
+A CPU-trained model predicted the grip offset, projected blade vector,
+and blade width from a 96 × 96 clean-body crop centered on each
+interpolated grip. It trained on 640 native renders from five synthetic
+bodies, with checkpoint selection on 126 renders from two separate
+bodies. On the 30 unmarked frames of the overlay pilot, mean IoU rose
+from 0.1857 with visual marks to 0.3057 using the learned blade while
+retaining the original grips, and to 0.3711 when predicting the grip
+as well. An exploratory three-frame filter raised mean IoU to 0.4103.
+It improved 22 of 30 frames relative to the visual marks, and mean
+grip error fell from 6.27 to 2.01 pixels at 384 × 384. The model was
+evaluated on the same crystal sword design used for projected training
+labels. See `docs/benchmarks/mpfb-blade-basis.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

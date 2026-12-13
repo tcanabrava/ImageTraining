@@ -141,6 +141,16 @@ def body_visibility(body, camera, guides, resolution=pilot.SIZE, projected=None)
     return visibility.reshape(resolution, 2, resolution, 2).mean(axis=(1, 3))
 
 
+def configure_editor_preview(scene, resolution):
+    scene.render.resolution_x = scene.render.resolution_y = resolution
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.light = "STUDIO"
+    scene.display.shading.color_type = "MATERIAL"
+    scene.display.shading.show_cavity = True
+    scene.display.shading.cavity_type = "BOTH"
+    scene.display.render_aa = "8"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geometry-only", action="store_true", help="Export guides for the existing swing renders.")
@@ -186,12 +196,7 @@ def main():
     clay, holdout, scene, camera = pilot.configure_scene(body)
     scene.render.resolution_x = scene.render.resolution_y = args.resolution
     if args.editor_preview:
-        scene.render.engine = "BLENDER_WORKBENCH"
-        scene.display.shading.light = "STUDIO"
-        scene.display.shading.color_type = "MATERIAL"
-        scene.display.shading.show_cavity = True
-        scene.display.shading.cavity_type = "BOTH"
-        scene.display.render_aa = "8"
+        configure_editor_preview(scene, args.resolution)
     elif args.resolution > pilot.SIZE:
         scene.cycles.samples = 24
     camera.data.ortho_scale = 2.45

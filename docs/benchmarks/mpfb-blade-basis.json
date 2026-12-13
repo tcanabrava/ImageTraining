@@ -1,0 +1,180 @@
+{
+  "scope": "Native-resolution synthetic clean bodies. Train on five body profiles and choose the checkpoint on simulated noisy crops from two calibration profiles. Score the same 15 unmarked frames from each previous trial motion using its visual grip interpolation as the only model placement input.",
+  "model": "A 96 px grayscale and alpha crop predicts grip offset, projected blade vector, and blade width.",
+  "training_examples": 640,
+  "calibration_examples": 126,
+  "body_profiles": {
+    "compact": {
+      "height": 0.39,
+      "weight": 0.58,
+      "muscle": 0.51,
+      "gender": 0.48
+    },
+    "lean": {
+      "height": 0.56,
+      "weight": 0.27,
+      "muscle": 0.57,
+      "gender": 0.34
+    },
+    "broad": {
+      "height": 0.75,
+      "weight": 0.76,
+      "muscle": 0.65,
+      "gender": 0.57
+    },
+    "short-lean": {
+      "height": 0.35,
+      "weight": 0.33,
+      "muscle": 0.64,
+      "gender": 0.61
+    },
+    "tall-broad": {
+      "height": 0.8,
+      "weight": 0.69,
+      "muscle": 0.48,
+      "gender": 0.39
+    },
+    "tall-light": {
+      "height": 0.79,
+      "weight": 0.42,
+      "muscle": 0.49,
+      "gender": 0.38
+    },
+    "short-heavy": {
+      "height": 0.34,
+      "weight": 0.68,
+      "muscle": 0.59,
+      "gender": 0.68
+    }
+  },
+  "steps": 900,
+  "smoothing": "Average absolute image-space grip, blade vector, and width using three neighboring frames with weights 1:2:1. This was tried after seeing the first fit results.",
+  "selected_step": 900,
+  "calibration_loss": 0.16757376492023468,
+  "pooled": {
+    "visual": {
+      "iou": 0.1857458073946468,
+      "grip_pixels": 6.266872202785676,
+      "angle_degrees": 11.635201480903689,
+      "length_pixels": 5.778666664178492
+    },
+    "learned_blade": {
+      "iou": 0.3057037819734149,
+      "grip_pixels": 6.266872202785676,
+      "angle_degrees": 9.943907691241252,
+      "length_pixels": 5.6924482136687775
+    },
+    "learned_fit": {
+      "iou": 0.37105080390168027,
+      "grip_pixels": 2.2406779020267855,
+      "angle_degrees": 9.943907691241252,
+      "length_pixels": 5.6924482136687775
+    },
+    "blended_grip": {
+      "iou": 0.37539966855202467,
+      "grip_pixels": 3.8177473911565216,
+      "angle_degrees": 9.943907691241252,
+      "length_pixels": 5.6924482136687775
+    },
+    "smoothed_fit": {
+      "iou": 0.41026770073527474,
+      "grip_pixels": 2.0085284133860757,
+      "angle_degrees": 8.824952246761306,
+      "length_pixels": 5.12894586820945
+    },
+    "blender_guides": {
+      "iou": 0.7955596032504548,
+      "grip_pixels": 0.0,
+      "angle_degrees": 0.0,
+      "length_pixels": 0.0
+    }
+  },
+  "motions": {
+    "inside-sweep": {
+      "mean": {
+        "visual": {
+          "iou": 0.1229430971608037,
+          "grip_pixels": 6.5088229628504015,
+          "angle_degrees": 12.193356656534935,
+          "length_pixels": 8.28838793094713
+        },
+        "learned_blade": {
+          "iou": 0.26723942559848757,
+          "grip_pixels": 6.5088229628504015,
+          "angle_degrees": 13.36708326761529,
+          "length_pixels": 5.686958377019843
+        },
+        "learned_fit": {
+          "iou": 0.3308536214269109,
+          "grip_pixels": 2.3871760978378083,
+          "angle_degrees": 13.36708326761529,
+          "length_pixels": 5.686958377019843
+        },
+        "blended_grip": {
+          "iou": 0.3240531400101943,
+          "grip_pixels": 4.166903273088886,
+          "angle_degrees": 13.36708326761529,
+          "length_pixels": 5.686958377019843
+        },
+        "smoothed_fit": {
+          "iou": 0.3579624762543915,
+          "grip_pixels": 2.431394892011836,
+          "angle_degrees": 12.780027788764496,
+          "length_pixels": 5.5001483177545945
+        },
+        "blender_guides": {
+          "iou": 0.7856444983592947,
+          "grip_pixels": 0.0,
+          "angle_degrees": 0.0,
+          "length_pixels": 0.0
+        }
+      },
+      "scored_frames": 15,
+      "smoothed_frames_improved": 12,
+      "smoothed_frames_worse": 3
+    },
+    "high-cross": {
+      "mean": {
+        "visual": {
+          "iou": 0.2485485176284899,
+          "grip_pixels": 6.0249214427209505,
+          "angle_degrees": 11.077046305272445,
+          "length_pixels": 3.2689453974098552
+        },
+        "learned_blade": {
+          "iou": 0.34416813834834226,
+          "grip_pixels": 6.0249214427209505,
+          "angle_degrees": 6.520732114867215,
+          "length_pixels": 5.697938050317713
+        },
+        "learned_fit": {
+          "iou": 0.4112479863764497,
+          "grip_pixels": 2.0941797062157628,
+          "angle_degrees": 6.520732114867215,
+          "length_pixels": 5.697938050317713
+        },
+        "blended_grip": {
+          "iou": 0.426746197093855,
+          "grip_pixels": 3.468591509224157,
+          "angle_degrees": 6.520732114867215,
+          "length_pixels": 5.697938050317713
+        },
+        "smoothed_fit": {
+          "iou": 0.46257292521615806,
+          "grip_pixels": 1.5856619347603158,
+          "angle_degrees": 4.869876704758116,
+          "length_pixels": 4.7577434186643055
+        },
+        "blender_guides": {
+          "iou": 0.8054747081416148,
+          "grip_pixels": 0.0,
+          "angle_degrees": 0.0,
+          "length_pixels": 0.0
+        }
+      },
+      "scored_frames": 15,
+      "smoothed_frames_improved": 10,
+      "smoothed_frames_worse": 5
+    }
+  }
+}

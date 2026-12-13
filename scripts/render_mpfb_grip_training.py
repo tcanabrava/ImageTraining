@@ -11,6 +11,7 @@ from bpy_extras.object_utils import world_to_camera_view
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render_mpfb_clothes as pilot
 from render_mpfb_props import curl_sword_hand, sword
+from render_mpfb_sword_swing import configure_editor_preview
 
 ROOT = Path("runs/mpfb-grip-training").resolve()
 BODIES = {
@@ -23,6 +24,12 @@ VALIDATION_BODIES = {
     "tall-light": {"height": 0.79, "weight": 0.42, "muscle": 0.49, "gender": 0.38},
     "short-heavy": {"height": 0.34, "weight": 0.68, "muscle": 0.59, "gender": 0.68},
 }
+BLADE_BODIES = {
+    **BODIES,
+    "short-lean": {"height": 0.35, "weight": 0.33, "muscle": 0.64, "gender": 0.61},
+    "tall-broad": {"height": 0.80, "weight": 0.69, "muscle": 0.48, "gender": 0.39},
+}
+BLADE_SIZE = 384
 KEYS = ("windup", "raise", "start", "mid", "follow", "recover")
 TRAJECTORIES = {
     "forward": ((-53, -61, -22, 38, 69, 28), (-19, -36, -30, -15, 17, 26)),
@@ -74,8 +81,8 @@ def trajectory_samples(rng):
                 ), camera
 
 
-def random_samples(rng):
-    for index in range(POSES_PER_BODY):
+def random_samples(rng, count=POSES_PER_BODY):
+    for index in range(count):
         pose = pose_sample(rng, index)
         twist = rng.uniform(-0.49, 0.49)
         camera = (rng.uniform(-3.9, 2.0), rng.uniform(-5.3, -3.8), rng.uniform(1.19, 1.65))
@@ -87,6 +94,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--validation", action="store_true", help="Render separate confidence-calibration bodies.")
     mode.add_argument("--trajectories", action="store_true", help="Render motion clips on the calibration bodies.")
+    mode.add_argument("--blade-basis", action="store_true", help="Render native clean frames with blade geometry labels.")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
@@ -98,6 +106,11 @@ def main():
         ROOT.with_name("mpfb-grip-validation") if args.validation else ROOT
     )
     bodies = VALIDATION_BODIES if args.validation or args.trajectories else BODIES
+    if args.blade_basis:
+        root = ROOT.with_name("mpfb-blade-basis-training")
+        bodies = BLADE_BODIES | VALIDATION_BODIES
+        seed = 6249
+        rng = Random(seed)
     records = []
     for body_name, values in bodies.items():
         bpy.ops.object.select_all(action="SELECT")
@@ -108,31 +121,44 @@ def main():
         rig = HumanService.add_builtin_rig(body, "default")
         bpy.context.view_layer.update()
         material = pilot.material("Temporary grip proxy", (0.25, 0.25, 0.25))
-        anchor, pieces, points = sword("grip-proxy", rig, material, material, material, 1)
+        style, scale = ("sword-crystal", 1.09) if args.blade_basis else ("grip-proxy", 1)
+        anchor, pieces, points = sword(style, rig, material, material, material, scale)
         for obj in pieces:
             bpy.data.objects.remove(obj, do_unlink=True)
         _, _, scene, camera = pilot.configure_scene(body)
         camera.data.ortho_scale = 2.45
+        if args.blade_basis:
+            configure_editor_preview(scene, BLADE_SIZE)
         output = root / body_name
         output.mkdir(parents=True, exist_ok=True)
-        samples = trajectory_samples(rng) if args.trajectories else random_samples(rng)
+        calibration = args.blade_basis and body_name in VALIDATION_BODIES
+        if args.trajectories or calibration:
+            samples = trajectory_samples(rng)
+        else:
+            samples = random_samples(rng, 128 if args.blade_basis else POSES_PER_BODY)
         for index, (timing, pose, twist, camera_location) in enumerate(samples):
             pilot.set_pose(rig, pose)
             curl_sword_hand(rig, twist)
             camera.location = camera_location
             pilot.aim(camera, (0, 0, 0.92))
             bpy.context.view_layer.update()
-            grip = world_to_camera_view(scene, camera, anchor.matrix_world @ points["grip"])
+            labels = {}
+            for name in points if args.blade_basis else ("grip",):
+                point = world_to_camera_view(scene, camera, anchor.matrix_world @ points[name])
+                labels[name] = [round(point.x, 6), round(1 - point.y, 6)]
             relative = f"{body_name}/{index:03d}.png"
             scene.render.filepath = str(root / relative)
             bpy.ops.render.render(write_still=True)
             records.append({
-                "image": relative, "grip": [round(grip.x, 6), round(1 - grip.y, 6)],
+                "image": relative, **labels,
                 "angles": pose, "wrist_twist": twist, "camera": list(camera.location),
                 **timing,
             })
+            if args.blade_basis:
+                records[-1].update({"body": body_name, "split": "calibration" if calibration else "train"})
     (root / "labels.json").write_text(json.dumps({
-        "size": pilot.SIZE, "body_profiles": bodies, "seed": seed, "frames": records,
+        "size": BLADE_SIZE if args.blade_basis else pilot.SIZE,
+        "body_profiles": bodies, "seed": seed, "frames": records,
     }, indent=2) + "\n")
 
 

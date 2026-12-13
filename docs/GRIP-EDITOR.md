@@ -157,6 +157,38 @@ rig grips to measure the remaining error from the blade guides and
 rendering. The script writes per-frame results and layer comparisons
 under `runs/grip-overlay-trial/`.
 
+## Learning blade geometry from hand crops
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 4 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_grip_training.py -- --blade-basis
+PYTHONPATH=src python scripts/train_mpfb_blade_basis.py
+```
+
+The model uses a native 96 × 96 crop from the clean character frame,
+centered on the interpolated grip. It predicts the grip offset, blade
+direction and projected length, and blade width. Training uses 640
+renders from five synthetic bodies. The checkpoint was selected on
+126 renders from two separate calibration bodies. The two overlay
+pilot clips and their bodies were excluded from training and checkpoint
+selection. Their scores reuse the same 30 unmarked frames and the same
+equipment reference and visual grip marks as the overlay pilot.
+
+| Fit | Inside sweep IoU | High cross IoU | Pooled IoU |
+|---|---:|---:|---:|
+| Six visual grip and blade marks | 0.1229 | 0.2485 | 0.1857 |
+| Learned blade geometry with the original grips | 0.2672 | 0.3442 | 0.3057 |
+| Learned grip and blade geometry | 0.3309 | 0.4112 | 0.3711 |
+| Learned grip and blade geometry with three-frame smoothing | 0.3580 | 0.4626 | 0.4103 |
+| Exact Blender grips and blade geometry | 0.7856 | 0.8055 | 0.7956 |
+
+Three-frame smoothing was added after the initial comparison. The
+smoothed fit improved 22 frames and worsened eight relative to the
+visual fit. The script writes the checkpoint, frame scores, and separate
+base, equipment, and target PNGs under `runs/mpfb-blade-basis/`. Use
+`--evaluate-only` to score the saved checkpoint again. These measurements
+cover one equipment design rendered on synthetic characters.
+
 ## Rendering the larger examples
 
 With the isolated MPFB profile, use the native-size studio renderer for
