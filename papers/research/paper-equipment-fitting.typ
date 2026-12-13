@@ -1,0 +1,444 @@
+#set document(title: "Fitting equipment to existing 2D game spritesheets")
+#set page(paper: "a4", margin: (x: 24mm, top: 21mm, bottom: 21mm), numbering: "1")
+#set text(font: "Libertinus Serif", lang: "en", size: 11pt, fill: rgb("#182329"))
+#set par(justify: true, leading: 0.53em)
+#set heading(numbering: "1.1")
+#show heading.where(level: 1): set text(fill: rgb("#164849"))
+#show heading.where(level: 2): set text(fill: rgb("#164849"))
+#show figure.caption: set text(size: 9.5pt)
+
+#let ink = rgb("#182329")
+#let muted = rgb("#45595d")
+#let accent = rgb("#196F70")
+#let light = rgb("#ebf0f0")
+#let walk = json("/docs/benchmarks/lpc-tool-motion-corrections.json")
+#let body-transfer = json("/docs/benchmarks/lpc-tool-body-transfer.json")
+#let swing-calibration = json("/docs/benchmarks/lpc-tool-swing.json")
+#let swing = json("/docs/benchmarks/lpc-swing-two-point-marks.json")
+#let assistance = json("/docs/benchmarks/lpc-swing-mark-assistance.json")
+#let original-sword = json("/docs/benchmarks/mpfb-sword-anchor-density.json")
+#let replicate-swords = json("/docs/benchmarks/mpfb-sword-anchor-replication.json")
+
+#let pct(value) = {
+  let tenths = int(calc.round(value * 1000))
+  str(calc.quo(tenths, 10)) + "." + str(calc.rem(tenths, 10)) + "%"
+}
+#let result-table(columns, ..cells) = table(
+  columns: columns,
+  inset: (x: 7pt, y: 5pt),
+  align: (col, row) => if row == 0 { bottom } else if col == 0 { left } else { right },
+  stroke: (x: none, y: 0.45pt + light),
+  fill: (_, row) => if row == 0 { light },
+  ..cells,
+)
+#let panel-headings(..labels) = grid(
+  columns: (1fr, 1fr, 1fr, 1fr),
+  align: center,
+  ..labels.pos().map(label => text(size: 8.5pt, fill: muted, weight: "semibold", label)),
+)
+
+#align(center)[
+  #text(size: 26pt, weight: "bold", fill: ink)[Fitting equipment to existing#linebreak()2D game spritesheets]
+]
+#v(4pt)
+
+#block(inset: (x: 12pt, y: 9pt), fill: light, width: 100%)[
+  *Abstract.* We study how to fit equipment artwork across the poses and views
+  of an existing 2D character animation. The system exports an aligned RGBA
+  spritesheet containing only the equipment. The source character art and
+  animation timing are preserved. Our interactive method combines reusable
+  motion profiles, pose-specific source drawings, per-frame occlusion, and
+  sparse placement corrections. In a Liberated Pixel Cup walk, a track
+  calibrated on an axe achieved #pct(walk.means.at("hammer-west").baseline.iou)
+  and #pct(walk.means.at("pickaxe-west").baseline.iou) mean silhouette intersection
+  over union (IoU) on two other tools. Reusing the track on a second body also
+  benefited from a one-frame position calibration. On 12 distinct swing
+  cels, a nearest-drawing baseline achieved #pct(swing.mean_iou.baseline).
+  Two target-guided point correspondences and length matching increased
+  mean IoU to #pct(swing.mean_iou.two_marks_with_length). Automatically detecting
+  reference endpoints retained #pct(assistance.mean_iou.automatic_reference)
+  with manual destination points. Together these experiments show that the
+  same fitting workflow can reuse a track on a shared walk and accept
+  item-specific corrections when the authored swing differs.
+]
+
+#figure(
+  block(width: 110mm)[
+    #panel-headings([Walk 1], [Walk 3], [Walk 6], [Second body, walk 5])
+    #v(3pt)
+    #image("equipment-fitting-figures/walk-layers.png", width: 100%,
+      alt: "The clean character frames, fitted equipment alone, and composites. Three hammer walk frames and one pickaxe frame on a second body.")
+  ],
+  caption: [
+    Aligned equipment on two LPC bodies. From top to bottom, the rows show
+    the supplied character pixels, the fitted equipment pixels over a
+    transparency checkerboard, and their composite at the same origin.
+    The three hammer poses share an axe-derived motion profile with two
+    position corrections. The pickaxe uses a shared shift calibrated on one
+    axe pose on the second body. The crops are enlarged with nearest-neighbor sampling.
+  ],
+) <fig-layers>
+
+= Introduction
+
+Game artists often have an approved character animation before they add a
+new tool or accessory. To equip the character, they need artwork that follows
+the poses already drawn, stays registered at sprite resolution, and goes
+behind the appropriate parts of the body. The deliverable in this work is a
+second PNG. An artist can open the original sheet, add the new PNG at the
+same origin, and inspect every combined frame, as shown in @fig-layers.
+
+We study fitting from a small set of equipment references. The inputs describe
+the appearance of the item, the clean animation, and any supplied placement
+guidance. The fitting task is to determine the item's screen-space placement
+and visible pixels across the supplied cels. Reuse across poses and views
+is the primary task. Reuse on another body running the same animation is
+a separate test of transfer.
+
+This paper contributes an interactive fitting and export workflow and a
+set of controlled evaluations for it. We measure how well a motion profile
+transfers between equipment designs and two body templates on a walk. We then
+use a swing to examine the role of pose-specific artwork, errors in position
+and rotation, and the difference between inferring reference and destination
+marks. A synthetic experiment measures where a fixed number of grip
+annotations helps most.
+
+= Related work
+
+*Sprite workflows.* The Universal LPC generator assembles and exports an
+existing catalog of aligned character and equipment art @lpc. This supplies
+authored examples for evaluating fitted output. Sprite Layer Splitter
+accepts registered body and equipment PNGs and exports separate front and
+rear equipment sheets from an artist-provided mask @splitter. In our task
+the equipment artwork still needs to be positioned across the animation.
+
+*Attachment and animation.* Li et al. attach accessory layers to layered
+character illustrations using constraints for points, boundaries, overlaps,
+and occlusions, so the accessories adapt to edits of the body layers
+@li2021accessories. APES infers articulated parts from sprite poses to
+build a deformable puppet @xu2022apes. Sprite Sheet Diffusion synthesizes
+character animation frames @hsieh2024sprite. Our inputs are the final
+character frames and the desired item appearance. The placement profile
+describes the equipment's motion in the image plane of those frames.
+
+*Separate foreground layers.* LayerDiffuse and Back-to-Front Layered Image
+Synthesis generate transparent foregrounds conditioned on a supplied
+background @zhang2024layerdiffuse @kang2026bfs. DBL-Insert extends explicit
+RGBA layer generation to video object insertion @han2026dbl. A spritesheet
+adds a specific registration requirement. The equipment must match the
+individual pose, facing, and native pixel grid of each existing animation
+cel, including any repeated drawings in playback. We measure this against
+authored per-frame overlays.
+
+= Method
+
+== Inputs and output
+
+The base atlas $B$ contains frames $B_t$ at specified atlas coordinates and
+durations. One or more equipment drawings $E_k$ are supplied as transparent
+source cels. Each drawing has an attachment pivot $p_k$ and a reference
+angle $theta_k$. In the evaluated rigid workflow these drawings come from
+a prepared view or approved poses of the same item. The motion profile
+stores a target pivot $p_t$, angle $theta_t$, and selected drawing $k$ for
+each frame. It can also carry a length adjustment and a front or rear flag.
+
+== Placement and visibility
+
+In frame coordinates, write the mapping from a source location $x$ to its
+destination as
+
+$ T_t(x) = p_t + R(theta_t - theta_k) S_a(s_t)(x - p_k), $
+
+where $R$ is an in-plane rotation. $S_a(s_t)$ scales by $s_t$ along the
+marked axis $a$ and leaves the perpendicular component unchanged. For a
+rigid fit $s_t = 1$. The renderer samples source artwork using
+nearest-neighbor resampling for the pixel-art evaluations. A frame's
+artwork choice carries its own pivot and reference angle, so swapping a
+drawing preserves the target attachment.
+
+The renderer starts with a transparent image the same size as $B$ and
+writes one fitted equipment cel at each original atlas position. For a
+rear cel, it sets equipment alpha to zero at body pixels with alpha
+at least 128 on the 8-bit scale. For a front cel, it retains the fitted
+alpha. The original base is read-only. The result can be composited by
+ordinary alpha blending in an image editor or game engine. A separate
+layout file preserves frame positions and durations.
+
+== Reuse and correction
+
+On a motion with compatible frame timing, an existing track can be
+applied to another item registered at the same source attachment. A
+change in body shape can be accommodated by a shared displacement
+estimated on an approved frame. Grip Studio also supports changing
+translation, rotation, drawing, and front or rear placement per frame.
+
+For a two-point correction, the artist matches corresponding features on
+the reference and desired placement, such as the two ends of a shaft.
+The first correspondence fixes the position after rotation. The direction
+between the two points sets the angle. If length matching is enabled, the
+ratio of the two distances sets the axial scale. The reference-side
+automation experiment estimates the shaft axis from visible pixels in a
+wood-color range and orients it using nearby non-wood pixels. The
+destination-side experiment interpolates the two detected point
+coordinates across the approved same-item cels. Both suggestions are
+evaluated as separate sources of placement information.
+
+= Evaluation
+
+== Data, supervision, and metric
+
+The authored LPC experiments use an axe, a hammer, and a pickaxe at a
+pinned catalog revision @lpc. The walk uses native 64 × 64 cels.
+Each side view has eight poses, of which six are scored per item on each
+body. East-facing walk reuse mirrors the west motion. The swing uses
+128 × 128 cells with centered body sprites. Its six item-view combinations
+contain two distinct scored cels each, source cels 4 and 1, for 12
+observations. Duplicate display frames contribute to playback time only.
+
+We report visible silhouette IoU. For a fitted alpha mask $P$ and an authored
+alpha mask $G$, thresholded at 128, it is $|P ∩ G| / |P ∪ G|$.
+Means weight each distinct scored cel equally within a condition. We report
+the groups as descriptive paired comparisons. Cels from one animation share
+artwork and movement, and mirrored views share a placement track.
+
+Inputs differ by condition. A reused walk track was calibrated on axe
+artwork. The swing baseline uses approved cels outside the scored set and
+retains authored front or rear assignments on scored cels. The manual
+swing destinations were read from the authored scored artwork. The
+silhouette-search diagnostic directly scores candidates against the
+authored target. The figures and tables identify these uses of target
+information.
+
+== Motion transfer on the walk
+
+The source track uses a complete south-facing drawing registered to two
+west-facing axe poses. It uses eased translation and short rotation
+holds. Those holds were chosen after inspecting the axe's target-fit
+diagnostic, making the calibration-item result exploratory. The hammer
+and pickaxe use their own south-facing equipment reference and the
+calibrated axe track. Two position corrections match the axe at two
+stroke midpoints with rotation held fixed. A six-correction condition
+calibrates every scored west-facing axe pose and then applies that
+profile to the other tools. The axe check in @tab-walk is the mirrored
+east result.
+
+#figure(result-table(
+  (1fr, 1fr, 1fr, 1fr),
+  table.header([Item], [Shared track], [Two frame edits], [Six corrections]),
+  ..(("Axe (east)", "axe-east"), ("Hammer", "hammer-west"), ("Pickaxe", "pickaxe-west"))
+    .map(((label, key)) => {
+      let row = walk.means.at(key)
+      (label, pct(row.baseline.iou), pct(row.two_frame_edits.iou), pct(row.six_corrections.iou))
+    }).flatten(),
+), caption: [Mean visible IoU on the walk. The hammer and pickaxe use the same calibration in both mirrored side views.]) <tab-walk>
+
+The dense calibration helped both transfer tools. The sparse edits also
+improved both tools when applied at the calibrated frames only.
+Interpolating the same two edits around the loop yielded
+#pct(walk.means.at("hammer-west").two_corrections.iou) for the hammer and
+#pct(walk.means.at("pickaxe-west").two_corrections.iou) for the pickaxe.
+The mixed outcome illustrates that small corrections can depend on the
+phase of the walk.
+
+For the second LPC body, we reused the six-correction source profile and
+the original reference artwork. The two bodies share the walk timing.
+One approved west-facing axe frame was used to choose a constant shift of
+one pixel left and one pixel down by maximizing silhouette overlap.
+We scored six other frames per side. The same shift was applied to the
+hammer and pickaxe with their own reference artwork. Their side-frame
+targets were used only for scoring this condition.
+
+#figure(result-table(
+  (1fr, 1fr, 1fr, 1fr),
+  table.header([Item], [Reused profile], [New front art], [One shared shift]),
+  ..(("Axe", "axe-west"), ("Hammer", "hammer-west"), ("Pickaxe", "pickaxe-west"))
+    .map(((label, key)) => {
+      let row = body-transfer.results.at(key)
+      (label, pct(row.reuse.iou), pct(row.new_body_front_art.iou), pct(row.one_frame_shift.iou))
+    }).flatten(),
+), caption: [Mean visible IoU on the second body. New front art replaces the reference only. The shared shift retains the original reference.]) <tab-body>
+
+== Corrections on the authored swing
+
+#let using-walk-art = (
+  swing-calibration.results.values()
+    .map(view => view.values().map(row => row.own_calibrated_walk_art.values())).flatten()
+)
+For the swing, the automatic baseline chooses the nearest approved
+same-item drawing in time and interpolates its registered pose. At the same
+interpolated poses, the walk drawing and the nearest approved drawing both
+scored #pct(using-walk-art.fold(0.0, (total, score) => total + score) / using-walk-art.len())
+to one decimal place. With the drawing and layer order held fixed, bounded search
+over translations and rotations against each scored silhouette reached
+#pct(swing.mean_iou.target_mask_search). This diagnostic measures how
+much the fit can change using the same artwork and renderer. It depends
+on the search bounds and serves as a target-guided comparison.
+
+#let swing-bars = (
+  ("Detected reference, interpolated destination", assistance.mean_iou.automatic_reference_and_interpolation, muted),
+  ("Nearest approved drawing", swing.mean_iou.baseline, muted),
+  ("Manual marks, rigid", swing.mean_iou.two_marks, accent),
+  ("Detected reference, manual destination", assistance.mean_iou.automatic_reference, accent),
+  ("Manual marks with length matching", swing.mean_iou.two_marks_with_length, accent),
+  ("Target-silhouette position and rotation search", swing.mean_iou.target_mask_search, rgb("#835831")),
+)
+#figure(
+  block(width: 100%)[
+    #grid(
+      columns: (71mm, 1fr, 14mm),
+      row-gutter: 5.5pt,
+      align: (left, left, right),
+      ..swing-bars.map(((label, score, color)) => (
+        text(size: 9pt, label),
+        box(width: 100%, height: 7pt, fill: light, place(
+          left, box(width: 100% * score, height: 7pt, fill: color),
+        )),
+        text(size: 9pt, pct(score)),
+      )).flatten(),
+    )
+  ],
+  caption: [
+    Mean visible IoU on 12 held-out swing cels. Bar lengths use a 0–100%
+    scale. The first two conditions retain authored layer order and predict
+    placement from approved cels. Manual destinations and silhouette search
+    use information from the scored artwork.
+  ],
+) <fig-swing-bars>
+
+Reference-side endpoint detection was usually close to the manual
+annotations. The median deviation over
+#assistance.reference_error_px.points reference points was
+#calc.round(assistance.reference_error_px.median, digits: 2) pixels, and
+the maximum was #calc.round(assistance.reference_error_px.maximum, digits: 2)
+pixels. The largest error was at the partly hidden shaft end of the
+south-facing hammer. Interpolating destination points from approved cels
+scored below the nearest-drawing baseline. Transferring the axe's marked
+destination points to the hammer and pickaxe gave
+#pct(assistance.mean_iou_hammer_and_pickaxe.axe_destination) on their eight
+scored cels, compared with
+#pct(assistance.mean_iou_hammer_and_pickaxe.both_manual) using their own
+manual destinations. Their clean body cels were pixel-identical within
+each view. The authored choice of tool direction and projected length
+therefore differed even for the same body drawing.
+
+#figure(
+  block(width: 135mm)[
+    #panel-headings([Starting composite], [Fitted layer], [Fitted composite], [Authored composite])
+    #v(3pt)
+    #image("equipment-fitting-figures/swing-corrections.png", width: 100%,
+      alt: "Two west-facing hammer cels. The initial fit, refined transparent layer, refined composite, and authored composite show differences in shaft alignment and the motion streak.")
+  ],
+  caption: [
+    West-facing hammer, scored cels 4 and 1. The fitted layer uses manual
+    target correspondences and length matching. The missing painted motion
+    streak in the lower fitted composite is visible in the authored
+    example at right.
+  ],
+) <fig-swing-layers>
+
+== Allocating a fixed number of keyframe marks
+
+Keyframe selection has been studied for motion editing @roberts2019keyframes.
+Here we test allocation of a fixed grip annotation budget for equipment
+fitting. In Blender, we rendered three sword swings, each with a common
+set of 13 unmarked test frames across the compared layouts. The
+six-mark layouts share four anchor phases and differ in where the two
+extra marks are placed. In one layout the additional marks are close
+to the hand crossing. In the other they fall earlier and later.
+Both use exact rig-projected blade angle, length, and width. We
+interpolate the grip and use exact or perturbed rig positions as the
+simulated annotations. The two additional motions used a different
+body and camera from the original experiment. The layouts were fixed
+before those motions were rendered. Each noise radius was sampled in
+24 trials from a disk, with perturbations shared at corresponding marks.
+
+#let layouts(score, radius) = score.means_by_noise_radius_pixels.at(radius)
+#let anchor-iou(row, position) = row.at("six_marks_" + position + "_crossing").all.mask_iou
+#figure(result-table(
+  (1fr, 1fr, 1fr, 1fr, 1fr),
+  table.header([Swing], [Exact outer], [Exact middle], [Noisy outer], [Noisy middle]),
+  ..(("Original", original-sword), ("Backhand", replicate-swords.backhand), ("Overhead", replicate-swords.overhead))
+    .map(((label, score)) => {
+      let exact = layouts(score, "0")
+      let noisy = layouts(score, "1")
+      (label, pct(anchor-iou(exact, "away_from")), pct(anchor-iou(exact, "near")),
+       pct(anchor-iou(noisy, "away_from")), pct(anchor-iou(noisy, "near")))
+    }).flatten(),
+), caption: [
+  Mean IoU with the same six-mark budget. Outer and middle denote the
+  two additional grip marks. Noisy marks use simulated offsets within
+  one pixel. Blade geometry is supplied by the rig.
+]) <tab-keyframes>
+
+The middle layout improved IoU on all three motions, including under
+one-pixel perturbation. This result measures where grip measurements
+matter under the given blade geometry. Automatically selecting
+destination keyframes from real sprite art remains a separate experiment.
+
+= Discussion and limitations
+
+The walk and swing experiments show where the availability of equipment
+motion matters. A shared walk amortizes the calibration across tool
+designs and tolerates a small shared correction on a second body.
+The swing includes visible changes in reach, orientation, and painted
+motion. In that case the same body image can support several authored
+equipment placements. The automatic reference endpoint is visible in
+the item drawing, while the intended destination endpoint can be beyond
+the body. This explains why measuring the reference points and estimating
+the target trajectory require different evidence.
+
+The authored tests cover one asset family, three rigid tools, matched
+walk animations on two body templates, and one swing family. Their
+means describe those conditions. The references come from the same
+asset family and include poses of the tested designs. The LPC shaft
+detector uses palette assumptions. The per-cel layer flags in the
+swing were supplied, and the rigid renderer's binary occlusion cannot
+model partial interleaving within a single frame without additional
+masks. Thin shafts can lose substantial IoU after small displacements.
+IoU measures visible overlap and is insensitive to color or the perceived
+quality of motion. The synthetic annotation study uses rig guides and
+simulated marks. Artist time and accuracy with the production workflow
+remain unmeasured.
+
+The most direct confirmation would freeze the fitting choices and
+evaluate on independently authored sprites, holding out complete clips
+and designs. Target-guided comparisons can quantify how much room remains
+for placement improvements. An evaluation of assistance would give
+artists the same reference and annotation budget and measure time,
+correction counts, and overlay quality.
+
+= Conclusion
+
+Fitting the equipment as its own image layer makes registration and
+visibility directly inspectable on the original character. In the tested
+walk, motion reuse transferred to other tools and to a second body with
+limited calibration. The tested swing benefited from item-specific
+correspondences, and a small synthetic study showed that their timing
+can matter even at the same marking budget. These results identify where
+reusable profiles can reduce placement work and where stronger
+destination guidance is needed.
+
+= Reproducibility and artwork attribution
+
+The repository includes the shared renderer and Grip Studio interface,
+the LPC source selection and mark configurations, and per-cel benchmark
+records under `docs/benchmarks`. The LPC evaluation scripts replay the
+walk and swing conditions from the pinned artwork. The source configurations
+record the timing, calibration cels, and item-specific marks.
+@fig-layers and @fig-swing-layers are
+crops and nearest-neighbor enlargements of the benchmark PNGs. The
+figure generator reads the base and fitted equipment separately and
+composites them only for the preview panels.
+
+Artwork in both figures comes from the pinned LPC collection @lpc.
+The body and head art credit Benjamin K. Smith (BenCreating),
+bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman,
+Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano,
+Pierre Vigier (pvigier), Stephen Challener (Redshrike), and TheraHedwig.
+The tool art credits bluecarrot16, JaidynReiman, Pierre Vigier, and
+Tuomo Untinen (reemax). The per-file source URLs, authors and upstream
+license alternatives are included in the figure credits CSV. Body and
+tool sources are available under #link("https://creativecommons.org/licenses/by-sa/3.0/")[CC BY-SA 3.0].
+
+#show bibliography: set text(size: 9.5pt)
+#bibliography("equipment-fitting.bib", style: "ieee")

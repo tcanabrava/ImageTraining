@@ -2,6 +2,27 @@
 
 First collected 2026-10-28. PDFs come from public research archives, publishers, and author websites. The papers cover individual components of the equipment-fitting system.
 
+## Manuscript
+
+[Fitting equipment to existing 2D game spritesheets](research/paper-equipment-fitting.typ)
+reports the authored LPC evaluations and the synthetic keyframe placement study.
+The [footwear results draft](research/paper-placement.typ) covers the earlier
+Qwen experiments. Build the equipment fitting manuscript from the repository root.
+
+```sh
+typst compile --root . papers/research/paper-equipment-fitting.typ /tmp/paper-equipment-fitting.pdf
+```
+
+The paper reads the checked-in benchmark summaries and figure panels. To
+regenerate the panels after replaying the
+[LPC walk and swing experiments](../docs/TRAINING.md#apply-a-reusable-rigid-motion),
+run `measure_lpc_swing_pose_corrections.py` and `measure_lpc_swing_marks.py`
+under `scripts/`, then run the figure script.
+
+```sh
+PYTHONPATH=src python scripts/render_equipment_paper_figures.py
+```
+
 ## Confirmed project scope
 
 The product has two operations:
