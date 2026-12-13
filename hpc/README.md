@@ -130,6 +130,43 @@ No HPC credentials are required for preparing the local pipeline.
 Launcher tests simulate Slurm/modules to check setup, reuse, overrides, and failure
 handling. They do not replace running `--check` on Iris.
 
+## Weapon grip and direction training
+
+The weapon model learns the grip location and the endpoint of the
+projected blade or shaft axis. It uses the sword and axe rows from
+`runs/mpfb-equipment-training-full/`, with a neutral reference and
+clean target images for each body and view.
+
+Stage a repository snapshot in scratch with the cohort `frames.json`
+files and their clean `base.png` frames at the original relative paths.
+Weapon RGBA layers and visibility mattes are unnecessary for training
+this model. Clean images can be stored at 160 × 160 for transfer if
+they use the same bilinear resize as the data loader. Preserve the
+original render size and orthographic scale in each manifest because
+the attachment labels use those units.
+
+From the staged workspace on Iris, submit one V100 job.
+
+```sh
+mkdir -p logs
+sbatch hpc/weapon-guides.sbatch
+```
+
+The job writes `runs/mpfb-weapon-guides/weapon-guides.pt` and logs the
+validation grip and axis endpoint errors. Copy the checkpoint back to
+the development workspace to compare with the existing placement model
+on the 192 sword and axe cases.
+
+```sh
+PYTHONPATH=src python scripts/train_mpfb_weapon_guides.py \
+    --checkpoint runs/mpfb-weapon-guides/weapon-guides.pt
+```
+
+The comparison keeps the reference view and visibility model fixed.
+It measures the original fitter, moving only the grip, and fitting both
+predicted guides. The review ZIP contains original base PNGs and
+separate predicted and target equipment layers.
+
 ## Workspace SSH access
 
 `hpc/ssh.config` uses your existing `iris-cluster` entry in `~/.ssh/config`.
