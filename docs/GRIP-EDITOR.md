@@ -28,14 +28,18 @@ middle mouse button to move around a zoomed frame.
    animation and facing per placement track. PNG sequences still work.
 2. Load an item PNG drawn for that facing. Set its attachment point,
    then mark the matching point on the character in a clear frame.
-   Headwear uses integer-pixel translations at the source resolution.
+   Headwear uses integer-pixel translations at the source resolution
+   when no rotation is applied. Use **Adjust overlay** and the turn
+   controls to rotate the item about the attachment point. Rotation
+   marks interpolate between edited frames.
 3. Use **Suggest head positions** to propose the remaining marks. Review
    the composite, correct uncertain frames, and use **Accept suggested
    positions** to store the accepted marks. The silhouette locator runs
    without model weights. **Use trained head locator** appears when a
    local checkpoint and PyTorch are available.
-4. Load another item PNG and set its attachment point. Head marks carry
-   over. Use **Save head placement** to reopen them later on the same
+4. Load another item PNG in the same orientation and set its attachment
+   point. Head positions and rotations carry over. Use **Save head
+   placement** to reopen them later on the same
    base animation, even with a different equipment reference. The file
    checks the base image content and, for sheets, the selected cells.
 5. **Export layers** saves a ZIP. A sheet import yields `equipment.png`
@@ -80,6 +84,44 @@ whole pixels. To reproduce the LPC check on the three prepared folds,
 run `PYTHONPATH=src python scripts/measure_lpc_headwear.py`. The trained
 path is optional in the editor. See the
 [headwear benchmark](benchmarks/mpfb-headwear-fit.json).
+
+### Headwear rotation and additional item views
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 4 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_headwear_training.py -- --projection-bank
+PYTHONPATH=src python scripts/train_mpfb_headwear_projection.py
+PYTHONPATH=src python scripts/train_mpfb_headwear_projection.py --seed 7319
+PYTHONPATH=src python scripts/train_mpfb_headwear_projection.py --evaluate-only --ensemble-seed 7319
+
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 4 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_headwear_training.py -- --projection-replication
+PYTHONPATH=src python scripts/train_mpfb_headwear_projection.py --evaluate-only --ensemble-seed 7319 --replication
+```
+
+Each set covers 128 unoccluded layers from two synthetic bodies, four
+facings, and two helmet designs. The rig-projection conditions use
+projected head positions and rotations. The learned conditions take
+one marked starting head on each facing and estimate the remaining
+positions and rotations from the clean character images. The view-bank
+conditions select from independently rendered item orientations and
+rotate the chosen view in the image plane. The ensemble was fixed before
+scoring the reserved profiles.
+
+| Headwear fit | Original IoU | Reserved IoU |
+|---|---:|---:|
+| Exact position, one view and no turn | 0.8036 | 0.8054 |
+| Exact position and in-plane turn, one view | 0.9043 | 0.9021 |
+| Exact pose, five views | 0.9177 | 0.9248 |
+| Exact pose, 49 views | 0.9576 | 0.9546 |
+| Estimated pose, five views with the ensemble | 0.8920 | 0.8834 |
+| Estimated pose, 49 views with the ensemble | 0.9076 | 0.8969 |
+
+Grip Studio exports the single-view rotation path. The orientation
+estimator and view-bank comparison run offline. On the original 128
+frames, the Chromium export averaged 0.9045 IoU with the projected
+position and turn loaded as reusable marks. See the
+[headwear projection benchmark](benchmarks/mpfb-headwear-projection.json).
 
 ## Inspect a finished review
 

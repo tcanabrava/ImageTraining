@@ -265,14 +265,13 @@ function guideAt(index) {
   const source = sourceGuide();
   if (!source) return null;
   const fallback = {angle: source.angle, length: 1, width: 1};
-  if (headwear) return fallback;
-  const base = state.frames[index]?.guide || fallback;
+  const base = (!headwear && state.frames[index]?.guide) || fallback;
   const marks = entries(state.bladeMarks);
   const segment = enclosing(marks, index);
   if (!segment) return base;
   const [left, right, ratio] = segment;
   const adjust = ([frame, value]) => {
-    const guide = state.frames[frame]?.guide || fallback;
+    const guide = (!headwear && state.frames[frame]?.guide) || fallback;
     return {angle: angleDelta(guide.angle, value.angle), length: value.length / guide.length};
   };
   const a = adjust(marks[left]);
@@ -380,12 +379,12 @@ function equipmentFor(index, placement = null) {
   context.imageSmoothingEnabled = Math.max(output.width, output.height) > 128;
   context.imageSmoothingQuality = "high";
   context.save();
-  if (headwear) {
+  if (headwear && Math.abs(target.angle) < 1e-8) {
     context.translate(...grip.map((point, axis) => Math.round(point - state.reference.grip[axis])));
   } else {
     context.translate(...grip);
     context.rotate(target.angle);
-    context.scale(target.length, target.width);
+    if (!headwear) context.scale(target.length, target.width);
     context.rotate(-source.angle);
     context.translate(-state.reference.grip[0], -state.reference.grip[1]);
   }
@@ -915,8 +914,8 @@ byId("reference-file").addEventListener("change", async (event) => {
     if (revision !== state.loadRevision) return;
     stopPlayback();
     state.reference = {...reference, grip: null, tip: null};
-    state.bladeMarks.clear();
     if (headwear) state.strokes.clear();
+    else state.bladeMarks.clear();
     state.undo = [];
     state.redo = [];
     state.frames.forEach((frame) => { delete frame.guide; });
@@ -1054,7 +1053,8 @@ byId("save-marks").addEventListener("click", () => {
   download(new Blob([JSON.stringify(project, null, 2)], {type: "application/json"}), "grip-marks.json");
 });
 byId("save-head-track").addEventListener("click", () => {
-  const placement = {version: 1, kind: "headwear-placement", ...animationIdentity(), marks: entries(state.marks)};
+  const rotations = entries(state.bladeMarks).map(([index, {angle}]) => [index, angle]);
+  const placement = {version: 1, kind: "headwear-placement", ...animationIdentity(), marks: entries(state.marks), rotations};
   download(new Blob([JSON.stringify(placement, null, 2)], {type: "application/json"}), "headwear-placement.json");
 });
 byId("head-track-file").addEventListener("change", async (event) => {
@@ -1067,9 +1067,11 @@ byId("head-track-file").addEventListener("change", async (event) => {
     if (placement?.kind !== "headwear-placement" || !placement.baseKey) throw new Error("Choose a headwear placement file.");
     const size = validateAnimation(placement);
     const marks = validateMap(placement.marks, (point) => matchesPoint(point, ...size));
+    const rotations = validateMap(placement.rotations ?? [], (angle) => Number.isFinite(angle));
     if (!marks.size) throw new Error("The placement has no head marks.");
     rememberEdit();
     state.marks = marks;
+    state.bladeMarks = new Map([...rotations].map(([index, angle]) => [index, {angle: angleDelta(0, angle), length: 1}]));
     invalidateTrack();
     setStatus(`Reopened ${marks.size} head positions.`);
     refresh();
@@ -1127,7 +1129,8 @@ if (headwear) {
   byId("tracking-title").textContent = "Head placement";
   byId("track-info").textContent = "Mark the head on a clear frame to start.";
   byId("headwear-track-files").hidden = false;
-  byId("blade-fit-controls").hidden = true;
+  for (const button of document.querySelectorAll('[data-fit="shorter"], [data-fit="longer"]')) button.hidden = true;
+  byId("blade-fit-controls").classList.add("rotation-only");
   byId("shift-other-grips").parentElement.lastChild.textContent = " Apply shift to other head marks";
   byId("preview-track").textContent = "Preview head positions";
   document.querySelector('[data-tool="reference-grip"]').textContent = "Set item anchor";

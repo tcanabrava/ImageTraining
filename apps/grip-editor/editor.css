@@ -126,6 +126,7 @@ select {
 #adjust-fit { width: 100%; margin-top: 8px; }
 .fit-controls { display: grid; gap: 7px; padding: 8px; margin-top: 8px; background: #edf2ed; border-radius: 7px; }
 .fit-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.fit-row.rotation-only { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fit-row button { padding-inline: 3px; }
 .fit-option { display: flex; align-items: center; gap: 4px; font-size: 11px; }
 .fit-option input { accent-color: var(--green); }

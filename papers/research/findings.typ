@@ -633,6 +633,20 @@ LPC frames, local silhouette tracking reached 1.0000 and the paired
 model rounded to the static placement. The LPC frames share one body
 and walk cycle. See `docs/benchmarks/mpfb-headwear-fit.json`.
 
+On those 128 headwear layers, turning a single neutral reference by
+the projected in-plane head rotation increased IoU from 0.8036 with
+exact translation to 0.9043. Selecting among five fixed source
+orientations increased IoU to 0.9177, and selecting among 49 reached
+0.9576. A paired head-pose estimator using one starting head position
+per facing reached 0.8914 with 49 item views. Averaging crop and flip
+predictions from two independently seeded models increased IoU to
+0.9076. The frozen ensemble reached 0.8969 on 128 new layers from
+two reserved body profiles and poses. With five item views it reached
+0.8834 on that reserved set. Exact position and in-plane rotation
+with one view reached 0.9021 on the reserved set. Measurements used
+unoccluded synthetic targets and the same two helmet designs. See
+`docs/benchmarks/mpfb-headwear-projection.json`.
+
 = What the papers say about the route
 
 == Support for the current direction
