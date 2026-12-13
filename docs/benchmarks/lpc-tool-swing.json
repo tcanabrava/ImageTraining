@@ -95,7 +95,9 @@
         "three_axe_poses": 0.33176829268292685,
         "rigid_grid_search": 0.5496655518394649,
         "reference_bank_grid_search": 0.6955337690631809,
-        "longitudinal_grid_search": 0.6240464210355461
+        "longitudinal_grid_search": 0.6240464210355461,
+        "own_calibrated_walk_art": 0.33176829268292685,
+        "nearest_approved_artwork": 0.3973845488760045
       },
       "hammer": {
         "one_axe_pose": 0.036585365853658534,
@@ -104,7 +106,9 @@
         "dense_axe_motion": 0.2143633129184264,
         "rigid_grid_search": 0.6132437846117591,
         "reference_bank_grid_search": 0.5921828908554572,
-        "longitudinal_grid_search": 0.6288920056100982
+        "longitudinal_grid_search": 0.6288920056100982,
+        "own_calibrated_walk_art": 0.06333445319596352,
+        "nearest_approved_artwork": 0.06332203389830508
       },
       "pickaxe": {
         "one_axe_pose": 0.04084435076962381,
@@ -113,7 +117,9 @@
         "dense_axe_motion": 0.14493000552587953,
         "rigid_grid_search": 0.7689089936280947,
         "reference_bank_grid_search": 0.7231948261157964,
-        "longitudinal_grid_search": 0.7689089936280947
+        "longitudinal_grid_search": 0.7689089936280947,
+        "own_calibrated_walk_art": 0.16814589665653495,
+        "nearest_approved_artwork": 0.1733399344018813
       }
     },
     "south": {
@@ -123,7 +129,9 @@
         "three_axe_poses": 0.12350450329345342,
         "rigid_grid_search": 0.5436190783113116,
         "reference_bank_grid_search": 0.7212730221244064,
-        "longitudinal_grid_search": 0.5521320093457944
+        "longitudinal_grid_search": 0.5521320093457944,
+        "own_calibrated_walk_art": 0.12350450329345342,
+        "nearest_approved_artwork": 0.12315270935960591
       },
       "hammer": {
         "one_axe_pose": 0.031545741324921134,
@@ -132,7 +140,9 @@
         "dense_axe_motion": 0.09837996003425635,
         "rigid_grid_search": 0.5379276775480082,
         "reference_bank_grid_search": 0.5776110862317758,
-        "longitudinal_grid_search": 0.5460577188621928
+        "longitudinal_grid_search": 0.5460577188621928,
+        "own_calibrated_walk_art": 0.18718274111675126,
+        "nearest_approved_artwork": 0.11290078644888082
       },
       "pickaxe": {
         "one_axe_pose": 0.18309859154929578,
@@ -141,7 +151,9 @@
         "dense_axe_motion": 0.09065498360208687,
         "rigid_grid_search": 0.6805636858234909,
         "reference_bank_grid_search": 0.6303702782417113,
-        "longitudinal_grid_search": 0.6805636858234909
+        "longitudinal_grid_search": 0.6805636858234909,
+        "own_calibrated_walk_art": 0.04549085860967049,
+        "nearest_approved_artwork": 0.047698340613871945
       }
     }
   },
@@ -305,6 +317,14 @@
             ],
             "reference": 1.3
           }
+        },
+        "own_calibrated_walk_art": {
+          "4": 0.38,
+          "1": 0.28353658536585363
+        },
+        "nearest_approved_artwork": {
+          "4": 0.4525862068965517,
+          "1": 0.3421828908554572
         }
       },
       "hammer": {
@@ -421,6 +441,14 @@
             ],
             "reference": 1.3
           }
+        },
+        "own_calibrated_walk_art": {
+          "4": 0.12292358803986711,
+          "1": 0.003745318352059925
+        },
+        "nearest_approved_artwork": {
+          "4": 0.11864406779661017,
+          "1": 0.008
         }
       },
       "pickaxe": {
@@ -549,6 +577,14 @@
             ],
             "reference": "walk"
           }
+        },
+        "own_calibrated_walk_art": {
+          "4": 0.16,
+          "1": 0.1762917933130699
+        },
+        "nearest_approved_artwork": {
+          "4": 0.16083916083916083,
+          "1": 0.18584070796460178
         }
       }
     },
@@ -675,6 +711,14 @@
             ],
             "reference": 1.5
           }
+        },
+        "own_calibrated_walk_art": {
+          "4": 0.014450867052023121,
+          "1": 0.23255813953488372
+        },
+        "nearest_approved_artwork": {
+          "4": 0.012539184952978056,
+          "1": 0.23376623376623376
         }
       },
       "hammer": {
@@ -791,6 +835,14 @@
             ],
             "reference": 1.3
           }
+        },
+        "own_calibrated_walk_art": {
+          "4": 0.25,
+          "1": 0.12436548223350254
+        },
+        "nearest_approved_artwork": {
+          "4": 0.17982456140350878,
+          "1": 0.04597701149425287
         }
       },
       "pickaxe": {
@@ -919,6 +971,14 @@
             ],
             "reference": "walk"
           }
+        },
+        "own_calibrated_walk_art": {
+          "4": 0.0291005291005291,
+          "1": 0.06188118811881188
+        },
+        "nearest_approved_artwork": {
+          "4": 0.005449591280653951,
+          "1": 0.08994708994708994
         }
       }
     }

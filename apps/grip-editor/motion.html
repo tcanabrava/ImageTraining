@@ -27,13 +27,17 @@
         <h2>Project</h2>
         <button id="motion-example" class="button review-project" type="button" hidden>Open hammer example</button>
         <button id="swing-example" class="button review-project" type="button" hidden>Open axe swing test</button>
+        <button id="pose-bank-example" class="button review-project" type="button" hidden>Open axe pose bank</button>
         <div class="stack source-actions">
           <label class="button file">Load motion profile<input id="motion-file" type="file" accept=".json,application/json"></label>
           <output id="motion-filename" class="motion-filename"></output>
           <label class="button file">Load base spritesheet<input id="base-file" type="file" accept="image/png"></label>
           <output id="base-filename" class="motion-filename"></output>
+          <label id="reference-target-label" class="field-label" for="reference-target" hidden>Artwork slot</label>
+          <select id="reference-target" hidden><option value="">Default artwork</option></select>
           <label class="button file">Load equipment PNG<input id="reference-file" type="file" accept="image/png"></label>
           <output id="reference-filename" class="motion-filename"></output>
+          <label class="button file">Add frame-aligned pose PNG<input id="add-pose-file" type="file" accept="image/png" disabled></label>
         </div>
         <div class="footer-tools">
           <button id="save-motion" class="text-button" type="button" disabled>Save motion profile</button>
@@ -66,6 +70,8 @@
           <button type="button" class="button compact" data-move="right" aria-label="Move right">→</button>
         </div>
         <div id="frame-offset" class="secondary-copy"></div>
+        <label id="frame-artwork-label" class="field-label" for="frame-artwork" hidden>Frame artwork</label>
+        <select id="frame-artwork" hidden><option value="">Default artwork</option></select>
         <label class="fit-option"><input id="frame-behind-body" type="checkbox" disabled> Behind body on this frame</label>
         <button id="apply-motion-shift" type="button" class="button motion-shift" disabled>Apply shift to all frames</button>
         <div class="edit-actions">

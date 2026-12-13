@@ -39,9 +39,10 @@ def main() -> None:
     infer.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     infer.add_argument("--threads", type=int, default=4)
     infer.add_argument("--alpha-mode", choices=["binary", "soft"], default="binary")
-    motion = commands.add_parser("fit-rigid-motion", help="Apply a saved item motion to one equipment reference PNG")
+    motion = commands.add_parser("fit-rigid-motion", help="Apply a saved motion with optional pose-specific equipment PNGs")
     for name in ("base", "reference", "motion", "output"):
         motion.add_argument("--" + name, type=Path, required=True)
+    motion.add_argument("--pose-reference", metavar="SLOT=PNG", action="append", default=[])
     pilot = commands.add_parser("pilot", help="Offline train, export predictions, and create previews")
     pilot.add_argument("--manifest", type=Path, required=True)
     pilot.add_argument("--config", type=Path, required=True)
@@ -72,8 +73,14 @@ def main() -> None:
                            args.layout, args.output, args.device, args.threads, args.alpha_mode)
             print(json.dumps(report, indent=2))
         elif args.command == "fit-rigid-motion":
-            from .rigid_motion import export_rigid_motion
-            export_rigid_motion(args.base, args.reference, args.motion, args.output)
+            from .rigid_motion import export_rigid_motion, valid_pose_reference_name
+            pose_paths = {}
+            for entry in args.pose_reference:
+                name, separator, path = entry.partition("=")
+                if not separator or not path or not valid_pose_reference_name(name) or name in pose_paths:
+                    raise ValueError("Use one --pose-reference SLOT=PNG for each distinct pose reference")
+                pose_paths[name] = Path(path)
+            export_rigid_motion(args.base, args.reference, args.motion, args.output, pose_paths)
             print(args.output / "equipment.png")
         elif args.command == "pilot":
             from .pilot import run_pilot

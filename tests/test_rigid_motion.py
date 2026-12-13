@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from equipment_fitter.data import rgba
-from equipment_fitter.rigid_motion import export_rigid_motion
+from equipment_fitter.rigid_motion import export_rigid_motion, render_equipment_atlas
 
 
 def test_motion_export_preserves_original_base_and_frame_layout(tmp_path):
@@ -38,8 +38,6 @@ def test_motion_export_preserves_original_base_and_frame_layout(tmp_path):
 
 
 def test_motion_can_switch_between_front_and_behind_per_frame():
-    from equipment_fitter.rigid_motion import render_equipment_atlas
-
     base = Image.new("RGBA", (8, 4))
     for x in (1, 5):
         base.putpixel((x, 1), (12, 14, 16, 255))
@@ -51,3 +49,25 @@ def test_motion_can_switch_between_front_and_behind_per_frame():
     output = render_equipment_atlas(base, reference, motion)
     assert output.getpixel((1, 1))[3] == 0
     assert output.getpixel((5, 1)) == reference.getpixel((1, 1))
+
+
+def test_pose_reference_preserves_grip_and_uses_its_authored_angle():
+    base = Image.new("RGBA", (12, 6))
+    reference = Image.new("RGBA", (6, 6))
+    reference.putpixel((1, 2), (240, 150, 100, 255))
+    alternate = Image.new("RGBA", (6, 6))
+    alternate.putpixel((4, 3), (70, 180, 90, 255))
+    alternate.putpixel((4, 2), (70, 180, 90, 255))
+    first = {"xy": [0, 0], "duration_ms": 80, "offset_px": [2, 1], "angle_degrees": 0}
+    selected = {**first, "xy": [6, 0], "angle_degrees": 80, "pose_reference": "raised"}
+    motion = {"schema_version": 1, "frame_size": [6, 6], "source_grip_px": [1, 2],
+              "mirror_reference": False, "behind_body": False, "frames": [first, selected],
+              "pose_references": {"raised": {"grip_px": [4, 3], "angle_degrees": 80}}}
+
+    result = render_equipment_atlas(base, reference, motion, {"raised": alternate})
+    assert result.getpixel((3, 3)) == reference.getpixel((1, 2))
+    assert result.getpixel((9, 3)) == alternate.getpixel((4, 3))
+    assert result.getpixel((9, 2)) == alternate.getpixel((4, 2))
+    assert result.crop((6, 0, 12, 6)).getbbox() == (3, 2, 4, 4)
+    with pytest.raises(ValueError, match="needs the pose reference 'raised'"):
+        render_equipment_atlas(base, reference, motion)

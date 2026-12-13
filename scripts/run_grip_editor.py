@@ -22,7 +22,7 @@ from headwear_fit import estimate_tracks, model_instance
 
 WORKSPACE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORKSPACE / "src"))
-from equipment_fitter.rigid_motion import motion_layout, render_equipment_atlas
+from equipment_fitter.rigid_motion import motion_layout, render_equipment_atlas, valid_pose_reference_name
 
 APP = WORKSPACE / "apps/grip-editor"
 CACHE = WORKSPACE / "data/cache/cotracker3"
@@ -44,6 +44,11 @@ MOTION_EXAMPLE = {
 SWING_EXAMPLE = {
     name: WORKSPACE / "runs/lpc-tool-swing/axe-west" / name
     for name in ("base.png", "reference.png", "motion.json")
+}
+POSE_BANK_EXAMPLE = {
+    **{key: WORKSPACE / "runs/lpc-tool-swing/axe-west" / name for key, name in
+       (("base.png", "base.png"), ("reference.png", "reference.png"), ("motion.json", "pose-bank-diagnostic-motion.json"))},
+    **{f"cel-{index}.png": WORKSPACE / "runs/lpc-tool-swing/axe-west/poses" / f"cel-{index}.png" for index in (5, 3, 0)},
 }
 
 
@@ -336,10 +341,13 @@ class EditorHandler(BaseHTTPRequestHandler):
             self.send_data((APP / name).read_bytes(), content_type)
         elif path == "/api/motion-example":
             self.send_json({"available": all(file.is_file() for file in MOTION_EXAMPLE.values()),
-                            "swing_available": all(file.is_file() for file in SWING_EXAMPLE.values())})
+                            "swing_available": all(file.is_file() for file in SWING_EXAMPLE.values()),
+                            "pose_bank_available": all(file.is_file() for file in POSE_BANK_EXAMPLE.values())})
         elif path.startswith("/motion-example/"):
             name = path.removeprefix("/motion-example/")
-            asset = SWING_EXAMPLE.get(name.removeprefix("swing/")) if name.startswith("swing/") else MOTION_EXAMPLE.get(name)
+            folder, _, filename = name.rpartition("/")
+            example = {"": MOTION_EXAMPLE, "swing": SWING_EXAMPLE, "pose-bank": POSE_BANK_EXAMPLE}.get(folder, {})
+            asset = example.get(filename)
             if asset is None or not asset.is_file():
                 self.send_json({"error": "Motion example is unavailable."}, 404)
             else:
@@ -446,7 +454,11 @@ class EditorHandler(BaseHTTPRequestHandler):
             raise ValueError("Invalid number of motion frames.")
         base = read_png(payload["base"], MAX_DIMENSION if preview else MAX_SHEET_SIDE)[1]
         reference = read_png(payload["reference"])[1]
-        layer = render_equipment_atlas(base, reference, motion)
+        pose_images = payload.get("pose_references", {})
+        if not isinstance(pose_images, dict) or any(not valid_pose_reference_name(name) for name in pose_images):
+            raise ValueError("Invalid pose reference attachments.")
+        images = {name: read_png(value)[1] for name, value in pose_images.items()}
+        layer = render_equipment_atlas(base, reference, motion, images)
         png = io.BytesIO()
         layer.save(png, format="PNG")
         if preview:

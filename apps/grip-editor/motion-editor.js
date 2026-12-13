@@ -5,7 +5,7 @@ const scene = byId("scene");
 const context = scene.getContext("2d");
 const state = {
   motion: null, base: null, reference: null, frames: [], frame: 0, originalOffsets: [], originalLayering: [], undo: [],
-  sharedShift: [0, 0], layer: null, preview: null, view: "composite", exporting: false,
+  originalArtwork: [], poseImages: new Map(), sharedShift: [0, 0], layer: null, preview: null, view: "composite", exporting: false,
 };
 const loadRevisions = {motion: 0, base: 0, reference: 0};
 const moves = {left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]};
@@ -40,14 +40,19 @@ async function loadPng(blob, name, maximum) {
 function validateMotion(motion) {
   const size = motion?.frame_size;
   const point = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+  const slots = motion?.pose_references === undefined ? {} : motion.pose_references;
+  const grip = (p) => point(p) && p.every((value, axis) => value >= 0 && value < size[axis]);
   if (motion?.schema_version !== 1 || !point(size) ||
       !size.every((value) => Number.isInteger(value) && 2 <= value && value <= 512) ||
-      !point(motion.source_grip_px) || !motion.source_grip_px.every((value, axis) => value >= 0 && value < size[axis]) ||
+      !grip(motion.source_grip_px) ||
       ![motion.mirror_reference, motion.behind_body].every((value) => typeof value === "boolean") ||
+      !slots || typeof slots !== "object" || Array.isArray(slots) || !Object.entries(slots).every(([name, meta]) =>
+        name !== "default" && /^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$/.test(name) && grip(meta?.grip_px) && Number.isFinite(meta.angle_degrees)) ||
       !Array.isArray(motion.frames) || !motion.frames.length || motion.frames.length > 120 ||
       !motion.frames.every((record) => point(record?.xy) && record.xy.every((n) => Number.isInteger(n) && n >= 0) &&
         Number.isInteger(record.duration_ms) && record.duration_ms > 0 && point(record.offset_px) &&
-        Number.isFinite(record.angle_degrees) && (record.behind_body === undefined || typeof record.behind_body === "boolean"))) {
+        Number.isFinite(record.angle_degrees) && (record.behind_body === undefined || typeof record.behind_body === "boolean") &&
+        (record.pose_reference == null || (typeof record.pose_reference === "string" && Object.hasOwn(slots, record.pose_reference))))) {
     throw new Error("Choose a valid version 1 rigid motion profile.");
   }
   return motion;
@@ -88,9 +93,34 @@ function makeTimeline() {
   }));
 }
 
-function ready() {
+function referenceReady() {
   return state.frames.length > 0 && state.reference &&
     state.motion.frame_size.every((size, axis) => size === (axis ? state.reference.image.height : state.reference.image.width));
+}
+
+function ready(records = [state.motion?.frames[state.frame]]) {
+  return referenceReady() && records.every((record) => !record.pose_reference || state.poseImages.has(record.pose_reference));
+}
+
+function artworkPayload(records) {
+  const names = new Set(records.map(({pose_reference}) => pose_reference).filter(Boolean));
+  return Object.fromEntries([...names].map((name) => [name, state.poseImages.get(name).url]));
+}
+
+function updateArtworkChoices(record) {
+  const names = Object.keys(state.motion?.pose_references ?? {});
+  for (const [selectId, labelId, selected] of [
+    ["reference-target", "reference-target-label", byId("reference-target").value],
+    ["frame-artwork", "frame-artwork-label", record?.pose_reference ?? ""],
+  ]) {
+    const select = byId(selectId);
+    select.replaceChildren(new Option("Default artwork", ""), ...names.map((name) => new Option(name, name)));
+    select.value = names.includes(selected) ? selected : "";
+    select.hidden = byId(labelId).hidden = names.length === 0;
+  }
+  byId("frame-artwork").disabled = !record;
+  const selected = byId("reference-target").value;
+  byId("reference-filename").textContent = (selected ? state.poseImages.get(selected) : state.reference)?.name ?? "";
 }
 
 // Match the renderer's round-to-even behavior at half pixels.
@@ -120,7 +150,8 @@ function refresh() {
   const frame = state.frames[state.frame];
   const record = frame && state.motion.frames[state.frame];
   const layerEdited = record && frameBehindBody(record) !== (state.originalLayering[state.frame] ?? state.motion.behind_body);
-  const edited = record && (layerEdited || record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]));
+  const artworkEdited = record && (record.pose_reference ?? null) !== (state.originalArtwork[state.frame] ?? null);
+  const edited = record && (layerEdited || artworkEdited || record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]));
   const compatible = ready();
   byId("frame-name").textContent = frame ? `Frame ${String(state.frame + 1).padStart(2, "0")}` : "Load a base and motion profile";
   byId("frame-count").textContent = `${state.frames.length} frames`;
@@ -128,12 +159,15 @@ function refresh() {
   byId("frame-state").hidden = !edited;
   byId("resolution").textContent = frame ? `${frame.width} × ${frame.height} · ${record.duration_ms} ms` : "";
   byId("canvas-hint").textContent = compatible ? (frameBehindBody(record) ? "Behind-body layer" : "Front layer") :
-    "Load a compatible motion profile, base sheet, and equipment PNG.";
+    referenceReady() && record?.pose_reference ? `Load artwork into the ${record.pose_reference} slot.` :
+      "Load a compatible motion profile, base sheet, and equipment PNG.";
   byId("export-frame").disabled = !state.layer;
-  byId("export-motion").disabled = !compatible || state.exporting;
+  byId("export-motion").disabled = !ready(state.motion?.frames) || state.exporting;
   byId("save-motion").disabled = !state.motion;
   byId("undo-motion").disabled = !state.undo.length;
-  byId("reset-motion").disabled = !record || (!layerEdited && !record.offset_px.some((value, axis) => value !== sharedOffset(state.frame)[axis]));
+  byId("reset-motion").disabled = !record || (!layerEdited && !artworkEdited && !record.offset_px.some((value, axis) => value !== sharedOffset(state.frame)[axis]));
+  byId("add-pose-file").disabled = !referenceReady();
+  updateArtworkChoices(record);
   byId("frame-behind-body").disabled = !compatible;
   byId("frame-behind-body").checked = Boolean(frameBehindBody(record));
   byId("apply-motion-shift").disabled = !compatible || !frameShift(state.frame).some(Boolean);
@@ -179,7 +213,8 @@ async function preview() {
   const motion = {...state.motion, frames: [record]};
   try {
     const blob = await renderRequest("/api/motion-preview", {
-      base: state.frames[state.frame].toDataURL("image/png"), reference: state.reference.url, motion,
+      base: state.frames[state.frame].toDataURL("image/png"), reference: state.reference.url,
+      pose_references: artworkPayload(motion.frames), motion,
     }, controller.signal);
     const image = await createImageBitmap(blob);
     if (controller.signal.aborted) { image.close(); return; }
@@ -190,12 +225,15 @@ async function preview() {
   }
 }
 
-function setInputs(updates) {
+function setInputs(updates, poseImages = new Map()) {
   if (updates.motion) {
     state.originalOffsets = updates.motion.frames.map(({offset_px}) => [...offset_px]);
     state.originalLayering = updates.motion.frames.map(({behind_body}) => behind_body);
+    state.originalArtwork = updates.motion.frames.map(({pose_reference}) => pose_reference);
     state.sharedShift = [0, 0];
     state.undo = [];
+    for (const art of state.poseImages.values()) art.image.close();
+    state.poseImages = poseImages;
   }
   for (const [key, value] of Object.entries(updates)) {
     if (key !== "motion") state[key]?.image.close();
@@ -255,41 +293,97 @@ for (const key of ["motion", "base", "reference"]) {
     const file = event.target.files[0];
     if (!file) return;
     const revision = ++loadRevisions[key];
+    const slot = key === "reference" ? byId("reference-target").value : "";
+    const motion = state.motion;
     event.target.value = "";
     try {
       const value = key === "motion" ? validateMotion(JSON.parse(await file.text())) :
         await loadPng(file, file.name, key === "base" ? 4096 : 512);
-      if (revision !== loadRevisions[key]) {
+      if (revision !== loadRevisions[key] || (slot && motion !== state.motion)) {
         if (key !== "motion") value.image.close();
         return;
       }
-      byId(`${key}-filename`).textContent = file.name;
       status(`${file.name} loaded.`);
-      setInputs({[key]: value});
+      if (slot) {
+        if (value.image.width !== motion.frame_size[0] || value.image.height !== motion.frame_size[1]) {
+          value.image.close();
+          throw new Error("The pose PNG must match one frame of the motion profile.");
+        }
+        state.poseImages.get(slot)?.image.close();
+        state.poseImages.set(slot, value);
+        preview();
+      } else {
+        byId(`${key}-filename`).textContent = file.name;
+        setInputs({[key]: value});
+      }
     } catch (error) {
       if (revision === loadRevisions[key]) status(error.message, true);
     }
   });
 }
 
-async function loadExample(path, labels) {
+byId("reference-target").addEventListener("change", () => updateArtworkChoices(state.motion?.frames[state.frame]));
+byId("frame-artwork").addEventListener("change", (event) => {
+  if (!state.motion || !state.frames.length) return;
+  rememberFrames([state.frame]);
+  const record = state.motion.frames[state.frame];
+  if (event.target.value) record.pose_reference = event.target.value;
+  else delete record.pose_reference;
+  byId("reference-target").value = event.target.value;
+  preview();
+});
+
+byId("add-pose-file").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file || !referenceReady()) return;
+  event.target.value = "";
+  const motion = state.motion;
+  const index = state.frame;
+  try {
+    const art = await loadPng(file, file.name, 512);
+    if (motion !== state.motion) { art.image.close(); return; }
+    const record = motion.frames[index];
+    const [width, height] = motion.frame_size;
+    const [sourceX, sourceY] = motion.source_grip_px;
+    const grip = [(motion.mirror_reference ? width - sourceX : sourceX) + record.offset_px[0], sourceY + record.offset_px[1]];
+    if (art.image.width !== width || art.image.height !== height || !grip.every((point, axis) => point >= 0 && point < motion.frame_size[axis])) {
+      art.image.close();
+      throw new Error("Use a frame-sized pose PNG with the current grip inside the frame.");
+    }
+    motion.pose_references ??= {};
+    let number = 1;
+    while (Object.hasOwn(motion.pose_references, `pose-${number}`)) number++;
+    const slot = `pose-${number}`;
+    rememberFrames([index]);
+    motion.pose_references[slot] = {grip_px: grip, angle_degrees: record.angle_degrees};
+    state.poseImages.set(slot, art);
+    record.pose_reference = slot;
+    updateArtworkChoices(motion.frames[state.frame]);
+    byId("reference-target").value = slot;
+    status(`Added ${file.name} as ${slot} on frame ${index + 1}.`);
+    preview();
+  } catch (error) { status(error.message, true); }
+});
+
+async function loadExample(path, labels, slots = []) {
   const revisions = Object.fromEntries(Object.keys(loadRevisions).map((key) => [key, ++loadRevisions[key]]));
   try {
-    const assets = await Promise.all(["base.png", "reference.png", "motion.json"].map(async (name) => {
+    const assets = await Promise.all(["base.png", "reference.png", "motion.json", ...slots.map((slot) => `${slot}.png`)].map(async (name) => {
       const response = await fetch(`${path}/${name}`);
       if (!response.ok) throw new Error("The motion example is unavailable.");
       return name.endsWith(".json") ? validateMotion(await response.json()) :
         loadPng(await response.blob(), name, name === "base.png" ? 4096 : 512);
     }));
-    const [base, reference, motion] = assets;
+    const [base, reference, motion, ...art] = assets;
     if (Object.keys(revisions).some((key) => revisions[key] !== loadRevisions[key])) {
-      base.image.close(); reference.image.close(); return;
+      for (const value of [base, reference, ...art]) value.image.close();
+      return;
     }
     byId("base-filename").textContent = labels.base;
     byId("reference-filename").textContent = labels.reference;
     byId("motion-filename").textContent = labels.motion;
     status(`${labels.reference} example loaded.`);
-    setInputs({base, reference, motion});
+    setInputs({base, reference, motion}, new Map(slots.map((slot, index) => [slot, art[index]])));
   } catch (error) {
     if (Object.keys(revisions).every((key) => revisions[key] === loadRevisions[key])) status(error.message, true);
   }
@@ -301,6 +395,9 @@ byId("motion-example").addEventListener("click", () => loadExample("/motion-exam
 byId("swing-example").addEventListener("click", () => loadExample("/motion-example/swing", {
   base: "LPC swing · west", reference: "Axe", motion: "Three calibrated swing poses",
 }));
+byId("pose-bank-example").addEventListener("click", () => loadExample("/motion-example/pose-bank", {
+  base: "LPC swing · west", reference: "Axe", motion: "Target-guided pose bank diagnostic",
+}, ["cel-5", "cel-3", "cel-0"]));
 
 for (const button of document.querySelectorAll("[data-view]")) {
   button.addEventListener("click", () => { state.view = button.dataset.view; refresh(); });
@@ -329,6 +426,8 @@ byId("reset-motion").addEventListener("click", () => {
   record.offset_px = sharedOffset(state.frame);
   if (state.originalLayering[state.frame] === undefined) delete record.behind_body;
   else record.behind_body = state.originalLayering[state.frame];
+  if (state.originalArtwork[state.frame] === undefined) delete record.pose_reference;
+  else record.pose_reference = state.originalArtwork[state.frame];
   preview();
 });
 byId("apply-motion-shift").addEventListener("click", () => {
@@ -358,12 +457,13 @@ byId("export-frame").addEventListener("click", () => {
   if (state.layer) download(state.layer.blob, `equipment-${String(state.frame + 1).padStart(3, "0")}.png`);
 });
 byId("export-motion").addEventListener("click", async () => {
-  if (!ready() || state.exporting) return;
+  if (!ready(state.motion?.frames) || state.exporting) return;
   state.exporting = true;
   refresh();
   try {
     const blob = await renderRequest("/api/motion-export", {
-      base: state.base.url, reference: state.reference.url, motion: state.motion,
+      base: state.base.url, reference: state.reference.url,
+      pose_references: artworkPayload(state.motion.frames), motion: state.motion,
     });
     download(blob, "equipment-motion.zip");
     status("Exported the transparent equipment atlas and frame layout.");
@@ -376,7 +476,8 @@ byId("export-motion").addEventListener("click", async () => {
 });
 
 refresh();
-fetch("/api/motion-example").then((response) => response.json()).then(({available, swing_available}) => {
+fetch("/api/motion-example").then((response) => response.json()).then(({available, swing_available, pose_bank_available}) => {
   byId("motion-example").hidden = !available;
   byId("swing-example").hidden = !swing_available;
+  byId("pose-bank-example").hidden = !pose_bank_available;
 }).catch(() => {});

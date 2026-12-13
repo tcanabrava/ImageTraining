@@ -28,6 +28,8 @@ example** loads the corrected LPC walk when the files from the
 [rigid motion experiment](TRAINING.md#apply-a-reusable-rigid-motion) are available.
 **Open axe swing test** loads the 128-pixel swing benchmark after running
 `PYTHONPATH=src python scripts/measure_lpc_tool_swing.py`.
+**Open axe pose bank** loads the same swing with three approved artwork
+slots and a target-guided selection for the two measured swing cels.
 
 Choose a frame on the timeline and use the arrow buttons to nudge the
 equipment on that frame. With the preview focused, the keyboard arrows
@@ -40,6 +42,13 @@ to that item, or **Save motion profile** to reuse it from the CLI or editor.
 Use **Behind body on this frame** when an item crosses in front of the
 character during a motion. The change is stored with that frame, and
 **Undo edit** restores its previous layer order.
+
+To keep different artwork for a pose, select the frame and use **Add
+frame-aligned pose PNG**. Use an equipment-only image placed on that frame's
+canvas. The editor records the current grip and rotation for the new
+artwork slot. Use **Frame artwork** to switch between slots while keeping
+the frame's grip, rotation, and layer order. When reopening the profile,
+choose each saved slot under **Artwork slot** and reload its PNG separately.
 
 **Export frame** saves the selected transparent layer. **Export layers**
 saves a ZIP with the equipment-only atlas and its frame layout and timing.

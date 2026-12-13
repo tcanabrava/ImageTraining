@@ -1007,6 +1007,33 @@ of position and uses the same rendering path for export. See
 `docs/benchmarks/lpc-tool-swing.json` and the
 #link("https://opengameart.org/content/lpc-hand-tools")[LPC Hand Tools artwork and credits].
 
+== Selecting approved artwork within the swing
+
+We fitted each item's own approved swing cels, interpolated that item’s
+track, and compared its default walk sprite with the approved swing
+drawing closest in time. Both methods used the same placement and layer
+order. The two measured cels remained excluded from calibration.
+
+#tbl(
+  columns: (auto, auto, auto, auto),
+  [View], [Item], [Walk sprite], [Nearest approved drawing],
+  [West], [Axe], [0.3318], [0.3974],
+  [West], [Hammer], [0.0633], [0.0633],
+  [West], [Pickaxe], [0.1681], [0.1733],
+  [South], [Axe], [0.1235], [0.1232],
+  [South], [Hammer], [0.1872], [0.1129],
+  [South], [Pickaxe], [0.0455], [0.0477],
+)
+
+The west axe benefited most from time-based selection. The same approved
+artwork reached 0.6955 in the target-guided position and artwork search.
+The gap measures the combined effect of pose estimation and reference
+selection on this clip. The rigid profile now stores alternate source
+grips and drawing angles. Selecting another drawing preserves the target
+grip and applies only the difference between its authored angle and the
+desired angle. The CLI and Grip Studio replayed the diagnostic profile
+with identical equipment-only pixels.
+
 = What the papers say about the route
 
 == Support for the current direction

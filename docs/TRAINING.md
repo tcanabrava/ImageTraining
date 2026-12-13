@@ -122,6 +122,26 @@ For swings that pass in front of the body, a frame record can override
 `behind_body`. The profile-level setting supplies the default for frames
 without an override.
 
+For pose-specific artwork, set `pose_reference` on any frame and supply
+the matching slot via `--pose-reference SLOT=PNG`. The profile's
+`pose_references` entries record each drawing's `grip_px` and
+`angle_degrees` in the output facing. The renderer aligns the chosen grip
+with the current frame and applies the difference between the two angles.
+The default image still uses `--reference` and the profile's default
+mirroring setting. The pose-specific PNGs are drawn as supplied.
+
+```bash
+PYTHONPATH=src python scripts/measure_lpc_tool_swing.py
+PYTHONPATH=src python -m equipment_fitter fit-rigid-motion \
+  --base runs/lpc-tool-swing/axe-west/base.png \
+  --reference runs/lpc-tool-swing/axe-west/reference.png \
+  --motion runs/lpc-tool-swing/axe-west/pose-bank-diagnostic-motion.json \
+  --pose-reference cel-5=runs/lpc-tool-swing/axe-west/poses/cel-5.png \
+  --pose-reference cel-3=runs/lpc-tool-swing/axe-west/poses/cel-3.png \
+  --pose-reference cel-0=runs/lpc-tool-swing/axe-west/poses/cel-0.png \
+  --output runs/axe-pose-bank-export
+```
+
 The cross-body check reuses the saved west-facing profile on the LPC
 female walk. Prepare the second body and rerun the comparison after
 generating the profiles above.

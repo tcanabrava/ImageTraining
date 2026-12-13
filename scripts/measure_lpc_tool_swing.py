@@ -128,6 +128,56 @@ def interpolate_poses(order, known, query):
                             for component in poses.T])
 
 
+def swing_profile(config, cels, order, poses):
+    size = config["frame_size"]
+    return {"schema_version": 1, "frame_size": [size, size], "source_grip_px": config["reference_grip_px"],
+            "mirror_reference": False, "behind_body": False, "frames": [
+                {"xy": [ordinal * size, 0], "duration_ms": config["frame_duration_ms"],
+                 "offset_px": [float(value) for value in poses[index][:2]], "angle_degrees": float(poses[index][2]),
+                 "behind_body": cels[index]["behind_body"]} for ordinal, index in enumerate(order)]}
+
+
+def score_atlas(atlas, cels, order, queries, size):
+    return {index: silhouette_iou(tile(atlas, order.index(index), 0, size), cels[index]["visible"]) for index in queries}
+
+
+def export_pose_bank(config, order, cels, anchors, fits, bank_fits, base, reference, output):
+    size = config["frame_size"]
+    grip = np.array(config["reference_grip_px"])
+    queries = config["score_cels"]
+    art = {f"cel-{index}": cels[index]["full"] for index in anchors}
+    poses = dict(zip(cels, interpolate_poses(order, {key: fits[key] for key in anchors}, cels), strict=True))
+    calibrated = swing_profile(config, cels, order, poses)
+    rigid = render_equipment_atlas(base, reference, calibrated)
+    calibrated["pose_references"] = {f"cel-{index}": {"grip_px": (grip + fits[index]["pose"][:2]).tolist(),
+                                                       "angle_degrees": fits[index]["pose"][2]} for index in anchors}
+    for record, index in zip(calibrated["frames"], order, strict=True):
+        approved = min(anchors, key=lambda anchor: abs(order.index(index) - order.index(anchor)))
+        record["pose_reference"] = f"cel-{approved}"
+    nearest = render_equipment_atlas(base, reference, calibrated, art)
+    nearest.save(output / "nearest-approved-equipment.png")
+    save_json(output / "nearest-approved-motion.json", calibrated)
+
+    # This profile replays the target-guided selection from the diagnostic.
+    measured = {index: bank_fits[index]["pose"] if index in bank_fits else (0, 0, 0) for index in cels}
+    diagnostic = swing_profile(config, cels, order, measured)
+    diagnostic["pose_references"] = {key: {"grip_px": grip.tolist(), "angle_degrees": 0} for key in art}
+    for record, index in zip(diagnostic["frames"], order, strict=True):
+        record["pose_reference"] = f"cel-{bank_fits[index]['reference'] if index in bank_fits else index}"
+    bank = render_equipment_atlas(base, reference, diagnostic, art)
+    for index, value in score_atlas(bank, cels, order, queries, size).items():
+        if not np.isclose(value, bank_fits[index]["iou"]):
+            raise ValueError(f"Rendered pose bank and silhouette search disagree at cel {index}")
+    bank.save(output / "pose-bank-diagnostic-equipment.png")
+    save_json(output / "pose-bank-diagnostic-motion.json", diagnostic)
+    poses_dir = output / "poses"
+    poses_dir.mkdir(exist_ok=True)
+    for name, image in art.items():
+        image.save(poses_dir / f"{name}.png")
+    return {"own_calibrated_walk_art": score_atlas(rigid, cels, order, queries, size),
+            "nearest_approved_artwork": score_atlas(nearest, cels, order, queries, size)}
+
+
 def evaluate_view(config, view, body, assets, output):
     size = config["frame_size"]
     grip = tuple(config["reference_grip_px"])
@@ -166,11 +216,7 @@ def evaluate_view(config, view, body, assets, output):
             if method == "dense_axe_motion" and name == "axe":
                 continue
             by_cel = dict(zip(cels, poses, strict=True))
-            profile = {"schema_version": 1, "frame_size": [size, size], "source_grip_px": grip,
-                       "mirror_reference": False, "behind_body": False, "frames": [
-                           {"xy": [ordinal * size, 0], "duration_ms": config["frame_duration_ms"],
-                            "offset_px": by_cel[index][:2].tolist(), "angle_degrees": float(by_cel[index][2]),
-                            "behind_body": cels[index]["behind_body"]} for ordinal, index in enumerate(order)]}
+            profile = swing_profile(config, cels, order, by_cel)
             predicted = render_equipment_atlas(base, reference, profile)
             if method == "target_fitted_rigid":
                 predicted.save(dest / "rigid-grid-equipment.png")
@@ -183,8 +229,7 @@ def evaluate_view(config, view, body, assets, output):
                 predicted.save(dest / "equipment.png")
                 save_json(dest / "motion.json", profile)
                 save_json(dest / "layout.json", motion_layout(profile))
-            results[name][method] = {index: silhouette_iou(tile(predicted, order.index(index), 0, size), cels[index]["visible"])
-                                     for index in queries}
+            results[name][method] = score_atlas(predicted, cels, order, queries, size)
         results[name]["rigid_grid_search"] = fits
         results[name]["layer_order"] = {
             "front_entire_clip": {index: silhouette_iou(cel["full"], cel["visible"]) for index, cel in cels.items()},
@@ -204,6 +249,8 @@ def evaluate_view(config, view, body, assets, output):
             results[name]["reference_bank_grid_search"][index] = fit_silhouette(bank, cel["visible"], valid, grip)
             stretched = fit_silhouette(variants, cel["visible"], valid, grip)
             results[name]["longitudinal_grid_search"][index] = max((stretched, fits[index]), key=lambda fit: fit["iou"])
+        results[name].update(export_pose_bank(config, order, cels, tool["references"], fits,
+                                              results[name]["reference_bank_grid_search"], base, reference, dest))
     return results
 
 
