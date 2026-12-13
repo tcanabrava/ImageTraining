@@ -768,6 +768,31 @@ the visibility stage needs validation with authored, pre-cut art
 separately from isolated render layers. See
 `docs/benchmarks/mpfb-equipment-fitting-full.json`.
 
+== Learned sword and axe guides on Iris
+
+Iris job `6525069` completed 1,400 updates on one V100 in 134 seconds,
+using 12,288 training examples and 384 validation examples. The model
+predicted a grip and a projected axis endpoint from clean body frames
+and supplied reference guides. The test kept the reference view and
+visibility model fixed and scored 96 sword and 96 axe overlays at
+576 × 576.
+
+#tbl(
+  columns: (auto, auto, auto, auto),
+  [Item], [Existing fit], [New grip only], [New grip and axis],
+  [Sword], [0.0985], [0.1729], [0.2229],
+  [Axe], [0.0926], [0.1596], [0.2021],
+)
+
+The two guides improved visible IoU by at least 0.02 on 136 of the 192
+frames and reduced it by at least 0.02 on 37. Mean grip error fell from
+15.17 to 6.76 pixels for swords and from 15.30 to 6.82 pixels for axes.
+Axis endpoints still missed by 30.90 and 22.35 pixels, respectively.
+The six independently authored LPC axe frames fell from 0.6120 to
+0.0361 IoU with the new guides. The improvement is established on the
+Blender test. The LPC probe shows a substantial remaining style gap.
+See `docs/benchmarks/mpfb-weapon-guides-iris.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

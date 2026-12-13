@@ -1,0 +1,281 @@
+{
+  "training": {
+    "device": "cuda",
+    "training_examples": 12288,
+    "validation_examples": 384,
+    "best_step": 1400,
+    "trace": [
+      {
+        "step": 1,
+        "validation_loss": 2.568388879299164,
+        "grip_error": 0.06972339283674955,
+        "endpoint_error": 0.10846750934918721
+      },
+      {
+        "step": 100,
+        "validation_loss": 1.0052424669265747,
+        "grip_error": 0.014628931026284894,
+        "endpoint_error": 0.03229608619585633
+      },
+      {
+        "step": 200,
+        "validation_loss": 0.941988155245781,
+        "grip_error": 0.013237052131444216,
+        "endpoint_error": 0.03135984747981032
+      },
+      {
+        "step": 300,
+        "validation_loss": 0.8819510738054911,
+        "grip_error": 0.010574849361243347,
+        "endpoint_error": 0.03161029734959205
+      },
+      {
+        "step": 400,
+        "validation_loss": 0.8531071245670319,
+        "grip_error": 0.009300947344551483,
+        "endpoint_error": 0.028473148277650278
+      },
+      {
+        "step": 500,
+        "validation_loss": 0.8313237180312475,
+        "grip_error": 0.008194941251228252,
+        "endpoint_error": 0.02980134015281995
+      },
+      {
+        "step": 600,
+        "validation_loss": 0.8897868494192759,
+        "grip_error": 0.010903950198553503,
+        "endpoint_error": 0.031146084889769554
+      },
+      {
+        "step": 700,
+        "validation_loss": 0.8424728959798813,
+        "grip_error": 0.009156806743703783,
+        "endpoint_error": 0.029120073498537142
+      },
+      {
+        "step": 800,
+        "validation_loss": 0.8152100344498953,
+        "grip_error": 0.008629126319040855,
+        "endpoint_error": 0.02598535626505812
+      },
+      {
+        "step": 900,
+        "validation_loss": 0.8215178400278091,
+        "grip_error": 0.008502486433523396,
+        "endpoint_error": 0.028127812935660284
+      },
+      {
+        "step": 1000,
+        "validation_loss": 0.7962393263975779,
+        "grip_error": 0.008188006623337666,
+        "endpoint_error": 0.025100421781341236
+      },
+      {
+        "step": 1100,
+        "validation_loss": 0.7929641157388687,
+        "grip_error": 0.007475465885363519,
+        "endpoint_error": 0.026451428265621264
+      },
+      {
+        "step": 1200,
+        "validation_loss": 0.7814209212859472,
+        "grip_error": 0.007543922634795308,
+        "endpoint_error": 0.024818206050743658
+      },
+      {
+        "step": 1300,
+        "validation_loss": 0.7747744470834732,
+        "grip_error": 0.007385304391694565,
+        "endpoint_error": 0.02415914360123376
+      },
+      {
+        "step": 1400,
+        "validation_loss": 0.7728331834077835,
+        "grip_error": 0.007618579392631848,
+        "endpoint_error": 0.023408498847857118
+      }
+    ]
+  },
+  "canvas": 576,
+  "by_category": {
+    "sword": {
+      "frames": 96,
+      "baseline": 0.098493,
+      "grip_only": 0.172863,
+      "two_guides": 0.222864,
+      "grip_error_px": 6.763736,
+      "endpoint_error_px": 30.899972,
+      "improved_by_two_points": 69,
+      "declined_by_two_points": 16
+    },
+    "axe": {
+      "frames": 96,
+      "baseline": 0.092607,
+      "grip_only": 0.159616,
+      "two_guides": 0.202097,
+      "grip_error_px": 6.818957,
+      "endpoint_error_px": 22.350802,
+      "improved_by_two_points": 67,
+      "declined_by_two_points": 21
+    }
+  },
+  "job": {
+    "id": 6525069,
+    "cluster": "iris",
+    "node": "iris-185",
+    "state": "COMPLETED",
+    "elapsed_seconds": 134
+  },
+  "independent_lpc_probe": {
+    "axe": {
+      "category": "axe",
+      "frames": 6,
+      "static": 0.563308,
+      "placement": 0.611978,
+      "fitted": 0.611978,
+      "weapon_placement": 0.036098,
+      "weapon_fitted": 0.036098,
+      "results": [
+        {
+          "frame": 1,
+          "static": 0.5141700404858299,
+          "placement": 0.8730964467005076,
+          "fitted": 0.8730964467005076,
+          "weapon_placement": 0.07142857142857142,
+          "weapon_fitted": 0.07142857142857142
+        },
+        {
+          "frame": 2,
+          "static": 0.5141700404858299,
+          "placement": 0.6952380952380952,
+          "fitted": 0.6952380952380952,
+          "weapon_placement": 0.0299625468164794,
+          "weapon_fitted": 0.0299625468164794
+        },
+        {
+          "frame": 3,
+          "static": 0.5141700404858299,
+          "placement": 0.9114583333333334,
+          "fitted": 0.9114583333333334,
+          "weapon_placement": 0.05825242718446602,
+          "weapon_fitted": 0.05825242718446602
+        },
+        {
+          "frame": 5,
+          "static": 0.7235023041474654,
+          "placement": 0.4307692307692308,
+          "fitted": 0.4307692307692308,
+          "weapon_placement": 0.02040816326530612,
+          "weapon_fitted": 0.02040816326530612
+        },
+        {
+          "frame": 6,
+          "static": 0.3903345724907063,
+          "placement": 0.31899641577060933,
+          "fitted": 0.31899641577060933,
+          "weapon_placement": 0.015772870662460567,
+          "weapon_fitted": 0.015772870662460567
+        },
+        {
+          "frame": 7,
+          "static": 0.7235023041474654,
+          "placement": 0.4423076923076923,
+          "fitted": 0.4423076923076923,
+          "weapon_placement": 0.020761245674740483,
+          "weapon_fitted": 0.020761245674740483
+        }
+      ]
+    },
+    "legion": {
+      "category": "armor",
+      "frames": 6,
+      "static": 0.967836,
+      "placement": 0.969176,
+      "fitted": 0.822021,
+      "results": [
+        {
+          "frame": 1,
+          "static": 0.9956140350877193,
+          "placement": 0.9956140350877193,
+          "fitted": 0.8421052631578947
+        },
+        {
+          "frame": 2,
+          "static": 0.9078947368421053,
+          "placement": 0.9118942731277533,
+          "fitted": 0.8
+        },
+        {
+          "frame": 3,
+          "static": 0.9956140350877193,
+          "placement": 0.9956140350877193,
+          "fitted": 0.8508771929824561
+        },
+        {
+          "frame": 5,
+          "static": 0.9956140350877193,
+          "placement": 0.9956140350877193,
+          "fitted": 0.8289473684210527
+        },
+        {
+          "frame": 6,
+          "static": 0.9166666666666666,
+          "placement": 0.920704845814978,
+          "fitted": 0.78125
+        },
+        {
+          "frame": 7,
+          "static": 0.9956140350877193,
+          "placement": 0.9956140350877193,
+          "fitted": 0.8289473684210527
+        }
+      ]
+    },
+    "plate": {
+      "category": "armor",
+      "frames": 6,
+      "static": 0.948442,
+      "placement": 0.949211,
+      "fitted": 0.816584,
+      "results": [
+        {
+          "frame": 2,
+          "static": 0.8530465949820788,
+          "placement": 0.8623188405797102,
+          "fitted": 0.7664233576642335
+        },
+        {
+          "frame": 3,
+          "static": 0.9961389961389961,
+          "placement": 0.9922779922779923,
+          "fitted": 0.8532818532818532
+        },
+        {
+          "frame": 4,
+          "static": 0.9961389961389961,
+          "placement": 0.9922779922779923,
+          "fitted": 0.8725868725868726
+        },
+        {
+          "frame": 5,
+          "static": 0.9961389961389961,
+          "placement": 0.9961389961389961,
+          "fitted": 0.8532818532818532
+        },
+        {
+          "frame": 6,
+          "static": 0.8530465949820788,
+          "placement": 0.8561151079136691,
+          "fitted": 0.7122302158273381
+        },
+        {
+          "frame": 7,
+          "static": 0.9961389961389961,
+          "placement": 0.9961389961389961,
+          "fitted": 0.8416988416988417
+        }
+      ]
+    }
+  }
+}
