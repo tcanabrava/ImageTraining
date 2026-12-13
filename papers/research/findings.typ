@@ -876,6 +876,39 @@ the loop reached 0.6690 on each side. All four views use the same body, walk,
 and axe design. The south view was used to develop the patch matcher.
 See `docs/benchmarks/weapon-placement-controls.json`.
 
+== Reusing side-view motion across three rigid tools
+
+For the left and right views, the authored tool layers sit behind the
+body. Warping the already cut side reference using a second axis mark
+reduced mean axe IoU from 0.6895 for translation with body masking to
+0.6524. We instead used the complete front-facing drawing, registered
+its translation and rotation to two approved side frames, and removed
+the pixels behind the clean body after placing it. Uniform interpolation
+reached 0.6941. Reusing the end angles for one extra frame and easing
+translation raised the mean to 0.7891. The rotation holds were chosen
+after inspecting the axe’s target-fit diagnostic, so the axe result
+is exploratory.
+
+#tbl(
+  columns: (auto, auto, auto, auto, auto),
+  [Item], [Side-art shift], [Complete art], [Axe motion], [Best pose],
+  [Axe], [0.6690], [0.7891], [—], [0.9244],
+  [Hammer], [0.6986], [0.7901], [0.7807], [0.9180],
+  [Pickaxe], [0.6344], [0.7593], [0.7486], [0.8858],
+)
+
+Each row scores the same six frames per side. The complete-art column
+uses the item's own two approved side frames. The axe-motion column
+uses the already calibrated axe placement for both transferred designs
+with only their front-facing source artwork. The best-pose control can
+inspect the authored target to search for its translation and rotation.
+For the axe, the eased prediction reached 0.9158 when only its translation
+was corrected by that search and 0.8222 when only its angle was corrected.
+All three designs come from the same LPC hand-tools collection and use
+one body and one walk cycle. The test establishes transfer across these
+designs on that shared animation. See `docs/benchmarks/lpc-tool-side-poses.json`
+and the #link("https://opengameart.org/content/lpc-hand-tools")[LPC Hand Tools artwork and credits].
+
 = What the papers say about the route
 
 == Support for the current direction

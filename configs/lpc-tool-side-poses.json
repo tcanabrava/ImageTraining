@@ -1,0 +1,22 @@
+{
+  "source": {"view": "south", "frame": 0, "grip": [40, 46]},
+  "calibration_item": "axe",
+  "views": {
+    "west": {
+      "mirror_source": false,
+      "rotation_holds": {"3": 4, "7": 0},
+      "frames": {
+        "0": {"grip": [34, 46], "axis_mark": [19, 50]},
+        "4": {"grip": [24, 45], "axis_mark": [11, 46]}
+      }
+    },
+    "east": {
+      "mirror_source": true,
+      "rotation_holds": {"3": 4, "7": 0},
+      "frames": {
+        "0": {"grip": [30, 46], "axis_mark": [45, 50]},
+        "4": {"grip": [40, 45], "axis_mark": [53, 46]}
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "revision": "86160e7507d6841259cff624a51a63c1d4847ee3",
+  "description": "Pinned LPC walk for side-view rigid tool placement across three designs",
+  "category": "equipment",
+  "animation": "walk",
+  "frame_size": [64, 64],
+  "duration_ms": 100,
+  "reference_frame": 0,
+  "base_layers": [
+    "spritesheets/body/bodies/male/walk.png",
+    "spritesheets/head/heads/human/male/walk.png"
+  ],
+  "equipment": [
+    {"id": "axe", "design_id": "lpc-hand-tools-axe", "split": "test", "path": "spritesheets/tools/axe/male/walk.png"},
+    {"id": "hammer", "design_id": "lpc-hand-tools-hammer", "split": "test", "path": "spritesheets/tools/hammer/male/walk.png"},
+    {"id": "pickaxe", "design_id": "lpc-hand-tools-pickaxe", "split": "test", "path": "spritesheets/tools/pickaxe/male/walk.png"}
+  ],
+  "views": [
+    {"name": "west", "source_frames": [[64, 64], [128, 64], [192, 64], [256, 64], [320, 64], [384, 64], [448, 64], [512, 64]]},
+    {"name": "south", "source_frames": [[64, 128], [128, 128], [192, 128], [256, 128], [320, 128], [384, 128], [448, 128], [512, 128]]},
+    {"name": "east", "source_frames": [[64, 192], [128, 192], [192, 192], [256, 192], [320, 192], [384, 192], [448, 192], [512, 192]]}
+  ]
+}

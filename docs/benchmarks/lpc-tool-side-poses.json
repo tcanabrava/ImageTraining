@@ -1,0 +1,1777 @@
+{
+  "source_revision": "86160e7507d6841259cff624a51a63c1d4847ee3",
+  "allowed_inputs": {
+    "source": {
+      "view": "south",
+      "frame": 0,
+      "grip": [
+        40,
+        46
+      ]
+    },
+    "calibration_item": "axe",
+    "views": {
+      "west": {
+        "mirror_source": false,
+        "rotation_holds": {
+          "3": 4,
+          "7": 0
+        },
+        "frames": {
+          "0": {
+            "grip": [
+              34,
+              46
+            ],
+            "axis_mark": [
+              19,
+              50
+            ]
+          },
+          "4": {
+            "grip": [
+              24,
+              45
+            ],
+            "axis_mark": [
+              11,
+              46
+            ]
+          }
+        }
+      },
+      "east": {
+        "mirror_source": true,
+        "rotation_holds": {
+          "3": 4,
+          "7": 0
+        },
+        "frames": {
+          "0": {
+            "grip": [
+              30,
+              46
+            ],
+            "axis_mark": [
+              45,
+              50
+            ]
+          },
+          "4": {
+            "grip": [
+              40,
+              45
+            ],
+            "axis_mark": [
+              53,
+              46
+            ]
+          }
+        }
+      }
+    }
+  },
+  "timing_mark_selection": "Rotation holds were chosen after inspecting the target-fit diagnostic.",
+  "search_radius_px": 8,
+  "rotation_degrees": [
+    -36,
+    -34,
+    -32,
+    -30,
+    -28,
+    -26,
+    -24,
+    -22,
+    -20,
+    -18,
+    -16,
+    -14,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36
+  ],
+  "views": {
+    "axe-west": {
+      "anchor_fit_iou": {
+        "0": 1.0,
+        "4": 0.8766233766233766
+      },
+      "anchor_poses": {
+        "0": [
+          -10,
+          -1,
+          0
+        ],
+        "4": [
+          -18,
+          0,
+          -32
+        ]
+      },
+      "frames": 6,
+      "means": {
+        "translation": 0.6689952417099466,
+        "translation_occluded": 0.6895199822173768,
+        "two_marks_occluded": 0.652410062609776,
+        "complete_art_occluded": 0.6941093071647229,
+        "complete_art_angle_holds": 0.7772854300697105,
+        "complete_art_eased_translation": 0.7890938901487927,
+        "oracle_angle_only": 0.822173778620479,
+        "oracle_translation_only": 0.9157568238213399,
+        "oracle": 0.9243727598566308
+      },
+      "eased_motion": [
+        [
+          -10.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -11.17157287525381,
+          -0.8535533905932737,
+          -10.666666666666668
+        ],
+        [
+          -13.999999999999998,
+          -0.5,
+          -21.333333333333336
+        ],
+        [
+          -16.82842712474619,
+          -0.14644660940672627,
+          -32.0
+        ],
+        [
+          -18.0,
+          0.0,
+          -32.0
+        ],
+        [
+          -16.82842712474619,
+          -0.1464466094067262,
+          -21.333333333333332
+        ],
+        [
+          -14.0,
+          -0.49999999999999994,
+          -10.666666666666664
+        ],
+        [
+          -11.17157287525381,
+          -0.8535533905932737,
+          0.0
+        ]
+      ],
+      "scores": [
+        {
+          "frame": 1,
+          "selected_reference": 0,
+          "predicted_pose": [
+            -12.0,
+            -0.75,
+            -8.0
+          ],
+          "timed_pose": [
+            -12.0,
+            -0.75,
+            -10.666666666666668
+          ],
+          "eased_pose": [
+            -11.17157287525381,
+            -0.8535533905932737,
+            -10.666666666666668
+          ],
+          "oracle_pose": [
+            -11,
+            0,
+            -12
+          ],
+          "oracle": 0.9038461538461539,
+          "oracle_translation_only": 0.9166666666666666,
+          "oracle_angle_only": 0.8481012658227848,
+          "translation": 0.5470588235294118,
+          "translation_occluded": 0.5705521472392638,
+          "two_marks_occluded": 0.5900621118012422,
+          "complete_art_occluded": 0.7455621301775148,
+          "complete_art_angle_holds": 0.6779661016949152,
+          "complete_art_eased_translation": 0.7470588235294118
+        },
+        {
+          "frame": 2,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -14.0,
+            -0.5,
+            -16.0
+          ],
+          "timed_pose": [
+            -14.0,
+            -0.5,
+            -21.333333333333336
+          ],
+          "eased_pose": [
+            -13.999999999999998,
+            -0.5,
+            -21.333333333333336
+          ],
+          "oracle_pose": [
+            -13,
+            -1,
+            -22
+          ],
+          "oracle": 0.9096774193548387,
+          "oracle_translation_only": 0.8774193548387097,
+          "oracle_angle_only": 0.6850828729281768,
+          "translation": 0.7409638554216867,
+          "translation_occluded": 0.7592592592592593,
+          "two_marks_occluded": 0.6182795698924731,
+          "complete_art_occluded": 0.5435897435897435,
+          "complete_art_angle_holds": 0.6428571428571429,
+          "complete_art_eased_translation": 0.6428571428571429
+        },
+        {
+          "frame": 3,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -16.0,
+            -0.25,
+            -24.0
+          ],
+          "timed_pose": [
+            -16.0,
+            -0.25,
+            -32.0
+          ],
+          "eased_pose": [
+            -16.82842712474619,
+            -0.14644660940672627,
+            -32.0
+          ],
+          "oracle_pose": [
+            -16,
+            0,
+            -32
+          ],
+          "oracle": 0.9,
+          "oracle_translation_only": 0.9,
+          "oracle_angle_only": 0.8012422360248447,
+          "translation": 0.9722222222222222,
+          "translation_occluded": 1.0,
+          "two_marks_occluded": 0.7610062893081762,
+          "complete_art_occluded": 0.6529411764705882,
+          "complete_art_angle_holds": 0.9,
+          "complete_art_eased_translation": 0.8012422360248447
+        },
+        {
+          "frame": 5,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -16.0,
+            -0.25,
+            -24.0
+          ],
+          "timed_pose": [
+            -16.0,
+            -0.25,
+            -21.333333333333332
+          ],
+          "eased_pose": [
+            -16.82842712474619,
+            -0.1464466094067262,
+            -21.333333333333332
+          ],
+          "oracle_pose": [
+            -16,
+            -1,
+            -22
+          ],
+          "oracle": 0.9032258064516129,
+          "oracle_translation_only": 0.8709677419354839,
+          "oracle_angle_only": 0.7068965517241379,
+          "translation": 0.7409638554216867,
+          "translation_occluded": 0.7592592592592593,
+          "two_marks_occluded": 0.7924528301886793,
+          "complete_art_occluded": 0.7852760736196319,
+          "complete_art_angle_holds": 0.695906432748538,
+          "complete_art_eased_translation": 0.651685393258427
+        },
+        {
+          "frame": 6,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -14.0,
+            -0.5,
+            -16.0
+          ],
+          "timed_pose": [
+            -14.0,
+            -0.5,
+            -10.666666666666664
+          ],
+          "eased_pose": [
+            -14.0,
+            -0.49999999999999994,
+            -10.666666666666664
+          ],
+          "oracle_pose": [
+            -15,
+            0,
+            -12
+          ],
+          "oracle": 0.9294871794871795,
+          "oracle_translation_only": 0.9294871794871795,
+          "oracle_angle_only": 0.89171974522293,
+          "translation": 0.43414634146341463,
+          "translation_occluded": 0.4427860696517413,
+          "two_marks_occluded": 0.6276595744680851,
+          "complete_art_occluded": 0.8072289156626506,
+          "complete_art_angle_holds": 0.89171974522293,
+          "complete_art_eased_translation": 0.89171974522293
+        },
+        {
+          "frame": 7,
+          "selected_reference": 0,
+          "predicted_pose": [
+            -12.0,
+            -0.75,
+            -8.0
+          ],
+          "timed_pose": [
+            -12.0,
+            -0.75,
+            0.0
+          ],
+          "eased_pose": [
+            -11.17157287525381,
+            -0.8535533905932737,
+            0.0
+          ],
+          "oracle_pose": [
+            -11,
+            -1,
+            0
+          ],
+          "oracle": 1.0,
+          "oracle_translation_only": 1.0,
+          "oracle_angle_only": 1.0,
+          "translation": 0.5786163522012578,
+          "translation_occluded": 0.6052631578947368,
+          "two_marks_occluded": 0.525,
+          "complete_art_occluded": 0.630057803468208,
+          "complete_art_angle_holds": 0.8552631578947368,
+          "complete_art_eased_translation": 1.0
+        }
+      ]
+    },
+    "axe-east": {
+      "anchor_fit_iou": {
+        "0": 1.0,
+        "4": 0.8766233766233766
+      },
+      "anchor_poses": {
+        "0": [
+          10,
+          -1,
+          0
+        ],
+        "4": [
+          18,
+          0,
+          32
+        ]
+      },
+      "frames": 6,
+      "means": {
+        "translation": 0.6689952417099466,
+        "translation_occluded": 0.6895199822173768,
+        "two_marks_occluded": 0.652410062609776,
+        "complete_art_occluded": 0.6941093071647229,
+        "complete_art_angle_holds": 0.7772854300697105,
+        "complete_art_eased_translation": 0.7890938901487927,
+        "oracle_angle_only": 0.822173778620479,
+        "oracle_translation_only": 0.9157568238213399,
+        "oracle": 0.9243727598566308
+      },
+      "eased_motion": [
+        [
+          10.0,
+          -1.0,
+          0.0
+        ],
+        [
+          11.17157287525381,
+          -0.8535533905932737,
+          10.666666666666668
+        ],
+        [
+          13.999999999999998,
+          -0.5,
+          21.333333333333336
+        ],
+        [
+          16.82842712474619,
+          -0.14644660940672627,
+          32.0
+        ],
+        [
+          18.0,
+          0.0,
+          32.0
+        ],
+        [
+          16.82842712474619,
+          -0.1464466094067262,
+          21.333333333333332
+        ],
+        [
+          14.0,
+          -0.49999999999999994,
+          10.666666666666664
+        ],
+        [
+          11.17157287525381,
+          -0.8535533905932737,
+          0.0
+        ]
+      ],
+      "scores": [
+        {
+          "frame": 1,
+          "selected_reference": 0,
+          "predicted_pose": [
+            12.0,
+            -0.75,
+            8.0
+          ],
+          "timed_pose": [
+            12.0,
+            -0.75,
+            10.666666666666668
+          ],
+          "eased_pose": [
+            11.17157287525381,
+            -0.8535533905932737,
+            10.666666666666668
+          ],
+          "oracle_pose": [
+            11,
+            0,
+            12
+          ],
+          "oracle": 0.9038461538461539,
+          "oracle_translation_only": 0.9166666666666666,
+          "oracle_angle_only": 0.8481012658227848,
+          "translation": 0.5470588235294118,
+          "translation_occluded": 0.5705521472392638,
+          "two_marks_occluded": 0.5900621118012422,
+          "complete_art_occluded": 0.7455621301775148,
+          "complete_art_angle_holds": 0.6779661016949152,
+          "complete_art_eased_translation": 0.7470588235294118
+        },
+        {
+          "frame": 2,
+          "selected_reference": 4,
+          "predicted_pose": [
+            14.0,
+            -0.5,
+            16.0
+          ],
+          "timed_pose": [
+            14.0,
+            -0.5,
+            21.333333333333336
+          ],
+          "eased_pose": [
+            13.999999999999998,
+            -0.5,
+            21.333333333333336
+          ],
+          "oracle_pose": [
+            13,
+            -1,
+            22
+          ],
+          "oracle": 0.9096774193548387,
+          "oracle_translation_only": 0.8774193548387097,
+          "oracle_angle_only": 0.6850828729281768,
+          "translation": 0.7409638554216867,
+          "translation_occluded": 0.7592592592592593,
+          "two_marks_occluded": 0.6182795698924731,
+          "complete_art_occluded": 0.5435897435897435,
+          "complete_art_angle_holds": 0.6428571428571429,
+          "complete_art_eased_translation": 0.6428571428571429
+        },
+        {
+          "frame": 3,
+          "selected_reference": 4,
+          "predicted_pose": [
+            16.0,
+            -0.25,
+            24.0
+          ],
+          "timed_pose": [
+            16.0,
+            -0.25,
+            32.0
+          ],
+          "eased_pose": [
+            16.82842712474619,
+            -0.14644660940672627,
+            32.0
+          ],
+          "oracle_pose": [
+            16,
+            0,
+            32
+          ],
+          "oracle": 0.9,
+          "oracle_translation_only": 0.9,
+          "oracle_angle_only": 0.8012422360248447,
+          "translation": 0.9722222222222222,
+          "translation_occluded": 1.0,
+          "two_marks_occluded": 0.7610062893081762,
+          "complete_art_occluded": 0.6529411764705882,
+          "complete_art_angle_holds": 0.9,
+          "complete_art_eased_translation": 0.8012422360248447
+        },
+        {
+          "frame": 5,
+          "selected_reference": 4,
+          "predicted_pose": [
+            16.0,
+            -0.25,
+            24.0
+          ],
+          "timed_pose": [
+            16.0,
+            -0.25,
+            21.333333333333332
+          ],
+          "eased_pose": [
+            16.82842712474619,
+            -0.1464466094067262,
+            21.333333333333332
+          ],
+          "oracle_pose": [
+            16,
+            -1,
+            22
+          ],
+          "oracle": 0.9032258064516129,
+          "oracle_translation_only": 0.8709677419354839,
+          "oracle_angle_only": 0.7068965517241379,
+          "translation": 0.7409638554216867,
+          "translation_occluded": 0.7592592592592593,
+          "two_marks_occluded": 0.7924528301886793,
+          "complete_art_occluded": 0.7852760736196319,
+          "complete_art_angle_holds": 0.695906432748538,
+          "complete_art_eased_translation": 0.651685393258427
+        },
+        {
+          "frame": 6,
+          "selected_reference": 4,
+          "predicted_pose": [
+            14.0,
+            -0.5,
+            16.0
+          ],
+          "timed_pose": [
+            14.0,
+            -0.5,
+            10.666666666666664
+          ],
+          "eased_pose": [
+            14.0,
+            -0.49999999999999994,
+            10.666666666666664
+          ],
+          "oracle_pose": [
+            15,
+            0,
+            12
+          ],
+          "oracle": 0.9294871794871795,
+          "oracle_translation_only": 0.9294871794871795,
+          "oracle_angle_only": 0.89171974522293,
+          "translation": 0.43414634146341463,
+          "translation_occluded": 0.4427860696517413,
+          "two_marks_occluded": 0.6276595744680851,
+          "complete_art_occluded": 0.8072289156626506,
+          "complete_art_angle_holds": 0.89171974522293,
+          "complete_art_eased_translation": 0.89171974522293
+        },
+        {
+          "frame": 7,
+          "selected_reference": 0,
+          "predicted_pose": [
+            12.0,
+            -0.75,
+            8.0
+          ],
+          "timed_pose": [
+            12.0,
+            -0.75,
+            0.0
+          ],
+          "eased_pose": [
+            11.17157287525381,
+            -0.8535533905932737,
+            0.0
+          ],
+          "oracle_pose": [
+            11,
+            -1,
+            0
+          ],
+          "oracle": 1.0,
+          "oracle_translation_only": 1.0,
+          "oracle_angle_only": 1.0,
+          "translation": 0.5786163522012578,
+          "translation_occluded": 0.6052631578947368,
+          "two_marks_occluded": 0.525,
+          "complete_art_occluded": 0.630057803468208,
+          "complete_art_angle_holds": 0.8552631578947368,
+          "complete_art_eased_translation": 1.0
+        }
+      ]
+    },
+    "hammer-west": {
+      "anchor_fit_iou": {
+        "0": 1.0,
+        "4": 0.8529411764705882
+      },
+      "anchor_poses": {
+        "0": [
+          -10,
+          -1,
+          0
+        ],
+        "4": [
+          -18,
+          -1,
+          -26
+        ]
+      },
+      "frames": 6,
+      "means": {
+        "translation": 0.6985800440101515,
+        "translation_occluded": 0.7183407434626287,
+        "two_marks_occluded": 0.6980114161778819,
+        "complete_art_occluded": 0.7117130648733714,
+        "complete_art_angle_holds": 0.776036831157061,
+        "complete_art_eased_translation": 0.7900878285741213,
+        "oracle_angle_only": 0.8172202783766902,
+        "oracle_translation_only": 0.8941594913502912,
+        "oracle": 0.9179888861750455,
+        "shared_calibration_motion": 0.7806511747569954
+      },
+      "eased_motion": [
+        [
+          -10.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -11.17157287525381,
+          -1.0,
+          -8.666666666666668
+        ],
+        [
+          -13.999999999999998,
+          -1.0,
+          -17.333333333333336
+        ],
+        [
+          -16.82842712474619,
+          -1.0,
+          -26.0
+        ],
+        [
+          -18.0,
+          -1.0,
+          -26.0
+        ],
+        [
+          -16.82842712474619,
+          -1.0,
+          -17.333333333333332
+        ],
+        [
+          -14.0,
+          -1.0,
+          -8.666666666666664
+        ],
+        [
+          -11.17157287525381,
+          -1.0,
+          0.0
+        ]
+      ],
+      "scores": [
+        {
+          "frame": 1,
+          "selected_reference": 0,
+          "predicted_pose": [
+            -12.0,
+            -1.0,
+            -6.5
+          ],
+          "timed_pose": [
+            -12.0,
+            -1.0,
+            -8.666666666666668
+          ],
+          "eased_pose": [
+            -11.17157287525381,
+            -1.0,
+            -8.666666666666668
+          ],
+          "oracle_pose": [
+            -10,
+            0,
+            -10
+          ],
+          "oracle": 0.9,
+          "oracle_translation_only": 0.8439306358381503,
+          "oracle_angle_only": 0.8181818181818182,
+          "translation": 0.5925925925925926,
+          "translation_occluded": 0.6153846153846154,
+          "two_marks_occluded": 0.6333333333333333,
+          "complete_art_occluded": 0.6968085106382979,
+          "complete_art_angle_holds": 0.6825396825396826,
+          "complete_art_eased_translation": 0.8068181818181818,
+          "shared_calibration_motion": 0.7722222222222223
+        },
+        {
+          "frame": 2,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -14.0,
+            -1.0,
+            -13.0
+          ],
+          "timed_pose": [
+            -14.0,
+            -1.0,
+            -17.333333333333336
+          ],
+          "eased_pose": [
+            -13.999999999999998,
+            -1.0,
+            -17.333333333333336
+          ],
+          "oracle_pose": [
+            -12,
+            -1,
+            -22
+          ],
+          "oracle": 0.9146341463414634,
+          "oracle_translation_only": 0.9036144578313253,
+          "oracle_angle_only": 0.7272727272727273,
+          "translation": 0.75,
+          "translation_occluded": 0.7670454545454546,
+          "two_marks_occluded": 0.6532663316582915,
+          "complete_art_occluded": 0.6331658291457286,
+          "complete_art_angle_holds": 0.6752577319587629,
+          "complete_art_eased_translation": 0.6752577319587629,
+          "shared_calibration_motion": 0.6206896551724138
+        },
+        {
+          "frame": 3,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -16.0,
+            -1.0,
+            -19.5
+          ],
+          "timed_pose": [
+            -16.0,
+            -1.0,
+            -26.0
+          ],
+          "eased_pose": [
+            -16.82842712474619,
+            -1.0,
+            -26.0
+          ],
+          "oracle_pose": [
+            -16,
+            -1,
+            -26
+          ],
+          "oracle": 0.8734939759036144,
+          "oracle_translation_only": 0.8734939759036144,
+          "oracle_angle_only": 0.7696629213483146,
+          "translation": 0.9743589743589743,
+          "translation_occluded": 1.0,
+          "two_marks_occluded": 0.8,
+          "complete_art_occluded": 0.7277777777777777,
+          "complete_art_angle_holds": 0.8734939759036144,
+          "complete_art_eased_translation": 0.7597765363128491,
+          "shared_calibration_motion": 0.7640449438202247
+        },
+        {
+          "frame": 5,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -16.0,
+            -1.0,
+            -19.5
+          ],
+          "timed_pose": [
+            -16.0,
+            -1.0,
+            -17.333333333333332
+          ],
+          "eased_pose": [
+            -16.82842712474619,
+            -1.0,
+            -17.333333333333332
+          ],
+          "oracle_pose": [
+            -15,
+            -1,
+            -22
+          ],
+          "oracle": 0.9090909090909091,
+          "oracle_translation_only": 0.8982035928143712,
+          "oracle_angle_only": 0.7219251336898396,
+          "translation": 0.75,
+          "translation_occluded": 0.7670454545454546,
+          "two_marks_occluded": 0.8304093567251462,
+          "complete_art_occluded": 0.7988826815642458,
+          "complete_art_angle_holds": 0.7679558011049724,
+          "complete_art_eased_translation": 0.6701030927835051,
+          "shared_calibration_motion": 0.628140703517588
+        },
+        {
+          "frame": 6,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -14.0,
+            -1.0,
+            -13.0
+          ],
+          "timed_pose": [
+            -14.0,
+            -1.0,
+            -8.666666666666664
+          ],
+          "eased_pose": [
+            -14.0,
+            -1.0,
+            -8.666666666666664
+          ],
+          "oracle_pose": [
+            -14,
+            0,
+            -12
+          ],
+          "oracle": 0.9107142857142857,
+          "oracle_translation_only": 0.8457142857142858,
+          "oracle_angle_only": 0.8662790697674418,
+          "translation": 0.46543778801843316,
+          "translation_occluded": 0.47417840375586856,
+          "two_marks_occluded": 0.6517412935323383,
+          "complete_art_occluded": 0.7379679144385026,
+          "complete_art_angle_holds": 0.8285714285714286,
+          "complete_art_eased_translation": 0.8285714285714286,
+          "shared_calibration_motion": 0.8988095238095238
+        },
+        {
+          "frame": 7,
+          "selected_reference": 0,
+          "predicted_pose": [
+            -12.0,
+            -1.0,
+            -6.5
+          ],
+          "timed_pose": [
+            -12.0,
+            -1.0,
+            0.0
+          ],
+          "eased_pose": [
+            -11.17157287525381,
+            -1.0,
+            0.0
+          ],
+          "oracle_pose": [
+            -11,
+            -1,
+            0
+          ],
+          "oracle": 1.0,
+          "oracle_translation_only": 1.0,
+          "oracle_angle_only": 1.0,
+          "translation": 0.6590909090909091,
+          "translation_occluded": 0.6863905325443787,
+          "two_marks_occluded": 0.6193181818181818,
+          "complete_art_occluded": 0.6756756756756757,
+          "complete_art_angle_holds": 0.8284023668639053,
+          "complete_art_eased_translation": 1.0,
+          "shared_calibration_motion": 1.0
+        }
+      ]
+    },
+    "hammer-east": {
+      "anchor_fit_iou": {
+        "0": 1.0,
+        "4": 0.8529411764705882
+      },
+      "anchor_poses": {
+        "0": [
+          10,
+          -1,
+          0
+        ],
+        "4": [
+          18,
+          -1,
+          26
+        ]
+      },
+      "frames": 6,
+      "means": {
+        "translation": 0.6985800440101515,
+        "translation_occluded": 0.7183407434626287,
+        "two_marks_occluded": 0.6980114161778819,
+        "complete_art_occluded": 0.7117130648733714,
+        "complete_art_angle_holds": 0.776036831157061,
+        "complete_art_eased_translation": 0.7900878285741213,
+        "oracle_angle_only": 0.8172202783766902,
+        "oracle_translation_only": 0.8941594913502912,
+        "oracle": 0.9179888861750455,
+        "shared_calibration_motion": 0.7806511747569954
+      },
+      "eased_motion": [
+        [
+          10.0,
+          -1.0,
+          0.0
+        ],
+        [
+          11.17157287525381,
+          -1.0,
+          8.666666666666668
+        ],
+        [
+          13.999999999999998,
+          -1.0,
+          17.333333333333336
+        ],
+        [
+          16.82842712474619,
+          -1.0,
+          26.0
+        ],
+        [
+          18.0,
+          -1.0,
+          26.0
+        ],
+        [
+          16.82842712474619,
+          -1.0,
+          17.333333333333332
+        ],
+        [
+          14.0,
+          -1.0,
+          8.666666666666664
+        ],
+        [
+          11.17157287525381,
+          -1.0,
+          0.0
+        ]
+      ],
+      "scores": [
+        {
+          "frame": 1,
+          "selected_reference": 0,
+          "predicted_pose": [
+            12.0,
+            -1.0,
+            6.5
+          ],
+          "timed_pose": [
+            12.0,
+            -1.0,
+            8.666666666666668
+          ],
+          "eased_pose": [
+            11.17157287525381,
+            -1.0,
+            8.666666666666668
+          ],
+          "oracle_pose": [
+            10,
+            0,
+            10
+          ],
+          "oracle": 0.9,
+          "oracle_translation_only": 0.8439306358381503,
+          "oracle_angle_only": 0.8181818181818182,
+          "translation": 0.5925925925925926,
+          "translation_occluded": 0.6153846153846154,
+          "two_marks_occluded": 0.6333333333333333,
+          "complete_art_occluded": 0.6968085106382979,
+          "complete_art_angle_holds": 0.6825396825396826,
+          "complete_art_eased_translation": 0.8068181818181818,
+          "shared_calibration_motion": 0.7722222222222223
+        },
+        {
+          "frame": 2,
+          "selected_reference": 4,
+          "predicted_pose": [
+            14.0,
+            -1.0,
+            13.0
+          ],
+          "timed_pose": [
+            14.0,
+            -1.0,
+            17.333333333333336
+          ],
+          "eased_pose": [
+            13.999999999999998,
+            -1.0,
+            17.333333333333336
+          ],
+          "oracle_pose": [
+            12,
+            -1,
+            22
+          ],
+          "oracle": 0.9146341463414634,
+          "oracle_translation_only": 0.9036144578313253,
+          "oracle_angle_only": 0.7272727272727273,
+          "translation": 0.75,
+          "translation_occluded": 0.7670454545454546,
+          "two_marks_occluded": 0.6532663316582915,
+          "complete_art_occluded": 0.6331658291457286,
+          "complete_art_angle_holds": 0.6752577319587629,
+          "complete_art_eased_translation": 0.6752577319587629,
+          "shared_calibration_motion": 0.6206896551724138
+        },
+        {
+          "frame": 3,
+          "selected_reference": 4,
+          "predicted_pose": [
+            16.0,
+            -1.0,
+            19.5
+          ],
+          "timed_pose": [
+            16.0,
+            -1.0,
+            26.0
+          ],
+          "eased_pose": [
+            16.82842712474619,
+            -1.0,
+            26.0
+          ],
+          "oracle_pose": [
+            16,
+            -1,
+            26
+          ],
+          "oracle": 0.8734939759036144,
+          "oracle_translation_only": 0.8734939759036144,
+          "oracle_angle_only": 0.7696629213483146,
+          "translation": 0.9743589743589743,
+          "translation_occluded": 1.0,
+          "two_marks_occluded": 0.8,
+          "complete_art_occluded": 0.7277777777777777,
+          "complete_art_angle_holds": 0.8734939759036144,
+          "complete_art_eased_translation": 0.7597765363128491,
+          "shared_calibration_motion": 0.7640449438202247
+        },
+        {
+          "frame": 5,
+          "selected_reference": 4,
+          "predicted_pose": [
+            16.0,
+            -1.0,
+            19.5
+          ],
+          "timed_pose": [
+            16.0,
+            -1.0,
+            17.333333333333332
+          ],
+          "eased_pose": [
+            16.82842712474619,
+            -1.0,
+            17.333333333333332
+          ],
+          "oracle_pose": [
+            15,
+            -1,
+            22
+          ],
+          "oracle": 0.9090909090909091,
+          "oracle_translation_only": 0.8982035928143712,
+          "oracle_angle_only": 0.7219251336898396,
+          "translation": 0.75,
+          "translation_occluded": 0.7670454545454546,
+          "two_marks_occluded": 0.8304093567251462,
+          "complete_art_occluded": 0.7988826815642458,
+          "complete_art_angle_holds": 0.7679558011049724,
+          "complete_art_eased_translation": 0.6701030927835051,
+          "shared_calibration_motion": 0.628140703517588
+        },
+        {
+          "frame": 6,
+          "selected_reference": 4,
+          "predicted_pose": [
+            14.0,
+            -1.0,
+            13.0
+          ],
+          "timed_pose": [
+            14.0,
+            -1.0,
+            8.666666666666664
+          ],
+          "eased_pose": [
+            14.0,
+            -1.0,
+            8.666666666666664
+          ],
+          "oracle_pose": [
+            14,
+            0,
+            12
+          ],
+          "oracle": 0.9107142857142857,
+          "oracle_translation_only": 0.8457142857142858,
+          "oracle_angle_only": 0.8662790697674418,
+          "translation": 0.46543778801843316,
+          "translation_occluded": 0.47417840375586856,
+          "two_marks_occluded": 0.6517412935323383,
+          "complete_art_occluded": 0.7379679144385026,
+          "complete_art_angle_holds": 0.8285714285714286,
+          "complete_art_eased_translation": 0.8285714285714286,
+          "shared_calibration_motion": 0.8988095238095238
+        },
+        {
+          "frame": 7,
+          "selected_reference": 0,
+          "predicted_pose": [
+            12.0,
+            -1.0,
+            6.5
+          ],
+          "timed_pose": [
+            12.0,
+            -1.0,
+            0.0
+          ],
+          "eased_pose": [
+            11.17157287525381,
+            -1.0,
+            0.0
+          ],
+          "oracle_pose": [
+            11,
+            -1,
+            0
+          ],
+          "oracle": 1.0,
+          "oracle_translation_only": 1.0,
+          "oracle_angle_only": 1.0,
+          "translation": 0.6590909090909091,
+          "translation_occluded": 0.6863905325443787,
+          "two_marks_occluded": 0.6193181818181818,
+          "complete_art_occluded": 0.6756756756756757,
+          "complete_art_angle_holds": 0.8284023668639053,
+          "complete_art_eased_translation": 1.0,
+          "shared_calibration_motion": 1.0
+        }
+      ]
+    },
+    "pickaxe-west": {
+      "anchor_fit_iou": {
+        "0": 1.0,
+        "4": 0.8509316770186336
+      },
+      "anchor_poses": {
+        "0": [
+          -10,
+          -1,
+          0
+        ],
+        "4": [
+          -18,
+          -1,
+          -26
+        ]
+      },
+      "frames": 6,
+      "means": {
+        "translation": 0.6344183537536782,
+        "translation_occluded": 0.6524724807046645,
+        "two_marks_occluded": 0.6174022777694776,
+        "complete_art_occluded": 0.6693387311164922,
+        "complete_art_angle_holds": 0.7312901478086458,
+        "complete_art_eased_translation": 0.7593398214326268,
+        "oracle_angle_only": 0.7661405141253137,
+        "oracle_translation_only": 0.8532706508286785,
+        "oracle": 0.8857719842032875,
+        "shared_calibration_motion": 0.7486297710291032
+      },
+      "eased_motion": [
+        [
+          -10.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -11.17157287525381,
+          -1.0,
+          -8.666666666666668
+        ],
+        [
+          -13.999999999999998,
+          -1.0,
+          -17.333333333333336
+        ],
+        [
+          -16.82842712474619,
+          -1.0,
+          -26.0
+        ],
+        [
+          -18.0,
+          -1.0,
+          -26.0
+        ],
+        [
+          -16.82842712474619,
+          -1.0,
+          -17.333333333333332
+        ],
+        [
+          -14.0,
+          -1.0,
+          -8.666666666666664
+        ],
+        [
+          -11.17157287525381,
+          -1.0,
+          0.0
+        ]
+      ],
+      "scores": [
+        {
+          "frame": 1,
+          "selected_reference": 0,
+          "predicted_pose": [
+            -12.0,
+            -1.0,
+            -6.5
+          ],
+          "timed_pose": [
+            -12.0,
+            -1.0,
+            -8.666666666666668
+          ],
+          "eased_pose": [
+            -11.17157287525381,
+            -1.0,
+            -8.666666666666668
+          ],
+          "oracle_pose": [
+            -10,
+            0,
+            -10
+          ],
+          "oracle": 0.8805031446540881,
+          "oracle_translation_only": 0.8333333333333334,
+          "oracle_angle_only": 0.7455621301775148,
+          "translation": 0.45789473684210524,
+          "translation_occluded": 0.47540983606557374,
+          "two_marks_occluded": 0.47540983606557374,
+          "complete_art_occluded": 0.5935828877005348,
+          "complete_art_angle_holds": 0.5684210526315789,
+          "complete_art_eased_translation": 0.7426900584795322,
+          "shared_calibration_motion": 0.7142857142857143
+        },
+        {
+          "frame": 2,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -14.0,
+            -1.0,
+            -13.0
+          ],
+          "timed_pose": [
+            -14.0,
+            -1.0,
+            -17.333333333333336
+          ],
+          "eased_pose": [
+            -13.999999999999998,
+            -1.0,
+            -17.333333333333336
+          ],
+          "oracle_pose": [
+            -12,
+            -1,
+            -20
+          ],
+          "oracle": 0.8427672955974843,
+          "oracle_translation_only": 0.7891566265060241,
+          "oracle_angle_only": 0.6373626373626373,
+          "translation": 0.6629834254143646,
+          "translation_occluded": 0.6779661016949152,
+          "two_marks_occluded": 0.57,
+          "complete_art_occluded": 0.5904255319148937,
+          "complete_art_angle_holds": 0.6236559139784946,
+          "complete_art_eased_translation": 0.6236559139784946,
+          "shared_calibration_motion": 0.5803108808290155
+        },
+        {
+          "frame": 3,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -16.0,
+            -1.0,
+            -19.5
+          ],
+          "timed_pose": [
+            -16.0,
+            -1.0,
+            -26.0
+          ],
+          "eased_pose": [
+            -16.82842712474619,
+            -1.0,
+            -26.0
+          ],
+          "oracle_pose": [
+            -16,
+            -1,
+            -26
+          ],
+          "oracle": 0.8726114649681529,
+          "oracle_translation_only": 0.8726114649681529,
+          "oracle_angle_only": 0.7844311377245509,
+          "translation": 0.9738562091503268,
+          "translation_occluded": 1.0,
+          "two_marks_occluded": 0.7738095238095238,
+          "complete_art_occluded": 0.7093023255813954,
+          "complete_art_angle_holds": 0.8726114649681529,
+          "complete_art_eased_translation": 0.7844311377245509,
+          "shared_calibration_motion": 0.7341040462427746
+        },
+        {
+          "frame": 5,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -16.0,
+            -1.0,
+            -19.5
+          ],
+          "timed_pose": [
+            -16.0,
+            -1.0,
+            -17.333333333333332
+          ],
+          "eased_pose": [
+            -16.82842712474619,
+            -1.0,
+            -17.333333333333332
+          ],
+          "oracle_pose": [
+            -15,
+            -1,
+            -20
+          ],
+          "oracle": 0.8375,
+          "oracle_translation_only": 0.7891566265060241,
+          "oracle_angle_only": 0.6318681318681318,
+          "translation": 0.6629834254143646,
+          "translation_occluded": 0.6779661016949152,
+          "two_marks_occluded": 0.7167630057803468,
+          "complete_art_occluded": 0.8109756097560976,
+          "complete_art_angle_holds": 0.7891566265060241,
+          "complete_art_eased_translation": 0.6182795698924731,
+          "shared_calibration_motion": 0.5873015873015873
+        },
+        {
+          "frame": 6,
+          "selected_reference": 4,
+          "predicted_pose": [
+            -14.0,
+            -1.0,
+            -13.0
+          ],
+          "timed_pose": [
+            -14.0,
+            -1.0,
+            -8.666666666666664
+          ],
+          "eased_pose": [
+            -14.0,
+            -1.0,
+            -8.666666666666664
+          ],
+          "oracle_pose": [
+            -14,
+            0,
+            -10
+          ],
+          "oracle": 0.88125,
+          "oracle_translation_only": 0.8353658536585366,
+          "oracle_angle_only": 0.7976190476190477,
+          "translation": 0.46445497630331756,
+          "translation_occluded": 0.47342995169082125,
+          "two_marks_occluded": 0.6262626262626263,
+          "complete_art_occluded": 0.6888888888888889,
+          "complete_art_angle_holds": 0.7869822485207101,
+          "complete_art_eased_translation": 0.7869822485207101,
+          "shared_calibration_motion": 0.8757763975155279
+        },
+        {
+          "frame": 7,
+          "selected_reference": 0,
+          "predicted_pose": [
+            -12.0,
+            -1.0,
+            -6.5
+          ],
+          "timed_pose": [
+            -12.0,
+            -1.0,
+            0.0
+          ],
+          "eased_pose": [
+            -11.17157287525381,
+            -1.0,
+            0.0
+          ],
+          "oracle_pose": [
+            -11,
+            -1,
+            0
+          ],
+          "oracle": 1.0,
+          "oracle_translation_only": 1.0,
+          "oracle_angle_only": 1.0,
+          "translation": 0.5843373493975904,
+          "translation_occluded": 0.610062893081761,
+          "two_marks_occluded": 0.5421686746987951,
+          "complete_art_occluded": 0.6228571428571429,
+          "complete_art_angle_holds": 0.7469135802469136,
+          "complete_art_eased_translation": 1.0,
+          "shared_calibration_motion": 1.0
+        }
+      ]
+    },
+    "pickaxe-east": {
+      "anchor_fit_iou": {
+        "0": 1.0,
+        "4": 0.8509316770186336
+      },
+      "anchor_poses": {
+        "0": [
+          10,
+          -1,
+          0
+        ],
+        "4": [
+          18,
+          -1,
+          26
+        ]
+      },
+      "frames": 6,
+      "means": {
+        "translation": 0.6344183537536782,
+        "translation_occluded": 0.6524724807046645,
+        "two_marks_occluded": 0.6174022777694776,
+        "complete_art_occluded": 0.6693387311164922,
+        "complete_art_angle_holds": 0.7312901478086458,
+        "complete_art_eased_translation": 0.7593398214326268,
+        "oracle_angle_only": 0.7661405141253137,
+        "oracle_translation_only": 0.8532706508286785,
+        "oracle": 0.8857719842032875,
+        "shared_calibration_motion": 0.7486297710291032
+      },
+      "eased_motion": [
+        [
+          10.0,
+          -1.0,
+          0.0
+        ],
+        [
+          11.17157287525381,
+          -1.0,
+          8.666666666666668
+        ],
+        [
+          13.999999999999998,
+          -1.0,
+          17.333333333333336
+        ],
+        [
+          16.82842712474619,
+          -1.0,
+          26.0
+        ],
+        [
+          18.0,
+          -1.0,
+          26.0
+        ],
+        [
+          16.82842712474619,
+          -1.0,
+          17.333333333333332
+        ],
+        [
+          14.0,
+          -1.0,
+          8.666666666666664
+        ],
+        [
+          11.17157287525381,
+          -1.0,
+          0.0
+        ]
+      ],
+      "scores": [
+        {
+          "frame": 1,
+          "selected_reference": 0,
+          "predicted_pose": [
+            12.0,
+            -1.0,
+            6.5
+          ],
+          "timed_pose": [
+            12.0,
+            -1.0,
+            8.666666666666668
+          ],
+          "eased_pose": [
+            11.17157287525381,
+            -1.0,
+            8.666666666666668
+          ],
+          "oracle_pose": [
+            10,
+            0,
+            10
+          ],
+          "oracle": 0.8805031446540881,
+          "oracle_translation_only": 0.8333333333333334,
+          "oracle_angle_only": 0.7455621301775148,
+          "translation": 0.45789473684210524,
+          "translation_occluded": 0.47540983606557374,
+          "two_marks_occluded": 0.47540983606557374,
+          "complete_art_occluded": 0.5935828877005348,
+          "complete_art_angle_holds": 0.5684210526315789,
+          "complete_art_eased_translation": 0.7426900584795322,
+          "shared_calibration_motion": 0.7142857142857143
+        },
+        {
+          "frame": 2,
+          "selected_reference": 4,
+          "predicted_pose": [
+            14.0,
+            -1.0,
+            13.0
+          ],
+          "timed_pose": [
+            14.0,
+            -1.0,
+            17.333333333333336
+          ],
+          "eased_pose": [
+            13.999999999999998,
+            -1.0,
+            17.333333333333336
+          ],
+          "oracle_pose": [
+            12,
+            -1,
+            20
+          ],
+          "oracle": 0.8427672955974843,
+          "oracle_translation_only": 0.7891566265060241,
+          "oracle_angle_only": 0.6373626373626373,
+          "translation": 0.6629834254143646,
+          "translation_occluded": 0.6779661016949152,
+          "two_marks_occluded": 0.57,
+          "complete_art_occluded": 0.5904255319148937,
+          "complete_art_angle_holds": 0.6236559139784946,
+          "complete_art_eased_translation": 0.6236559139784946,
+          "shared_calibration_motion": 0.5803108808290155
+        },
+        {
+          "frame": 3,
+          "selected_reference": 4,
+          "predicted_pose": [
+            16.0,
+            -1.0,
+            19.5
+          ],
+          "timed_pose": [
+            16.0,
+            -1.0,
+            26.0
+          ],
+          "eased_pose": [
+            16.82842712474619,
+            -1.0,
+            26.0
+          ],
+          "oracle_pose": [
+            16,
+            -1,
+            26
+          ],
+          "oracle": 0.8726114649681529,
+          "oracle_translation_only": 0.8726114649681529,
+          "oracle_angle_only": 0.7844311377245509,
+          "translation": 0.9738562091503268,
+          "translation_occluded": 1.0,
+          "two_marks_occluded": 0.7738095238095238,
+          "complete_art_occluded": 0.7093023255813954,
+          "complete_art_angle_holds": 0.8726114649681529,
+          "complete_art_eased_translation": 0.7844311377245509,
+          "shared_calibration_motion": 0.7341040462427746
+        },
+        {
+          "frame": 5,
+          "selected_reference": 4,
+          "predicted_pose": [
+            16.0,
+            -1.0,
+            19.5
+          ],
+          "timed_pose": [
+            16.0,
+            -1.0,
+            17.333333333333332
+          ],
+          "eased_pose": [
+            16.82842712474619,
+            -1.0,
+            17.333333333333332
+          ],
+          "oracle_pose": [
+            15,
+            -1,
+            20
+          ],
+          "oracle": 0.8375,
+          "oracle_translation_only": 0.7891566265060241,
+          "oracle_angle_only": 0.6318681318681318,
+          "translation": 0.6629834254143646,
+          "translation_occluded": 0.6779661016949152,
+          "two_marks_occluded": 0.7167630057803468,
+          "complete_art_occluded": 0.8109756097560976,
+          "complete_art_angle_holds": 0.7891566265060241,
+          "complete_art_eased_translation": 0.6182795698924731,
+          "shared_calibration_motion": 0.5873015873015873
+        },
+        {
+          "frame": 6,
+          "selected_reference": 4,
+          "predicted_pose": [
+            14.0,
+            -1.0,
+            13.0
+          ],
+          "timed_pose": [
+            14.0,
+            -1.0,
+            8.666666666666664
+          ],
+          "eased_pose": [
+            14.0,
+            -1.0,
+            8.666666666666664
+          ],
+          "oracle_pose": [
+            14,
+            0,
+            10
+          ],
+          "oracle": 0.88125,
+          "oracle_translation_only": 0.8353658536585366,
+          "oracle_angle_only": 0.7976190476190477,
+          "translation": 0.46445497630331756,
+          "translation_occluded": 0.47342995169082125,
+          "two_marks_occluded": 0.6262626262626263,
+          "complete_art_occluded": 0.6888888888888889,
+          "complete_art_angle_holds": 0.7869822485207101,
+          "complete_art_eased_translation": 0.7869822485207101,
+          "shared_calibration_motion": 0.8757763975155279
+        },
+        {
+          "frame": 7,
+          "selected_reference": 0,
+          "predicted_pose": [
+            12.0,
+            -1.0,
+            6.5
+          ],
+          "timed_pose": [
+            12.0,
+            -1.0,
+            0.0
+          ],
+          "eased_pose": [
+            11.17157287525381,
+            -1.0,
+            0.0
+          ],
+          "oracle_pose": [
+            11,
+            -1,
+            0
+          ],
+          "oracle": 1.0,
+          "oracle_translation_only": 1.0,
+          "oracle_angle_only": 1.0,
+          "translation": 0.5843373493975904,
+          "translation_occluded": 0.610062893081761,
+          "two_marks_occluded": 0.5421686746987951,
+          "complete_art_occluded": 0.6228571428571429,
+          "complete_art_angle_holds": 0.7469135802469136,
+          "complete_art_eased_translation": 1.0,
+          "shared_calibration_motion": 1.0
+        }
+      ]
+    }
+  }
+}
