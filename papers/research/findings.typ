@@ -692,6 +692,46 @@ categories, and the test also changed pose, camera framing, and body
 profile. The rig-assisted scores measure fitting when the attachment
 geometry is supplied. See `docs/benchmarks/mpfb-equipment-frozen-prop.json`.
 
+== Learned placement and visibility pilot
+
+The pilot used 1,024 layered training cases and 256 layered validation
+cases with separate MakeHuman body profiles and motion templates.
+The placement stage also used 768 clean training poses with projected
+attachment labels. The inference inputs were the clean target and
+reference frames, an aligned equipment reference, and its source
+attachment guides. The model predicted the target guide and warped the
+source artwork. A second model estimated occlusion, with each equipment
+type's cutoff selected on validation cases.
+
+The original 384-case Blender benchmark was excluded from training.
+Its designs share procedural families with the altered training meshes.
+At 576 × 576, mean visible IoU was 0.3380, with 0.0360 for swords,
+0.0363 for axes, 0.5827 for shields, and 0.6970 for armor. The mean
+attachment error was 18.11 pixels. On the common 96 × 96 grid, the
+pilot reached 0.3390 against 0.2737 for the frozen U-Net. The gain
+was at least 0.02 IoU on 227 of 384 frames and the decline was at least
+0.02 on 72 frames. The U-Net uses an aligned source image, while the
+pilot also receives Blender's source attachment guides.
+
+With target rig placement supplied, the learned visibility stage
+reached 0.7918, compared with 0.7773 before masking on the same fit.
+With Blender's unoccluded artwork supplied at its correct target
+position, the visibility stage reached 0.9145. Supplying one exact
+target attachment point while keeping the predicted rotations lifted
+mean IoU to 0.4964. Swords reached 0.2539 and axes reached 0.2164 in
+that condition. The simulated mark quantifies how much of the error
+comes from the attachment position. Thin weapons still need more
+accurate orientation and projection.
+
+A separate probe used 18 native 64 × 64 frames from three independently
+authored Universal LPC items. Each reference used one set of marks
+placed on the source frame, with approximate depth. The Blender-trained
+pipeline reached 0.7423 mean IoU and the static reference reached
+0.8265. Unmasked placement reached 0.8131. The visibility stage removed
+areas already authored as visible in the armor layers. This probe uses
+one LPC character and one walk cycle. See
+`docs/benchmarks/mpfb-equipment-fitting-pilot.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

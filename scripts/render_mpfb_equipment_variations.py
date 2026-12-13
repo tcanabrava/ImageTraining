@@ -115,7 +115,7 @@ def show(meshes, visible):
         item.hide_render = not visible
 
 
-def render_equipment(scene, camera, body, folder, parts, reference):
+def render_equipment(scene, camera, body, folder, parts, reference, restore_style=None):
     meshes = [mesh for part in parts for mesh in part.meshes]
     show(meshes, True)
     body.hide_render = True
@@ -130,7 +130,10 @@ def render_equipment(scene, camera, body, folder, parts, reference):
     if not reference:
         flat_matte(scene, True)
         render(scene, folder / "matte.png")
-        flat_matte(scene, False)
+        if restore_style is None:
+            flat_matte(scene, False)
+        else:
+            restore_style(scene)
     show(meshes, False)
     return [part_guide(scene, camera, part) for part in parts]
 

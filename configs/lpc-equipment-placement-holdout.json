@@ -1,0 +1,35 @@
+{
+  "revision": "86160e7507d6841259cff624a51a63c1d4847ee3",
+  "description": "Independently authored equipment overlays reserved for cross-style fitting evaluation",
+  "category": "equipment",
+  "animation": "walk",
+  "view": "south",
+  "frame_size": [64, 64],
+  "duration_ms": 100,
+  "reference_frame": 0,
+  "source_frames": [[64, 128], [128, 128], [192, 128], [256, 128], [320, 128], [384, 128], [448, 128], [512, 128]],
+  "base_layers": [
+    "spritesheets/body/bodies/male/walk.png",
+    "spritesheets/head/heads/human/male/walk.png"
+  ],
+  "equipment": [
+    {
+      "id": "axe",
+      "design_id": "lpc-hand-tools-axe",
+      "split": "test",
+      "path": "spritesheets/tools/axe/male/walk.png"
+    },
+    {
+      "id": "legion",
+      "design_id": "lpc-legion-armor",
+      "split": "test",
+      "path": "spritesheets/torso/armour/legion/male/walk.png"
+    },
+    {
+      "id": "plate",
+      "design_id": "lpc-plate-armor",
+      "split": "test",
+      "path": "spritesheets/torso/armour/plate/male/walk.png"
+    }
+  ]
+}

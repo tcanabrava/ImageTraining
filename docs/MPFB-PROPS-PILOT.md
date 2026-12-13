@@ -307,3 +307,61 @@ frozen for this test on the 16 new designs. The
 [checkpoint benchmark summary](benchmarks/mpfb-equipment-frozen-prop.json)
 reports the results. The per-frame scores are in
 `runs/mpfb-equipment-variations-576/checkpoint-probe/`.
+
+## Training placement and visibility
+
+The expanded training renderer exports fresh character poses and
+variants of the four equipment types in the rigid-equipment benchmark.
+It changes item proportions and preserves each item's attachment.
+Each labeled case contains a clean body, projected attachment axes,
+unoccluded equipment, and a matte showing where the character hides it.
+Additional poses carry only clean images and geometry labels. Studio,
+flat, and hard-edge renders provide three appearances for the clean body.
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 4 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_equipment_training.py \
+    -- --scale pilot --output runs/mpfb-equipment-training-pilot
+PYTHONPATH=src python scripts/train_mpfb_equipment_fitting.py \
+    --output runs/mpfb-equipment-fitting-pilot
+```
+
+The pilot has 1,024 layered training cases and 256 layered validation
+cases. `--scale full` renders 6,144 training cases and 768 validation
+cases. Render full cohorts 0–9 with separate `--cohort` arguments
+when using parallel Blender workers. Start training after all cohort
+manifests have been written.
+
+The placement network takes two clean body frames and supplied guides
+for an aligned equipment reference. It predicts translation and rotation
+of each equipment part. The fitter warps the actual reference pixels.
+A second network estimates visibility from the clean body and the warped
+equipment silhouette. Its cutoffs are selected by equipment type on the
+validation bodies. The main test uses clean target images. It reports
+extra controls for one simulated target attachment mark and for fitting
+with Blender's target geometry.
+
+The pilot's [summary](benchmarks/mpfb-equipment-fitting-pilot.json)
+covers 384 cases from the original rigged benchmark. Training uses
+different body profiles, motions, and mesh instances from that test.
+The mesh variants and held-out examples share underlying procedural design
+families. The historical U-Net comparison uses the same 96 × 96 scoring
+grid, and the placement model receives exact guides for the reference art.
+
+The LPC probe reserves an authored axe and two armor designs from the
+pinned Universal LPC revision. It uses marks made on one source image per
+design, with a planar approximation for the reference depth. It measures
+IoU at the original 64 × 64 game resolution. The import preserves the source
+attribution and is excluded from all training.
+
+```sh
+PYTHONPATH=src python -m equipment_fitter fetch-lpc \
+    --selection configs/lpc-equipment-placement-holdout.json \
+    --output data/lpc-equipment-placement-holdout
+PYTHONPATH=src python scripts/measure_lpc_equipment_fitting.py
+```
+
+For layer review, use `layer-review.zip` in the fitted run directory.
+Each example contains the original `base.png`, fitted `equipment.png`,
+and separately rendered `target.png`. LPC probe layers are in the
+`lpc-probe/` subdirectory of the pilot run.
