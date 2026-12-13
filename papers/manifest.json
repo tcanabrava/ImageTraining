@@ -70,6 +70,94 @@
       "resolved_url": "https://arxiv.org/pdf/2603.17965",
       "bytes": 43397362,
       "sha256": "9eda1b14088ef1af9d8cbd0183863fca41e92a76f788688eaacab8f8ad972a70"
+    },
+    {
+      "file": "2022-animerun.pdf",
+      "source_url": "https://papers.nips.cc/paper_files/paper/2022/file/78b23d272f58fe3789ab490ebf080fa5-Paper-Datasets_and_Benchmarks.pdf",
+      "resolved_url": "https://papers.nips.cc/paper_files/paper/2022/file/78b23d272f58fe3789ab490ebf080fa5-Paper-Datasets_and_Benchmarks.pdf",
+      "bytes": 7857592,
+      "sha256": "7df23ef4b886484f0ba682b7415ba82ef8aee8a9b058565df8f6e4556b59a89f",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2025-dacon.pdf",
+      "source_url": "https://arxiv.org/pdf/2509.14685",
+      "resolved_url": "https://arxiv.org/pdf/2509.14685",
+      "bytes": 7386051,
+      "sha256": "e37c36fc96c35c841bf00f09206e78de1cd52d8bc57fde841d74cf632d5543d4",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2018-interactive-edge-aware-segmentation.pdf",
+      "source_url": "https://kanamori.cs.tsukuba.ac.jp/publications/nicoint2018/character_segmentation.pdf",
+      "resolved_url": "https://kanamori.cs.tsukuba.ac.jp/publications/nicoint2018/character_segmentation.pdf",
+      "bytes": 4002786,
+      "sha256": "9db3dba68199b733f4bacadedaf86f019c435edbc3f501def0b639a7148f34b2",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2023-gp-vton.pdf",
+      "source_url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Xie_GP-VTON_Towards_General_Purpose_Virtual_Try-On_via_Collaborative_Local-Flow_Global-Parsing_CVPR_2023_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Xie_GP-VTON_Towards_General_Purpose_Virtual_Try-On_via_Collaborative_Local-Flow_Global-Parsing_CVPR_2023_paper.pdf",
+      "bytes": 6043637,
+      "sha256": "28c00e9f9528f0534a62e001a3b04b11547662fe014207f783ccda90ac0aa66d",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2025-manganinja.pdf",
+      "source_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_MangaNinja_Line_Art_Colorization_with_Precise_Reference_Following_CVPR_2025_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_MangaNinja_Line_Art_Colorization_with_Precise_Reference_Following_CVPR_2025_paper.pdf",
+      "bytes": 5758168,
+      "sha256": "121a3e9df66a9f4807cba9349e1a2acf98f34cbb3be0eb6d4008100c0223ab5f",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2018-voxelmorph.pdf",
+      "source_url": "https://arxiv.org/pdf/1809.05231",
+      "resolved_url": "https://arxiv.org/pdf/1809.05231",
+      "bytes": 9362881,
+      "sha256": "c839baa9d28c249399adb48a779fba2bf42ae7cae6a02ff5dbf24351102854ea",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2017-deepigeos.pdf",
+      "source_url": "https://arxiv.org/pdf/1707.00652",
+      "resolved_url": "https://arxiv.org/pdf/1707.00652",
+      "bytes": 3005975,
+      "sha256": "4611b70f11adff694a2532346fb426c76796f8dad6c5fd7529463932fd0efc84",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2024-sam2.pdf",
+      "source_url": "https://arxiv.org/pdf/2408.00714",
+      "resolved_url": "https://arxiv.org/pdf/2408.00714",
+      "bytes": 12709657,
+      "sha256": "664f5c4254db441569ecfe36a2a2fa91a1ecec5f4d31b3bcc5d451193efc2c0d",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2024-cotracker3.pdf",
+      "source_url": "https://arxiv.org/pdf/2410.11831",
+      "resolved_url": "https://arxiv.org/pdf/2410.11831",
+      "bytes": 4808685,
+      "sha256": "2d6564d6482ea24a381b68e17cfc8626d0610a9c3a5f253b111e4419e8a5ab0d",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2025-layeranimate.pdf",
+      "source_url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Yang_LayerAnimate_Layer-level_Control_for_Animation_ICCV_2025_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Yang_LayerAnimate_Layer-level_Control_for_Animation_ICCV_2025_paper.pdf",
+      "bytes": 4588867,
+      "sha256": "1009513f05a1db927294c93599d7feef2654fd992727448756c17c54e325786a",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2026-layerinbetween.pdf",
+      "source_url": "https://cislab.hkust-gz.edu.cn/media/documents/_SIGGRAPH_2026__LayerInbetween.pdf",
+      "resolved_url": "https://cislab.hkust-gz.edu.cn/media/documents/_SIGGRAPH_2026__LayerInbetween.pdf",
+      "bytes": 20793040,
+      "sha256": "fb84ffc16c9a334dd7e4c4ff13a5dd5a405764080e983ab95188ed651f23e9ca",
+      "retrieved_on": "2026-12-13"
     }
   ],
   "failures": []

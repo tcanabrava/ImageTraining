@@ -1,6 +1,6 @@
 # Research for layered, animated game sprites
 
-Collected 2026-10-28. PDFs are from arXiv or an author's website. These papers cover components of the proposed system; they do not establish that arbitrary equipment can already be transferred perfectly across game sprite animations.
+First collected 2026-10-28. PDFs come from public research archives, publishers, and author websites. The papers cover individual components of the equipment-fitting system.
 
 ## Confirmed project scope
 
@@ -40,7 +40,27 @@ These assets could provide paired examples directly, reducing the initial depend
 | [2024-layerdiff.pdf](2024-layerdiff.pdf) | [LayerDiff: Exploring Text-guided Multi-layered Composable Image Synthesis via Layer-Collaborative Diffusion Model](https://arxiv.org/abs/2403.11929) | Collaboration between generated layers. LayerDiff and LayerDiffuse are different projects. |
 | [2026-lade.pdf](2026-lade.pdf) | [LaDe: Unified Multi-Layered Graphic Media Generation and Decomposition](https://arxiv.org/abs/2603.17965) | Joint layered graphic generation and decomposition; additional context for architectures that model multiple layers. |
 
-Dates in filenames refer to initial publication/preprint years. Downloads use the current PDF at each source; `manifest.json` records the resolved URL, byte count, and SHA-256 for the actual saved file.
+## Equipment training, animation correspondence, and interactive refinement
+
+The December 13, 2026 reading list covers synthetic annotations, reference matching, placement, and visibility. Two existing papers on sprite generation and RGBA decomposition are included for context.
+
+| Local PDF | Paper and source | Relevance to fitting |
+| --- | --- | --- |
+| [2022-animerun.pdf](2022-animerun.pdf) | [AnimeRun](https://arxiv.org/abs/2211.05709) | Derives reference-to-target correspondences from 3D scenes rendered in a cartoon style. |
+| [2026-layerinbetween.pdf](2026-layerinbetween.pdf) | [LayerInbetween](https://cislab.hkust-gz.edu.cn/media/documents/_SIGGRAPH_2026__LayerInbetween.pdf) | Synthesizes training labels for visible and hidden strokes and reasons about layer order during motion. |
+| [2025-dacon.pdf](2025-dacon.pdf) | [DACoN](https://arxiv.org/abs/2509.14685) | Matches anime regions across multiple reference views using semantic and fine spatial features. |
+| [2018-interactive-edge-aware-segmentation.pdf](2018-interactive-edge-aware-segmentation.pdf) | [Interactive Edge-Aware Segmentation of Character Illustrations](https://kanamori.cs.tsukuba.ac.jp/publications/nicoint2018/character_segmentation.pdf) | Uses scribbles and illustrated edges to separate articulated character parts. |
+| [2023-gp-vton.pdf](2023-gp-vton.pdf) | [GP-VTON](https://arxiv.org/abs/2303.13756) | Learns separate warps for garment parts before assembling them. |
+| [2025-manganinja.pdf](2025-manganinja.pdf) | [MangaNinja](https://arxiv.org/abs/2501.08332) | Uses paired points to guide the transfer of details from reference art. |
+| [2018-voxelmorph.pdf](2018-voxelmorph.pdf) | [VoxelMorph](https://arxiv.org/abs/1809.05231) | Learns regularized deformation for image registration. |
+| [2017-deepigeos.pdf](2017-deepigeos.pdf) | [DeepIGeoS](https://arxiv.org/abs/1707.00652) | Refines an initial segmentation with corrective foreground and background marks. |
+| [2024-sam2.pdf](2024-sam2.pdf) | [SAM 2](https://arxiv.org/abs/2408.00714) | Propagates prompted masks through video frames. |
+| [2024-cotracker3.pdf](2024-cotracker3.pdf) | [CoTracker3](https://arxiv.org/abs/2410.11831) | Tracks points across frames and learns from pseudo-labeled video. |
+| [2025-layeranimate.pdf](2025-layeranimate.pdf) | [LayerAnimate](https://arxiv.org/abs/2501.08295) | Provides independent motion and sketch controls for animation layers. |
+| [2024-sprite-sheet-diffusion.pdf](2024-sprite-sheet-diffusion.pdf) | [Sprite Sheet Diffusion](https://arxiv.org/abs/2412.03685) | Generates complete sprite frames from a character reference and pose sequence. |
+| [2025-qwen-image-layered.pdf](2025-qwen-image-layered.pdf) | [Qwen-Image-Layered](https://arxiv.org/abs/2512.15603) | Extracts independent RGBA layers from a single image. |
+
+Dates in filenames refer to initial publication or preprint years. [The download manifest](manifest.json) records the source URL, resolved URL, byte count, and SHA-256 for each saved PDF. New entries also record their retrieval date. The PDFs are stored locally under `papers/`. The source index and manifest are versioned in Git.
 
 ## Proposed experiment (engineering recommendation, not a published result)
 
