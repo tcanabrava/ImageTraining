@@ -1,0 +1,137 @@
+{
+  "scope": "One marked reference head per body and facing. Predict translations on two held-out bodies at four facings and score two separately rendered headwear designs with the same neutral reference. Targets are unoccluded so the comparison isolates placement and projection.",
+  "synthetic": {
+    "scored_layers": 128,
+    "training_bodies": 5,
+    "calibration_bodies": 1,
+    "evaluation_bodies": 2,
+    "mean": {
+      "static": {
+        "mask_iou": 0.668497686245447,
+        "anchor_error_pixels": 6.854164405882331
+      },
+      "silhouette": {
+        "mask_iou": 0.6234641847003433,
+        "anchor_error_pixels": 14.440634140972108
+      },
+      "learned": {
+        "mask_iou": 0.7788756560587606,
+        "anchor_error_pixels": 2.483897835970052
+      },
+      "unscaled_model": {
+        "mask_iou": 0.7788756560587606,
+        "anchor_error_pixels": 2.483897835970052
+      },
+      "rig": {
+        "mask_iou": 0.8036154753657367,
+        "anchor_error_pixels": 0.0
+      },
+      "absolute_model": {
+        "mask_iou": 0.7767657627086991,
+        "anchor_error_pixels": 3.8355017686055595
+      }
+    },
+    "by_profile": {
+      "test-small": {
+        "static": {
+          "mask_iou": 0.6861521183408705,
+          "anchor_error_pixels": 5.933363897231085
+        },
+        "silhouette": {
+          "mask_iou": 0.6287409242727537,
+          "anchor_error_pixels": 13.943021611181727
+        },
+        "learned": {
+          "mask_iou": 0.7828618633179114,
+          "anchor_error_pixels": 2.1333920957636674
+        },
+        "unscaled_model": {
+          "mask_iou": 0.7828618633179114,
+          "anchor_error_pixels": 2.1333920957636674
+        },
+        "rig": {
+          "mask_iou": 0.8116949039689433,
+          "anchor_error_pixels": 0.0
+        },
+        "absolute_model": {
+          "mask_iou": 0.7929713151078027,
+          "anchor_error_pixels": 3.354860378977369
+        }
+      },
+      "test-tall": {
+        "static": {
+          "mask_iou": 0.6508432541500235,
+          "anchor_error_pixels": 7.7749649145335775
+        },
+        "silhouette": {
+          "mask_iou": 0.6181874451279328,
+          "anchor_error_pixels": 14.938246670762489
+        },
+        "learned": {
+          "mask_iou": 0.7748894487996097,
+          "anchor_error_pixels": 2.834403576176437
+        },
+        "unscaled_model": {
+          "mask_iou": 0.7748894487996097,
+          "anchor_error_pixels": 2.834403576176437
+        },
+        "rig": {
+          "mask_iou": 0.7955360467625303,
+          "anchor_error_pixels": 0.0
+        },
+        "absolute_model": {
+          "mask_iou": 0.7605602103095955,
+          "anchor_error_pixels": 4.316143158233749
+        }
+      }
+    },
+    "absolute_training": {
+      "training_crops": 2880,
+      "calibration_crops": 144,
+      "steps": 600,
+      "selected_step": 600
+    },
+    "paired_training": {
+      "training_crops": 4000,
+      "calibration_crops": 400,
+      "steps": 600,
+      "selected_step": 600,
+      "motion_weight": 1.0
+    }
+  },
+  "lpc": {
+    "scope": "Three held-out item folds from one LPC body and walk cycle. Use the same authored source facing as the target and exclude reference-identical frames.",
+    "scored_layers": 48,
+    "mean": {
+      "static": 0.8954518675026467,
+      "silhouette": 1.0,
+      "learned": 0.8954518675026467
+    },
+    "by_selection": {
+      "lpc-helmet-probe": {
+        "frames": 16,
+        "mean": {
+          "static": 0.9115472297791943,
+          "silhouette": 1.0,
+          "learned": 0.9115472297791943
+        }
+      },
+      "lpc-helmet-holdout-barbuta": {
+        "frames": 16,
+        "mean": {
+          "static": 0.8777663039622261,
+          "silhouette": 1.0,
+          "learned": 0.8777663039622261
+        }
+      },
+      "lpc-helmet-holdout-flattop": {
+        "frames": 16,
+        "mean": {
+          "static": 0.8970420687665198,
+          "silhouette": 1.0,
+          "learned": 0.8970420687665198
+        }
+      }
+    }
+  }
+}

@@ -10,8 +10,9 @@ support data preparation. The final product will expose design generation and
 equipment fitting through a website.
 
 See [the project plan](docs/PLAN.md) and [research notes](papers/README.md).
-The [local Grip Studio editor](docs/GRIP-EDITOR.md) provides manual grip
-annotation, CoTracker3 propagation, and equipment-only PNG export.
+The [local Grip Studio editor](docs/GRIP-EDITOR.md) provides grip and
+headwear placement, reusable head marks, spritesheet import, and
+aligned equipment-only PNG export.
 The [literature review](docs/LITERATURE_REVIEW.md) records reading coverage, limitations,
 and the experiments required before selecting the research architecture.
 Research PDFs remain in `papers/` locally; Git tracks their index and download

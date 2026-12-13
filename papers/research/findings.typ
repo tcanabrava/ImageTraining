@@ -620,6 +620,19 @@ grip error fell from 6.27 to 2.01 pixels at 384 × 384. The model was
 evaluated on the same crystal sword design used for projected training
 labels. See `docs/benchmarks/mpfb-blade-basis.json`.
 
+The headwear workflow was evaluated with one marked reference per body
+and view. Helmet meshes and labels were attached to the evaluated MPFB
+head after body shape changes. On 128 unoccluded layers from two held-out
+bodies, four facing directions, and two helmet designs, static placement
+reached 0.6685 mean mask IoU. Local silhouette tracking reached 0.6235.
+A model trained on individual head crops reached 0.7768, and a model
+trained on paired reference and target crops reached 0.7789. Pairing
+reduced mean anchor error from 3.84 to 2.48 pixels relative to the
+single-frame model. Exact rig translation reached 0.8036. On 48 matched
+LPC frames, local silhouette tracking reached 1.0000 and the paired
+model rounded to the static placement. The LPC frames share one body
+and walk cycle. See `docs/benchmarks/mpfb-headwear-fit.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

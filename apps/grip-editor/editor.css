@@ -31,6 +31,9 @@ button:disabled, .file:has(input:disabled) { opacity: .46; cursor: default; }
   display: flex; align-items: center; gap: 9px;
 }
 .brand { gap: 11px; }
+.workflows { display: flex; gap: 5px; }
+.workflows a { padding: 6px 9px; color: #b7c8be; text-decoration: none; font-size: 12px; border-radius: 6px; }
+.workflows a:hover, .workflows a[aria-current="page"] { color: #f2f8f2; background: #32423a; }
 .brand-icon {
   display: grid; place-items: center; width: 31px; height: 31px; color: #15241d;
   background: var(--bright); border-radius: 8px; font-size: 24px; line-height: 1;
@@ -65,6 +68,15 @@ select {
 .button.primary:hover:not(:disabled) { background: #19483b; border-color: #19483b; }
 .stack { display: grid; gap: 7px; }
 .source-actions { margin-top: 11px; }
+.sheet-import { margin-top: 11px; font-size: 12px; }
+.sheet-import summary { cursor: pointer; color: var(--green); font-weight: 650; }
+.sheet-import form { margin-top: 9px; }
+.sheet-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.sheet-fields label, .sheet-duration { display: grid; gap: 4px; color: var(--muted); font-size: 11px; }
+.sheet-fields input, .sheet-duration input { min-width: 0; width: 100%; padding: 5px; border: 1px solid var(--line); border-radius: 5px; }
+#sheet-filename { overflow-wrap: anywhere; color: var(--muted); font-size: 11px; }
+.track-files { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px; }
+#learned-head-option { margin-top: 8px; }
 .review-project { width: 100%; margin-top: 9px; color: var(--green); border-color: #9cbeae; }
 [hidden] { display: none !important; }
 .file { position: relative; }
@@ -167,4 +179,5 @@ select {
   .topbar { padding: 0 12px; gap: 10px; }
   .topbar h1 { font-size: 15px; white-space: nowrap; }
   .viewport-footer { flex-wrap: wrap; }
+  .topbar { flex-wrap: wrap; height: auto; min-height: 66px; padding-block: 9px; }
 }

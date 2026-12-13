@@ -11,6 +11,10 @@
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-icon" aria-hidden="true">⌖</span><h1>Grip Studio</h1></div>
+    <nav class="workflows" aria-label="Equipment workflow">
+      <a href="/" id="handheld-workflow">Handheld</a>
+      <a href="/?mode=headwear" id="headwear-workflow">Headwear</a>
+    </nav>
     <div class="header-actions">
       <button id="export-frame" type="button" class="button subtle">Export frame</button>
       <button id="export-zip" type="button" class="button accent">Export layers <span aria-hidden="true">↗</span></button>
@@ -20,13 +24,30 @@
     <section class="workspace" aria-label="Sprite editor">
       <aside class="project panel">
         <h2>Project</h2>
-        <label class="field-label" for="demo">Example animation</label>
-        <select id="demo"><option value="">Select an example</option></select>
+        <div id="examples">
+          <label class="field-label" for="demo">Example animation</label>
+          <select id="demo"><option value="">Select an example</option></select>
+        </div>
         <button type="button" class="button review-project" id="open-review" hidden>Open finished review</button>
         <div class="stack source-actions">
           <label class="button file">Load base frames<input type="file" id="base-files" accept="image/png" multiple></label>
           <label class="button file">Load equipment PNG<input type="file" id="reference-file" accept="image/png"></label>
         </div>
+        <details class="sheet-import" id="sheet-import">
+          <summary>Import a spritesheet</summary>
+          <form id="sheet-form" class="stack">
+            <label class="button file" id="sheet-file-label">Choose sheet PNG<input type="file" id="sheet-file" accept="image/png" required></label>
+            <output id="sheet-filename"></output>
+            <div class="sheet-fields">
+              <label>Frame width<input name="frameWidth" type="number" min="2" max="512" required value="64"></label>
+              <label>Frame height<input name="frameHeight" type="number" min="2" max="512" required value="64"></label>
+              <label>First cell<input name="firstCell" type="number" min="1" required value="1"></label>
+              <label>Frame count<input name="count" type="number" min="1" max="120" placeholder="To end"></label>
+            </div>
+            <label class="sheet-duration">Frame time (ms)<input name="duration" type="number" min="16" max="60000" required value="125"></label>
+            <button type="submit" class="button" id="load-sheet">Load sheet</button>
+          </form>
+        </details>
         <section class="reference-panel">
           <div class="section-title"><h3>Equipment reference</h3><span id="reference-size"></span></div>
           <button type="button" class="reference-thumb" id="reference-edit" aria-label="Show equipment reference">
@@ -40,6 +61,10 @@
         <div class="footer-tools">
           <button class="text-button" type="button" id="save-marks">Save marks</button>
           <label class="text-button file">Load marks<input type="file" id="marks-file" accept=".json,application/json"></label>
+        </div>
+        <div id="headwear-track-files" class="track-files" hidden>
+          <button type="button" class="text-button" id="save-head-track">Save head placement</button>
+          <label class="text-button file">Load placement<input type="file" id="head-track-file" accept=".json,application/json"></label>
         </div>
       </aside>
 
@@ -96,7 +121,7 @@
             <button type="button" class="button compact" data-fit="down" aria-label="Move down">↓</button>
             <button type="button" class="button compact" data-fit="right" aria-label="Move right">→</button>
           </div>
-          <div class="fit-row">
+          <div class="fit-row" id="blade-fit-controls">
             <button type="button" class="button compact" data-fit="turn-left" aria-label="Rotate counterclockwise by one degree">Turn −</button>
             <button type="button" class="button compact" data-fit="turn-right" aria-label="Rotate clockwise by one degree">Turn +</button>
             <button type="button" class="button compact" data-fit="shorter" aria-label="Shorten by about two percent">Shorter</button>
@@ -109,9 +134,11 @@
           </div>
         </section>
         <div class="track-tools">
-          <div class="section-title"><h3>Grip tracking</h3><span id="tracker-state">Checking…</span></div>
+          <div class="section-title"><h3 id="tracking-title">Grip tracking</h3><span id="tracker-state">Checking…</span></div>
           <button type="button" id="run-tracker" class="button primary">Track with CoTracker3</button>
+          <label class="fit-option" id="learned-head-option" hidden><input id="learned-head" type="checkbox"> Use trained head locator</label>
           <button type="button" id="preview-track" class="button" aria-pressed="false">Preview tracked grips</button>
+          <button type="button" id="approve-head-track" class="button" hidden>Accept suggested positions</button>
           <button type="button" id="next-mark" class="button">Suggest next mark <span aria-hidden="true">→</span></button>
           <p id="track-info" class="secondary-copy">Mark a grip to start a track.</p>
         </div>

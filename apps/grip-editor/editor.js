@@ -5,18 +5,20 @@ const scene = byId("scene");
 const sceneContext = scene.getContext("2d");
 const referencePreview = byId("reference-preview");
 const thumbnailBounds = new WeakMap();
+const headwear = new URLSearchParams(location.search).get("mode") === "headwear";
 const state = {
-  demos: [], frames: [], frame: 0, name: "Animation", demoId: null,
+  demos: [], frames: [], frame: 0, name: "Animation", demoId: null, sheet: null, baseKey: null,
   reference: null, marks: new Map(), bladeMarks: new Map(), strokes: new Map(),
   tracked: null, trackPreview: false, trackerAvailable: false, tracking: false, trackRevision: 0, loadRevision: 0,
   tool: "grip", view: "composite", zoom: "fit", brush: 4, activeStroke: null, playback: null,
   showGuides: true, panMode: false, pan: null, undo: [], redo: [],
-  adjustment: null,
+  adjustment: null, learnedHeadAvailable: false,
 };
 const toolHints = {
-  grip: "Click the hand where the equipment should attach.",
+  grip: headwear ? "Click where the headwear should attach." : "Click the hand where the equipment should attach.",
   direction: "Click where the blade tip should land in this frame.",
-  "reference-grip": "Click the handle’s grip point on the equipment PNG.",
+  "reference-grip": headwear ? "Click the matching attachment point on the headwear PNG." :
+    "Click the handle’s grip point on the equipment PNG.",
   "reference-tip": "Click the blade tip on the equipment PNG.",
   hide: "Drag where the body should cover the equipment.",
   reveal: "Drag to restore equipment hidden by a stroke.",
@@ -65,6 +67,44 @@ async function fromFile(file) {
     throw new Error("PNG dimensions must be between 2 and 512 pixels.");
   }
   return {url, image, name: file.name};
+}
+async function fingerprint(buffer) {
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", buffer));
+  return [...hash].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+async function importSheet(file, fields) {
+  if (!file || file.size === 0 || file.size > 32 * 1024 * 1024) throw new Error("Choose a PNG sheet up to 32 MB.");
+  const [url, bytes] = await Promise.all([dataUrl(file), file.arrayBuffer()]);
+  if (!url.startsWith("data:image/png;base64,")) throw new Error("Choose a PNG spritesheet.");
+  const image = await loadImage(url);
+  const {width, height} = image;
+  const frameWidth = Number(fields.get("frameWidth"));
+  const frameHeight = Number(fields.get("frameHeight"));
+  const duration = Number(fields.get("duration"));
+  const firstCell = Number(fields.get("firstCell"));
+  if (width > 4096 || height > 4096 || ![frameWidth, frameHeight].every((side) =>
+    Number.isInteger(side) && side >= 2 && side <= 512) || width % frameWidth || height % frameHeight) {
+    throw new Error("Use an unpadded PNG grid up to 4096 × 4096 with whole 2–512 px cells.");
+  }
+  if (!Number.isInteger(duration) || duration < 16 || duration > 60000) throw new Error("Enter a frame time from 16 to 60000 ms.");
+  const columns = width / frameWidth;
+  const cells = columns * (height / frameHeight);
+  const count = fields.get("count") ? Number(fields.get("count")) : cells - firstCell + 1;
+  if (!Number.isInteger(firstCell) || firstCell < 1 || !Number.isInteger(count) ||
+      count < 1 || count > 120 || firstCell + count - 1 > cells) {
+    throw new Error("Select up to 120 consecutive cells within the spritesheet.");
+  }
+  const frames = await Promise.all(Array.from({length: count}, async (_, index) => {
+    const cell = firstCell - 1 + index;
+    const x = (cell % columns) * frameWidth;
+    const y = Math.floor(cell / columns) * frameHeight;
+    const canvas = canvasFor(frameWidth, frameHeight);
+    canvas.getContext("2d").drawImage(image, x, y, frameWidth, frameHeight, 0, 0, frameWidth, frameHeight);
+    const url = canvas.toDataURL("image/png");
+    return {image: await loadImage(url), url, name: `cell-${String(cell + 1).padStart(3, "0")}`};
+  }));
+  const baseKey = `${await fingerprint(bytes)}/${frameWidth}/${frameHeight}/${firstCell}/${count}`;
+  return {frames, sheet: {width, height, frameWidth, frameHeight, firstCell, duration}, baseKey};
 }
 async function request(path, payload) {
   const options = payload === undefined ? {} : {
@@ -116,12 +156,14 @@ function stepHistory(redo) {
   setStatus(redo ? "Edit redone." : "Edit undone.");
   return true;
 }
-function replaceFrames(frames, name, demoId) {
+function replaceFrames(frames, name, demoId, {sheet = null, baseKey = null} = {}) {
   stopPlayback();
   invalidateTrack();
   state.frames = frames;
   state.name = name;
   state.demoId = demoId;
+  state.sheet = sheet;
+  state.baseKey = baseKey;
   state.frame = 0;
   state.marks = new Map();
   state.bladeMarks = new Map();
@@ -214,6 +256,7 @@ function gripAt(index) {
 }
 function sourceGuide() {
   const ref = state.reference;
+  if (headwear && ref?.grip) return {angle: 0, length: 1};
   if (!ref?.grip || !ref?.tip) return null;
   const guide = direction(ref.grip, ref.tip);
   return guide.length >= 1 ? guide : null;
@@ -222,6 +265,7 @@ function guideAt(index) {
   const source = sourceGuide();
   if (!source) return null;
   const fallback = {angle: source.angle, length: 1, width: 1};
+  if (headwear) return fallback;
   const base = state.frames[index]?.guide || fallback;
   const marks = entries(state.bladeMarks);
   const segment = enclosing(marks, index);
@@ -336,11 +380,15 @@ function equipmentFor(index, placement = null) {
   context.imageSmoothingEnabled = Math.max(output.width, output.height) > 128;
   context.imageSmoothingQuality = "high";
   context.save();
-  context.translate(...grip);
-  context.rotate(target.angle);
-  context.scale(target.length, target.width);
-  context.rotate(-source.angle);
-  context.translate(-state.reference.grip[0], -state.reference.grip[1]);
+  if (headwear) {
+    context.translate(...grip.map((point, axis) => Math.round(point - state.reference.grip[axis])));
+  } else {
+    context.translate(...grip);
+    context.rotate(target.angle);
+    context.scale(target.length, target.width);
+    context.rotate(-source.angle);
+    context.translate(-state.reference.grip[0], -state.reference.grip[1]);
+  }
   context.drawImage(state.reference.image, 0, 0);
   context.restore();
   const strokes = [...(state.strokes.get(index) || [])];
@@ -423,7 +471,7 @@ function drawScene() {
   const grip = state.adjustment?.grip ?? gripAt(state.frame);
   const guide = state.adjustment?.guide ?? guideAt(state.frame);
   const source = sourceGuide();
-  const tip = grip && guide && source ? [
+  const tip = !headwear && grip && guide && source ? [
     grip[0] + Math.cos(guide.angle) * guide.length * source.length,
     grip[1] + Math.sin(guide.angle) * guide.length * source.length,
   ] : null;
@@ -486,6 +534,7 @@ function updateButtons() {
   byId("open-review").disabled = adjusting;
   byId("demo").disabled = adjusting;
   byId("base-files").disabled = adjusting;
+  byId("sheet-form").inert = adjusting;
   byId("reference-file").disabled = adjusting;
   byId("undo-edit").disabled = adjusting || !state.undo.length;
   byId("redo-edit").disabled = adjusting || !state.redo.length;
@@ -499,8 +548,9 @@ function updateButtons() {
   byId("show-guides").disabled = !frame && !state.reference;
   byId("show-guides").setAttribute("aria-pressed", String(state.showGuides));
   byId("run-tracker").disabled = adjusting || !state.trackerAvailable || !state.marks.size ||
-    state.frames.length < 2 || state.tracking;
-  byId("run-tracker").textContent = state.tracking ? "Tracking…" : "Track with CoTracker3";
+    state.frames.length < 2 || state.tracking || (headwear && state.marks.size === state.frames.length);
+  byId("run-tracker").textContent = state.tracking ? "Tracking…" :
+    headwear ? "Suggest head positions" : "Track with CoTracker3";
   byId("preview-track").disabled = adjusting || !state.tracked;
   byId("preview-track").setAttribute("aria-pressed", String(state.trackPreview));
   byId("next-mark").disabled = adjusting || !frame || state.marks.size >= state.frames.length;
@@ -511,6 +561,13 @@ function updateButtons() {
     Boolean(state.activeStroke) || state.exporting;
   byId("save-marks").disabled = adjusting || !frame || !state.reference;
   byId("marks-file").disabled = adjusting || !frame || !state.reference;
+  byId("learned-head-option").hidden = !headwear || !state.learnedHeadAvailable;
+  byId("learned-head").disabled = adjusting || state.tracking;
+  byId("approve-head-track").hidden = !headwear;
+  byId("approve-head-track").disabled = adjusting || !state.tracked?.some((candidate, index) =>
+    !state.marks.has(index) && candidate.point && !candidate.needs_review);
+  byId("save-head-track").disabled = adjusting || !state.marks.size;
+  byId("head-track-file").disabled = adjusting || !frame;
   byId("reference-edit").disabled = adjusting || !state.reference;
   byId("previous-frame").disabled = adjusting || !frame || state.frame === 0;
   byId("next-frame").disabled = adjusting || !frame || state.frame === state.frames.length - 1;
@@ -518,6 +575,7 @@ function updateButtons() {
   byId("frames").inert = adjusting;
   for (const button of document.querySelectorAll("[data-tool]")) {
     const tool = button.dataset.tool;
+    if (headwear && ["reference-tip", "direction"].includes(tool)) button.hidden = true;
     button.setAttribute("aria-pressed", String(!adjusting && !state.panMode && state.tool === tool));
     button.disabled = adjusting || (tool.startsWith("reference-") ? !state.reference :
       !frame || (["direction", "hide", "reveal"].includes(tool) && (!grip || !sourceGuide())));
@@ -545,15 +603,16 @@ function refresh() {
   const tracked = state.tracked?.[state.frame];
   const manual = state.marks.has(state.frame);
   const review = tracked?.needs_review && !manual;
-  byId("frame-state").textContent = manual ? "Marked" : review ? "Review grip" :
-    state.trackPreview && tracked?.point ? "Tracked preview" : gripAt(state.frame) ? "Interpolated" : "No grip";
+  const anchorName = headwear ? "head anchor" : "grip";
+  byId("frame-state").textContent = manual ? "Marked" : review ? `Review ${anchorName}` :
+    state.trackPreview && tracked?.point ? "Tracked preview" : gripAt(state.frame) ? "Interpolated" : `No ${anchorName}`;
   byId("frame-state").classList.toggle("review", Boolean(review));
   byId("tracker-state").textContent = state.trackerAvailable ? "Local" : "Unavailable";
   const reviewCount = state.tracked?.filter((item) => item.needs_review).length || 0;
   byId("track-info").textContent = state.tracking ? "Comparing tracks from nearby marks…" :
     state.tracked ? `${reviewCount} frames flagged for review.` :
-      frame && state.marks.size === state.frames.length ? "Every frame has a grip mark." :
-        state.marks.size ? `${state.marks.size} marked frames. Interpolation is active.` : "Mark a grip to start a track.";
+      frame && state.marks.size === state.frames.length ? "Every frame has an anchor mark." :
+        state.marks.size ? `${state.marks.size} marked frames. Interpolation is active.` : `Mark a ${anchorName} to start a track.`;
   byId("canvas-hint").textContent = state.panMode ? "Drag the canvas to pan." :
     state.adjustment ? "Arrow keys move 1 px. Shift moves 5 px." :
       state.view === "target" ? "Review target. Switch to Composite to edit." : toolHints[state.tool];
@@ -629,13 +688,23 @@ function validateMap(raw, valueValid) {
   }
   return validated;
 }
-function restoreMarks(project) {
+function animationIdentity() {
+  const image = state.frames[0].image;
+  return {names: state.frames.map((frame) => frame.name), size: [image.width, image.height], baseKey: state.baseKey};
+}
+function validateAnimation(project) {
   const size = [state.frames[0].image.width, state.frames[0].image.height];
   if (project?.version !== 1 || project.names?.length !== state.frames.length ||
       !state.frames.every((frame, index) => frame.name === project.names[index]) ||
-      project.size?.[0] !== size[0] || project.size?.[1] !== size[1]) {
+      project.size?.[0] !== size[0] || project.size?.[1] !== size[1] ||
+      (project.baseKey !== undefined && project.baseKey !== state.baseKey)) {
     throw new Error("Load the same base frames before reopening this marks file.");
   }
+  return size;
+}
+function restoreMarks(project) {
+  const size = validateAnimation(project);
+  if ((project.workflow === "headwear") !== headwear) throw new Error("Open this marks file in its original workflow.");
   const ref = state.reference;
   const referenceSize = [ref.image.width, ref.image.height];
   if (project.reference?.size?.[0] !== referenceSize[0] || project.reference?.size?.[1] !== referenceSize[1] ||
@@ -677,7 +746,7 @@ scene.addEventListener("pointerdown", (event) => {
     rememberEdit();
     if (state.tool === "reference-grip") {
       state.reference.grip = point;
-      state.tool = state.reference.tip ? "grip" : "reference-tip";
+      state.tool = headwear || state.reference.tip ? "grip" : "reference-tip";
     } else {
       state.reference.tip = point;
       state.tool = state.reference.grip ? "grip" : "reference-grip";
@@ -687,7 +756,7 @@ scene.addEventListener("pointerdown", (event) => {
     rememberEdit();
     state.marks.set(state.frame, point);
     invalidateTrack();
-    setStatus("Grip marked. Track again to update the surrounding frames.");
+    setStatus(headwear ? "Head anchor marked." : "Grip marked. Track again to update the surrounding frames.");
   } else if (state.tool === "direction" && gripAt(state.frame) && sourceGuide()) {
     const guide = direction(gripAt(state.frame), point);
     if (guide.length < 1) return;
@@ -796,6 +865,24 @@ byId("show-guides").addEventListener("click", () => {
 });
 byId("undo-edit").addEventListener("click", () => stepHistory(false));
 byId("redo-edit").addEventListener("click", () => stepHistory(true));
+byId("sheet-file").addEventListener("change", (event) => {
+  byId("sheet-filename").textContent = event.target.files[0]?.name || "";
+});
+byId("sheet-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const file = byId("sheet-file").files[0];
+  const revision = ++state.loadRevision;
+  try {
+    const {frames, sheet, baseKey} = await importSheet(file, new FormData(event.currentTarget));
+    if (revision !== state.loadRevision) return;
+    replaceFrames(frames, file.name, null, {sheet, baseKey});
+    byId("demo").value = "";
+    setStatus(`Loaded ${frames.length} cells from the spritesheet.`);
+    refresh();
+  } catch (error) {
+    if (revision === state.loadRevision) setStatus(error.message, true);
+  }
+});
 byId("base-files").addEventListener("change", async (event) => {
   const files = [...event.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
   if (!files.length) return;
@@ -805,10 +892,11 @@ byId("base-files").addEventListener("change", async (event) => {
       throw new Error("Load at most 120 PNG frames and 32 MB of images.");
     }
     const frames = await Promise.all(files.map(fromFile));
+    const baseKey = headwear ? await fingerprint(new TextEncoder().encode(frames.map((frame) => frame.url).join("\n"))) : null;
     if (revision !== state.loadRevision) return;
     if (frames.some((frame) => frame.image.width !== frames[0].image.width ||
         frame.image.height !== frames[0].image.height)) throw new Error("All base frames must share a canvas size.");
-    replaceFrames(frames, "Imported animation", null);
+    replaceFrames(frames, "Imported animation", null, {baseKey});
     byId("demo").value = "";
     setStatus("Base frames loaded in filename order.");
     refresh();
@@ -828,6 +916,7 @@ byId("reference-file").addEventListener("change", async (event) => {
     stopPlayback();
     state.reference = {...reference, grip: null, tip: null};
     state.bladeMarks.clear();
+    if (headwear) state.strokes.clear();
     state.undo = [];
     state.redo = [];
     state.frames.forEach((frame) => { delete frame.guide; });
@@ -835,7 +924,8 @@ byId("reference-file").addEventListener("change", async (event) => {
     state.view = "composite";
     state.showGuides = true;
     state.panMode = false;
-    setStatus("Mark the grip and tip on the equipment image.");
+    setStatus(headwear ? "Set the new item’s anchor. Existing head marks are ready to reuse." :
+      "Mark the grip and tip on the equipment image.");
     refresh();
   } catch (error) {
     setStatus(error.message, true);
@@ -876,8 +966,8 @@ byId("next-mark").addEventListener("click", () => {
   state.view = "composite";
   state.showGuides = true;
   setStatus(state.tracked?.[index]?.needs_review ?
-    "Review this grip. The tracked points disagree or were hard to see." :
-    "This frame is far from an existing grip mark.");
+    "Review this anchor. The estimates disagree or the anchor was hard to see." :
+    "This frame is far from an existing anchor mark.");
   refresh();
 });
 byId("run-tracker").addEventListener("click", async () => {
@@ -886,14 +976,18 @@ byId("run-tracker").addEventListener("click", async () => {
   const payload = {marks: entries(state.marks).map(([frame, point]) => ({frame, point}))};
   if (state.demoId) payload.demo = state.demoId;
   else payload.frames = state.frames.map((frame) => frame.url);
+  if (headwear) payload.learned = byId("learned-head").checked;
   state.tracking = true;
-  setStatus("Running CoTracker3 locally. A short clip can take up to a minute on CPU.");
+  setStatus(headwear ? "Estimating head positions locally." :
+    "Running CoTracker3 locally. A short clip can take up to a minute on CPU.");
   refresh();
   try {
-    const result = await (await request("/api/track", payload)).json();
+    const result = await (await request(headwear ? "/api/headwear" : "/api/track", payload)).json();
     if (revision === state.trackRevision && result.points.length === state.frames.length) {
       state.tracked = result.points;
-      setStatus("Tracking complete. Preview the track and review the amber frames.");
+      if (headwear) state.trackPreview = true;
+      setStatus(headwear ? "Head positions are ready to review. Amber frames need a manual check." :
+        "Tracking complete. Preview the track and review the amber frames.");
     } else {
       setStatus("The marks changed during tracking. Run tracking again for the current marks.");
     }
@@ -903,6 +997,16 @@ byId("run-tracker").addEventListener("click", async () => {
     state.tracking = false;
     refresh();
   }
+});
+byId("approve-head-track").addEventListener("click", () => {
+  const approved = state.tracked.flatMap(({point, needs_review}, index) =>
+    point && !needs_review && !state.marks.has(index) ? [[index, point]] : []);
+  if (!approved.length) return;
+  rememberEdit();
+  for (const [index, point] of approved) state.marks.set(index, point);
+  invalidateTrack();
+  setStatus(`Saved ${approved.length} head positions to the placement track.`);
+  refresh();
 });
 byId("preview-track").addEventListener("click", () => {
   state.trackPreview = !state.trackPreview;
@@ -914,7 +1018,7 @@ byId("previous-frame").addEventListener("click", () => { stopPlayback(); selectF
 byId("next-frame").addEventListener("click", () => { stopPlayback(); selectFrame(state.frame + 1); });
 byId("play").addEventListener("click", () => {
   if (state.playback !== null) { stopPlayback(); refresh(); return; }
-  state.playback = setInterval(() => selectFrame((state.frame + 1) % state.frames.length), 125);
+  state.playback = setInterval(() => selectFrame((state.frame + 1) % state.frames.length), state.sheet?.duration ?? 125);
   byId("play").textContent = "Pause";
   refresh();
 });
@@ -930,7 +1034,7 @@ byId("export-zip").addEventListener("click", async () => {
   refresh();
   try {
     const frames = state.frames.map((_, index) => equipmentFor(index).toDataURL("image/png"));
-    const response = await request("/api/export", {frames});
+    const response = await request("/api/export", {frames, sheet: state.sheet});
     download(await response.blob(), "equipment-layers.zip");
     setStatus(`Exported ${frames.length} transparent equipment layers.`);
   } catch (error) {
@@ -941,14 +1045,39 @@ byId("export-zip").addEventListener("click", async () => {
   }
 });
 byId("save-marks").addEventListener("click", () => {
-  const image = state.frames[0].image;
   const reference = state.reference;
   const project = {
-    version: 1, names: state.frames.map((frame) => frame.name), size: [image.width, image.height],
+    version: 1, ...animationIdentity(), workflow: headwear ? "headwear" : "handheld",
     reference: {size: [reference.image.width, reference.image.height], grip: reference.grip, tip: reference.tip},
     marks: entries(state.marks), bladeMarks: entries(state.bladeMarks), strokes: entries(state.strokes),
   };
   download(new Blob([JSON.stringify(project, null, 2)], {type: "application/json"}), "grip-marks.json");
+});
+byId("save-head-track").addEventListener("click", () => {
+  const placement = {version: 1, kind: "headwear-placement", ...animationIdentity(), marks: entries(state.marks)};
+  download(new Blob([JSON.stringify(placement, null, 2)], {type: "application/json"}), "headwear-placement.json");
+});
+byId("head-track-file").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const revision = state.loadRevision;
+  try {
+    const placement = JSON.parse(await file.text());
+    if (revision !== state.loadRevision) return;
+    if (placement?.kind !== "headwear-placement" || !placement.baseKey) throw new Error("Choose a headwear placement file.");
+    const size = validateAnimation(placement);
+    const marks = validateMap(placement.marks, (point) => matchesPoint(point, ...size));
+    if (!marks.size) throw new Error("The placement has no head marks.");
+    rememberEdit();
+    state.marks = marks;
+    invalidateTrack();
+    setStatus(`Reopened ${marks.size} head positions.`);
+    refresh();
+  } catch (error) {
+    setStatus(error.message, true);
+  } finally {
+    event.target.value = "";
+  }
 });
 byId("marks-file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
@@ -992,10 +1121,28 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+byId(headwear ? "headwear-workflow" : "handheld-workflow").setAttribute("aria-current", "page");
+if (headwear) {
+  byId("examples").hidden = true;
+  byId("tracking-title").textContent = "Head placement";
+  byId("track-info").textContent = "Mark the head on a clear frame to start.";
+  byId("headwear-track-files").hidden = false;
+  byId("blade-fit-controls").hidden = true;
+  byId("shift-other-grips").parentElement.lastChild.textContent = " Apply shift to other head marks";
+  byId("preview-track").textContent = "Preview head positions";
+  document.querySelector('[data-tool="reference-grip"]').textContent = "Set item anchor";
+  document.querySelector('[data-tool="grip"]').textContent = "Mark head anchor";
+  scene.setAttribute("aria-label", "Sprite preview. Click to mark the selected headwear attachment point.");
+}
 refresh();
-request("/api/demos").then((response) => response.json()).then(async ({demos, tracker_available: available}) => {
+request("/api/demos").then((response) => response.json()).then(async ({demos, tracker_available, learned_head_available}) => {
   state.demos = demos;
-  state.trackerAvailable = available;
+  state.trackerAvailable = headwear || tracker_available;
+  state.learnedHeadAvailable = learned_head_available;
+  if (headwear) {
+    refresh();
+    return;
+  }
   for (const demo of demos) byId("demo").add(new Option(demo.name, demo.id));
   if (demos.length && !state.frames.length && state.loadRevision === 0) {
     const review = new URLSearchParams(location.search).get("review");

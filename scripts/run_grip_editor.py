@@ -5,6 +5,7 @@ from binascii import Error as Base64Error
 from functools import partial
 from hashlib import file_digest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib.util import find_spec
 import io
 import json
 from pathlib import Path
@@ -17,6 +18,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
+from headwear_fit import estimate_tracks, model_instance
+
 WORKSPACE = Path(__file__).resolve().parents[1]
 APP = WORKSPACE / "apps/grip-editor"
 CACHE = WORKSPACE / "data/cache/cotracker3"
@@ -28,6 +31,8 @@ TRIAL_MOTIONS = {"inside-sweep": "Inside sweep", "high-cross": "High cross"}
 MAX_FRAMES = 120
 MAX_DIMENSION = 512
 MAX_REQUEST_BYTES = 48 * 1024 * 1024
+HEAD_CHECKPOINT = WORKSPACE / "runs/mpfb-headwear-fit/headwear.pt"
+MAX_SHEET_SIDE = 4096
 
 
 def prepared_demos(*, prefer_high_resolution=True, annotation_trial=None):
@@ -131,9 +136,9 @@ def read_png(value):
         raise ValueError("Invalid PNG image.") from error
 
 
-def tracking_queries(raw, count, size):
-    if not isinstance(raw, list) or not 1 <= len(raw) <= 24:
-        raise ValueError("Add between 1 and 24 grip marks.")
+def tracking_queries(raw, count, size, maximum=24):
+    if not isinstance(raw, list) or not 1 <= len(raw) <= maximum:
+        raise ValueError(f"Add between 1 and {maximum} anchor marks.")
     marks = []
     for mark in raw:
         if not isinstance(mark, dict):
@@ -150,6 +155,34 @@ def tracking_queries(raw, count, size):
     if len({mark[0] for mark in marks}) != len(marks):
         raise ValueError("Use one grip mark per frame.")
     return sorted(marks)
+
+
+def sheet_export(layers, layout):
+    if not isinstance(layout, dict):
+        raise ValueError("Invalid spritesheet layout.")
+    keys = ("width", "height", "frameWidth", "frameHeight", "firstCell", "duration")
+    if not all(type(layout.get(key)) is int for key in keys):
+        raise ValueError("The spritesheet layout must contain integer dimensions and timing.")
+    width, height, frame_width, frame_height, first, duration = (layout[key] for key in keys)
+    if not (2 <= frame_width <= width <= MAX_SHEET_SIDE and 2 <= frame_height <= height <= MAX_SHEET_SIDE
+            and width % frame_width == height % frame_height == 0 and 16 <= duration <= 60000):
+        raise ValueError("Invalid spritesheet grid or frame time.")
+    columns = width // frame_width
+    cells = columns * (height // frame_height)
+    if first < 1 or first + len(layers) - 1 > cells or any(layer.size != (frame_width, frame_height) for layer in layers):
+        raise ValueError("The equipment layers do not match the spritesheet cells.")
+    sheet = Image.new("RGBA", (width, height))
+    frames = []
+    for index, layer in enumerate(layers):
+        cell = first + index - 1
+        x, y = (cell % columns) * frame_width, (cell // columns) * frame_height
+        sheet.paste(layer, (x, y))
+        frames.append({"cell": cell + 1, "x": x, "y": y, "width": frame_width, "height": frame_height,
+                       "durationMs": duration, "file": f"equipment/{index + 1:03d}.png"})
+    png = io.BytesIO()
+    sheet.save(png, "PNG")
+    manifest = {"image": "equipment.png", "width": width, "height": height, "frames": frames}
+    return png.getvalue(), json.dumps(manifest, indent=2) + "\n"
 
 
 def combine_tracks(tracks, visible, marks, size):
@@ -223,10 +256,46 @@ class Tracker:
         return points, validity
 
 
+class HeadwearEstimator:
+    def __init__(self, checkpoint):
+        self.checkpoint = checkpoint
+        self.model = None
+        self.pairwise = False
+        self.motion_weight = 1.0
+        self.lock = threading.Lock()
+
+    @property
+    def learned_available(self):
+        return self.checkpoint.is_file() and find_spec("torch") is not None
+
+    def track(self, images, marks, learned=False):
+        model = None
+        if learned:
+            if not self.learned_available:
+                raise RuntimeError("The trained head locator is unavailable. Use the silhouette locator or train a checkpoint.")
+            import torch
+
+            with self.lock:
+                if self.model is None:
+                    torch.set_num_threads(4)
+                    checkpoint = torch.load(self.checkpoint, weights_only=True, map_location="cpu")
+                    pairwise = checkpoint.get("pairwise", False)
+                    candidate = model_instance(4 if pairwise else 2)
+                    candidate.load_state_dict(checkpoint["model"])
+                    self.pairwise = pairwise
+                    self.motion_weight = checkpoint.get("motion_weight", 1.0)
+                    self.model = candidate.eval()
+                model = self.model
+        positions, visible = estimate_tracks(images, marks, model, pairwise=learned and self.pairwise,
+                                             motion_weight=self.motion_weight if learned else 1.0)
+        return combine_tracks(positions, visible, marks, images[0].size)
+
+
 class EditorHandler(BaseHTTPRequestHandler):
-    def __init__(self, *args, demos, tracker, **kwargs):
+    def __init__(self, *args, demos, tracker, headwear, **kwargs):
         self.demos = demos
         self.tracker = tracker
+        self.headwear = headwear
         super().__init__(*args, **kwargs)
 
     def send_data(self, body, content_type, status=200, *, attachment=None):
@@ -253,7 +322,8 @@ class EditorHandler(BaseHTTPRequestHandler):
             self.send_data((APP / name).read_bytes(), content_type)
         elif path == "/api/demos":
             self.send_json({"demos": [demo["manifest"] for demo in self.demos.values()],
-                            "tracker_available": self.tracker.available})
+                            "tracker_available": self.tracker.available,
+                            "learned_head_available": self.headwear.learned_available})
         elif path.startswith("/demo/"):
             _, _, motion, filename, *rest = (path + "/").split("/")
             demo = self.demos.get(motion)
@@ -281,7 +351,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             self.send_json({"error": "Page not found."}, 404)
 
     def do_POST(self):
-        if self.path not in ("/api/track", "/api/export"):
+        if self.path not in ("/api/track", "/api/headwear", "/api/export"):
             self.send_json({"error": "Unknown operation."}, 404)
             return
         try:
@@ -296,8 +366,8 @@ class EditorHandler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError("Invalid request.")
-            if self.path == "/api/track":
-                self.track_request(payload)
+            if self.path in ("/api/track", "/api/headwear"):
+                self.track_request(payload, headwear=self.path == "/api/headwear")
             else:
                 self.export_request(payload)
         except (ValueError, KeyError, TypeError) as error:
@@ -305,7 +375,7 @@ class EditorHandler(BaseHTTPRequestHandler):
         except (RuntimeError, ImportError) as error:
             self.send_json({"error": str(error)}, 503)
 
-    def track_request(self, payload):
+    def track_request(self, payload, headwear=False):
         if payload.get("demo") in self.demos:
             images = []
             for path in self.demos[payload["demo"]]["paths"]:
@@ -318,18 +388,29 @@ class EditorHandler(BaseHTTPRequestHandler):
             images = [read_png(frame)[1] for frame in frames]
         if len({image.size for image in images}) != 1:
             raise ValueError("All base frames must share a canvas size.")
-        marks = tracking_queries(payload.get("marks"), len(images), images[0].size)
-        self.send_json({"points": self.tracker.track(images, marks), "tracker": "CoTracker3"})
+        marks = tracking_queries(payload.get("marks"), len(images), images[0].size, MAX_FRAMES if headwear else 24)
+        if headwear:
+            learned = payload.get("learned", False)
+            if type(learned) is not bool:
+                raise ValueError("Invalid head locator selection.")
+            self.send_json({"points": self.headwear.track(images, marks, learned),
+                            "tracker": "learned-head" if learned else "head-silhouette"})
+        else:
+            self.send_json({"points": self.tracker.track(images, marks), "tracker": "CoTracker3"})
 
     def export_request(self, payload):
         frames = payload.get("frames")
         if not isinstance(frames, list) or not 1 <= len(frames) <= MAX_FRAMES:
             raise ValueError(f"Select between 1 and {MAX_FRAMES} equipment layers.")
         output = io.BytesIO()
+        decoded = [read_png(frame) for frame in frames]
         with ZipFile(output, "w", ZIP_DEFLATED) as archive:
-            for index, frame in enumerate(frames):
-                content, _ = read_png(frame)
+            for index, (content, _) in enumerate(decoded):
                 archive.writestr(f"equipment/{index + 1:03d}.png", content)
+            if payload.get("sheet") is not None:
+                png, manifest = sheet_export([layer for _, layer in decoded], payload["sheet"])
+                archive.writestr("equipment.png", png)
+                archive.writestr("equipment.json", manifest)
         self.send_data(output.getvalue(), "application/zip", attachment="equipment-layers.zip")
 
 
@@ -337,11 +418,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--headwear-checkpoint", type=Path, default=HEAD_CHECKPOINT)
     parser.add_argument("--annotation-trial", choices=("shared-guides", "manual-guides"),
                         help="Serve unmarked trial clips without review targets.")
     args = parser.parse_args()
     demos = prepared_demos(annotation_trial=args.annotation_trial)
-    handler = partial(EditorHandler, demos=demos, tracker=Tracker(args.device))
+    handler = partial(EditorHandler, demos=demos, tracker=Tracker(args.device), headwear=HeadwearEstimator(args.headwear_checkpoint))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         print(f"Grip editor running at http://127.0.0.1:{server.server_port}/", flush=True)
         server.serve_forever()

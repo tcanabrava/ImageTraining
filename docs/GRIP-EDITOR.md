@@ -19,6 +19,68 @@ to inspect the grip at a chosen scale. Zooming preserves the original
 pixel coordinates of marks and strokes. Turn on **Pan** or drag with the
 middle mouse button to move around a zoomed frame.
 
+## Fit and reuse a headwear placement
+
+1. Select **Headwear** in the top bar. Open **Import a spritesheet** and
+   choose a PNG with an unpadded grid. Enter the cell dimensions, first
+   cell, frame count, and uniform frame time in milliseconds. Cells are
+   numbered left to right, then top to bottom, starting at one. Use one
+   animation and facing per placement track. PNG sequences still work.
+2. Load an item PNG drawn for that facing. Set its attachment point,
+   then mark the matching point on the character in a clear frame.
+   Headwear uses integer-pixel translations at the source resolution.
+3. Use **Suggest head positions** to propose the remaining marks. Review
+   the composite, correct uncertain frames, and use **Accept suggested
+   positions** to store the accepted marks. The silhouette locator runs
+   without model weights. **Use trained head locator** appears when a
+   local checkpoint and PyTorch are available.
+4. Load another item PNG and set its attachment point. Head marks carry
+   over. Use **Save head placement** to reopen them later on the same
+   base animation, even with a different equipment reference. The file
+   checks the base image content and, for sheets, the selected cells.
+5. **Export layers** saves a ZIP. A sheet import yields `equipment.png`
+   with the same atlas dimensions, transparent unused cells, and an
+   `equipment.json` mapping with cell positions and the entered frame
+   time. The ZIP also contains the individual transparent equipment
+   frames. The original source PNG remains untouched.
+
+A sheet may be up to 4096 × 4096 pixels with up to 120 selected cells.
+Each cell is 2–512 pixels per side. The current importer expects a regular
+grid and a single frame time for the selected range.
+
+### Train the optional head locator
+
+```sh
+ALSOFT_DRIVERS=null BLENDER_USER_RESOURCES="$profile" blender -b -noaudio -t 4 \
+    --factory-startup --python-exit-code 1 --python scripts/render_mpfb_headwear_training.py
+PYTHONPATH=src python scripts/train_mpfb_headwear.py --absolute
+PYTHONPATH=src python scripts/train_mpfb_headwear.py
+```
+
+The paired model compares crops from the marked frame and the target
+frame. The absolute model estimates each head position independently.
+The paired training run writes `runs/mpfb-headwear-fit/headwear.pt`,
+which the editor discovers automatically. Use `--headwear-checkpoint`
+to point the server at a different checkpoint. Restart the server after
+retraining so it reloads the weights.
+
+| Head placement on 128 held-out synthetic layers | Mean mask IoU | Mean anchor error |
+|---|---:|---:|
+| Keep the reference at its starting position | 0.6685 | 6.85 px |
+| Track the top of the local silhouette | 0.6235 | 14.44 px |
+| Train on individual head crops | 0.7768 | 3.84 px |
+| Train on pairs of head crops | 0.7789 | 2.48 px |
+| Translate using the exact Blender anchor | 0.8036 | 0.00 px |
+
+The paired model scored higher than static placement on both held-out
+bodies. A separate LPC check used the matching authored view for each
+helmet. The silhouette path scored 1.0000 on those 48 masks, while the
+synthetic-trained model produced the static result after rounding to
+whole pixels. To reproduce the LPC check on the three prepared folds,
+run `PYTHONPATH=src python scripts/measure_lpc_headwear.py`. The trained
+path is optional in the editor. See the
+[headwear benchmark](benchmarks/mpfb-headwear-fit.json).
+
 ## Inspect a finished review
 
 Select a native-resolution demo and click **Open finished review** to
