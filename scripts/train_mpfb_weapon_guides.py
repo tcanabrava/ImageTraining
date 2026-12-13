@@ -271,6 +271,7 @@ def evaluate(args):
     comparisons = []
     thresholds = baseline["report"]["visibility"]["thresholds"]
     review_root = args.output / "review"
+    oracle_controls = getattr(args, "oracle_controls", False)
     for row in rows:
         if row["reference"] or row["category"] not in WEAPONS:
             continue
@@ -294,21 +295,31 @@ def evaluate(args):
         moved_guide = {**guide, "origin": [*grip, guide["origin"][2]]}
         body = image(body_path)
         target = visible_target(image(folder / "unoccluded.png"), image(folder / "matte.png"))
+        exact = row["parts"][0]
+        exact_grip = np.array(exact["origin"][:2])
+        exact_axis = np.array(exact["axes"][0][:2])
+        exact_end = exact_grip + exact_axis
+        methods = [("baseline", guide), ("grip_only", moved_guide), ("two_guides", new_guide)]
+        if oracle_controls:
+            methods.extend([
+                ("exact_grip", correct_guide(guide, exact_grip, exact_grip + (endpoint - grip))),
+                ("exact_axis", correct_guide(guide, grip, grip + exact_axis)),
+                ("exact_both", correct_guide(guide, exact_grip, exact_end)),
+            ])
         scores = {}
-        for name, pose in (("baseline", guide), ("grip_only", moved_guide), ("two_guides", new_guide)):
+        for name, pose in methods:
             layer = fit_image(args.holdout, reference, {**row, "parts": [pose]}, size)
             result = apply_visibility(visibility, body, layer, row["category"], device,
                                       thresholds[row["category"]]["threshold"])
             scores[name] = silhouette_iou(result, target)
-        if (row["body"], row["view"], row["pose"]) == ("lean", "quarter", "cross-body"):
-            review = review_root / row["category"] / row["name"]
-            review.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(body_path, review / "base.png")
-            result.save(review / "equipment.png")
-            target.save(review / "target.png")
-        exact = row["parts"][0]
-        exact_grip = np.array(exact["origin"][:2])
-        exact_end = exact_grip + exact["axes"][0][:2]
+            if oracle_controls and name in ("two_guides", "exact_both"):
+                scores[f"{name}_before_visibility"] = silhouette_iou(layer, target)
+            if name == "two_guides" and (row["body"], row["view"], row["pose"]) == ("lean", "quarter", "cross-body"):
+                review = review_root / row["category"] / row["name"]
+                review.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(body_path, review / "base.png")
+                result.save(review / "equipment.png")
+                target.save(review / "target.png")
         comparisons.append({"folder": row["folder"], "category": row["category"], **scores,
                             "grip_error_px": float(np.linalg.norm(grip - exact_grip)),
                             "endpoint_error_px": float(np.linalg.norm(endpoint - exact_end))})
@@ -318,9 +329,9 @@ def evaluate(args):
     for category in WEAPONS:
         group = [row for row in comparisons if row["category"] == category]
         if group:
+            metrics = [key for key in group[0] if key not in ("folder", "category")]
             scores[category] = {"frames": len(group),
-                                **{key: round(mean(row[key] for row in group), 6) for key in
-                                   ("baseline", "grip_only", "two_guides", "grip_error_px", "endpoint_error_px")},
+                                **{key: round(mean(row[key] for row in group), 6) for key in metrics},
                                 "improved_by_two_points": sum(row["two_guides"] - row["baseline"] >= 0.02 for row in group),
                                 "declined_by_two_points": sum(row["baseline"] - row["two_guides"] >= 0.02 for row in group)}
     data = {"training": weights["report"], "canvas": size, "by_category": scores,
@@ -346,6 +357,7 @@ def main():
     parser.add_argument("--handed", action="store_true", help="Condition on the anatomical hand and train with mirrors.")
     parser.add_argument("--identity-mix", type=float, default=0.0, help="Probability of identical-frame training pairs.")
     parser.add_argument("--mirror-holdout", action="store_true", help="Evaluate a reflected body with its left hand selected.")
+    parser.add_argument("--oracle-controls", action="store_true", help="Score exact Blender grip and axis controls.")
     parser.add_argument("--checkpoint", type=Path, help="Evaluate a trained weapon checkpoint.")
     parser.add_argument("--baseline", type=Path, default=BASELINE)
     parser.add_argument("--limit", type=int)

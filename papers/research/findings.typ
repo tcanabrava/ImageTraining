@@ -832,6 +832,50 @@ identical pair. A second LPC score subtracts this measured drift before
 fitting. Mirroring tests consistency under reflection. The LPC case tests
 transfer to one authored sprite and equipment design.
 
+Both jobs completed. On the original Blender views, mean sword and axe IoU
+fell from 0.2229 and 0.2021 for the prior checkpoint to 0.1847 and 0.1454
+with handedness, and to 0.1790 and 0.1396 with handedness and identity pairs.
+On the authored axe, direct IoU rose from 0.0361 to 0.2770 and 0.4415.
+Source-frame correction raised the last result to 0.5965, compared with
+0.6120 for the existing placement model.
+
+With the identity checkpoint, supplying the exact Blender grip but retaining
+the predicted axis yielded 0.3116 for swords and 0.2424 for axes. Supplying
+the exact projected angle and length but retaining the predicted grip yielded
+0.3401 and 0.2931. Supplying both reached 0.7143 and 0.5625 with the original
+reference policy. Applying the learned visibility mask added 0.0075 for
+swords and 0.0047 for axes with both guides predicted. Guide accuracy drove
+the measured error gap, and the remaining gap with exact guides also warrants
+testing reference coverage and the warp.
+
+== Marked hand tracking on the authored axe walk
+
+A CPU experiment matched a 9 × 9 patch centered on the supplied grip in
+the clean source body to the clean target body. It searched integer shifts
+within nine pixels on each axis and applied the best shift to the source
+equipment pixels. The only equipment image used by this fit was the approved
+reference for that view. An offline control used each authored target to find
+the best shift within 16 pixels on each axis.
+
+#tbl(
+  columns: (auto, auto, auto, auto, auto),
+  [View], [Scored frames], [Static], [Tracked], [Best shift],
+  [South], [6], [0.5633], [1.0000], [1.0000],
+  [North], [6], [0.3127], [0.8553], [0.8553],
+  [West], [7], [0.3469], [0.2645], [0.6159],
+  [East], [7], [0.3469], [0.2859], [0.6159],
+)
+
+The side views contain pose-dependent changes to the authored layer. A
+second approved reference at the opposite phase of the walk improved those
+views. The fit chose the closest reference by clean-body appearance. On the
+six unseen frames per side, patch tracking with the second reference reached
+0.4645 west and 0.4691 east, compared with 0.2898 and 0.3210 on the same
+frames with one reference. Interpolating the two marked grip positions over
+the loop reached 0.6690 on each side. All four views use the same body, walk,
+and axe design. The south view was used to develop the patch matcher.
+See `docs/benchmarks/weapon-placement-controls.json`.
+
 = What the papers say about the route
 
 == Support for the current direction
