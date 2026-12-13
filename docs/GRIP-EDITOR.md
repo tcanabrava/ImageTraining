@@ -19,6 +19,24 @@ to inspect the grip at a chosen scale. Zooming preserves the original
 pixel coordinates of marks and strokes. Turn on **Pan** or drag with the
 middle mouse button to move around a zoomed frame.
 
+## Apply and edit a rigid motion profile
+
+Open **Rigid motion** in the top bar. Load a `fit-rigid-motion` profile,
+the matching base spritesheet, and an aligned equipment PNG the size of
+one frame. The profile supplies the frame cells and timing. **Open hammer
+example** loads the corrected LPC walk when the files from the
+[rigid motion experiment](TRAINING.md#apply-a-reusable-rigid-motion) are available.
+
+Choose a frame on the timeline and use the arrow buttons to nudge the
+equipment on that frame. With the preview focused, the keyboard arrows
+also nudge. Hold Shift for five pixels. **Reset frame** restores the
+loaded offset. Load a different equipment PNG to apply the edited motion
+to that item, or **Save motion profile** to reuse it from the CLI or editor.
+
+**Export frame** saves the selected transparent layer. **Export layers**
+saves a ZIP with the equipment-only atlas and its frame layout and timing.
+The preview and ZIP use the same renderer as `fit-rigid-motion`.
+
 ## Fit and reuse a headwear placement
 
 1. Select **Headwear** in the top bar. Open **Import a spritesheet** and

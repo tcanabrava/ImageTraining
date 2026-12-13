@@ -1,0 +1,318 @@
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const scene = byId("scene");
+const context = scene.getContext("2d");
+const state = {
+  motion: null, base: null, reference: null, frames: [], frame: 0, originalOffsets: [], undo: [],
+  layer: null, preview: null, view: "composite", exporting: false,
+};
+const loadRevisions = {motion: 0, base: 0, reference: 0};
+const moves = {left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]};
+const pngPrefix = "data:image/png;base64,";
+
+function status(message, error = false) {
+  byId("status").textContent = message;
+  byId("status").classList.toggle("error", error);
+}
+
+function dataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read the file."));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function loadPng(blob, name, maximum) {
+  if (!blob.size || blob.size > 32 * 1024 * 1024) throw new Error("Choose a PNG up to 32 MB.");
+  const url = await dataUrl(blob);
+  if (!url.startsWith(pngPrefix)) throw new Error("Choose a PNG image.");
+  const image = await createImageBitmap(blob).catch(() => { throw new Error("Could not read this PNG."); });
+  if (Math.min(image.width, image.height) < 2 || Math.max(image.width, image.height) > maximum) {
+    image.close();
+    throw new Error(`PNG dimensions must be between 2 and ${maximum} pixels.`);
+  }
+  return {url, image, name};
+}
+
+function validateMotion(motion) {
+  const size = motion?.frame_size;
+  const point = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+  if (motion?.schema_version !== 1 || !point(size) ||
+      !size.every((value) => Number.isInteger(value) && 2 <= value && value <= 512) ||
+      !point(motion.source_grip_px) || !motion.source_grip_px.every((value, axis) => value >= 0 && value < size[axis]) ||
+      ![motion.mirror_reference, motion.behind_body].every((value) => typeof value === "boolean") ||
+      !Array.isArray(motion.frames) || !motion.frames.length || motion.frames.length > 120 ||
+      !motion.frames.every((record) => point(record?.xy) && record.xy.every((n) => Number.isInteger(n) && n >= 0) &&
+        Number.isInteger(record.duration_ms) && record.duration_ms > 0 && point(record.offset_px) &&
+        Number.isFinite(record.angle_degrees))) {
+    throw new Error("Choose a valid version 1 rigid motion profile.");
+  }
+  return motion;
+}
+
+function cropFrames(base, motion) {
+  if (!base || !motion) return [];
+  const [width, height] = motion.frame_size;
+  const occupied = [];
+  return motion.frames.map(({xy: [x, y]}, index) => {
+    if (x + width > base.image.width || y + height > base.image.height ||
+        occupied.some(([left, top]) => x < left + width && left < x + width && y < top + height && top < y + height)) {
+      throw new Error(`Frame ${index + 1} overlaps another frame or falls outside the base spritesheet.`);
+    }
+    occupied.push([x, y]);
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext("2d").drawImage(base.image, x, y, width, height, 0, 0, width, height);
+    return canvas;
+  });
+}
+
+function makeTimeline() {
+  byId("frames").replaceChildren(...state.frames.map((canvas, index) => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "frame-tile";
+    tile.setAttribute("aria-label", `Frame ${index + 1}`);
+    const image = document.createElement("img");
+    image.src = canvas.toDataURL("image/png");
+    image.alt = "";
+    const number = document.createElement("span");
+    number.textContent = String(index + 1).padStart(2, "0");
+    tile.append(image, number);
+    tile.addEventListener("click", () => selectFrame(index));
+    return tile;
+  }));
+}
+
+function ready() {
+  return state.frames.length > 0 && state.reference &&
+    state.motion.frame_size.every((size, axis) => size === (axis ? state.reference.image.height : state.reference.image.width));
+}
+
+// Match the renderer's round-to-even behavior at half pixels.
+function pixel(value) {
+  const lower = Math.floor(value);
+  return value - lower === 0.5 ? lower + Math.abs(lower % 2) : Math.round(value);
+}
+
+function refresh() {
+  const frame = state.frames[state.frame];
+  const record = frame && state.motion.frames[state.frame];
+  const edited = record && record.offset_px.some((value, axis) => value !== state.originalOffsets[state.frame][axis]);
+  const compatible = ready();
+  byId("frame-name").textContent = frame ? `Frame ${String(state.frame + 1).padStart(2, "0")}` : "Load a base and motion profile";
+  byId("frame-count").textContent = `${state.frames.length} frames`;
+  byId("frame-offset").textContent = record ? `X ${pixel(record.offset_px[0])} px · Y ${pixel(record.offset_px[1])} px` : "";
+  byId("frame-state").hidden = !edited;
+  byId("resolution").textContent = frame ? `${frame.width} × ${frame.height} · ${record.duration_ms} ms` : "";
+  byId("canvas-hint").textContent = compatible ? (state.motion.behind_body ? "Behind-body layer" : "Front layer") :
+    "Load a compatible motion profile, base sheet, and equipment PNG.";
+  byId("export-frame").disabled = !state.layer;
+  byId("export-motion").disabled = !compatible || state.exporting;
+  byId("save-motion").disabled = !state.motion;
+  byId("undo-motion").disabled = !state.undo.length;
+  byId("reset-motion").disabled = !edited;
+  byId("previous-frame").disabled = !frame || state.frame === 0;
+  byId("next-frame").disabled = !frame || state.frame === state.frames.length - 1;
+  for (const button of document.querySelectorAll("[data-move]")) button.disabled = !compatible;
+  for (const button of document.querySelectorAll("[data-view]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
+  }
+  for (const [index, tile] of [...byId("frames").children].entries()) {
+    tile.setAttribute("aria-current", String(state.frame === index));
+  }
+  if (frame) {
+    scene.width = frame.width;
+    scene.height = frame.height;
+    if (state.view !== "layer") context.drawImage(frame, 0, 0);
+    if (state.view !== "base" && state.layer) context.drawImage(state.layer.image, 0, 0);
+  } else {
+    context.clearRect(0, 0, scene.width, scene.height);
+  }
+}
+
+async function renderRequest(route, payload, signal) {
+  const response = await fetch(route, {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload), signal,
+  });
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result.error || "The local renderer could not complete the request.");
+  }
+  return response.blob();
+}
+
+async function preview() {
+  state.preview?.abort();
+  state.layer?.image.close();
+  state.layer = null;
+  refresh();
+  if (!ready()) return;
+  const controller = new AbortController();
+  state.preview = controller;
+  const record = {...state.motion.frames[state.frame], xy: [0, 0]};
+  const motion = {...state.motion, frames: [record]};
+  try {
+    const blob = await renderRequest("/api/motion-preview", {
+      base: state.frames[state.frame].toDataURL("image/png"), reference: state.reference.url, motion,
+    }, controller.signal);
+    const image = await createImageBitmap(blob);
+    if (controller.signal.aborted) { image.close(); return; }
+    state.layer = {image, blob};
+    refresh();
+  } catch (error) {
+    if (!controller.signal.aborted) status(error.message, true);
+  }
+}
+
+function setInputs(updates) {
+  if (updates.motion) {
+    state.originalOffsets = updates.motion.frames.map(({offset_px}) => [...offset_px]);
+    state.undo = [];
+  }
+  for (const [key, value] of Object.entries(updates)) {
+    if (key !== "motion") state[key]?.image.close();
+    state[key] = value;
+  }
+  if (updates.motion || updates.base) {
+    state.frame = 0;
+    state.frames = [];
+    try { state.frames = cropFrames(state.base, state.motion); }
+    catch (error) { status(error.message, true); }
+    makeTimeline();
+  }
+  if (state.motion && state.reference && state.motion.frame_size.some((size, axis) =>
+    size !== (axis ? state.reference.image.height : state.reference.image.width))) {
+    status("The equipment PNG must match one frame of the motion profile.", true);
+  }
+  preview();
+}
+
+function selectFrame(index) {
+  if (index < 0 || index >= state.frames.length || index === state.frame) return;
+  state.frame = index;
+  byId("frames").children[index]?.scrollIntoView({block: "nearest", inline: "nearest"});
+  preview();
+}
+
+function setOffset(offset) {
+  const record = state.motion.frames[state.frame];
+  if (offset.every((value, axis) => value === record.offset_px[axis])) return;
+  state.undo.push({index: state.frame, offset: record.offset_px});
+  record.offset_px = offset;
+  preview();
+}
+
+function nudge(direction, step) {
+  if (!ready()) return;
+  const offset = state.motion.frames[state.frame].offset_px;
+  setOffset(offset.map((value, axis) => moves[direction][axis] ? pixel(value) + moves[direction][axis] * step : value));
+}
+
+function download(blob, name) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+for (const key of ["motion", "base", "reference"]) {
+  byId(`${key}-file`).addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const revision = ++loadRevisions[key];
+    event.target.value = "";
+    try {
+      const value = key === "motion" ? validateMotion(JSON.parse(await file.text())) :
+        await loadPng(file, file.name, key === "base" ? 4096 : 512);
+      if (revision !== loadRevisions[key]) {
+        if (key !== "motion") value.image.close();
+        return;
+      }
+      byId(`${key}-filename`).textContent = file.name;
+      status(`${file.name} loaded.`);
+      setInputs({[key]: value});
+    } catch (error) {
+      if (revision === loadRevisions[key]) status(error.message, true);
+    }
+  });
+}
+
+byId("motion-example").addEventListener("click", async () => {
+  const revisions = Object.fromEntries(Object.keys(loadRevisions).map((key) => [key, ++loadRevisions[key]]));
+  try {
+    const assets = await Promise.all(["base.png", "reference.png", "motion.json"].map(async (name) => {
+      const response = await fetch(`/motion-example/${name}`);
+      if (!response.ok) throw new Error("The hammer example is unavailable.");
+      return name.endsWith(".json") ? validateMotion(await response.json()) :
+        loadPng(await response.blob(), name, name === "base.png" ? 4096 : 512);
+    }));
+    const [base, reference, motion] = assets;
+    if (Object.keys(revisions).some((key) => revisions[key] !== loadRevisions[key])) {
+      base.image.close(); reference.image.close(); return;
+    }
+    byId("base-filename").textContent = "LPC walk · west";
+    byId("reference-filename").textContent = "Hammer";
+    byId("motion-filename").textContent = "Corrected west-facing motion";
+    status("Hammer example loaded.");
+    setInputs({base, reference, motion});
+  } catch (error) {
+    if (Object.keys(revisions).every((key) => revisions[key] === loadRevisions[key])) status(error.message, true);
+  }
+});
+
+for (const button of document.querySelectorAll("[data-view]")) {
+  button.addEventListener("click", () => { state.view = button.dataset.view; refresh(); });
+}
+for (const button of document.querySelectorAll("[data-move]")) {
+  button.addEventListener("click", (event) => nudge(button.dataset.move, event.shiftKey ? 5 : 1));
+}
+scene.addEventListener("keydown", (event) => {
+  const direction = event.key.startsWith("Arrow") && event.key.slice(5).toLowerCase();
+  if (!moves[direction] || event.ctrlKey || event.altKey || event.metaKey) return;
+  event.preventDefault();
+  nudge(direction, event.shiftKey ? 5 : 1);
+});
+byId("previous-frame").addEventListener("click", () => selectFrame(state.frame - 1));
+byId("next-frame").addEventListener("click", () => selectFrame(state.frame + 1));
+byId("reset-motion").addEventListener("click", () => setOffset([...state.originalOffsets[state.frame]]));
+byId("undo-motion").addEventListener("click", () => {
+  const edit = state.undo.pop();
+  if (!edit) return;
+  state.motion.frames[edit.index].offset_px = edit.offset;
+  state.frame = edit.index;
+  preview();
+});
+byId("save-motion").addEventListener("click", () => {
+  download(new Blob([JSON.stringify(state.motion, null, 2) + "\n"], {type: "application/json"}), "rigid-motion.json");
+});
+byId("export-frame").addEventListener("click", () => {
+  if (state.layer) download(state.layer.blob, `equipment-${String(state.frame + 1).padStart(3, "0")}.png`);
+});
+byId("export-motion").addEventListener("click", async () => {
+  if (!ready() || state.exporting) return;
+  state.exporting = true;
+  refresh();
+  try {
+    const blob = await renderRequest("/api/motion-export", {
+      base: state.base.url, reference: state.reference.url, motion: state.motion,
+    });
+    download(blob, "equipment-motion.zip");
+    status("Exported the transparent equipment atlas and frame layout.");
+  } catch (error) {
+    status(error.message, true);
+  } finally {
+    state.exporting = false;
+    refresh();
+  }
+});
+
+refresh();
+fetch("/api/motion-example").then((response) => response.json()).then(({available}) => {
+  byId("motion-example").hidden = !available;
+}).catch(() => {});

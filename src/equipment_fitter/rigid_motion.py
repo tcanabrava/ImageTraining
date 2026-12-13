@@ -73,6 +73,11 @@ def render_equipment_atlas(base, reference, motion):
     return equipment
 
 
+def motion_layout(motion):
+    return {"frame_size": motion["frame_size"],
+            "frames": [{"xy": record["xy"], "duration_ms": record["duration_ms"]} for record in motion["frames"]]}
+
+
 def export_rigid_motion(base_path: Path, reference_path: Path, motion_path: Path, output: Path) -> None:
     motion = json.loads(motion_path.read_text())
     inputs = {path.resolve() for path in (base_path, reference_path, motion_path)}
@@ -83,6 +88,4 @@ def export_rigid_motion(base_path: Path, reference_path: Path, motion_path: Path
     equipment = render_equipment_atlas(rgba(base_path), rgba(reference_path), motion)
     output.mkdir(parents=True, exist_ok=True)
     equipment.save(output / "equipment.png")
-    layout = {"frame_size": motion["frame_size"],
-              "frames": [{"xy": record["xy"], "duration_ms": record["duration_ms"]} for record in motion["frames"]]}
-    save_json(output / "layout.json", layout)
+    save_json(output / "layout.json", motion_layout(motion))

@@ -1,6 +1,8 @@
+import base64
 import io
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 from PIL import Image, ImageDraw
 import pytest
@@ -49,3 +51,36 @@ def test_headwear_suggestions_keep_mark_and_follow_rigid_motion(editor):
     track = estimator.track(frames, [(0, 31.5, 10.5)])
     assert [item["point"] for item in track] == [[31.5, 10.5], [33.5, 11.5], [29.5, 12.5]]
     assert not any(item["needs_review"] for item in track)
+
+
+def test_motion_preview_and_export_paste_the_same_equipment_pixels(editor):
+    def png_url(image):
+        png = io.BytesIO()
+        image.save(png, format="PNG")
+        return "data:image/png;base64," + base64.b64encode(png.getvalue()).decode()
+
+    base = Image.new("RGBA", (4, 4))
+    base.putpixel((1, 1), (12, 14, 16, 255))
+    gear = Image.new("RGBA", (4, 4))
+    gear.putpixel((0, 1), (40, 50, 60, 255))
+    gear.putpixel((0, 2), (70, 80, 90, 255))
+    motion = {"schema_version": 1, "frame_size": [4, 4], "source_grip_px": [1, 1],
+              "mirror_reference": False, "behind_body": True, "frames": [
+                  {"xy": [0, 0], "duration_ms": 80, "offset_px": [1, 0], "angle_degrees": 0},
+              ]}
+    handler = object.__new__(editor.EditorHandler)
+    responses = []
+    handler.send_data = lambda content, mime, **kwargs: responses.append((content, mime))
+    payload = {"base": png_url(base), "reference": png_url(gear), "motion": motion}
+    handler.motion_request(payload, preview=True)
+    handler.motion_request(payload, preview=False)
+
+    assert responses[0][1] == "image/png"
+    assert responses[1][1] == "application/zip"
+    with ZipFile(io.BytesIO(responses[1][0])) as archive:
+        assert archive.read("equipment.png") == responses[0][0]
+        assert json.loads(archive.read("layout.json"))["frames"] == [{"xy": [0, 0], "duration_ms": 80}]
+    with Image.open(io.BytesIO(responses[0][0])) as preview:
+        assert preview.getpixel((1, 1))[3] == 0
+        assert preview.getpixel((1, 2)) == gear.getpixel((0, 2))
+        assert preview.getbbox() == (1, 2, 2, 3)

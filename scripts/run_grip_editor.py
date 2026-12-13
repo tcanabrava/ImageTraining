@@ -21,6 +21,9 @@ from PIL import Image, UnidentifiedImageError
 from headwear_fit import estimate_tracks, model_instance
 
 WORKSPACE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WORKSPACE / "src"))
+from equipment_fitter.rigid_motion import motion_layout, render_equipment_atlas
+
 APP = WORKSPACE / "apps/grip-editor"
 CACHE = WORKSPACE / "data/cache/cotracker3"
 TRACKER_SOURCE = CACHE / "co-tracker-82e02e8029753ad4ef13cf06be7f4fc5facdda4d"
@@ -33,6 +36,11 @@ MAX_DIMENSION = 512
 MAX_REQUEST_BYTES = 48 * 1024 * 1024
 HEAD_CHECKPOINT = WORKSPACE / "runs/mpfb-headwear-fit/headwear.pt"
 MAX_SHEET_SIDE = 4096
+MOTION_EXAMPLE = {
+    "base.png": WORKSPACE / "data/lpc-rigid-tool-walk/west/base.png",
+    "reference.png": WORKSPACE / "runs/lpc-tool-motion-corrections/references/hammer.png",
+    "motion.json": WORKSPACE / "runs/lpc-tool-motion-corrections/profiles/six_corrections-west.json",
+}
 
 
 def prepared_demos(*, prefer_high_resolution=True, annotation_trial=None):
@@ -122,15 +130,15 @@ def image_size(path):
         return image.size
 
 
-def read_png(value):
+def read_png(value, maximum=MAX_DIMENSION):
     prefix = "data:image/png;base64,"
     if not isinstance(value, str) or not value.startswith(prefix):
         raise ValueError("Frames must be PNG images.")
     try:
         raw = base64.b64decode(value[len(prefix):], validate=True)
         with Image.open(io.BytesIO(raw)) as image:
-            if image.format != "PNG" or min(image.size) < 2 or max(image.size) > MAX_DIMENSION:
-                raise ValueError(f"PNG dimensions must be between 2 and {MAX_DIMENSION} pixels.")
+            if image.format != "PNG" or min(image.size) < 2 or max(image.size) > maximum:
+                raise ValueError(f"PNG dimensions must be between 2 and {maximum} pixels.")
             return raw, image.convert("RGBA")
     except (Base64Error, UnidentifiedImageError, OSError, Image.DecompressionBombError) as error:
         raise ValueError("Invalid PNG image.") from error
@@ -316,10 +324,20 @@ class EditorHandler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         files = {"/": ("index.html", "text/html; charset=utf-8"),
                  "/editor.js": ("editor.js", "text/javascript; charset=utf-8"),
+                 "/motion": ("motion.html", "text/html; charset=utf-8"),
+                 "/motion-editor.js": ("motion-editor.js", "text/javascript; charset=utf-8"),
                  "/editor.css": ("editor.css", "text/css; charset=utf-8")}
         if path in files:
             name, content_type = files[path]
             self.send_data((APP / name).read_bytes(), content_type)
+        elif path == "/api/motion-example":
+            self.send_json({"available": all(file.is_file() for file in MOTION_EXAMPLE.values())})
+        elif path.startswith("/motion-example/"):
+            asset = MOTION_EXAMPLE.get(path.removeprefix("/motion-example/"))
+            if asset is None or not asset.is_file():
+                self.send_json({"error": "Motion example is unavailable."}, 404)
+            else:
+                self.send_data(asset.read_bytes(), "application/json" if asset.suffix == ".json" else "image/png")
         elif path == "/api/demos":
             self.send_json({"demos": [demo["manifest"] for demo in self.demos.values()],
                             "tracker_available": self.tracker.available,
@@ -351,7 +369,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             self.send_json({"error": "Page not found."}, 404)
 
     def do_POST(self):
-        if self.path not in ("/api/track", "/api/headwear", "/api/export"):
+        if self.path not in ("/api/track", "/api/headwear", "/api/export", "/api/motion-preview", "/api/motion-export"):
             self.send_json({"error": "Unknown operation."}, 404)
             return
         try:
@@ -368,9 +386,11 @@ class EditorHandler(BaseHTTPRequestHandler):
                 raise ValueError("Invalid request.")
             if self.path in ("/api/track", "/api/headwear"):
                 self.track_request(payload, headwear=self.path == "/api/headwear")
+            elif self.path in ("/api/motion-preview", "/api/motion-export"):
+                self.motion_request(payload, preview=self.path == "/api/motion-preview")
             else:
                 self.export_request(payload)
-        except (ValueError, KeyError, TypeError) as error:
+        except (ValueError, KeyError, TypeError, OverflowError) as error:
             self.send_json({"error": str(error)}, 400)
         except (RuntimeError, ImportError) as error:
             self.send_json({"error": str(error)}, 503)
@@ -412,6 +432,25 @@ class EditorHandler(BaseHTTPRequestHandler):
                 archive.writestr("equipment.png", png)
                 archive.writestr("equipment.json", manifest)
         self.send_data(output.getvalue(), "application/zip", attachment="equipment-layers.zip")
+
+    def motion_request(self, payload, *, preview):
+        motion = payload["motion"]
+        records = motion.get("frames") if isinstance(motion, dict) else None
+        if not isinstance(records, list) or not 1 <= len(records) <= (1 if preview else MAX_FRAMES):
+            raise ValueError("Invalid number of motion frames.")
+        base = read_png(payload["base"], MAX_DIMENSION if preview else MAX_SHEET_SIDE)[1]
+        reference = read_png(payload["reference"])[1]
+        layer = render_equipment_atlas(base, reference, motion)
+        png = io.BytesIO()
+        layer.save(png, format="PNG")
+        if preview:
+            self.send_data(png.getvalue(), "image/png")
+            return
+        output = io.BytesIO()
+        with ZipFile(output, "w", ZIP_DEFLATED) as archive:
+            archive.writestr("equipment.png", png.getvalue())
+            archive.writestr("layout.json", json.dumps(motion_layout(motion), indent=2) + "\n")
+        self.send_data(output.getvalue(), "application/zip", attachment="equipment-motion.zip")
 
 
 def main():

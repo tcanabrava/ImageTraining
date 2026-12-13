@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141c1a">
+  <title>Rigid motion · Grip Studio</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script src="/motion-editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">⌖</span><h1>Grip Studio</h1></div>
+    <nav class="workflows" aria-label="Equipment workflow">
+      <a href="/">Handheld</a>
+      <a href="/?mode=headwear">Headwear</a>
+      <a href="/motion" aria-current="page">Rigid motion</a>
+    </nav>
+    <div class="header-actions">
+      <button id="export-frame" type="button" class="button subtle" disabled>Export frame</button>
+      <button id="export-motion" type="button" class="button accent" disabled>Export layers <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main>
+    <div class="workspace">
+      <aside class="project panel" aria-label="Motion project">
+        <h2>Project</h2>
+        <button id="motion-example" class="button review-project" type="button" hidden>Open hammer example</button>
+        <div class="stack source-actions">
+          <label class="button file">Load motion profile<input id="motion-file" type="file" accept=".json,application/json"></label>
+          <output id="motion-filename" class="motion-filename"></output>
+          <label class="button file">Load base spritesheet<input id="base-file" type="file" accept="image/png"></label>
+          <output id="base-filename" class="motion-filename"></output>
+          <label class="button file">Load equipment PNG<input id="reference-file" type="file" accept="image/png"></label>
+          <output id="reference-filename" class="motion-filename"></output>
+        </div>
+        <div class="footer-tools">
+          <button id="save-motion" class="text-button" type="button" disabled>Save motion profile</button>
+        </div>
+      </aside>
+      <section class="viewport panel" aria-label="Frame preview">
+        <div class="viewport-header">
+          <div><div class="eyebrow" id="workspace-name">Rigid motion</div><h2 id="frame-name">Load a base and motion profile</h2></div>
+          <div class="segmented" aria-label="Preview mode">
+            <button type="button" data-view="composite" aria-pressed="true">Composite</button>
+            <button type="button" data-view="base" aria-pressed="false">Base</button>
+            <button type="button" data-view="layer" aria-pressed="false">Layer</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-inner"><canvas id="scene" class="pixel-art" width="64" height="64" tabindex="0" aria-label="Sprite preview"></canvas></div>
+        </div>
+        <div class="viewport-footer">
+          <span id="canvas-hint">Load an equipment PNG to preview the fit.</span>
+          <span id="resolution" class="coordinates"></span>
+        </div>
+      </section>
+      <aside class="inspector panel" aria-label="Frame position">
+        <div class="section-title"><h2>Frame position</h2><span id="frame-state" class="frame-state" hidden>Edited</span></div>
+        <p class="secondary-copy">Focus the preview to nudge with arrow keys. Hold Shift to move five pixels.</p>
+        <div class="fit-row motion-nudge" role="group" aria-label="Nudge equipment">
+          <button type="button" class="button compact" data-move="left" aria-label="Move left">←</button>
+          <button type="button" class="button compact" data-move="up" aria-label="Move up">↑</button>
+          <button type="button" class="button compact" data-move="down" aria-label="Move down">↓</button>
+          <button type="button" class="button compact" data-move="right" aria-label="Move right">→</button>
+        </div>
+        <div id="frame-offset" class="secondary-copy"></div>
+        <div class="edit-actions">
+          <button id="undo-motion" type="button" class="text-button" disabled>Undo edit</button>
+          <button id="reset-motion" type="button" class="text-button" disabled>Reset frame</button>
+        </div>
+      </aside>
+    </div>
+    <section class="timeline panel" aria-label="Frame timeline">
+      <div class="timeline-header">
+        <div class="section-title"><h2>Timeline</h2><span id="frame-count">0 frames</span></div>
+        <div class="timeline-actions">
+          <button id="previous-frame" type="button" class="button compact" aria-label="Previous frame" disabled>←</button>
+          <button id="next-frame" type="button" class="button compact" aria-label="Next frame" disabled>→</button>
+        </div>
+      </div>
+      <div id="frames" class="frames"></div>
+    </section>
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

@@ -167,6 +167,9 @@ select {
 .thumb-indicator { position: absolute; top: 5px; right: 5px; }
 #status { min-height: 34px; padding: 9px 2px; color: var(--muted); font-size: 12px; }
 #status.error { color: #9b392b; }
+.motion-filename { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.motion-filename:empty { display: none; }
+.motion-nudge { margin-top: 12px; }
 @media (max-width: 970px) {
   .workspace { grid-template-columns: minmax(160px,.65fr) minmax(265px,2fr) minmax(175px,.85fr); gap: 9px; }
   .project,.inspector { padding: 12px; }
