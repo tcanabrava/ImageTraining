@@ -1262,6 +1262,45 @@ worsening three. Candidate coverage left room for an improvement,
 while ranking from the clean body and candidate alpha failed to transfer
 to the unseen action. See `docs/benchmarks/mana-world-authored-ranker.json`.
 
+== Calibrating the ranker on unseen Mana World actions
+
+We separated validation by action as well as by equipment design. The
+three validation folds used regular attack, two-handed attack, and walk.
+Each fold excluded from model fitting every action sharing an exact
+body cel with its validation action. Regular attack and sword stab
+therefore left training together. Each validation clip still received
+a starting track from a separate item in its own action, as in the
+reserved chop test.
+
+The matched rankers used identical candidate pairs, with a starting
+pose perturbed from an authored fit. One regressed visible IoU for
+both poses. The other regressed the difference in IoU between the
+candidate and the starting pose. We selected checkpoints and score
+margins across two seeds and three validation folds. The guarded
+policy also required at least the starting-track IoU in each validation
+fold, averaged across seeds. All settings were fixed before testing
+the refitted models on the 16 reserved chop cels.
+
+#tbl(
+  columns: (auto, auto, auto, auto),
+  [Evaluation action], [Cels], [Starting track], [Best candidate using the target],
+  [Regular attack], [16], [0.2885], [0.4108],
+  [Two-handed attack], [16], [0.5017], [0.5278],
+  [Walk], [48], [0.2063], [0.4432],
+  [Validation action mean], [80], [0.3322], [0.4606],
+  [Reserved longsword and axe chop], [16], [0.4526], [0.5952],
+)
+
+Neither objective improved any validation action at the tested settings
+when averaged across seeds. At a zero acceptance margin, the best
+absolute and relative checkpoints reached only 0.0409 and 0.0387
+on the validation action mean. Both selection policies required a
+margin of 1 at step 100, preserving all 16 chop placements at
+0.4526. Each fold used an authored donor track and 80 to 207
+training correspondences from one body template. The grid diagnostic
+still identifies room to improve, especially on walk and the reserved
+chop. See `docs/benchmarks/mana-world-action-held-out.json`.
+
 = What the papers say about the route
 
 == Support for the current direction

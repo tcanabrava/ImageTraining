@@ -144,3 +144,55 @@ python scripts/train_authored_pose_ranker.py --supervision authored
 python scripts/train_authored_pose_ranker.py --supervision rigid \
   --output runs/mana-world-rigid-ranker
 ```
+
+## Validation on held-out actions
+
+The follow-up validates on three entire actions, scoring equipment
+designs kept out of training. Each fold removes the validation action
+and every action that shares exact clean body frames with it. For
+example, regular attack and sword stab share body cels in this corpus.
+A separate item's track supplies the validation starting pose from the
+same action, mirroring the chop benchmark. That track's action is also
+excluded from the fold model's training. The final model refits to all
+223 training correspondences after selecting its settings.
+
+The two matched rankers use the same inputs, candidate placements,
+architecture, and seeds. Each training pair contains a randomly
+perturbed starting pose and a nearby candidate. The absolute objective
+fits each placement's visible IoU. The relative objective fits the
+candidate's change in visible IoU from the starting pose. Both are
+judged by the equipment layer selected from the same 175 candidates.
+
+One selection policy maximizes average validation IoU with equal weight
+per action and seed. The other also requires each validation action's
+two-seed mean to match or exceed motion transfer. A confidence margin
+of 1 preserves the starting fit in every frame. The experiment freezes
+both policies before using the chop test.
+
+| Starting track and candidate coverage | Validation cels | Starting IoU | Best candidate using the target |
+|---|---:|---:|---:|
+| Regular attack | 16 | 28.85% | 41.08% |
+| Two-handed attack | 16 | 50.17% | 52.78% |
+| Walk | 48 | 20.63% | 44.32% |
+| Equal-weight validation action mean | 80 | 33.22% | 46.06% |
+| Reserved longsword and axe chop | 16 | 45.26% | 59.52% |
+
+Neither training objective improved any validation action at the tested
+settings when averaged over the two seeds. At zero acceptance margin,
+the best checkpoint for the absolute objective scored 4.09% on the
+equal-weight validation action mean. The relative objective scored
+3.87%. Both calibration policies selected step 100 and a margin of 1,
+reproducing the starting track on all 16 reserved chop cels. The
+[benchmark record](benchmarks/mana-world-action-held-out.json)
+contains the validation traces, checkpoint hashes, and per-cel scores.
+
+The corpus still uses one body template. The fold models had only 80
+to 207 frames to train on, and each fold received an authored donor
+track for the validation action. To test whether the ranker can learn
+to correct the errors it sees at inference, a follow-up can train on
+pairs centered on actual transfers between designs and supervise grip
+and equipment axis explicitly.
+
+```sh
+PYTHONPATH=src python scripts/train_action_held_out_ranker.py
+```
