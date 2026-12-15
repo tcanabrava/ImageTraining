@@ -1,0 +1,12 @@
+{
+  "held_bodies": [["train-00","train-01","train-04","train-05"],["train-02","train-03","train-06","train-07"]],
+  "heatmap_steps": 650,
+  "axis_steps": 320,
+  "joint_steps": 800,
+  "patch_side": 48,
+  "patch_fraction": 0.32,
+  "selector_steps": 400,
+  "selector_seed": 42,
+  "batch_size": 24,
+  "protocol": "Retrain the heatmap, relative axis and joint refiner without each held group. Keep the legacy renderer and visibility frozen. Compare identical visual selectors trained on in-sample versus cross-fitted placements from the same 576 examples. Share a score function across all five unique renders. Choose bank and gain threshold by validation mean visible IoU per training condition, including abstention. Primary method is cross-fitted. Score both against the same saved validation and regression banks."
+}

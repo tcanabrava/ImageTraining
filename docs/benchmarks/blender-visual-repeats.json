@@ -1,0 +1,224 @@
+{
+  "train": {
+    "central": 0.3698128057474489,
+    "mean_visible": 0.3699745190621037,
+    "runs": [
+      {
+        "seed": 42,
+        "source": "train",
+        "bank": "orientation",
+        "validation": {
+          "margin": 0.1,
+          "visible": 0.3766707445161597,
+          "changes": 55
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.3766661619864101,
+        "gain": 0.0068533562389611925,
+        "gain_excluding": {
+          "advance": 0.0089305910084347,
+          "cross-body": 0.0074672389968829835,
+          "low-guard": 0.00808601743913932,
+          "raised": 0.009015935724020815,
+          "recover": 0.00823573160660362,
+          "turn": -0.000615377341314276
+        }
+      },
+      {
+        "seed": 43,
+        "source": "train",
+        "bank": "location",
+        "validation": {
+          "margin": 1.0,
+          "visible": 0.3686951219540399,
+          "changes": 0
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.36981280574744896,
+        "gain": 0.0,
+        "gain_excluding": {
+          "advance": 0.0,
+          "cross-body": 0.0,
+          "low-guard": 0.0,
+          "raised": 0.0,
+          "recover": 0.0,
+          "turn": 0.0
+        }
+      },
+      {
+        "seed": 44,
+        "source": "train",
+        "bank": "location",
+        "validation": {
+          "margin": 0.05,
+          "visible": 0.37303094610898024,
+          "changes": 34
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.35899490275845175,
+        "gain": -0.010817902988997201,
+        "gain_excluding": {
+          "advance": -0.011252014003902432,
+          "cross-body": -0.010179009623684763,
+          "low-guard": -0.00939838855818136,
+          "raised": -0.012478197153674908,
+          "recover": -0.011622038506329254,
+          "turn": -0.009977770088210495
+        }
+      },
+      {
+        "seed": 45,
+        "source": "train",
+        "bank": "orientation",
+        "validation": {
+          "margin": 0.1,
+          "visible": 0.3699133208839301,
+          "changes": 49
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.3751863238376009,
+        "gain": 0.005373518090152003,
+        "gain_excluding": {
+          "advance": 0.008986831018080291,
+          "cross-body": 0.00534289124227085,
+          "low-guard": 0.008294145403294057,
+          "raised": 0.004432390324149794,
+          "recover": 0.006031756013442772,
+          "turn": -0.0008469054603257457
+        }
+      },
+      {
+        "seed": 46,
+        "source": "train",
+        "bank": "location",
+        "validation": {
+          "margin": 0.05,
+          "visible": 0.3728001722191833,
+          "changes": 46
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.3692124009806069,
+        "gain": -0.0006004047668419792,
+        "gain_excluding": {
+          "advance": 0.0009246813970383747,
+          "cross-body": 0.0004887169827013326,
+          "low-guard": -0.0010225320131711608,
+          "raised": -0.0007204857202103745,
+          "recover": -0.0007204857202103748,
+          "turn": -0.0025523235271996706
+        }
+      }
+    ]
+  },
+  "held": {
+    "central": 0.3698128057474489,
+    "mean_visible": 0.36649378533983834,
+    "runs": [
+      {
+        "seed": 42,
+        "source": "held",
+        "bank": "orientation",
+        "validation": {
+          "margin": 0.02,
+          "visible": 0.37596455167980264,
+          "changes": 150
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.36513245009185524,
+        "gain": -0.004680355655593719,
+        "gain_excluding": {
+          "advance": 0.0038053413483245943,
+          "cross-body": -0.00877503610476542,
+          "low-guard": -0.005568302463421005,
+          "raised": -0.0027911089324167597,
+          "recover": -0.004975407123523695,
+          "turn": -0.00977762065776002
+        }
+      },
+      {
+        "seed": 43,
+        "source": "held",
+        "bank": "location",
+        "validation": {
+          "margin": 1.0,
+          "visible": 0.3686951219540399,
+          "changes": 0
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.36981280574744896,
+        "gain": 0.0,
+        "gain_excluding": {
+          "advance": 0.0,
+          "cross-body": 0.0,
+          "low-guard": 0.0,
+          "raised": 0.0,
+          "recover": 0.0,
+          "turn": 0.0
+        }
+      },
+      {
+        "seed": 44,
+        "source": "held",
+        "bank": "orientation",
+        "validation": {
+          "margin": 0.05,
+          "visible": 0.3741789174843288,
+          "changes": 87
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.36733507730390236,
+        "gain": -0.0024777284435465695,
+        "gain_excluding": {
+          "advance": 0.00433161268696378,
+          "cross-body": -0.006064685333373382,
+          "low-guard": -0.0018303535668008223,
+          "raised": -0.0030878388457584536,
+          "recover": -0.0027798127425542048,
+          "turn": -0.005435292859756332
+        }
+      },
+      {
+        "seed": 45,
+        "source": "held",
+        "bank": "orientation",
+        "validation": {
+          "margin": 0.02,
+          "visible": 0.3765433586692215,
+          "changes": 139
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.36051485347351053,
+        "gain": -0.009297952273938362,
+        "gain_excluding": {
+          "advance": 0.0001862256422556279,
+          "cross-body": -0.010470530529690096,
+          "low-guard": -0.008873005659172385,
+          "raised": -0.00887471894718434,
+          "recover": -0.008028334711839748,
+          "turn": -0.01972734943799923
+        }
+      },
+      {
+        "seed": 46,
+        "source": "held",
+        "bank": "location",
+        "validation": {
+          "margin": 0.1,
+          "visible": 0.3691645271377323,
+          "changes": 8
+        },
+        "test_hash": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+        "visible": 0.3696737400824746,
+        "gain": -0.00013906566497437354,
+        "gain_excluding": {
+          "advance": -0.00016687879796924824,
+          "cross-body": 0.00243772309536098,
+          "low-guard": -0.0014514269872551767,
+          "raised": -0.00016687879796924824,
+          "recover": -0.00015517467811906118,
+          "turn": -0.0013317578238944872
+        }
+      }
+    ]
+  }
+}

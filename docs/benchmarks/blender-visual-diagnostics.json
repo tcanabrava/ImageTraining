@@ -1,0 +1,203 @@
+{
+  "placements": {
+    "train": {
+      "all": {
+        "observations": 1152,
+        "central": 0.43760588103612386,
+        "central_zero": 21,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.4778242222081059,
+          "orientation": 0.49558042682410974
+        }
+      },
+      "sword": {
+        "observations": 384,
+        "central": 0.33312548498764966,
+        "central_zero": 7,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.3950498818938286,
+          "orientation": 0.4268005281379732
+        }
+      },
+      "axe": {
+        "observations": 384,
+        "central": 0.27008513878122664,
+        "central_zero": 14,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.3174529404237403,
+          "orientation": 0.33653767742798485
+        }
+      },
+      "shield": {
+        "observations": 384,
+        "central": 0.7096070193394951,
+        "central_zero": 0,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.7209698443067486,
+          "orientation": 0.7234030749063712
+        }
+      }
+    },
+    "held": {
+      "all": {
+        "observations": 1152,
+        "central": 0.40731461154787735,
+        "central_zero": 24,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.4457474257270256,
+          "orientation": 0.470645009284272
+        }
+      },
+      "sword": {
+        "observations": 384,
+        "central": 0.2877229856119144,
+        "central_zero": 7,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.3506327780696367,
+          "orientation": 0.3955809304800648
+        }
+      },
+      "axe": {
+        "observations": 384,
+        "central": 0.23179285612543885,
+        "central_zero": 17,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.2729018812159245,
+          "orientation": 0.30103971239113164
+        }
+      },
+      "shield": {
+        "observations": 384,
+        "central": 0.7024279929062786,
+        "central_zero": 0,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.7137076178955155,
+          "orientation": 0.7153143849816197
+        }
+      }
+    },
+    "validation": {
+      "all": {
+        "observations": 288,
+        "central": 0.36869512195404,
+        "central_zero": 11,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.42115112616260014,
+          "orientation": 0.437065077758227
+        }
+      },
+      "sword": {
+        "observations": 96,
+        "central": 0.24118534920277712,
+        "central_zero": 5,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.34605069688506296,
+          "orientation": 0.3547278733468455
+        }
+      },
+      "shield": {
+        "observations": 96,
+        "central": 0.6911721241993242,
+        "central_zero": 0,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.7041254253941568,
+          "orientation": 0.7044844092375583
+        }
+      },
+      "axe": {
+        "observations": 96,
+        "central": 0.1737278924600186,
+        "central_zero": 6,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.2132772562085805,
+          "orientation": 0.25198295069027715
+        }
+      }
+    },
+    "test": {
+      "all": {
+        "observations": 144,
+        "central": 0.3698128057474489,
+        "central_zero": 10,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.3911919895232335,
+          "orientation": 0.41389397506928816
+        }
+      },
+      "sword": {
+        "observations": 48,
+        "central": 0.176434420457512,
+        "central_zero": 5,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.1986234913029777,
+          "orientation": 0.24552787361459627
+        }
+      },
+      "axe": {
+        "observations": 48,
+        "central": 0.18769342305005318,
+        "central_zero": 5,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.21273954487791538,
+          "orientation": 0.2358565646610616
+        }
+      },
+      "shield": {
+        "observations": 48,
+        "central": 0.7453105737347817,
+        "central_zero": 0,
+        "empty_central_crops": 0,
+        "best": {
+          "location": 0.7622129323888074,
+          "orientation": 0.7602974869322064
+        }
+      }
+    }
+  },
+  "body_context": {
+    "train": {
+      "matched": 0.3766661619864101,
+      "mismatched_mean": 0.36729184664511716,
+      "mismatched": [
+        0.3616090201246422,
+        0.36831535604878635,
+        0.3665227706487857,
+        0.37370441644585806,
+        0.3663076699575136
+      ],
+      "changed_fraction": 0.2527777850627899
+    },
+    "held": {
+      "matched": 0.36513245009185524,
+      "mismatched_mean": 0.3506904087187195,
+      "mismatched": [
+        0.34514782419006323,
+        0.3533647739451963,
+        0.3514741893214145,
+        0.35079772875939674,
+        0.35266752737752666
+      ],
+      "changed_fraction": 0.43611112236976624
+    }
+  },
+  "export": {
+    "observations": 144,
+    "visible": 0.36513245009185524,
+    "bank": "orientation"
+  }
+}

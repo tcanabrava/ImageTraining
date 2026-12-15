@@ -1,0 +1,1118 @@
+{
+  "train": {
+    "policy": {
+      "source": "train",
+      "bank": "orientation",
+      "banks": {
+        "location": {
+          "selected": {
+            "margin": 0.05,
+            "visible": 0.3749300091303927,
+            "changes": 44
+          },
+          "trials": [
+            {
+              "margin": 0.0,
+              "visible": 0.3696776626394311,
+              "changes": 155
+            },
+            {
+              "margin": 0.02,
+              "visible": 0.37353088498466125,
+              "changes": 80
+            },
+            {
+              "margin": 0.05,
+              "visible": 0.3749300091303927,
+              "changes": 44
+            },
+            {
+              "margin": 0.1,
+              "visible": 0.3710693154878793,
+              "changes": 27
+            },
+            {
+              "margin": 1.0,
+              "visible": 0.3686951219540399,
+              "changes": 0
+            }
+          ]
+        },
+        "orientation": {
+          "selected": {
+            "margin": 0.1,
+            "visible": 0.3766707445161597,
+            "changes": 55
+          },
+          "trials": [
+            {
+              "margin": 0.0,
+              "visible": 0.35828697936686965,
+              "changes": 221
+            },
+            {
+              "margin": 0.02,
+              "visible": 0.3650142609407256,
+              "changes": 156
+            },
+            {
+              "margin": 0.05,
+              "visible": 0.3723273619589284,
+              "changes": 92
+            },
+            {
+              "margin": 0.1,
+              "visible": 0.3766707445161597,
+              "changes": 55
+            },
+            {
+              "margin": 1.0,
+              "visible": 0.3686951219540399,
+              "changes": 0
+            }
+          ]
+        }
+      },
+      "sha256": "bcf8fd60c0a5416727382e448a5144aedaa4b8d247241049683838b86c982c17",
+      "train_hash": "dc1b884ff9da06a3435396590d94a1f2204f488e7d0803af7391a616cd33c1bf",
+      "valid_hash": "b47f325846302afa5101e42cff6469cefd0105d347d894b816318a2d54972336",
+      "settings": {
+        "held_bodies": [
+          [
+            "train-00",
+            "train-01",
+            "train-04",
+            "train-05"
+          ],
+          [
+            "train-02",
+            "train-03",
+            "train-06",
+            "train-07"
+          ]
+        ],
+        "heatmap_steps": 650,
+        "axis_steps": 320,
+        "joint_steps": 800,
+        "patch_side": 48,
+        "patch_fraction": 0.32,
+        "selector_steps": 400,
+        "selector_seed": 42,
+        "batch_size": 24,
+        "protocol": "Retrain the heatmap, relative axis and joint refiner without each held group. Keep the legacy renderer and visibility frozen. Compare identical visual selectors trained on in-sample versus cross-fitted placements from the same 576 examples. Share a score function across all five unique renders. Choose bank and gain threshold by validation mean visible IoU per training condition, including abstention. Primary method is cross-fitted. Score both against the same saved validation and regression banks."
+      }
+    },
+    "validation": {
+      "overall": {
+        "count": 288,
+        "central": 0.36869512195404,
+        "location": {
+          "visible": 0.37493000913039276,
+          "best": 0.4211511261626001,
+          "opportunities": 162,
+          "changed": 44,
+          "improved": 27,
+          "worse": 16,
+          "zero": 9,
+          "all_zero": 3
+        },
+        "orientation": {
+          "visible": 0.37667074451615973,
+          "best": 0.437065077758227,
+          "opportunities": 187,
+          "changed": 55,
+          "improved": 32,
+          "worse": 22,
+          "zero": 11,
+          "all_zero": 6
+        }
+      },
+      "without_margin": {
+        "location": 0.3696776626394311,
+        "orientation": 0.35828697936686965
+      },
+      "seed": {
+        "42": {
+          "count": 144,
+          "central": 0.38278552514482883,
+          "location": {
+            "visible": 0.38390841484566784,
+            "best": 0.4227365980311839,
+            "opportunities": 77,
+            "changed": 23,
+            "improved": 12,
+            "worse": 11,
+            "zero": 3,
+            "all_zero": 1
+          },
+          "orientation": {
+            "visible": 0.3873171177977962,
+            "best": 0.45473498705805476,
+            "opportunities": 90,
+            "changed": 29,
+            "improved": 17,
+            "worse": 12,
+            "zero": 3,
+            "all_zero": 1
+          }
+        },
+        "43": {
+          "count": 144,
+          "central": 0.35460471876325106,
+          "location": {
+            "visible": 0.3659516034151177,
+            "best": 0.4195656542940163,
+            "opportunities": 85,
+            "changed": 21,
+            "improved": 15,
+            "worse": 5,
+            "zero": 6,
+            "all_zero": 2
+          },
+          "orientation": {
+            "visible": 0.36602437123452325,
+            "best": 0.41939516845839925,
+            "opportunities": 97,
+            "changed": 26,
+            "improved": 15,
+            "worse": 10,
+            "zero": 8,
+            "all_zero": 5
+          }
+        }
+      },
+      "category": {
+        "axe": {
+          "count": 96,
+          "central": 0.17372789246001863,
+          "location": {
+            "visible": 0.18226229677213537,
+            "best": 0.2132772562085805,
+            "opportunities": 56,
+            "changed": 23,
+            "improved": 15,
+            "worse": 7,
+            "zero": 5,
+            "all_zero": 2
+          },
+          "orientation": {
+            "visible": 0.18566711168747108,
+            "best": 0.2519829506902772,
+            "opportunities": 71,
+            "changed": 33,
+            "improved": 19,
+            "worse": 13,
+            "zero": 6,
+            "all_zero": 3
+          }
+        },
+        "shield": {
+          "count": 96,
+          "central": 0.6911721241993241,
+          "location": {
+            "visible": 0.6905978182559819,
+            "best": 0.7041254253941569,
+            "opportunities": 44,
+            "changed": 1,
+            "improved": 0,
+            "worse": 1,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.6911721241993241,
+            "best": 0.7044844092375583,
+            "opportunities": 58,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "sword": {
+          "count": 96,
+          "central": 0.24118534920277712,
+          "location": {
+            "visible": 0.2519299123630611,
+            "best": 0.34605069688506296,
+            "opportunities": 62,
+            "changed": 20,
+            "improved": 12,
+            "worse": 8,
+            "zero": 4,
+            "all_zero": 1
+          },
+          "orientation": {
+            "visible": 0.25317299766168394,
+            "best": 0.3547278733468455,
+            "opportunities": 58,
+            "changed": 22,
+            "improved": 13,
+            "worse": 9,
+            "zero": 5,
+            "all_zero": 3
+          }
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "count": 144,
+        "central": 0.36981280574744896,
+        "location": {
+          "visible": 0.3697093225247259,
+          "best": 0.3911919895232335,
+          "opportunities": 65,
+          "changed": 10,
+          "improved": 4,
+          "worse": 6,
+          "zero": 10,
+          "all_zero": 5
+        },
+        "orientation": {
+          "visible": 0.3766661619864101,
+          "best": 0.41389397506928816,
+          "opportunities": 72,
+          "changed": 27,
+          "improved": 14,
+          "worse": 11,
+          "zero": 11,
+          "all_zero": 9
+        }
+      },
+      "without_margin": {
+        "location": 0.3647543129476638,
+        "orientation": 0.35390810752246993
+      },
+      "seed": {
+        "42": {
+          "count": 72,
+          "central": 0.35741556337722086,
+          "location": {
+            "visible": 0.35678663557386714,
+            "best": 0.3775435786783894,
+            "opportunities": 32,
+            "changed": 9,
+            "improved": 3,
+            "worse": 6,
+            "zero": 2,
+            "all_zero": 2
+          },
+          "orientation": {
+            "visible": 0.3701885065670539,
+            "best": 0.4104174972035562,
+            "opportunities": 42,
+            "changed": 16,
+            "improved": 11,
+            "worse": 5,
+            "zero": 2,
+            "all_zero": 2
+          }
+        },
+        "43": {
+          "count": 72,
+          "central": 0.38221004811767706,
+          "location": {
+            "visible": 0.3826320094755847,
+            "best": 0.40484040036807756,
+            "opportunities": 33,
+            "changed": 1,
+            "improved": 1,
+            "worse": 0,
+            "zero": 8,
+            "all_zero": 3
+          },
+          "orientation": {
+            "visible": 0.3831438174057664,
+            "best": 0.4173704529350201,
+            "opportunities": 30,
+            "changed": 11,
+            "improved": 3,
+            "worse": 6,
+            "zero": 9,
+            "all_zero": 7
+          }
+        }
+      },
+      "category": {
+        "axe": {
+          "count": 48,
+          "central": 0.1876934230500532,
+          "location": {
+            "visible": 0.1913873323601022,
+            "best": 0.21273954487791538,
+            "opportunities": 21,
+            "changed": 7,
+            "improved": 4,
+            "worse": 3,
+            "zero": 5,
+            "all_zero": 3
+          },
+          "orientation": {
+            "visible": 0.19033057224131794,
+            "best": 0.2358565646610616,
+            "opportunities": 26,
+            "changed": 12,
+            "improved": 4,
+            "worse": 6,
+            "zero": 6,
+            "all_zero": 5
+          }
+        },
+        "shield": {
+          "count": 48,
+          "central": 0.7453105737347817,
+          "location": {
+            "visible": 0.7453105737347817,
+            "best": 0.7622129323888074,
+            "opportunities": 27,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.7453105737347817,
+            "best": 0.7602974869322066,
+            "opportunities": 14,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "sword": {
+          "count": 48,
+          "central": 0.17643442045751198,
+          "location": {
+            "visible": 0.17243006147929388,
+            "best": 0.1986234913029777,
+            "opportunities": 17,
+            "changed": 3,
+            "improved": 0,
+            "worse": 3,
+            "zero": 5,
+            "all_zero": 2
+          },
+          "orientation": {
+            "visible": 0.19435733998313082,
+            "best": 0.24552787361459627,
+            "opportunities": 32,
+            "changed": 15,
+            "improved": 10,
+            "worse": 5,
+            "zero": 5,
+            "all_zero": 4
+          }
+        }
+      },
+      "pose": {
+        "advance": {
+          "count": 24,
+          "central": 0.49421692199485195,
+          "location": {
+            "visible": 0.4985101525179093,
+            "best": 0.5181491884075599,
+            "opportunities": 8,
+            "changed": 1,
+            "improved": 1,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.4906841043864456,
+            "best": 0.5350807322262358,
+            "opportunities": 9,
+            "changed": 3,
+            "improved": 1,
+            "worse": 2,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "cross-body": {
+          "count": 24,
+          "central": 0.3469564383879913,
+          "location": {
+            "visible": 0.3410522477824642,
+            "best": 0.3602326695149456,
+            "opportunities": 9,
+            "changed": 2,
+            "improved": 0,
+            "worse": 2,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.35074038083734355,
+            "best": 0.3965996821574863,
+            "opportunities": 14,
+            "changed": 3,
+            "improved": 2,
+            "worse": 1,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "low-guard": {
+          "count": 24,
+          "central": 0.38349058685314175,
+          "location": {
+            "visible": 0.3879627518918957,
+            "best": 0.4127519126202752,
+            "opportunities": 14,
+            "changed": 4,
+            "improved": 3,
+            "worse": 1,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.3841806370912123,
+            "best": 0.4213907067269478,
+            "opportunities": 14,
+            "changed": 8,
+            "improved": 4,
+            "worse": 4,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "raised": {
+          "count": 24,
+          "central": 0.2933117924799319,
+          "location": {
+            "visible": 0.2933117924799319,
+            "best": 0.30495247044765456,
+            "opportunities": 10,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 2,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.289352251293595,
+            "best": 0.35138976659077936,
+            "opportunities": 14,
+            "changed": 5,
+            "improved": 2,
+            "worse": 3,
+            "zero": 2,
+            "all_zero": 2
+          }
+        },
+        "recover": {
+          "count": 24,
+          "central": 0.29078067897039234,
+          "location": {
+            "visible": 0.29078067897039234,
+            "best": 0.30854465351682425,
+            "opportunities": 14,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 8,
+            "all_zero": 5
+          },
+          "orientation": {
+            "visible": 0.2907221583711414,
+            "best": 0.31070517371683515,
+            "opportunities": 11,
+            "changed": 3,
+            "improved": 0,
+            "worse": 1,
+            "zero": 9,
+            "all_zero": 7
+          }
+        },
+        "turn": {
+          "count": 24,
+          "central": 0.4101204157983845,
+          "location": {
+            "visible": 0.406638311505762,
+            "best": 0.44252104263214154,
+            "opportunities": 10,
+            "changed": 3,
+            "improved": 0,
+            "worse": 3,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.45431743993872303,
+            "best": 0.46819778899744446,
+            "opportunities": 10,
+            "changed": 5,
+            "improved": 5,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          }
+        }
+      }
+    }
+  },
+  "held": {
+    "policy": {
+      "source": "held",
+      "bank": "orientation",
+      "banks": {
+        "location": {
+          "selected": {
+            "margin": 1.0,
+            "visible": 0.3686951219540399,
+            "changes": 0
+          },
+          "trials": [
+            {
+              "margin": 0.0,
+              "visible": 0.3652518701455667,
+              "changes": 133
+            },
+            {
+              "margin": 0.02,
+              "visible": 0.3661674333004189,
+              "changes": 62
+            },
+            {
+              "margin": 0.05,
+              "visible": 0.36470207491529294,
+              "changes": 30
+            },
+            {
+              "margin": 0.1,
+              "visible": 0.3680399679840445,
+              "changes": 10
+            },
+            {
+              "margin": 1.0,
+              "visible": 0.3686951219540399,
+              "changes": 0
+            }
+          ]
+        },
+        "orientation": {
+          "selected": {
+            "margin": 0.02,
+            "visible": 0.37596455167980264,
+            "changes": 150
+          },
+          "trials": [
+            {
+              "margin": 0.0,
+              "visible": 0.36775134999581344,
+              "changes": 224
+            },
+            {
+              "margin": 0.02,
+              "visible": 0.37596455167980264,
+              "changes": 150
+            },
+            {
+              "margin": 0.05,
+              "visible": 0.3740784029042459,
+              "changes": 74
+            },
+            {
+              "margin": 0.1,
+              "visible": 0.37349641690032276,
+              "changes": 30
+            },
+            {
+              "margin": 1.0,
+              "visible": 0.3686951219540399,
+              "changes": 0
+            }
+          ]
+        }
+      },
+      "sha256": "3cb5b22f00c9e7d5e1ba54c1041a41b5a0d97999520ed52d26efed12fdfe96d6",
+      "train_hash": "4759bd2afc2b89c36916c0133a6ccaa09af3672820be8ae95a7c7ed7f7363785",
+      "valid_hash": "b47f325846302afa5101e42cff6469cefd0105d347d894b816318a2d54972336",
+      "settings": {
+        "held_bodies": [
+          [
+            "train-00",
+            "train-01",
+            "train-04",
+            "train-05"
+          ],
+          [
+            "train-02",
+            "train-03",
+            "train-06",
+            "train-07"
+          ]
+        ],
+        "heatmap_steps": 650,
+        "axis_steps": 320,
+        "joint_steps": 800,
+        "patch_side": 48,
+        "patch_fraction": 0.32,
+        "selector_steps": 400,
+        "selector_seed": 42,
+        "batch_size": 24,
+        "protocol": "Retrain the heatmap, relative axis and joint refiner without each held group. Keep the legacy renderer and visibility frozen. Compare identical visual selectors trained on in-sample versus cross-fitted placements from the same 576 examples. Share a score function across all five unique renders. Choose bank and gain threshold by validation mean visible IoU per training condition, including abstention. Primary method is cross-fitted. Score both against the same saved validation and regression banks."
+      }
+    },
+    "validation": {
+      "overall": {
+        "count": 288,
+        "central": 0.36869512195404,
+        "location": {
+          "visible": 0.36869512195404,
+          "best": 0.4211511261626001,
+          "opportunities": 162,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "zero": 11,
+          "all_zero": 3
+        },
+        "orientation": {
+          "visible": 0.3759645516798026,
+          "best": 0.437065077758227,
+          "opportunities": 187,
+          "changed": 150,
+          "improved": 79,
+          "worse": 67,
+          "zero": 11,
+          "all_zero": 6
+        }
+      },
+      "without_margin": {
+        "location": 0.3652518701455667,
+        "orientation": 0.36775134999581344
+      },
+      "seed": {
+        "42": {
+          "count": 144,
+          "central": 0.38278552514482883,
+          "location": {
+            "visible": 0.38278552514482883,
+            "best": 0.4227365980311839,
+            "opportunities": 77,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 3,
+            "all_zero": 1
+          },
+          "orientation": {
+            "visible": 0.3875924702593601,
+            "best": 0.45473498705805476,
+            "opportunities": 90,
+            "changed": 84,
+            "improved": 45,
+            "worse": 38,
+            "zero": 3,
+            "all_zero": 1
+          }
+        },
+        "43": {
+          "count": 144,
+          "central": 0.35460471876325106,
+          "location": {
+            "visible": 0.35460471876325106,
+            "best": 0.4195656542940163,
+            "opportunities": 85,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 8,
+            "all_zero": 2
+          },
+          "orientation": {
+            "visible": 0.36433663310024506,
+            "best": 0.41939516845839925,
+            "opportunities": 97,
+            "changed": 66,
+            "improved": 34,
+            "worse": 29,
+            "zero": 8,
+            "all_zero": 5
+          }
+        }
+      },
+      "category": {
+        "axe": {
+          "count": 96,
+          "central": 0.17372789246001863,
+          "location": {
+            "visible": 0.17372789246001863,
+            "best": 0.2132772562085805,
+            "opportunities": 56,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 6,
+            "all_zero": 2
+          },
+          "orientation": {
+            "visible": 0.18638973650938231,
+            "best": 0.2519829506902772,
+            "opportunities": 71,
+            "changed": 58,
+            "improved": 35,
+            "worse": 21,
+            "zero": 7,
+            "all_zero": 3
+          }
+        },
+        "shield": {
+          "count": 96,
+          "central": 0.6911721241993241,
+          "location": {
+            "visible": 0.6911721241993241,
+            "best": 0.7041254253941569,
+            "opportunities": 44,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.6882200085775191,
+            "best": 0.7044844092375583,
+            "opportunities": 58,
+            "changed": 40,
+            "improved": 16,
+            "worse": 24,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "sword": {
+          "count": 96,
+          "central": 0.24118534920277712,
+          "location": {
+            "visible": 0.24118534920277712,
+            "best": 0.34605069688506296,
+            "opportunities": 62,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 5,
+            "all_zero": 1
+          },
+          "orientation": {
+            "visible": 0.2532839099525064,
+            "best": 0.3547278733468455,
+            "opportunities": 58,
+            "changed": 52,
+            "improved": 28,
+            "worse": 22,
+            "zero": 4,
+            "all_zero": 3
+          }
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "count": 144,
+        "central": 0.36981280574744896,
+        "location": {
+          "visible": 0.36981280574744896,
+          "best": 0.3911919895232335,
+          "opportunities": 65,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "zero": 10,
+          "all_zero": 5
+        },
+        "orientation": {
+          "visible": 0.36513245009185524,
+          "best": 0.41389397506928816,
+          "opportunities": 72,
+          "changed": 66,
+          "improved": 30,
+          "worse": 34,
+          "zero": 11,
+          "all_zero": 9
+        }
+      },
+      "without_margin": {
+        "location": 0.3574939651139499,
+        "orientation": 0.35464256026234975
+      },
+      "seed": {
+        "42": {
+          "count": 72,
+          "central": 0.35741556337722086,
+          "location": {
+            "visible": 0.35741556337722086,
+            "best": 0.3775435786783894,
+            "opportunities": 32,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 2,
+            "all_zero": 2
+          },
+          "orientation": {
+            "visible": 0.3611945494671769,
+            "best": 0.4104174972035562,
+            "opportunities": 42,
+            "changed": 37,
+            "improved": 22,
+            "worse": 15,
+            "zero": 2,
+            "all_zero": 2
+          }
+        },
+        "43": {
+          "count": 72,
+          "central": 0.38221004811767706,
+          "location": {
+            "visible": 0.38221004811767706,
+            "best": 0.40484040036807756,
+            "opportunities": 33,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 8,
+            "all_zero": 3
+          },
+          "orientation": {
+            "visible": 0.36907035071653355,
+            "best": 0.4173704529350201,
+            "opportunities": 30,
+            "changed": 29,
+            "improved": 8,
+            "worse": 19,
+            "zero": 9,
+            "all_zero": 7
+          }
+        }
+      },
+      "category": {
+        "axe": {
+          "count": 48,
+          "central": 0.1876934230500532,
+          "location": {
+            "visible": 0.1876934230500532,
+            "best": 0.21273954487791538,
+            "opportunities": 21,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 5,
+            "all_zero": 3
+          },
+          "orientation": {
+            "visible": 0.18220679135171522,
+            "best": 0.2358565646610616,
+            "opportunities": 26,
+            "changed": 27,
+            "improved": 13,
+            "worse": 12,
+            "zero": 6,
+            "all_zero": 5
+          }
+        },
+        "shield": {
+          "count": 48,
+          "central": 0.7453105737347817,
+          "location": {
+            "visible": 0.7453105737347817,
+            "best": 0.7622129323888074,
+            "opportunities": 27,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.7215381461881278,
+            "best": 0.7602974869322066,
+            "opportunities": 14,
+            "changed": 14,
+            "improved": 1,
+            "worse": 13,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "sword": {
+          "count": 48,
+          "central": 0.17643442045751198,
+          "location": {
+            "visible": 0.17643442045751198,
+            "best": 0.1986234913029777,
+            "opportunities": 17,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 5,
+            "all_zero": 2
+          },
+          "orientation": {
+            "visible": 0.19165241273572264,
+            "best": 0.24552787361459627,
+            "opportunities": 32,
+            "changed": 25,
+            "improved": 16,
+            "worse": 9,
+            "zero": 5,
+            "all_zero": 4
+          }
+        }
+      },
+      "pose": {
+        "advance": {
+          "count": 24,
+          "central": 0.49421692199485195,
+          "location": {
+            "visible": 0.49421692199485195,
+            "best": 0.5181491884075599,
+            "opportunities": 8,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.4471080813196667,
+            "best": 0.5350807322262358,
+            "opportunities": 9,
+            "changed": 10,
+            "improved": 2,
+            "worse": 8,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "cross-body": {
+          "count": 24,
+          "central": 0.3469564383879913,
+          "location": {
+            "visible": 0.3469564383879913,
+            "best": 0.3602326695149456,
+            "opportunities": 9,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.3627494849782561,
+            "best": 0.3965996821574863,
+            "opportunities": 14,
+            "changed": 16,
+            "improved": 11,
+            "worse": 5,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "low-guard": {
+          "count": 24,
+          "central": 0.38349058685314175,
+          "location": {
+            "visible": 0.38349058685314175,
+            "best": 0.4127519126202752,
+            "opportunities": 14,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.3832499652366844,
+            "best": 0.4213907067269478,
+            "opportunities": 14,
+            "changed": 13,
+            "improved": 6,
+            "worse": 7,
+            "zero": 0,
+            "all_zero": 0
+          }
+        },
+        "raised": {
+          "count": 24,
+          "central": 0.2933117924799319,
+          "location": {
+            "visible": 0.2933117924799319,
+            "best": 0.30495247044765456,
+            "opportunities": 10,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 2,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.27918520320845336,
+            "best": 0.35138976659077936,
+            "opportunities": 14,
+            "changed": 6,
+            "improved": 2,
+            "worse": 4,
+            "zero": 2,
+            "all_zero": 2
+          }
+        },
+        "recover": {
+          "count": 24,
+          "central": 0.29078067897039234,
+          "location": {
+            "visible": 0.29078067897039234,
+            "best": 0.30854465351682425,
+            "opportunities": 14,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 8,
+            "all_zero": 5
+          },
+          "orientation": {
+            "visible": 0.2875755806544485,
+            "best": 0.31070517371683515,
+            "opportunities": 11,
+            "changed": 7,
+            "improved": 1,
+            "worse": 4,
+            "zero": 9,
+            "all_zero": 7
+          }
+        },
+        "turn": {
+          "count": 24,
+          "central": 0.4101204157983845,
+          "location": {
+            "visible": 0.4101204157983845,
+            "best": 0.44252104263214154,
+            "opportunities": 10,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "zero": 0,
+            "all_zero": 0
+          },
+          "orientation": {
+            "visible": 0.4309263851536223,
+            "best": 0.46819778899744446,
+            "opportunities": 10,
+            "changed": 14,
+            "improved": 8,
+            "worse": 6,
+            "zero": 0,
+            "all_zero": 0
+          }
+        }
+      }
+    }
+  }
+}

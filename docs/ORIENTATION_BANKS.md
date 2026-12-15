@@ -30,6 +30,8 @@ On 144 validation frames we choose a minimum predicted improvement per list and 
 
 A useful next control is to generate out-of-fold placement errors and score the candidate itself, including the local body patch and rendered candidate silhouette. Compare this against the fixed peak and the current regressor on new clips. Keep an explicit recovery set and report how often all three proposals miss, alongside mean overlap.
 
+The [visual selector follow-up](VISUAL_SELECTOR.md) tests the local patch and silhouette with held-body placement errors on the same regression cases. A comparison on fresh clips remains open.
+
 ## Reproduction
 
 The commands use the existing Blender data, parent checkpoints, joint checkpoints, and saved validation and test predictions. Run from the repository root.
