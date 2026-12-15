@@ -1,0 +1,1110 @@
+{
+  "dataset_manifest_sha256": "c66ef9159d97b79c1de914eb9fec28162ac53b99c296aa124247832e3d1d1447",
+  "training": "One matching same-action donor from a different design per frame. The matched jitter control samples starting poses around that frame\u2019s fitted target, with donor shape features retained. Training uses the best candidate by overlap as the grip-shift and angle label.",
+  "selection": "Action and design held out, including other actions with exact repeated body frames. Tune ridge penalty and correction fraction before predicting reserved chop poses. The target-guided diagnostics are calculated after export.",
+  "determinism": "The two transfer seed entries have identical training pairs and ridge fits. The jitter baselines represent separate draws.",
+  "training_frames_by_action": {
+    "walk": 143,
+    "attack": 32
+  },
+  "training_donors_by_action": {
+    "walk": [
+      "axe-stab",
+      "dagger-setzer",
+      "polearm-blunt"
+    ],
+    "attack": [
+      "dagger-setzer",
+      "sword-beheader"
+    ]
+  },
+  "seeds": [
+    42,
+    43
+  ],
+  "folds": {
+    "attack": {
+      "excluded_training_actions": [
+        "attack",
+        "attack_sword_stab"
+      ],
+      "training_frames": 143,
+      "validation_frames": 16,
+      "donor_items": [
+        "dagger-setzer"
+      ],
+      "baseline_iou": 0.28852849170152306,
+      "translation_only_iou": 0.35778215220192644,
+      "rotation_only_iou": 0.36929989525323825,
+      "joint_grid_iou": 0.41079223251911245
+    },
+    "attack_2hand": {
+      "excluded_training_actions": [
+        "attack_2hand"
+      ],
+      "training_frames": 175,
+      "validation_frames": 16,
+      "donor_items": [
+        "polearm-chop"
+      ],
+      "baseline_iou": 0.5016947893201772,
+      "translation_only_iou": 0.5262674065153594,
+      "rotation_only_iou": 0.5030925555299821,
+      "joint_grid_iou": 0.5277880284253257
+    },
+    "walk": {
+      "excluded_training_actions": [
+        "walk"
+      ],
+      "training_frames": 32,
+      "validation_frames": 48,
+      "donor_items": [
+        "axe-stab",
+        "dagger-setzer"
+      ],
+      "baseline_iou": 0.2063229601117654,
+      "translation_only_iou": 0.2875031019937545,
+      "rotation_only_iou": 0.33587441433685966,
+      "joint_grid_iou": 0.4431521536168792
+    }
+  },
+  "validation": {
+    "transfer": {
+      "trials": [
+        {
+          "penalty": 10.0,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 10.0,
+          "fraction": 0.25,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 10.0,
+          "fraction": 0.5,
+          "validation_iou": {
+            "attack": {
+              "42": 0.17513976980844828,
+              "43": 0.17513976980844828
+            },
+            "attack_2hand": {
+              "42": 0.41126467516784726,
+              "43": 0.41126467516784726
+            },
+            "walk": {
+              "42": 0.2010878984660357,
+              "43": 0.2010878984660357
+            }
+          },
+          "action_mean_iou": 0.26249744781411044,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 10.0,
+          "fraction": 1.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.11706572551612048,
+              "43": 0.11706572551612048
+            },
+            "attack_2hand": {
+              "42": 0.11832410915112061,
+              "43": 0.11832410915112061
+            },
+            "walk": {
+              "42": 0.21205945526464612,
+              "43": 0.21205945526464612
+            }
+          },
+          "action_mean_iou": 0.14914976331062907,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 1.0,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 1.0,
+          "fraction": 0.25,
+          "validation_iou": {
+            "attack": {
+              "42": 0.23707540678167396,
+              "43": 0.23707540678167396
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.21760477434268313,
+              "43": 0.21760477434268313
+            }
+          },
+          "action_mean_iou": 0.3187916568148448,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 1.0,
+          "fraction": 0.5,
+          "validation_iou": {
+            "attack": {
+              "42": 0.19480950875524683,
+              "43": 0.19480950875524683
+            },
+            "attack_2hand": {
+              "42": 0.1181074411080823,
+              "43": 0.1181074411080823
+            },
+            "walk": {
+              "42": 0.18125437088583696,
+              "43": 0.18125437088583696
+            }
+          },
+          "action_mean_iou": 0.16472377358305537,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 1.0,
+          "fraction": 1.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.08367846389535176,
+              "43": 0.08367846389535176
+            },
+            "attack_2hand": {
+              "42": 0.09418795969442631,
+              "43": 0.09418795969442631
+            },
+            "walk": {
+              "42": 0.059017623910586084,
+              "43": 0.059017623910586084
+            }
+          },
+          "action_mean_iou": 0.07896134916678806,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.1,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 0.1,
+          "fraction": 0.25,
+          "validation_iou": {
+            "attack": {
+              "42": 0.19021546760700198,
+              "43": 0.19021546760700198
+            },
+            "attack_2hand": {
+              "42": 0.4107016264212261,
+              "43": 0.4107016264212261
+            },
+            "walk": {
+              "42": 0.17591748166458926,
+              "43": 0.17591748166458926
+            }
+          },
+          "action_mean_iou": 0.25894485856427246,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.1,
+          "fraction": 0.5,
+          "validation_iou": {
+            "attack": {
+              "42": 0.1288137889670344,
+              "43": 0.1288137889670344
+            },
+            "attack_2hand": {
+              "42": 0.15312360625115107,
+              "43": 0.15312360625115107
+            },
+            "walk": {
+              "42": 0.08459719834751477,
+              "43": 0.08459719834751477
+            }
+          },
+          "action_mean_iou": 0.12217819785523341,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.1,
+          "fraction": 1.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.05994813431845858,
+              "43": 0.05994813431845858
+            },
+            "attack_2hand": {
+              "42": 0.06815330734408874,
+              "43": 0.06815330734408874
+            },
+            "walk": {
+              "42": 0.04309671827940386,
+              "43": 0.04309671827940386
+            }
+          },
+          "action_mean_iou": 0.057066053313983726,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.01,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 0.01,
+          "fraction": 0.25,
+          "validation_iou": {
+            "attack": {
+              "42": 0.1689875872773629,
+              "43": 0.1689875872773629
+            },
+            "attack_2hand": {
+              "42": 0.2694095898481088,
+              "43": 0.2694095898481088
+            },
+            "walk": {
+              "42": 0.12084370278472516,
+              "43": 0.12084370278472516
+            }
+          },
+          "action_mean_iou": 0.18641362663673228,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.01,
+          "fraction": 0.5,
+          "validation_iou": {
+            "attack": {
+              "42": 0.11530993783386861,
+              "43": 0.11530993783386861
+            },
+            "attack_2hand": {
+              "42": 0.08189615384515188,
+              "43": 0.08189615384515188
+            },
+            "walk": {
+              "42": 0.06205015428814821,
+              "43": 0.06205015428814821
+            }
+          },
+          "action_mean_iou": 0.0864187486557229,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.01,
+          "fraction": 1.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.06299886447642279,
+              "43": 0.06299886447642279
+            },
+            "attack_2hand": {
+              "42": 0.052450682718365935,
+              "43": 0.052450682718365935
+            },
+            "walk": {
+              "42": 0.03638198008329307,
+              "43": 0.03638198008329307
+            }
+          },
+          "action_mean_iou": 0.050610509092693934,
+          "all_actions_at_least_baseline": false
+        }
+      ],
+      "selected": {
+        "pooled": {
+          "penalty": 10.0,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        "guarded": {
+          "penalty": 10.0,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        }
+      },
+      "best_full_correction": {
+        "penalty": 10.0,
+        "fraction": 1.0,
+        "validation_iou": {
+          "attack": {
+            "42": 0.11706572551612048,
+            "43": 0.11706572551612048
+          },
+          "attack_2hand": {
+            "42": 0.11832410915112061,
+            "43": 0.11832410915112061
+          },
+          "walk": {
+            "42": 0.21205945526464612,
+            "43": 0.21205945526464612
+          }
+        },
+        "action_mean_iou": 0.14914976331062907,
+        "all_actions_at_least_baseline": false
+      }
+    },
+    "jitter": {
+      "trials": [
+        {
+          "penalty": 10.0,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 10.0,
+          "fraction": 0.25,
+          "validation_iou": {
+            "attack": {
+              "42": 0.24373126869445194,
+              "43": 0.2625081268039073
+            },
+            "attack_2hand": {
+              "42": 0.34683095651929613,
+              "43": 0.1964422756142593
+            },
+            "walk": {
+              "42": 0.2174694935396274,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.24555084688055126,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 10.0,
+          "fraction": 0.5,
+          "validation_iou": {
+            "attack": {
+              "42": 0.11512501373810087,
+              "43": 0.1854650577129055
+            },
+            "attack_2hand": {
+              "42": 0.1397050754837533,
+              "43": 0.14832771573054362
+            },
+            "walk": {
+              "42": 0.14896008437154704,
+              "43": 0.26103680481377295
+            }
+          },
+          "action_mean_iou": 0.1664366253084372,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 10.0,
+          "fraction": 1.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.053503044886151714,
+              "43": 0.06564331561226104
+            },
+            "attack_2hand": {
+              "42": 0.06522266851005837,
+              "43": 0.04333116457019334
+            },
+            "walk": {
+              "42": 0.11803293471815177,
+              "43": 0.1976539127774217
+            }
+          },
+          "action_mean_iou": 0.09056450684570633,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 1.0,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 1.0,
+          "fraction": 0.25,
+          "validation_iou": {
+            "attack": {
+              "42": 0.1939316717816461,
+              "43": 0.19814498325211907
+            },
+            "attack_2hand": {
+              "42": 0.17170754898113452,
+              "43": 0.1753404538274702
+            },
+            "walk": {
+              "42": 0.22146943280245135,
+              "43": 0.2362828537554428
+            }
+          },
+          "action_mean_iou": 0.19947949073337734,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 1.0,
+          "fraction": 0.5,
+          "validation_iou": {
+            "attack": {
+              "42": 0.05289837269579615,
+              "43": 0.08138832578525591
+            },
+            "attack_2hand": {
+              "42": 0.09341481138491109,
+              "43": 0.1057952474258511
+            },
+            "walk": {
+              "42": 0.09155151679539787,
+              "43": 0.16463781611658226
+            }
+          },
+          "action_mean_iou": 0.09828101503396573,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 1.0,
+          "fraction": 1.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.051802713151074035,
+              "43": 0.05618855262727605
+            },
+            "attack_2hand": {
+              "42": 0.020764627425034855,
+              "43": 0.016792048093179822
+            },
+            "walk": {
+              "42": 0.0777455438512056,
+              "43": 0.06991313557425775
+            }
+          },
+          "action_mean_iou": 0.048867770120338015,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.1,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 0.1,
+          "fraction": 0.25,
+          "validation_iou": {
+            "attack": {
+              "42": 0.19752603267612764,
+              "43": 0.20299810254535178
+            },
+            "attack_2hand": {
+              "42": 0.2198425447394312,
+              "43": 0.1959456490169566
+            },
+            "walk": {
+              "42": 0.09756495462463453,
+              "43": 0.22534021511426225
+            }
+          },
+          "action_mean_iou": 0.18986958311946067,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.1,
+          "fraction": 0.5,
+          "validation_iou": {
+            "attack": {
+              "42": 0.10023303786696543,
+              "43": 0.068056653976646
+            },
+            "attack_2hand": {
+              "42": 0.03398715367063775,
+              "43": 0.08821719399953884
+            },
+            "walk": {
+              "42": 0.05444338738731426,
+              "43": 0.12122674795019425
+            }
+          },
+          "action_mean_iou": 0.07769402914188275,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.1,
+          "fraction": 1.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.04798359657760352,
+              "43": 0.029679290243440053
+            },
+            "attack_2hand": {
+              "42": 0.016281772516089754,
+              "43": 0.03927962830064294
+            },
+            "walk": {
+              "42": 0.03549098732705753,
+              "43": 0.055260620255135354
+            }
+          },
+          "action_mean_iou": 0.037329315869994856,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.01,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        {
+          "penalty": 0.01,
+          "fraction": 0.25,
+          "validation_iou": {
+            "attack": {
+              "42": 0.24878335897547452,
+              "43": 0.2548867419760118
+            },
+            "attack_2hand": {
+              "42": 0.20290889703448928,
+              "43": 0.17992152981100304
+            },
+            "walk": {
+              "42": 0.04880366932671133,
+              "43": 0.1044478501045744
+            }
+          },
+          "action_mean_iou": 0.17329200787137738,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.01,
+          "fraction": 0.5,
+          "validation_iou": {
+            "attack": {
+              "42": 0.1103473279365374,
+              "43": 0.0960443223815796
+            },
+            "attack_2hand": {
+              "42": 0.04430114518704878,
+              "43": 0.10492951737166725
+            },
+            "walk": {
+              "42": 0.05731152654401228,
+              "43": 0.08148444733683848
+            }
+          },
+          "action_mean_iou": 0.0824030477929473,
+          "all_actions_at_least_baseline": false
+        },
+        {
+          "penalty": 0.01,
+          "fraction": 1.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.027396174199102234,
+              "43": 0.02229837910072917
+            },
+            "attack_2hand": {
+              "42": 0.017221599380040288,
+              "43": 0.03977017019714569
+            },
+            "walk": {
+              "42": 0.04215690348946128,
+              "43": 0.06036157735211456
+            }
+          },
+          "action_mean_iou": 0.034867467286432204,
+          "all_actions_at_least_baseline": false
+        }
+      ],
+      "selected": {
+        "pooled": {
+          "penalty": 10.0,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        },
+        "guarded": {
+          "penalty": 10.0,
+          "fraction": 0.0,
+          "validation_iou": {
+            "attack": {
+              "42": 0.28852849170152306,
+              "43": 0.28852849170152306
+            },
+            "attack_2hand": {
+              "42": 0.5016947893201772,
+              "43": 0.5016947893201772
+            },
+            "walk": {
+              "42": 0.2063229601117654,
+              "43": 0.2063229601117654
+            }
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "all_actions_at_least_baseline": true
+        }
+      },
+      "best_full_correction": {
+        "penalty": 10.0,
+        "fraction": 1.0,
+        "validation_iou": {
+          "attack": {
+            "42": 0.053503044886151714,
+            "43": 0.06564331561226104
+          },
+          "attack_2hand": {
+            "42": 0.06522266851005837,
+            "43": 0.04333116457019334
+          },
+          "walk": {
+            "42": 0.11803293471815177,
+            "43": 0.1976539127774217
+          }
+        },
+        "action_mean_iou": 0.09056450684570633,
+        "all_actions_at_least_baseline": false
+      }
+    }
+  },
+  "reserved_chop": {
+    "transfer": {
+      "pooled": {
+        "42": {
+          "mean_iou": {
+            "baseline_iou": 0.4525730119851394,
+            "ranked_iou": 0.4525730119851394,
+            "candidate_search_iou": 0.5951569107537433
+          },
+          "changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "model_sha256": "e5581db01fb897b20bc591a15e314c47e1fc80e786faef0220f3b026ade5dab2"
+        },
+        "43": {
+          "mean_iou": {
+            "baseline_iou": 0.4525730119851394,
+            "ranked_iou": 0.4525730119851394,
+            "candidate_search_iou": 0.5951569107537433
+          },
+          "changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "model_sha256": "e5581db01fb897b20bc591a15e314c47e1fc80e786faef0220f3b026ade5dab2"
+        }
+      },
+      "guarded": {
+        "42": {
+          "mean_iou": {
+            "baseline_iou": 0.4525730119851394,
+            "ranked_iou": 0.4525730119851394,
+            "candidate_search_iou": 0.5951569107537433
+          },
+          "changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "model_sha256": "e5581db01fb897b20bc591a15e314c47e1fc80e786faef0220f3b026ade5dab2"
+        },
+        "43": {
+          "mean_iou": {
+            "baseline_iou": 0.4525730119851394,
+            "ranked_iou": 0.4525730119851394,
+            "candidate_search_iou": 0.5951569107537433
+          },
+          "changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "model_sha256": "e5581db01fb897b20bc591a15e314c47e1fc80e786faef0220f3b026ade5dab2"
+        }
+      }
+    },
+    "jitter": {
+      "pooled": {
+        "42": {
+          "mean_iou": {
+            "baseline_iou": 0.4525730119851394,
+            "ranked_iou": 0.4525730119851394,
+            "candidate_search_iou": 0.5951569107537433
+          },
+          "changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "model_sha256": "118a817245d7b3d5c820530cd60831c4bd4c4196b35cf0ca4b770bbeea73a71f"
+        },
+        "43": {
+          "mean_iou": {
+            "baseline_iou": 0.4525730119851394,
+            "ranked_iou": 0.4525730119851394,
+            "candidate_search_iou": 0.5951569107537433
+          },
+          "changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "model_sha256": "7c48a58ab4759b523fdb130ceb65595435ebc9333caac92aadc11040aacec70f"
+        }
+      },
+      "guarded": {
+        "42": {
+          "mean_iou": {
+            "baseline_iou": 0.4525730119851394,
+            "ranked_iou": 0.4525730119851394,
+            "candidate_search_iou": 0.5951569107537433
+          },
+          "changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "model_sha256": "118a817245d7b3d5c820530cd60831c4bd4c4196b35cf0ca4b770bbeea73a71f"
+        },
+        "43": {
+          "mean_iou": {
+            "baseline_iou": 0.4525730119851394,
+            "ranked_iou": 0.4525730119851394,
+            "candidate_search_iou": 0.5951569107537433
+          },
+          "changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "model_sha256": "7c48a58ab4759b523fdb130ceb65595435ebc9333caac92aadc11040aacec70f"
+        }
+      }
+    }
+  },
+  "chop_target_guided_diagnostic": {
+    "means": {
+      "baseline_iou": 0.4525730119851394,
+      "translation_only_iou": 0.5321167990527489,
+      "rotation_only_iou": 0.5429313995610381,
+      "joint_grid_iou": 0.5951569107537433,
+      "wide_target_search_iou": 0.8317704681255866
+    },
+    "cases": {
+      "sword-long-left": [
+        {
+          "source_cel": 94,
+          "baseline_iou": 0.7719298245614035,
+          "translation_only_iou": 0.7719298245614035,
+          "rotation_only_iou": 0.7719298245614035,
+          "joint_grid_iou": 0.7719298245614035,
+          "wide_target_search_iou": 1.0
+        },
+        {
+          "source_cel": 95,
+          "baseline_iou": 0.4296875,
+          "translation_only_iou": 0.5775862068965517,
+          "rotation_only_iou": 0.4296875,
+          "joint_grid_iou": 0.5775862068965517,
+          "wide_target_search_iou": 0.7523809523809524
+        },
+        {
+          "source_cel": 96,
+          "baseline_iou": 0.5619834710743802,
+          "translation_only_iou": 0.5619834710743802,
+          "rotation_only_iou": 0.5619834710743802,
+          "joint_grid_iou": 0.5619834710743802,
+          "wide_target_search_iou": 0.7924528301886793
+        },
+        {
+          "source_cel": 97,
+          "baseline_iou": 0.5511811023622047,
+          "translation_only_iou": 0.5634920634920635,
+          "rotation_only_iou": 0.5511811023622047,
+          "joint_grid_iou": 0.5634920634920635,
+          "wide_target_search_iou": 0.8301886792452831
+        }
+      ],
+      "axe-chop-left": [
+        {
+          "source_cel": 94,
+          "baseline_iou": 0.5859375,
+          "translation_only_iou": 0.5859375,
+          "rotation_only_iou": 0.5859375,
+          "joint_grid_iou": 0.5859375,
+          "wide_target_search_iou": 0.9333333333333333
+        },
+        {
+          "source_cel": 95,
+          "baseline_iou": 0.0,
+          "translation_only_iou": 0.06790123456790123,
+          "rotation_only_iou": 0.2867647058823529,
+          "joint_grid_iou": 0.3968253968253968,
+          "wide_target_search_iou": 0.5855855855855856
+        },
+        {
+          "source_cel": 96,
+          "baseline_iou": 0.4397163120567376,
+          "translation_only_iou": 0.4397163120567376,
+          "rotation_only_iou": 0.4397163120567376,
+          "joint_grid_iou": 0.5748031496062992,
+          "wide_target_search_iou": 0.8125
+        },
+        {
+          "source_cel": 97,
+          "baseline_iou": 0.09836065573770492,
+          "translation_only_iou": 0.4357142857142857,
+          "rotation_only_iou": 0.3673469387755102,
+          "joint_grid_iou": 0.4357142857142857,
+          "wide_target_search_iou": 0.9514563106796117
+        }
+      ],
+      "sword-long-right": [
+        {
+          "source_cel": 103,
+          "baseline_iou": 0.7652173913043478,
+          "translation_only_iou": 0.7652173913043478,
+          "rotation_only_iou": 0.7652173913043478,
+          "joint_grid_iou": 0.7652173913043478,
+          "wide_target_search_iou": 0.9901960784313726
+        },
+        {
+          "source_cel": 104,
+          "baseline_iou": 0.4375,
+          "translation_only_iou": 0.5726495726495726,
+          "rotation_only_iou": 0.4375,
+          "joint_grid_iou": 0.5726495726495726,
+          "wide_target_search_iou": 0.7452830188679245
+        },
+        {
+          "source_cel": 105,
+          "baseline_iou": 0.7169811320754716,
+          "translation_only_iou": 0.7169811320754716,
+          "rotation_only_iou": 0.7169811320754716,
+          "joint_grid_iou": 0.7169811320754716,
+          "wide_target_search_iou": 0.8018867924528302
+        },
+        {
+          "source_cel": 106,
+          "baseline_iou": 0.6923076923076923,
+          "translation_only_iou": 0.6923076923076923,
+          "rotation_only_iou": 0.6923076923076923,
+          "joint_grid_iou": 0.6923076923076923,
+          "wide_target_search_iou": 0.8301886792452831
+        }
+      ],
+      "axe-chop-right": [
+        {
+          "source_cel": 103,
+          "baseline_iou": 0.6776859504132231,
+          "translation_only_iou": 0.6776859504132231,
+          "rotation_only_iou": 0.6776859504132231,
+          "joint_grid_iou": 0.6776859504132231,
+          "wide_target_search_iou": 0.9333333333333333
+        },
+        {
+          "source_cel": 104,
+          "baseline_iou": 0.0,
+          "translation_only_iou": 0.06790123456790123,
+          "rotation_only_iou": 0.2867647058823529,
+          "joint_grid_iou": 0.3968253968253968,
+          "wide_target_search_iou": 0.5855855855855856
+        },
+        {
+          "source_cel": 105,
+          "baseline_iou": 0.48175182481751827,
+          "translation_only_iou": 0.5984251968503937,
+          "rotation_only_iou": 0.48175182481751827,
+          "joint_grid_iou": 0.5984251968503937,
+          "wide_target_search_iou": 0.8125
+        },
+        {
+          "source_cel": 106,
+          "baseline_iou": 0.030927835051546393,
+          "translation_only_iou": 0.41843971631205673,
+          "rotation_only_iou": 0.6341463414634146,
+          "joint_grid_iou": 0.6341463414634146,
+          "wide_target_search_iou": 0.9514563106796117
+        }
+      ]
+    },
+    "means_by_item": {
+      "sword-long": {
+        "baseline_iou": 0.6158485142106875,
+        "translation_only_iou": 0.6527684192951854,
+        "rotation_only_iou": 0.6158485142106875,
+        "joint_grid_iou": 0.6527684192951854,
+        "wide_target_search_iou": 0.8428221288515406
+      },
+      "axe-chop": {
+        "baseline_iou": 0.2892975097595913,
+        "translation_only_iou": 0.4114651788103124,
+        "rotation_only_iou": 0.4700142849113887,
+        "joint_grid_iou": 0.5375454022123013,
+        "wide_target_search_iou": 0.8207188073996327
+      }
+    }
+  }
+}

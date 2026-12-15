@@ -160,6 +160,15 @@ def train(data, manifest, steps, threads):
 
 
 def evaluate(model, manifest, margin, holdout, output):
+    def choose(_case, clean, reference, grip, poses):
+        candidates = list(placed_candidates(reference, grip, poses))
+        predicted = predict(model, model_inputs(clean, candidates)).unsqueeze(0)
+        return int(select(predicted, margin).item())
+
+    return evaluate_placements(choose, manifest, holdout, output)
+
+
+def evaluate_placements(choose, manifest, holdout, output):
     known = json.loads((holdout / "summary.json").read_text())
     results = {}
     for case, record in known["results"].items():
@@ -171,10 +180,8 @@ def evaluate(model, manifest, margin, holdout, output):
         grip = tuple(motion["source_grip_px"])
         for index, frame in enumerate(motion["frames"]):
             poses = candidate_grid(manifest, (*frame["offset_px"], frame["angle_degrees"]))
-            candidates = list(placed_candidates(reference, grip, poses))
-            inputs = model_inputs(tile(base, index, 0, size), candidates)
-            predicted = predict(model, inputs).unsqueeze(0)
-            index_ranked = int(select(predicted, margin).item())
+            clean = tile(base, index, 0, size)
+            index_ranked = choose(case, clean, reference, grip, poses)
             x, y, angle = poses[index_ranked]
             updated.append({**frame, "offset_px": [float(x), float(y)], "angle_degrees": float(angle)})
             used_grids.append((poses, index_ranked))

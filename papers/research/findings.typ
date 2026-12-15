@@ -1301,6 +1301,140 @@ training correspondences from one body template. The grid diagnostic
 still identifies room to improve, especially on walk and the reserved
 chop. See `docs/benchmarks/mana-world-action-held-out.json`.
 
+== Learning from actual equipment transfer errors
+
+We compared two ways to supervise a model that predicts grip shifts and
+angle changes. Both conditions use the shape of the standing target
+and donor artwork, the current pose, and the body silhouette near
+the proposed grip. One starts from a real same-action transfer from
+another design. The other starts from a random perturbation of the
+target item's fitted pose. A grid search against the authored layer
+supplies the training correction. The matched subset contains 175
+frames, 143 walk and 32 regular attack. No other training action
+contains overlapping examples from two designs at matching phases.
+
+Using the full predicted change, the best validation action mean was
+0.1491 for real transfers and 0.0906 for random perturbations across two
+jitter seeds. The transfer fit was deterministic. Both validation
+policies selected zero correction, preserving 0.4526 mean IoU on the
+16 reserved chop cels.
+
+#tbl(
+  columns: (auto, auto, auto, auto),
+  [Target-guided diagnostic], [Longsword], [Axe], [Pooled],
+  [Starting track], [0.6158], [0.2893], [0.4526],
+  [Shift only], [0.6528], [0.4115], [0.5321],
+  [Rotate only], [0.6158], [0.4700], [0.5429],
+  [Shift and rotate], [0.6528], [0.5375], [0.5952],
+  [Wider rigid search], [0.8428], [0.8207], [0.8318],
+)
+
+The wider search is the target-guided measurement from the original
+chop study, with a different search range and angular resolution.
+In the local grid, the longsword benefits from shifts and the axe
+benefits from shifts and rotations. The difference between the two
+searches leaves a proposal-coverage gap alongside the observed
+selection errors. See `docs/benchmarks/mana-world-transfer-correction.json`.
+
+== Matching the proposal budget before comparing selectors
+
+We saved three 175-pose candidate lists per Mana World frame before
+scoring the authored validation layers. The original grid reached
+0.4606 best-candidate mean IoU across the three validation actions.
+A wider but coarser grid reached 0.4159. Searching around multiple
+torso-height contour points reached 0.4593. Validation selected the
+original grid. Across the 16 reserved chop cels, the corresponding
+best-candidate means were 0.5952, 0.5572, and 0.5818. The wider
+target-guided search from the original benchmark used a different
+search budget.
+
+On the frozen original grid, we compared a geometry score with a
+pairwise ranker trained on 175 examples of transfers between different
+designs. The pairwise model learns from near misses and stronger
+errors in each frame's candidate list. Both methods selected unchanged
+transfer on held-out-action validation and on all 16 chop cels. The
+reserved score was 0.4526 with a 0.1426 mean gap to the best candidate.
+This pilot used one clean body template. See
+`docs/benchmarks/mana-world-placement-stages.json`.
+
+== Learned attachment proposals on reserved Blender bodies
+
+We trained two heatmap models on 9,216 rendered frames covering
+eight body profiles and six sword, axe, and shield designs. The
+labels were the projected attachment point and primary-axis endpoint.
+Two other bodies and three distinct designs supplied 144 validation
+examples. The test used another two bodies, six posed states, and
+three reserved designs for 72 frames. The existing Blender model
+provided the starting guide and visibility model for all conditions.
+It had seen proportion variants based on the test prototypes.
+
+At 175 candidates per frame, the mean best unoccluded IoU across
+seeds rose from 0.5062 with the local grid to 0.5126 with heatmap
+proposals. Sword coverage rose from 0.3534 to 0.3829, axe coverage
+fell from 0.3664 to 0.3519, and shield coverage rose from 0.7987
+to 0.8030. Applying the heatmap estimate directly lowered the
+mean visible IoU from 0.3066 to 0.2730. Providing the exact rig
+mount and primary axis reached 0.6607 unoccluded IoU under the
+same geometry renderer. See
+`docs/benchmarks/blender-attachment-shortlists.json`.
+
+== Predicting the axis relative to a frozen grip
+
+We kept the heatmaps and their shared image features fixed and
+trained a grip-relative axis head for 320 updates per seed.
+On the same 72 reserved frames, direct visible IoU rose from
+0.2730 to 0.3115, above the existing placement's 0.3066.
+Best-candidate overlap increased from 0.5126 to 0.5180.
+The sword's shortlist declined slightly, while axe and shield
+shortlists improved. Mean projected length error fell from
+30.84 to 15.62 pixels and mean angle error rose from 14.08 to
+19.61 degrees. Grip predictions stayed fixed. See
+`docs/benchmarks/blender-attachment-relative-axis.json`.
+
+== Combining direction and length from two predictors
+
+We combined direction and length independently from the two
+checkpoints while holding the grip and renderer fixed. Across
+144 validation frames, the relative head supplied both components
+under the pooled selection rule. It retained 0.3115 mean visible
+IoU on the 72 reserved frames. The heatmap direction paired with
+relative length reached 0.3148 on those frames and 0.3173 on
+validation, just below the selected model's 0.3179.
+
+Selecting a separate pair by validation category improved the
+shield's reserved IoU from 0.7041 to 0.7221, but reduced the pooled
+IoU to 0.3024. Each category had one validation design.
+See `docs/benchmarks/blender-attachment-axis-components.json`.
+
+== Implications for the manuscript
+
+The evidence supports separate claims about representation, motion
+reuse, sparse correction, and learned automatic placement. The
+representation is an aligned equipment-only RGBA sheet over a
+fixed base animation. Same-action reuse worked substantially
+better than cross-action reuse on the Mana World chop. Sparse
+corrections could improve approved cels, while propagation could
+hurt unmarked cels. The learned rankers and corrections did not
+beat the same-action donor when validated across held-out actions.
+
+Report the 45.26% automatic chop fit, 59.52% local best-candidate
+IoU, and 83.18% wider target-guided search separately. For the
+72-frame Blender regression set, distinguish 51.80% best-candidate
+unoccluded overlap from 31.15% visible IoU for the validation-selected
+automatic axis model. The latter is a 0.48 percentage-point gain
+over the existing fitter before rounding. The hybrid reached
+31.48% on those same frames, while validation chose the relative
+head overall. The shield result is promising within this sample.
+
+The next confirmatory test should reserve fresh bodies, motion
+families, and multiple item designs per category before selecting
+an axis policy. Use the same candidate budget and renderer to
+compare explicit angle hypotheses around the predicted grip, and
+measure candidate coverage separately from selection. Keep the
+existing chop and Blender frames for regression. The integrated
+manuscript is `paper-equipment-fitting.typ`. Reproduction commands
+and data requirements are in `docs/PLACEMENT_TRAINING_PLAN.md`.
+
 = What the papers say about the route
 
 == Support for the current direction

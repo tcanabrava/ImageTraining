@@ -1,0 +1,1474 @@
+{
+  "validation": {
+    "all": {
+      "frames": 144,
+      "starting": 0.353131362959495,
+      "heatmap_heatmap": 0.30860789943177935,
+      "relative_relative": 0.3179005237215266,
+      "heatmap_relative": 0.3173322372834864,
+      "relative_heatmap": 0.30743527379245805,
+      "selected_global": 0.3179005237215266,
+      "selected_by_category": 0.32323035741906664
+    },
+    "sword": {
+      "frames": 48,
+      "starting": 0.20693175916829196,
+      "heatmap_heatmap": 0.15555960875050018,
+      "relative_relative": 0.1674779098324686,
+      "heatmap_relative": 0.15182229778465148,
+      "relative_heatmap": 0.1680598482758914,
+      "selected_global": 0.1674779098324686,
+      "selected_by_category": 0.1680598482758914
+    },
+    "axe": {
+      "frames": 48,
+      "starting": 0.1657849797509187,
+      "heatmap_heatmap": 0.12503665809013956,
+      "relative_relative": 0.11545217168193149,
+      "heatmap_relative": 0.12357984817463884,
+      "relative_heatmap": 0.10964507738460501,
+      "selected_global": 0.11545217168193149,
+      "selected_by_category": 0.12503665809013956
+    },
+    "shield": {
+      "frames": 48,
+      "starting": 0.6866773499592743,
+      "heatmap_heatmap": 0.6452274314546984,
+      "relative_relative": 0.6707714896501797,
+      "heatmap_relative": 0.676594565891169,
+      "relative_heatmap": 0.6446008957168776,
+      "selected_global": 0.6707714896501797,
+      "selected_by_category": 0.676594565891169
+    }
+  },
+  "selected_on_validation": {
+    "global": "relative_relative",
+    "category": {
+      "sword": "relative_heatmap",
+      "axe": "heatmap_heatmap",
+      "shield": "heatmap_relative"
+    }
+  },
+  "checkpoint_sha256": {
+    "42": {
+      "heatmap": "16a481fb70784d501a69c3d162daf7db090d4e5d6ff0c1ffee540a04488aebd3",
+      "relative": "f82d86aab361f9d670841d9b77d61d79d74b588fe134e14dd548bd46219ee820"
+    },
+    "43": {
+      "heatmap": "b8d530979b43da5c782d6875442178a30db19fccde40121d4d085c912f381458",
+      "relative": "d08a0d7ae6585bc7875771588f982679843e34bb6f966d9f9547a8a02e668517"
+    }
+  },
+  "test": {
+    "all": {
+      "frames": 72,
+      "starting": 0.30664356012113775,
+      "heatmap_heatmap": 0.27300558156870486,
+      "relative_relative": 0.3114519362269632,
+      "heatmap_relative": 0.314823083936051,
+      "relative_heatmap": 0.26916336057397144,
+      "selected_global": 0.3114519362269632,
+      "selected_by_category": 0.3023605382205226
+    },
+    "sword": {
+      "frames": 24,
+      "starting": 0.09922210445411854,
+      "heatmap_heatmap": 0.10386842070767746,
+      "relative_relative": 0.11898980047042121,
+      "heatmap_relative": 0.10516630221381966,
+      "relative_heatmap": 0.11489143231070556,
+      "selected_global": 0.11898980047042121,
+      "selected_by_category": 0.11489143231070556
+    },
+    "axe": {
+      "frames": 24,
+      "starting": 0.11233887201739542,
+      "heatmap_heatmap": 0.0700462440750596,
+      "relative_relative": 0.11130932325918791,
+      "heatmap_relative": 0.11715901131853079,
+      "relative_heatmap": 0.06169272822061097,
+      "selected_global": 0.11130932325918791,
+      "selected_by_category": 0.0700462440750596
+    },
+    "shield": {
+      "frames": 24,
+      "starting": 0.7083697038918992,
+      "heatmap_heatmap": 0.6451020799233775,
+      "relative_relative": 0.7040566849512805,
+      "heatmap_relative": 0.7221439382758027,
+      "relative_heatmap": 0.6309059211905977,
+      "selected_global": 0.7040566849512805,
+      "selected_by_category": 0.7221439382758027
+    }
+  },
+  "test_frames": [
+    {
+      "folder": "lean/front/advance/tapered-longsword",
+      "category": "sword",
+      "starting": 0.08227526663280853,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.10153640614562458,
+          "heatmap_relative": 0.10034013605442177,
+          "relative_heatmap": 0.2704791344667697,
+          "relative_relative": 0.24935400516795866
+        },
+        "43": {
+          "heatmap_heatmap": 0.030598958333333332,
+          "heatmap_relative": 0.02753303964757709,
+          "relative_heatmap": 0.060240963855421686,
+          "relative_relative": 0.15346534653465346
+        }
+      }
+    },
+    {
+      "folder": "lean/front/advance/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.17520805957074026,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.02211191335740072,
+          "heatmap_relative": 0.021013597033374538,
+          "relative_heatmap": 0.13309894525364138,
+          "relative_relative": 0.32074468085106383
+        },
+        "43": {
+          "heatmap_heatmap": 0.005914467697907188,
+          "heatmap_relative": 0.013871374527112233,
+          "relative_heatmap": 0.05104961832061069,
+          "relative_relative": 0.10018214936247723
+        }
+      }
+    },
+    {
+      "folder": "lean/front/advance/pavise-shield",
+      "category": "shield",
+      "starting": 0.8293361600636014,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.7378600250452205,
+          "heatmap_relative": 0.8178137651821862,
+          "relative_heatmap": 0.7549557148882328,
+          "relative_relative": 0.8493620524077377
+        },
+        "43": {
+          "heatmap_heatmap": 0.780756877531071,
+          "heatmap_relative": 0.8662542955326461,
+          "relative_heatmap": 0.7826390830304725,
+          "relative_relative": 0.8703193832599119
+        }
+      }
+    },
+    {
+      "folder": "lean/front/cross-body/tapered-longsword",
+      "category": "sword",
+      "starting": 0.0404320132927167,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.10186688311688312,
+          "heatmap_relative": 0.11150442477876106,
+          "relative_heatmap": 0.10714285714285714,
+          "relative_relative": 0.11245122383824051
+        },
+        "43": {
+          "heatmap_heatmap": 0.10041322314049586,
+          "heatmap_relative": 0.1217725052337753,
+          "relative_heatmap": 0.0996279454319967,
+          "relative_relative": 0.1179951270449008
+        }
+      }
+    },
+    {
+      "folder": "lean/front/cross-body/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.1257155438132981,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.02216202905688254,
+          "heatmap_relative": 0.07412790697674419,
+          "relative_heatmap": 0.02777089015621126,
+          "relative_relative": 0.07727825030376671
+        },
+        "43": {
+          "heatmap_heatmap": 0.04859529233105543,
+          "heatmap_relative": 0.11262880421758927,
+          "relative_heatmap": 0.02552664188351921,
+          "relative_relative": 0.09412597310686482
+        }
+      }
+    },
+    {
+      "folder": "lean/front/cross-body/pavise-shield",
+      "category": "shield",
+      "starting": 0.7058651455316659,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.5684447300771208,
+          "heatmap_relative": 0.7655509946321439,
+          "relative_heatmap": 0.5522174535050072,
+          "relative_relative": 0.6851880042624449
+        },
+        "43": {
+          "heatmap_heatmap": 0.615657266142703,
+          "heatmap_relative": 0.7046827794561934,
+          "relative_heatmap": 0.6159341512657245,
+          "relative_relative": 0.6836626942223563
+        }
+      }
+    },
+    {
+      "folder": "lean/front/raised/tapered-longsword",
+      "category": "sword",
+      "starting": 0.002844950213371266,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0781563126252505,
+          "heatmap_relative": 0.08830950378469302,
+          "relative_heatmap": 0.03232125367286973,
+          "relative_relative": 0.034393809114359415
+        },
+        "43": {
+          "heatmap_heatmap": 0.07960199004975124,
+          "heatmap_relative": 0.07888040712468193,
+          "relative_heatmap": 0.05004812319538017,
+          "relative_relative": 0.04746317512274959
+        }
+      }
+    },
+    {
+      "folder": "lean/front/raised/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.002638522427440633,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.12721145745577084,
+          "heatmap_relative": 0.21368948247078465,
+          "relative_heatmap": 0.0074794315632011965,
+          "relative_relative": 0.006298110566829951
+        },
+        "43": {
+          "heatmap_heatmap": 0.19160104986876642,
+          "heatmap_relative": 0.28169014084507044,
+          "relative_heatmap": 0.02330827067669173,
+          "relative_relative": 0.02323943661971831
+        }
+      }
+    },
+    {
+      "folder": "lean/front/raised/pavise-shield",
+      "category": "shield",
+      "starting": 0.3214756258234519,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.4368147720715522,
+          "heatmap_relative": 0.4986814345991561,
+          "relative_heatmap": 0.4204058302372106,
+          "relative_relative": 0.47390288236821604
+        },
+        "43": {
+          "heatmap_heatmap": 0.5330750893921334,
+          "heatmap_relative": 0.6180931744312026,
+          "relative_heatmap": 0.4621342512908778,
+          "relative_relative": 0.48732747804265997
+        }
+      }
+    },
+    {
+      "folder": "lean/front/low-guard/tapered-longsword",
+      "category": "sword",
+      "starting": 0.09505907626208378,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.2205607476635514,
+          "heatmap_relative": 0.20039880358923232,
+          "relative_heatmap": 0.21801242236024845,
+          "relative_relative": 0.19771485345255838
+        },
+        "43": {
+          "heatmap_heatmap": 0.21955719557195572,
+          "heatmap_relative": 0.18226359627633512,
+          "relative_heatmap": 0.2040072859744991,
+          "relative_relative": 0.17841516771998056
+        }
+      }
+    },
+    {
+      "folder": "lean/front/low-guard/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.09287020109689213,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.13325740318906606,
+          "heatmap_relative": 0.22075055187637968,
+          "relative_heatmap": 0.13783886979763268,
+          "relative_relative": 0.23225566703827574
+        },
+        "43": {
+          "heatmap_heatmap": 0.08277153558052434,
+          "heatmap_relative": 0.20698625046451133,
+          "relative_heatmap": 0.07775297619047619,
+          "relative_relative": 0.19127885672407474
+        }
+      }
+    },
+    {
+      "folder": "lean/front/low-guard/pavise-shield",
+      "category": "shield",
+      "starting": 0.7948623853211009,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.5645915124322303,
+          "heatmap_relative": 0.7465877322808748,
+          "relative_heatmap": 0.5651523649280239,
+          "relative_relative": 0.746008230452675
+        },
+        "43": {
+          "heatmap_heatmap": 0.6041135784492173,
+          "heatmap_relative": 0.7056155169716878,
+          "relative_heatmap": 0.6583410997204101,
+          "relative_relative": 0.7125953604234782
+        }
+      }
+    },
+    {
+      "folder": "lean/front/turn/tapered-longsword",
+      "category": "sword",
+      "starting": 0.22985611510791368,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.16161137440758294,
+          "heatmap_relative": 0.18242448018830915,
+          "relative_heatmap": 0.21467526028755576,
+          "relative_relative": 0.2523948354852145
+        },
+        "43": {
+          "heatmap_heatmap": 0.1862884160756501,
+          "heatmap_relative": 0.18084260731319554,
+          "relative_heatmap": 0.48137196924896514,
+          "relative_relative": 0.515832482124617
+        }
+      }
+    },
+    {
+      "folder": "lean/front/turn/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.37319762510602206,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.07078436731347362,
+          "heatmap_relative": 0.14977387603085926,
+          "relative_heatmap": 0.08891358710752988,
+          "relative_relative": 0.18722587719298245
+        },
+        "43": {
+          "heatmap_heatmap": 0.06475409836065574,
+          "heatmap_relative": 0.1397238017871649,
+          "relative_heatmap": 0.12049227246708644,
+          "relative_relative": 0.2489651094027203
+        }
+      }
+    },
+    {
+      "folder": "lean/front/turn/pavise-shield",
+      "category": "shield",
+      "starting": 0.48818782098312546,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.4027219300958862,
+          "heatmap_relative": 0.4862933799941674,
+          "relative_heatmap": 0.40822981366459626,
+          "relative_relative": 0.4976992726732967
+        },
+        "43": {
+          "heatmap_heatmap": 0.35180312645101375,
+          "heatmap_relative": 0.4404045926735921,
+          "relative_heatmap": 0.3534710358751359,
+          "relative_relative": 0.4677351328553353
+        }
+      }
+    },
+    {
+      "folder": "lean/front/recover/tapered-longsword",
+      "category": "sword",
+      "starting": 0.0427074939564867,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.002288329519450801,
+          "heatmap_relative": 0.0033238366571699905,
+          "relative_heatmap": 0.012159814707585408,
+          "relative_relative": 0.008620689655172414
+        },
+        "43": {
+          "heatmap_heatmap": 0.01984126984126984,
+          "heatmap_relative": 0.021591871295512276,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "lean/front/recover/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.0,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.009671179883945842,
+          "heatmap_relative": 0.06045994065281899,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.042951971885982036,
+          "heatmap_relative": 0.04568854568854569,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "lean/front/recover/pavise-shield",
+      "category": "shield",
+      "starting": 0.8602390438247012,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.6840064620355412,
+          "heatmap_relative": 0.7745142340713963,
+          "relative_heatmap": 0.6807927811795037,
+          "relative_relative": 0.7625448028673835
+        },
+        "43": {
+          "heatmap_heatmap": 0.5757330309411955,
+          "heatmap_relative": 0.7176587021066025,
+          "relative_heatmap": 0.5755465587044535,
+          "relative_relative": 0.7183436970039571
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/advance/tapered-longsword",
+      "category": "sword",
+      "starting": 0.06757425742574258,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.4262683736367947,
+          "heatmap_relative": 0.446297014346646,
+          "relative_heatmap": 0.2488593944421402,
+          "relative_relative": 0.24414715719063546
+        },
+        "43": {
+          "heatmap_heatmap": 0.4168949771689498,
+          "heatmap_relative": 0.35543859649122805,
+          "relative_heatmap": 0.493993272465161,
+          "relative_relative": 0.5340501792114696
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/advance/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.12803016699587,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.30121786197564276,
+          "heatmap_relative": 0.36196172248803826,
+          "relative_heatmap": 0.2545691906005222,
+          "relative_relative": 0.30175758959141746
+        },
+        "43": {
+          "heatmap_heatmap": 0.19251977942939344,
+          "heatmap_relative": 0.3554054054054054,
+          "relative_heatmap": 0.2059752246781637,
+          "relative_relative": 0.4500120452902915
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/advance/pavise-shield",
+      "category": "shield",
+      "starting": 0.8977393415263237,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.8403697996918336,
+          "heatmap_relative": 0.8735166425470333,
+          "relative_heatmap": 0.8441358024691358,
+          "relative_relative": 0.8796806966618287
+        },
+        "43": {
+          "heatmap_heatmap": 0.8924664920659374,
+          "heatmap_relative": 0.917919422730006,
+          "relative_heatmap": 0.8902232486528099,
+          "relative_relative": 0.9147786946736685
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/cross-body/tapered-longsword",
+      "category": "sword",
+      "starting": 0.07785266093423193,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.10508849557522124,
+          "heatmap_relative": 0.10864485981308411,
+          "relative_heatmap": 0.10520487264673312,
+          "relative_relative": 0.10968868199010766
+        },
+        "43": {
+          "heatmap_heatmap": 0.08188405797101449,
+          "heatmap_relative": 0.08177125781037761,
+          "relative_heatmap": 0.08179515019905899,
+          "relative_relative": 0.08172685310887863
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/cross-body/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.12958071970947507,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.1921072226358898,
+          "heatmap_relative": 0.17951360263808738,
+          "relative_heatmap": 0.15842293906810037,
+          "relative_relative": 0.14427269124058661
+        },
+        "43": {
+          "heatmap_heatmap": 0.07724425887265135,
+          "heatmap_relative": 0.15128483532392328,
+          "relative_heatmap": 0.08126315789473684,
+          "relative_relative": 0.17374446085672082
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/cross-body/pavise-shield",
+      "category": "shield",
+      "starting": 0.8503391942406202,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.5956580732700135,
+          "heatmap_relative": 0.7217017954722873,
+          "relative_heatmap": 0.5859174001354096,
+          "relative_relative": 0.6782985226693836
+        },
+        "43": {
+          "heatmap_heatmap": 0.6793506493506494,
+          "heatmap_relative": 0.693423096841015,
+          "relative_heatmap": 0.6769692227438706,
+          "relative_relative": 0.6859439834024896
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/raised/tapered-longsword",
+      "category": "sword",
+      "starting": 0.05409535452322738,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/raised/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.09225336570293534,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/raised/pavise-shield",
+      "category": "shield",
+      "starting": 0.7118572632762011,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.6977875411893928,
+          "heatmap_relative": 0.7528487834924545,
+          "relative_heatmap": 0.6560490045941807,
+          "relative_relative": 0.7042464114832536
+        },
+        "43": {
+          "heatmap_heatmap": 0.7773879763992984,
+          "heatmap_relative": 0.8220044261776794,
+          "relative_heatmap": 0.6931128640776699,
+          "relative_relative": 0.7236428891879767
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/low-guard/tapered-longsword",
+      "category": "sword",
+      "starting": 0.14646840148698884,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.1689989235737352,
+          "heatmap_relative": 0.10714285714285714,
+          "relative_heatmap": 0.1708378672470076,
+          "relative_relative": 0.1046712802768166
+        },
+        "43": {
+          "heatmap_heatmap": 0.14933058702368693,
+          "heatmap_relative": 0.08339709257842387,
+          "relative_heatmap": 0.14551083591331268,
+          "relative_relative": 0.08352490421455938
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/low-guard/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.04732419283502875,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.08495670995670995,
+          "heatmap_relative": 0.09386068476977567,
+          "relative_heatmap": 0.10976282404853833,
+          "relative_relative": 0.11839708561020036
+        },
+        "43": {
+          "heatmap_heatmap": 0.116875,
+          "heatmap_relative": 0.08378245957863792,
+          "relative_heatmap": 0.10202827289489859,
+          "relative_relative": 0.06914639961850262
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/low-guard/pavise-shield",
+      "category": "shield",
+      "starting": 0.8426344896933132,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.7507347047822602,
+          "heatmap_relative": 0.795953002610966,
+          "relative_heatmap": 0.7015971951694585,
+          "relative_relative": 0.7405174579251445
+        },
+        "43": {
+          "heatmap_heatmap": 0.6726002109704642,
+          "heatmap_relative": 0.7729078718649118,
+          "relative_heatmap": 0.6422124806601341,
+          "relative_relative": 0.7033526833313588
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/turn/tapered-longsword",
+      "category": "sword",
+      "starting": 0.46880998080614206,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.02704056084126189,
+          "heatmap_relative": 0.031098546042003232,
+          "relative_heatmap": 0.010607521697203472,
+          "relative_relative": 0.022511848341232227
+        },
+        "43": {
+          "heatmap_heatmap": 0.05220306513409962,
+          "heatmap_relative": 0.06503014642549526,
+          "relative_heatmap": 0.04230590423059042,
+          "relative_relative": 0.06047700170357751
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/turn/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.3937745542459958,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.04240934234787953,
+          "heatmap_relative": 0.047424366312346686,
+          "relative_heatmap": 0.03654080389768575,
+          "relative_relative": 0.02903569525839105
+        },
+        "43": {
+          "heatmap_heatmap": 0.05678321678321678,
+          "heatmap_relative": 0.05481397330303891,
+          "relative_heatmap": 0.038335158817086525,
+          "relative_relative": 0.04077073443172298
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/turn/pavise-shield",
+      "category": "shield",
+      "starting": 0.8497784937575513,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.7967071299009348,
+          "heatmap_relative": 0.8232370718603089,
+          "relative_heatmap": 0.7694738288226405,
+          "relative_relative": 0.7919250560759995
+        },
+        "43": {
+          "heatmap_heatmap": 0.8333333333333334,
+          "heatmap_relative": 0.8529843770863934,
+          "relative_heatmap": 0.7924375422012154,
+          "relative_relative": 0.7981330221703618
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/recover/tapered-longsword",
+      "category": "sword",
+      "starting": 0.055720854747092236,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.030868167202572346,
+          "heatmap_relative": 0.030943171675096696,
+          "relative_heatmap": 0.03816300129366106,
+          "relative_relative": 0.034935801731860255
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/recover/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.0003537944454272068,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.002195170624625823,
+          "heatmap_relative": 0.004495223824686271,
+          "relative_heatmap": 0.018019842073294188,
+          "relative_relative": 0.008097928436911487
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "lean/quarter/recover/pavise-shield",
+      "category": "shield",
+      "starting": 0.8457419683834778,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.7618599650584599,
+          "heatmap_relative": 0.8373429564287623,
+          "relative_heatmap": 0.7525401069518717,
+          "relative_relative": 0.8223282948819942
+        },
+        "43": {
+          "heatmap_heatmap": 0.6800853105838444,
+          "heatmap_relative": 0.8231819375164086,
+          "relative_heatmap": 0.6749468650371945,
+          "relative_relative": 0.8094865780557727
+        }
+      }
+    },
+    {
+      "folder": "broad/front/advance/tapered-longsword",
+      "category": "sword",
+      "starting": 0.20050251256281407,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.05197132616487455,
+          "heatmap_relative": 0.050282195997947664,
+          "relative_heatmap": 0.06902761104441776,
+          "relative_relative": 0.06903765690376569
+        },
+        "43": {
+          "heatmap_heatmap": 0.11082802547770701,
+          "heatmap_relative": 0.12368275097060455,
+          "relative_heatmap": 0.3252279635258359,
+          "relative_relative": 0.31334622823984526
+        }
+      }
+    },
+    {
+      "folder": "broad/front/advance/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.11207207207207207,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.054614733276883994,
+          "heatmap_relative": 0.03773584905660377,
+          "relative_heatmap": 0.1306326809285389,
+          "relative_relative": 0.17073170731707318
+        },
+        "43": {
+          "heatmap_heatmap": 0.08842297174111212,
+          "heatmap_relative": 0.1407787762088147,
+          "relative_heatmap": 0.08707482993197278,
+          "relative_relative": 0.2176094890510949
+        }
+      }
+    },
+    {
+      "folder": "broad/front/advance/pavise-shield",
+      "category": "shield",
+      "starting": 0.8051335777894185,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.779744078410019,
+          "heatmap_relative": 0.8142456234130696,
+          "relative_heatmap": 0.7903888280394304,
+          "relative_relative": 0.8294260307194826
+        },
+        "43": {
+          "heatmap_heatmap": 0.795870288248337,
+          "heatmap_relative": 0.8513513513513513,
+          "relative_heatmap": 0.7902223449799751,
+          "relative_relative": 0.8437242515792365
+        }
+      }
+    },
+    {
+      "folder": "broad/front/cross-body/tapered-longsword",
+      "category": "sword",
+      "starting": 0.028153762858689767,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.06314948041566747,
+          "heatmap_relative": 0.07808219178082192,
+          "relative_heatmap": 0.054473161033797214,
+          "relative_relative": 0.0821917808219178
+        },
+        "43": {
+          "heatmap_heatmap": 0.1026304441569642,
+          "heatmap_relative": 0.1067754522880454,
+          "relative_heatmap": 0.11332179930795848,
+          "relative_relative": 0.11739441660701504
+        }
+      }
+    },
+    {
+      "folder": "broad/front/cross-body/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.09096638655462184,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.03554868624420402,
+          "heatmap_relative": 0.04059476044371017,
+          "relative_heatmap": 0.01771255060728745,
+          "relative_relative": 0.0308411214953271
+        },
+        "43": {
+          "heatmap_heatmap": 0.026785714285714284,
+          "heatmap_relative": 0.022176022176022176,
+          "relative_heatmap": 0.06786820613911575,
+          "relative_relative": 0.0345956054230949
+        }
+      }
+    },
+    {
+      "folder": "broad/front/cross-body/pavise-shield",
+      "category": "shield",
+      "starting": 0.5150165436497837,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.5272568687309201,
+          "heatmap_relative": 0.6012382158435345,
+          "relative_heatmap": 0.54620486366986,
+          "relative_relative": 0.6350312001160935
+        },
+        "43": {
+          "heatmap_heatmap": 0.5019873399087296,
+          "heatmap_relative": 0.5583072526874404,
+          "relative_heatmap": 0.5154132539091586,
+          "relative_relative": 0.5979207642596235
+        }
+      }
+    },
+    {
+      "folder": "broad/front/raised/tapered-longsword",
+      "category": "sword",
+      "starting": 0.03418803418803419,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.03653444676409186,
+          "heatmap_relative": 0.0502283105022831,
+          "relative_heatmap": 0.06216505894962487,
+          "relative_relative": 0.05842259006815969
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.05605381165919283,
+          "relative_relative": 0.060240963855421686
+        }
+      }
+    },
+    {
+      "folder": "broad/front/raised/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.029850746268656716,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.06483790523690773,
+          "heatmap_relative": 0.09471919530595138,
+          "relative_heatmap": 0.014274385408406027,
+          "relative_relative": 0.013942680092951201
+        },
+        "43": {
+          "heatmap_heatmap": 0.012618296529968454,
+          "heatmap_relative": 0.01800450112528132,
+          "relative_heatmap": 0.02066115702479339,
+          "relative_relative": 0.018025078369905956
+        }
+      }
+    },
+    {
+      "folder": "broad/front/raised/pavise-shield",
+      "category": "shield",
+      "starting": 0.12881679389312978,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.38722193481634765,
+          "heatmap_relative": 0.41028766455387616,
+          "relative_heatmap": 0.38415892672858615,
+          "relative_relative": 0.39787542250120717
+        },
+        "43": {
+          "heatmap_heatmap": 0.6232050545663412,
+          "heatmap_relative": 0.635204773528614,
+          "relative_heatmap": 0.49878345498783455,
+          "relative_relative": 0.4895807180517198
+        }
+      }
+    },
+    {
+      "folder": "broad/front/low-guard/tapered-longsword",
+      "category": "sword",
+      "starting": 0.12159814707585408,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.2133592736705577,
+          "heatmap_relative": 0.18119022316684377,
+          "relative_heatmap": 0.2060333761232349,
+          "relative_relative": 0.18374933616569306
+        },
+        "43": {
+          "heatmap_heatmap": 0.2,
+          "heatmap_relative": 0.17901878914405012,
+          "relative_heatmap": 0.1946264744429882,
+          "relative_relative": 0.1781818181818182
+        }
+      }
+    },
+    {
+      "folder": "broad/front/low-guard/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.07813098429720414,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.13455414012738853,
+          "heatmap_relative": 0.22796474358974358,
+          "relative_heatmap": 0.12287633346503359,
+          "relative_relative": 0.2085139929050059
+        },
+        "43": {
+          "heatmap_heatmap": 0.05393349553933496,
+          "heatmap_relative": 0.12590975254730713,
+          "relative_heatmap": 0.059470468431771895,
+          "relative_relative": 0.15803303303303304
+        }
+      }
+    },
+    {
+      "folder": "broad/front/low-guard/pavise-shield",
+      "category": "shield",
+      "starting": 0.8105439642324889,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.4059495737348086,
+          "heatmap_relative": 0.603743237315397,
+          "relative_heatmap": 0.40091074681238614,
+          "relative_relative": 0.6673309826766826
+        },
+        "43": {
+          "heatmap_heatmap": 0.46821228038398843,
+          "heatmap_relative": 0.6575362969615327,
+          "relative_heatmap": 0.4707586456635886,
+          "relative_relative": 0.6703944385673266
+        }
+      }
+    },
+    {
+      "folder": "broad/front/turn/tapered-longsword",
+      "category": "sword",
+      "starting": 0.2846184901090028,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.34251497005988024,
+          "heatmap_relative": 0.3641509433962264,
+          "relative_heatmap": 0.3826625386996904,
+          "relative_relative": 0.44904137235116043
+        },
+        "43": {
+          "heatmap_heatmap": 0.5598404255319149,
+          "heatmap_relative": 0.7143727161997564,
+          "relative_heatmap": 0.4650587507730365,
+          "relative_relative": 0.518578352180937
+        }
+      }
+    },
+    {
+      "folder": "broad/front/turn/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.42540756690249154,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.10689551339957844,
+          "heatmap_relative": 0.3572557698387607,
+          "relative_heatmap": 0.10679903730445246,
+          "relative_relative": 0.383026782833172
+        },
+        "43": {
+          "heatmap_heatmap": 0.1303549571603427,
+          "heatmap_relative": 0.3715046604527297,
+          "relative_heatmap": 0.12542061792597126,
+          "relative_relative": 0.3739973262032086
+        }
+      }
+    },
+    {
+      "folder": "broad/front/turn/pavise-shield",
+      "category": "shield",
+      "starting": 0.5713859465910787,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.46400719856028794,
+          "heatmap_relative": 0.5024444754854029,
+          "relative_heatmap": 0.5216645885286783,
+          "relative_relative": 0.584056478893955
+        },
+        "43": {
+          "heatmap_heatmap": 0.355815768930523,
+          "heatmap_relative": 0.4334321433174378,
+          "relative_heatmap": 0.35872120357310766,
+          "relative_relative": 0.4821618743343983
+        }
+      }
+    },
+    {
+      "folder": "broad/front/recover/tapered-longsword",
+      "category": "sword",
+      "starting": 0.009368494101318528,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0048638132295719845,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "broad/front/recover/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.0,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.02197802197802198,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.018018018018018018,
+          "heatmap_relative": 0.07044065615953683,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "broad/front/recover/pavise-shield",
+      "category": "shield",
+      "starting": 0.5721876620010368,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.644624241481251,
+          "heatmap_relative": 0.7123015873015873,
+          "relative_heatmap": 0.6440018671230745,
+          "relative_relative": 0.723744292237443
+        },
+        "43": {
+          "heatmap_heatmap": 0.569403333852625,
+          "heatmap_relative": 0.6641046386192018,
+          "relative_heatmap": 0.5702479338842975,
+          "relative_relative": 0.6924028025827723
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/advance/tapered-longsword",
+      "category": "sword",
+      "starting": 0.0442002442002442,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.1718110821866865,
+          "heatmap_relative": 0.17193675889328064,
+          "relative_heatmap": 0.13486370157819225,
+          "relative_relative": 0.13550655161393416
+        },
+        "43": {
+          "heatmap_heatmap": 0.208348725526413,
+          "heatmap_relative": 0.21674237508111616,
+          "relative_heatmap": 0.22184811073699962,
+          "relative_relative": 0.23235969806366918
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/advance/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.0985691573926868,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.25776244455396746,
+          "heatmap_relative": 0.33876221498371334,
+          "relative_heatmap": 0.2138095238095238,
+          "relative_relative": 0.2677427011630667
+        },
+        "43": {
+          "heatmap_heatmap": 0.14824120603015076,
+          "heatmap_relative": 0.4091346153846154,
+          "relative_heatmap": 0.14918894219785242,
+          "relative_relative": 0.4289890377588307
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/advance/pavise-shield",
+      "category": "shield",
+      "starting": 0.7561602418745276,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.7540205238168173,
+          "heatmap_relative": 0.841963399063697,
+          "relative_heatmap": 0.7537164750957854,
+          "relative_relative": 0.8521478521478522
+        },
+        "43": {
+          "heatmap_heatmap": 0.7039130434782609,
+          "heatmap_relative": 0.7254307374224672,
+          "relative_heatmap": 0.7021861879252932,
+          "relative_relative": 0.7292328956461644
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/cross-body/tapered-longsword",
+      "category": "sword",
+      "starting": 0.0733348804827106,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.04927248677248677,
+          "heatmap_relative": 0.052890173410404626,
+          "relative_heatmap": 0.033419857235561325,
+          "relative_relative": 0.04488279016580903
+        },
+        "43": {
+          "heatmap_heatmap": 0.027560394692072134,
+          "heatmap_relative": 0.027880063124671225,
+          "relative_heatmap": 0.026503567787971458,
+          "relative_relative": 0.015881280916428014
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/cross-body/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.12816691505216096,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.13501836249729962,
+          "heatmap_relative": 0.11600975213327916,
+          "relative_heatmap": 0.05786618444846293,
+          "relative_relative": 0.045022796352583584
+        },
+        "43": {
+          "heatmap_heatmap": 0.03222364489970124,
+          "heatmap_relative": 0.13014583717925052,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.053184165232358006
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/cross-body/pavise-shield",
+      "category": "shield",
+      "starting": 0.6064704322460885,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.62152479220407,
+          "heatmap_relative": 0.7975021049677238,
+          "relative_heatmap": 0.6119424255379792,
+          "relative_relative": 0.7629292511377741
+        },
+        "43": {
+          "heatmap_heatmap": 0.5709694697375469,
+          "heatmap_relative": 0.6407248077173772,
+          "relative_heatmap": 0.5798479087452472,
+          "relative_relative": 0.6481432710034237
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/raised/tapered-longsword",
+      "category": "sword",
+      "starting": 0.018944914019236373,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/raised/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.024567055980668547,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/raised/pavise-shield",
+      "category": "shield",
+      "starting": 0.7206051873198848,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.7264943960149439,
+          "heatmap_relative": 0.7487569919204475,
+          "relative_heatmap": 0.69901870591843,
+          "relative_relative": 0.7177493138151876
+        },
+        "43": {
+          "heatmap_heatmap": 0.7717781402936379,
+          "heatmap_relative": 0.8237778138703914,
+          "relative_heatmap": 0.680370942812983,
+          "relative_relative": 0.7188982402448355
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/low-guard/tapered-longsword",
+      "category": "sword",
+      "starting": 0.04537908135030437,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.08527131782945736,
+          "heatmap_relative": 0.10418445772843724,
+          "relative_heatmap": 0.08003108003108003,
+          "relative_relative": 0.09503424657534247
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/low-guard/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.036281179138321996,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.1468599033816425,
+          "heatmap_relative": 0.21677327647476902,
+          "relative_heatmap": 0.07709154621112571,
+          "relative_relative": 0.11910828025477707
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/low-guard/pavise-shield",
+      "category": "shield",
+      "starting": 0.8344313238036047,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.8329314040728831,
+          "heatmap_relative": 0.8685258964143426,
+          "relative_heatmap": 0.7220189274447949,
+          "relative_relative": 0.744796828543112
+        },
+        "43": {
+          "heatmap_heatmap": 0.6419818859882792,
+          "heatmap_relative": 0.7913837797802741,
+          "relative_heatmap": 0.6000779321989869,
+          "relative_relative": 0.7197452229299363
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/turn/tapered-longsword",
+      "category": "sword",
+      "starting": 0.13677467972871138,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.004371584699453552,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.005081669691470054
+        },
+        "43": {
+          "heatmap_heatmap": 0.001693480101608806,
+          "heatmap_relative": 0.008380952380952381,
+          "relative_heatmap": 0.002107037505267594,
+          "relative_relative": 0.008745247148288974
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/turn/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.1108271375464684,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.023781902552204175,
+          "heatmap_relative": 0.009825065899832255,
+          "relative_heatmap": 0.012096774193548387,
+          "relative_relative": 0.0009505703422053232
+        },
+        "43": {
+          "heatmap_heatmap": 0.003652491521001826,
+          "heatmap_relative": 0.0009725261366399222,
+          "relative_heatmap": 0.0002587991718426501,
+          "relative_relative": 0.0017044071098125152
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/turn/pavise-shield",
+      "category": "shield",
+      "starting": 0.7716127401415571,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.8478051465529104,
+          "heatmap_relative": 0.8522481040086674,
+          "relative_heatmap": 0.7903848714875483,
+          "relative_relative": 0.7914592611998952
+        },
+        "43": {
+          "heatmap_heatmap": 0.7477002164502164,
+          "heatmap_relative": 0.8048135413911663,
+          "relative_heatmap": 0.7532220865554199,
+          "relative_relative": 0.7916228991596639
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/recover/tapered-longsword",
+      "category": "sword",
+      "starting": 0.020570840833119053,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/recover/double-crescent-axe",
+      "category": "axe",
+      "starting": 0.00034698126301179735,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        },
+        "43": {
+          "heatmap_heatmap": 0.0,
+          "heatmap_relative": 0.0,
+          "relative_heatmap": 0.0,
+          "relative_relative": 0.0
+        }
+      }
+    },
+    {
+      "folder": "broad/quarter/recover/pavise-shield",
+      "category": "shield",
+      "starting": 0.9104515474378488,
+      "by_seed": {
+        "42": {
+          "heatmap_heatmap": 0.7366708385481853,
+          "heatmap_relative": 0.7671845866998136,
+          "relative_heatmap": 0.7347679219316903,
+          "relative_relative": 0.7653124611753013
+        },
+        "43": {
+          "heatmap_heatmap": 0.6518924302788844,
+          "heatmap_relative": 0.7272280270436386,
+          "relative_heatmap": 0.6550174737893161,
+          "relative_relative": 0.7320108427796944
+        }
+      }
+    }
+  ]
+}

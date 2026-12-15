@@ -158,6 +158,46 @@
       "bytes": 20793040,
       "sha256": "fb84ffc16c9a334dd7e4c4ff13a5dd5a405764080e983ab95188ed651f23e9ca",
       "retrieved_on": "2026-12-13"
+    },
+    {
+      "file": "2019-learning-to-rank-proposals.pdf",
+      "source_url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Tan_Learning_to_Rank_Proposals_for_Object_Detection_ICCV_2019_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Tan_Learning_to_Rank_Proposals_for_Object_Detection_ICCV_2019_paper.pdf",
+      "bytes": 1482452,
+      "sha256": "59a8b103d3e3e5d23bf178d8b9fe7923b3d0e2fe46b91532029f7f149fb2c319",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "file": "2021-opa.pdf",
+      "source_url": "https://arxiv.org/pdf/2107.01889",
+      "resolved_url": "https://arxiv.org/pdf/2107.01889",
+      "bytes": 8986706,
+      "sha256": "38ca4aee3de2228b190a55173144e14b07ddec4a10f7bacb6e5a327ad882377d",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "file": "2022-surfemb.pdf",
+      "source_url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Haugaard_SurfEmb_Dense_and_Continuous_Correspondence_Distributions_for_Object_Pose_Estimation_CVPR_2022_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Haugaard_SurfEmb_Dense_and_Continuous_Correspondence_Distributions_for_Object_Pose_Estimation_CVPR_2022_paper.pdf",
+      "bytes": 5032037,
+      "sha256": "f815dd4b99d910318c735bd9e799e2e39666ceda8bdb97cb85b640d19ebf476e",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "file": "2023-topnet.pdf",
+      "source_url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Zhu_TopNet_Transformer-Based_Object_Placement_Network_for_Image_Compositing_CVPR_2023_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Zhu_TopNet_Transformer-Based_Object_Placement_Network_for_Image_Compositing_CVPR_2023_paper.pdf",
+      "bytes": 6210077,
+      "sha256": "37b9883522db76349222dd4efa4eafe359a8bb56beed831fb3c8ec796b11cf6d",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "file": "2024-foundationpose.pdf",
+      "source_url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Wen_FoundationPose_Unified_6D_Pose_Estimation_and_Tracking_of_Novel_Objects_CVPR_2024_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Wen_FoundationPose_Unified_6D_Pose_Estimation_and_Tracking_of_Novel_Objects_CVPR_2024_paper.pdf",
+      "bytes": 5785594,
+      "sha256": "ce914493bfde225899ecc99ae67eeec9282720712b77ff0b37fd5ef829fcfefd",
+      "retrieved_on": "2026-12-14"
     }
   ],
   "failures": []

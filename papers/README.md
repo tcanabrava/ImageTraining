@@ -101,6 +101,19 @@ The December 13, 2026 reading list covers synthetic annotations, reference match
 
 Dates in filenames refer to initial publication or preprint years. [The download manifest](manifest.json) records the source URL, resolved URL, byte count, and SHA-256 for each saved PDF. New entries also record their retrieval date. The PDFs are stored locally under `papers/`. The source index and manifest are versioned in Git.
 
+## Placement proposals and candidate selection
+
+| Local PDF | Paper and source | Relevance to fitting |
+| --- | --- | --- |
+| [2023-topnet.pdf](2023-topnet.pdf) | [TopNet](https://openaccess.thecvf.com/content/CVPR2023/papers/Zhu_TopNet_Transformer-Based_Object_Placement_Network_for_Image_Compositing_CVPR_2023_paper.pdf) | Predicts plausible placement across locations and scales using local background features. |
+| [2022-surfemb.pdf](2022-surfemb.pdf) | [SurfEmb](https://arxiv.org/abs/2111.13489) | Samples and refines multiple pose hypotheses from correspondences. |
+| [2022-animerun.pdf](2022-animerun.pdf) | [AnimeRun](https://arxiv.org/abs/2211.05709) | Provides a precedent for projecting correspondence labels from rigs into stylized images. |
+| [2019-learning-to-rank-proposals.pdf](2019-learning-to-rank-proposals.pdf) | [Learning to Rank Proposals for Object Detection](https://openaccess.thecvf.com/content_ICCV_2019/papers/Tan_Learning_to_Rank_Proposals_for_Object_Detection_ICCV_2019_paper.pdf) | Trains a ranking objective based on localization quality. |
+| [2024-foundationpose.pdf](2024-foundationpose.pdf) | [FoundationPose](https://openaccess.thecvf.com/content/CVPR2024/papers/Wen_FoundationPose_Unified_6D_Pose_Estimation_and_Tracking_of_Novel_Objects_CVPR_2024_paper.pdf) | Compares rendered pose hypotheses as a set using an observation of the object. |
+| [2021-opa.pdf](2021-opa.pdf) | [Object Placement Assessment](https://arxiv.org/abs/2107.01889) | Uses human plausibility labels for foreground objects placed into scenes. |
+
+The [experiment protocol](../docs/PLACEMENT_TRAINING_PLAN.md#compare-proposal-coverage-and-selection-separately) compares equal-budget proposal lists and then calibrates two selectors on one frozen list.
+
 ## Proposed experiment (engineering recommendation, not a published result)
 
 Start with equipment transfer onto an existing, approved base animation. Inputs would be a base sprite sequence, an equipment reference, an equipment slot, and pose/depth information when available. The agreed output is one aligned RGBA equipment spritesheet for that specific base animation, with occlusion baked into alpha and identical canvas size, frame order, and anchor points to the base sequence.

@@ -74,7 +74,11 @@
   visibility. On a second authored collection, The Mana World, fitting
   two unseen items to a chop reached #pct(mana-transfer.mean_iou.same_action)
   with a track from the same action and #pct(mana-transfer.mean_iou.other_action)
-  with a track from a different attack.
+  with a track from a different attack. Learned candidate selection
+  did not improve the same-action transfer on that regression set.
+  In a separate 72-frame Blender test, a grip-relative axis head
+  increased automatic visible IoU from 27.3% with the original
+  heatmaps to 31.1%, compared with 30.7% for the existing fitter.
 ]
 
 #figure(
@@ -120,7 +124,9 @@ transfers between equipment designs and two body templates on a walk. We then
 use a swing to examine the role of pose-specific artwork, errors in position
 and rotation, and the difference between inferring reference and destination
 marks. A synthetic experiment measures where a fixed number of grip
-annotations helps most.
+annotations helps most. Our training experiments measure how often a
+shortlist contains a good fit and how much of that potential an automatic
+selector recovers.
 
 = Related work
 
@@ -148,6 +154,19 @@ adds a specific registration requirement. The equipment must match the
 individual pose, facing, and native pixel grid of each existing animation
 cel, including any repeated drawings in playback. We measure this against
 authored per-frame overlays.
+
+*Placement proposals and selection.* TopNet predicts plausible foreground
+locations and scales using local background features @zhu2023topnet.
+SurfEmb generates and refines multiple 3D pose hypotheses from
+correspondences @haugaard2022surfemb. For candidate assessment, Tan et al.
+rank detection proposals by localization quality, FoundationPose compares
+pose hypotheses with images of the object, and the Object Placement
+Assessment dataset uses human judgments of compositing plausibility
+@tan2019ranking @wen2024foundationpose @liu2021opa.
+Our target input is the clean character, and the desired equipment
+placement is absent from it. Projecting training labels from Blender
+rigs follows the use of rendered correspondence supervision in
+AnimeRun @siyao2022animerun.
 
 = Method
 
@@ -274,6 +293,14 @@ swing destinations were read from the authored scored artwork. The
 silhouette-search diagnostic directly scores candidates against the
 authored target. The figures and tables identify these uses of target
 information.
+
+The training studies also report unoccluded silhouette IoU against
+equipment rendered without the body. Best-candidate IoU is the highest
+overlap available in a saved proposal list, evaluated with the target
+after proposal generation. Automatic IoU measures a single placement
+chosen without the target layer. The Mana World validation means can
+weight actions equally even when they have different cel counts.
+Blender and authored sprite results are reported separately.
 
 == Motion transfer on the walk
 
@@ -680,6 +707,140 @@ This identifies direction and projected blade length as separate
 sources of fitting error. The trial uses one annotator, and editing
 time was not recorded.
 
+== Learning to fit unmarked frames
+
+=== Controlled training pilots
+
+Three CPU pilots varied axis supervision, how guides were combined with
+manual marks, and the visibility training data. On 96 rendered swords
+and 96 axes, fine-tuning a frozen-grip axis head with endpoint supervision
+changed visible IoU from 17.90% and 13.96% to 17.66% and 14.24%.
+Grip-relative direction and length supervision reached 17.53% and
+14.36%. A separate earlier checkpoint reached 22.29% and 20.21% on the
+same synthetic test. On six authored LPC axe cels, source-anchored
+direction-and-length fits reached 61.78% across two seeds, compared
+with 61.20% for the existing fitter. The two seeds scored 62.46% and
+61.09%. Source anchoring uses a marked reference frame.
+
+With the same six-mark budget on two sword clips, framewise fusion
+reached 41.24% on 30 unmarked frames, compared with 41.03% for
+three-frame smoothing and 40.95% for learned temporal fusion.
+Framewise fusion raised inside-sweep IoU from 35.80% to 43.35% and
+lowered high-cross IoU from 46.26% to 39.14%. The models trained on
+simulated mark noise, and the test clips share a sword design.
+
+With placement fixed, visibility training on isolated layers reached
+39.93% on 384 rendered layers. Mixing isolated and partially pre-cut
+layers reached 39.79%, plain placement reached 39.70%, and the
+original visibility checkpoint reached 40.67%. Both new models
+selected a zero cutoff for armor on paired validation. Preserving
+the authored cutouts gave 96.92% and 94.92% on two LPC armor probes,
+where the original mask reduced those scores to 82.20% and 81.66%.
+
+=== Authored supervision and the role of the validation split
+
+The Mana World import reconstructed 223 training correspondences from
+six equipment designs and 80 validation correspondences from two
+others. The training correspondences cover 72 unique clean cels on one
+body template. The import excluded the chop action, all three gear
+designs in the chop protocol, and exact matches to its clean body cels.
+The first validation split held out equipment designs while retaining
+familiar actions. Rankers trained with authored targets and with
+rigid reconstructions of the same targets scored 29.15% and 30.15%
+on that split, compared with 28.18% for transfer. On the reserved
+chop, both reduced visible IoU, to 30.89% and 35.60% from 45.26%.
+
+We then held out regular attack, two-handed attack, and walk in separate
+validation folds and removed exact clean-frame duplicates across actions.
+Regular attack and sword stab therefore left training together.
+Validation cels started from a separate item's same-action donor track,
+matching the chop protocol. Regressing absolute IoU or the change in IoU
+from the starting fit yielded no improvement at the tested validation
+settings. Both acceptance policies selected the starting fit on all
+16 chop cels. The equal-weight validation action mean was 33.22%,
+with a target-guided best-candidate mean of 46.06%.
+
+A matched correction experiment used 175 pairs with transfers from
+another design at the same phase, comprising 143 walk and 32 attack
+frames. A model trained on actual transfer errors reached 14.91%
+on validation when the full correction was applied, compared with
+9.06% for simulated jitter and 33.22% for the starting fit. Validation
+selected zero correction for both training conditions.
+
+=== Separating proposal coverage from selection
+
+We generated and saved three 175-pose lists per frame. The local
+grid covered eight pixels per axis and 60 degrees around the starting
+pose. The wider grid spread the same budget over 24 pixels and 120
+degrees. A third method used the donor grip and several clean-body
+contour points. The local grid reached the highest validation
+best-candidate mean and was frozen for the selector comparison.
+Neither the geometry scorer nor a ranker trained on within-frame
+near misses improved on the donor track under held-action validation.
+Both left the reserved 16-frame result at 45.26%.
+
+#figure(result-table(
+  (1fr, auto, auto),
+  [Proposal list], [Validation actions], [Reserved chop],
+  [Local grid], [46.06%], [59.52%],
+  [Wider equal-budget grid], [41.59%], [55.72%],
+  [Contour attachment points], [45.93%], [58.18%],
+), caption: [Best available visible IoU in each frozen list. These values use the authored target to score every candidate.]) <tab-proposal-coverage>
+
+The wider target-guided search from the original chop experiment
+reached 83.18% using the same artwork with a different search range
+and resolution. In the fixed local grid, shifting alone raised
+longsword IoU from 61.58% to 65.28%. Axe IoU rose from 28.93% to
+41.15% with shifts, to 47.00% with rotation, and to 53.75% with
+both. This isolates errors in proposal coverage from the 14.26
+percentage-point gap between the donor fit and the best local
+candidate. A wider diagnostic search and a budget-matched proposal
+generator answer different questions.
+
+=== Projected attachment supervision in Blender
+
+Two heatmap runs used 9,216 examples from eight body profiles and six
+sword, axe, and shield designs. A separate set of two profiles and three
+designs supplied 144 validation examples. The 72-frame test uses two
+additional bodies, six posed states, and a distinct held item per
+category. The labels are the projected mount and the primary-axis endpoint.
+The shared legacy placement checkpoint supplied a starting guide and
+visibility model. It had seen proportion variants based on the test
+prototypes, which were excluded from training the new heatmaps.
+
+The learned list kept 35 candidates around the starting pose and
+allocated the remaining budget to heatmap estimates and secondary peaks.
+Before occlusion, the best available layer averaged 51.26% IoU,
+compared with 50.62% for the local grid, 40.27% for the wider grid, and
+46.10% for contour points. Applying the heatmap's single estimate
+reduced visible IoU from 30.66% to 27.30%. Supplying the exact rig
+mount and primary axis reached 66.07% unoccluded IoU with the same
+renderer and reference artwork.
+
+A grip-relative axis head trained for 320 updates per seed with
+the original heatmaps and shared image features frozen. It raised
+best-candidate unoccluded IoU to 51.80% and direct visible IoU to
+31.15%. Mean projected length error fell from 30.84 to 15.62 pixels,
+while mean angular error rose from 14.08 to 19.61 degrees.
+
+#figure(result-table(
+  (1fr, auto, auto, auto),
+  [Direct placement], [Sword], [Axe], [Shield],
+  [Existing fitter], [9.92%], [11.23%], [70.84%],
+  [Heatmap direction and length], [10.39%], [7.00%], [64.51%],
+  [Relative direction and length], [11.90%], [11.13%], [70.41%],
+  [Heatmap direction, relative length], [10.52%], [11.72%], [72.21%],
+  [Relative direction, heatmap length], [11.49%], [6.17%], [63.09%],
+), caption: [Direct visible IoU on 24 reserved frames per category. Learned predictions are averaged across two seeds, with identical grips across the four axis combinations.]) <tab-axis-components>
+
+The component comparison kept the grip, artwork, projection, and
+visibility fixed. The pooled validation rule selected both components
+from the relative head at 31.79% visible IoU. The heatmap-direction
+hybrid scored 31.73% on validation and 31.48% on the reserved frames.
+Selecting per category on validation chose the hybrid for shields,
+which reached 72.21% on the reserved frames, but lowered the pooled
+score to 30.24%. Each category had one validation design.
+
 = Discussion and limitations
 
 The walk and swing experiments show where the availability of equipment
@@ -708,6 +869,17 @@ study uses rig guides and simulated marks. The two-motion editing trial
 shows how visual annotations affect the fit, with artist time and
 variation between annotators still unmeasured.
 
+The automated experiments give separate evidence about proposing and
+selecting fits. Validation on familiar actions overestimated the value
+of learned corrections on the authored chop. The Blender axis ablation
+shows a gain in projected length accuracy alongside a loss in angle
+accuracy. The resulting visible-overlap gain over the existing fitter
+is small and specific to the tested designs. The reported seeds share
+the same frames and do not add independent test examples. The later
+ablations revisit the same benchmark, and the hybrid was motivated by
+the earlier angle and length measurements there. Its held-out score
+should be treated as a regression check pending a new cohort.
+
 Broader confirmation would hold out more complete clips and designs and
 include a test in which calibration and fitting come from different
 asset collections. Target-guided comparisons can quantify how much room remains
@@ -726,7 +898,10 @@ The tested LPC swing benefited from item-specific
 correspondences, and a small synthetic study showed that their timing
 can matter even at the same marking budget. These results identify where
 reusable profiles can reduce placement work and where stronger
-destination guidance is needed.
+destination guidance is needed. The learned placements made modest
+gains in synthetic candidate coverage, and the authored ranking
+experiments did not improve the donor fit. Geometry, candidate
+selection, and visibility therefore warrant separate measurements.
 
 #pagebreak(weak: true)
 = Reproducibility and artwork attribution
@@ -748,6 +923,14 @@ composites them for presentation. @fig-studio shows the running local
 editor with the native-resolution diagonal review loaded. The parameters
 and command for replaying the editing trial are documented in the
 repository's Grip Studio guide.
+
+The training configurations, commands, split definitions, and result
+tables are indexed in `docs/PLACEMENT_TRAINING_PLAN.md`. The
+`mana-world-*` and `blender-attachment-*` records under
+`docs/benchmarks` contain the candidate comparisons, validation
+decisions, and checkpoint identifiers. The accompanying evaluation
+scripts can export equipment-only review layers and their composites
+for direct inspection.
 
 The two pixel-art figures use artwork from the pinned LPC collection @lpc.
 The body and head art credit Benjamin K. Smith (BenCreating),

@@ -196,3 +196,244 @@ and equipment axis explicitly.
 ```sh
 PYTHONPATH=src python scripts/train_action_held_out_ranker.py
 ```
+
+## Training on errors from real equipment transfers
+
+A matched linear regression estimates two grip shifts and one angle
+adjustment from body coverage near the proposed grip, the starting
+pose, and geometry of the donor and target standing artwork. For
+supervision, it fits the correction that gives the best overlap in
+the 175-candidate grid. These are silhouette-derived labels.
+
+The transfer condition starts from the same frame and direction of
+another equipment design. The jitter condition uses the same
+correspondences and donor geometry, with a random displacement and
+rotation added to the target item's fitted pose. A second design
+with a matching frame was available for only 175 training frames,
+143 walk and 32 regular attack. Depending on the reserved validation
+action, the model trained on 32, 143, or 175 of those frames.
+
+Both conditions tune the regression penalty and the fraction of the
+predicted correction used. The output snaps to the existing proposal
+grid, which includes the original transfer. As in the previous test,
+one policy maximizes the validation action mean. The other also requires
+that each validation action match or exceed its starting IoU.
+
+| Training condition | Best full-correction validation mean | Selected validation mean | Selected reserved chop |
+|---|---:|---:|---:|
+| Random jitter | 9.06% | 33.22% | 45.26% |
+| Actual transfer | 14.91% | 33.22% | 45.26% |
+
+Real errors improved the full-correction mean by 5.86 percentage
+points. Both validation policies still selected zero correction.
+The transfer fit is deterministic. The jitter row averages two seeds.
+
+| Target-guided diagnostic | Longsword | Axe | Pooled |
+|---|---:|---:|---:|
+| Starting track | 61.58% | 28.93% | 45.26% |
+| Shift only | 65.28% | 41.15% | 53.21% |
+| Rotate only | 61.58% | 47.00% | 54.29% |
+| Shift and rotate together | 65.28% | 53.75% | 59.52% |
+| Wider rigid search from the original benchmark | 84.28% | 82.07% | 83.18% |
+
+The local grid allows shifts of at most eight pixels per axis and
+turns of at most 60 degrees. Within it, shifts account for the
+longsword gain and turning gives the axe more improvement than
+shifting alone. The earlier, wider search used the same reference
+art and a different search range and resolution. Its stronger score
+shows that proposal coverage and selection both limit this test.
+See the [benchmark record](benchmarks/mana-world-transfer-correction.json)
+for the candidate-search details and validation settings.
+
+```sh
+PYTHONPATH=src python scripts/train_transfer_pose_correction.py
+```
+
+## Compare proposal coverage and selection separately
+
+The first experiment uses the Mana World authored corpus and the locked
+chop regression test. It gives each method 175 poses per frame and
+holds the standing art, transfer pose, and renderer fixed. The local
+grid covers up to eight pixels per axis and 60 degrees. The wide grid
+covers up to 24 pixels and 120 degrees using fewer steps per unit
+distance. The attachment method distributes that budget across the
+donor grip and several separated torso-height contour points on the
+clean image. These contour points are heuristics. The proposal stage
+saves its complete bank before loading any validation target, then
+selects the family by the average of three validation actions. It
+reports best-candidate IoU and the fraction of frames with a candidate
+at 50% or 70% overlap.
+
+The second experiment reads the bank by checksum and keeps the selected
+family fixed. It compares geometry scoring against a regularized
+pairwise linear ranker. Its features describe the proposed grip's
+distance from an attachment point, deviation from the donor pose,
+and visible overlap with the clean body. The ranker learns from pairs
+on the same frame whose target IoUs differ by at least five percentage
+points. Its training includes close alternatives, strongly misplaced
+candidates, and the donor pose when it qualifies as a worse candidate.
+Training uses only same-action transfers from other designs. Each
+validation fold removes the whole action and other actions that reuse
+exact clean body cels. The acceptance margin is selected on validation
+with a requirement to preserve or improve all three action means.
+
+Run the stages from the repository root after preparing the two Mana
+World datasets documented above.
+
+```sh
+export PYTHONPATH=src
+python scripts/measure_placement_proposals.py
+python scripts/train_placement_selector.py --prepare-only
+```
+
+The second command trains and saves the calibrated policies without
+scoring the reserved chop. To run the regression test, use the same
+commands with `--score-chop` on the first and without `--prepare-only`
+on the second. Inspect
+`runs/mana-world-placement-stages/{geometry,pairwise}/<case>/equipment.png`
+over the existing `runs/mana-world-chop-transfer/<case>/base.png`, or
+open the exported composite. Paths in braces denote the two selectors.
+
+| Proposal family | Validation action mean best IoU | Reserved chop best IoU |
+|---|---:|---:|
+| Current local grid | 46.06% | 59.52% |
+| Wider grid at the same candidate count | 41.59% | 55.72% |
+| Clean-body contour attachment points | 45.93% | 58.18% |
+
+Validation selected the local grid. Both selection methods kept the
+original track on all 16 reserved frames, scoring 45.26% mean visible
+IoU with a 14.26 percentage point gap to the best candidate in each
+list. See the [pilot record](benchmarks/mana-world-placement-stages.json)
+and the [paper library](../papers/README.md#placement-proposals-and-candidate-selection).
+
+The pilot uses one body template. For an independent follow-up, use the
+projected attachment annotations in the Blender renders as a separate
+diagnostic condition and compare them with landmarks predicted from
+clean frames. Keep the 175-candidate budget and reserve whole body
+templates, motion families, and equipment designs. Score provided rig
+landmarks and automatic landmarks separately. Validate both proposal
+coverage and the selected fit on more than one equipment category.
+
+## Train attachment heatmaps from Blender landmarks
+
+The [attachment configuration](../configs/blender-attachment-shortlists.json)
+assigns distinct base designs to training, validation, and test. The
+model predicts spatial heatmaps for the projected mount and the end
+of the primary attachment axis. It sees the clean target and neutral
+reference frames, two projected source points, and the equipment
+category. Training covers swords, axes, and shields with a horizontal
+reflection augmentation. The checkpoint uses mean validation landmark
+error. The reserved standalone variation renders supply two additional
+body profiles, six posed states, and a distinct held item per category.
+
+The scorer compares 175 poses per frame. The old local grid, wide
+grid, and contour method all start from the existing frozen Blender
+placement checkpoint. The learned bank keeps 35 candidates around
+that starting guide and puts up to 140 around heatmap estimates and
+secondary peaks. All four use the same neutral artwork, projected
+affine renderer, and starting guide for width and shear. The legacy
+checkpoint has seen proportion variants based on the test prototypes.
+Those prototypes are excluded from training the new heatmaps.
+
+Best-candidate overlap is scored against the Blender layer before
+occlusion, which isolates proposed geometry. A separate top estimate
+uses the same frozen visibility model as the starting placement and
+reports visible IoU. The scorer exports the full proposal banks
+before opening the Blender targets and saves equipment-only PNGs for
+review.
+
+```sh
+export PYTHONPATH=src
+python scripts/train_attachment_shortlists.py
+python scripts/measure_attachment_shortlists.py
+```
+
+Two CPU runs used 9,216 training examples from eight body profiles
+and 144 validation examples from two others. The reserved test
+contains 72 frames across two additional bodies and three distinct
+equipment designs. The best starting-grid comparison and the direct
+visible placement are shown separately below.
+
+| Category | Best local candidate | Best learned candidate | Starting visible fit | Direct learned visible fit |
+|---|---:|---:|---:|---:|
+| Sword | 35.34% | 38.29% | 9.92% | 10.39% |
+| Axe | 36.64% | 35.19% | 11.23% | 7.00% |
+| Shield | 79.87% | 80.30% | 70.84% | 64.51% |
+| All 72 frames | 50.62% | 51.26% | 30.66% | 27.30% |
+
+The wide and contour banks reached 40.27% and 46.10% on
+best-candidate overlap. Providing the exact projected mount and
+primary axis reached 66.07% with the same renderer. The modest mean
+gain in candidate coverage was consistent across the two seeds.
+It came primarily from the sword. The results are in the
+[benchmark record](benchmarks/blender-attachment-shortlists.json).
+
+### Fit the axis relative to the predicted grip
+
+The follow-up freezes the grip heatmap, the original endpoint
+heatmap, and the shared image features. A new head samples those
+features at the predicted grip and uses pooled context to predict
+an axis vector relative to the source reference. The loss combines
+coordinate error, direction error, and projected length error. Both
+seeds trained for 320 updates on the original split. Checkpoints
+were selected on validation landmark error, then evaluated using
+the same 72 test frames and the same 175-candidate policy.
+
+```sh
+export PYTHONPATH=src
+python scripts/train_attachment_shortlists.py --steps 320 \
+  --axis-initialize runs/blender-attachment-shortlists \
+  --output runs/blender-attachment-relative-axis
+python scripts/measure_attachment_shortlists.py \
+  --output runs/blender-attachment-relative-axis
+```
+
+| Category | Direct visible IoU, original heatmaps | Direct visible IoU, relative axis | Best candidate IoU, original | Best candidate IoU, relative axis |
+|---|---:|---:|---:|---:|
+| Sword | 10.39% | 11.90% | 38.29% | 37.32% |
+| Axe | 7.00% | 11.13% | 35.19% | 36.13% |
+| Shield | 64.51% | 70.41% | 80.30% | 81.95% |
+| All 72 frames | 27.30% | 31.15% | 51.26% | 51.80% |
+
+Both relative-axis runs beat the legacy starting fit of 30.66%
+when applied directly. The mean projected length error fell from
+30.84 to 15.62 pixels, while the mean angle error rose from 14.08°
+to 19.61°. Grip error and the starting candidate grid were unchanged.
+The [benchmark](benchmarks/blender-attachment-relative-axis.json)
+records both seeds and verifies the frozen parameters.
+
+### Select direction and length independently
+
+The four combinations use direction and length from either the
+original heatmaps or the relative-axis model. Both models supply
+the same grip. The four combinations and the starting fit use the
+same reference artwork, affine renderer, and visibility model.
+This tests the direct placement decision. It does not expand or
+rescore the 175-candidate shortlist.
+
+Select one combination for all equipment by visible IoU on the 144
+validation frames. Also evaluate a policy that selects a combination
+for each category on its own 48 validation frames. The script freezes
+both decisions before evaluating the 72 reserved frames and saves
+equipment-only PNGs for the category-specific policy.
+
+```sh
+PYTHONPATH=src python scripts/measure_attachment_axis_components.py
+```
+
+| Direction and length | Validation visible IoU | Reserved visible IoU |
+|---|---:|---:|
+| Starting fit | 35.31% | 30.66% |
+| Heatmap direction and length | 30.86% | 27.30% |
+| Relative direction and length, selected globally | 31.79% | 31.15% |
+| Heatmap direction and relative length | 31.73% | 31.48% |
+| Relative direction and heatmap length | 30.74% | 26.92% |
+| Validation-selected combination per category | 32.32% | 30.24% |
+
+Validation selected the heatmap-direction hybrid for shields. It
+improved held-out shield IoU from 70.41% with the relative head
+to 72.21%. The category policy lost accuracy on the axe, for which
+it selected the original heatmaps. Its pooled score fell below
+the starting fit. Each category had one validation design.
+The [benchmark](benchmarks/blender-attachment-axis-components.json)
+includes the per-frame scores across both seeds.
