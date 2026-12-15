@@ -20,8 +20,8 @@ from train_palm_anatomy import Anatomy, CONFIG, OUTPUT
 METHODS = ("peak", "hybrid", "shared", "anatomy")
 
 
-def fresh(cfg):
-    root = OUTPUT / "fresh"
+def fresh(cfg, output=OUTPUT):
+    root = output / "fresh"
     manifest = joint.read(root / "frames.json")
     if manifest["config"] != cfg:
         raise ValueError("Unexpected motion protocol")
@@ -64,13 +64,13 @@ def anatomical(pack, seed, step, cfg, hashes):
     return model.eval()(pack, slice(None))
 
 
-def render(dataset, records, split):
+def render(dataset, records, split, output=OUTPUT):
     root, size, scale, pairs = dataset
     tasks = [
         (split, root, size, scale, r, ref, {seed: poses[r["folder"]] for seed, poses in records.items()})
         for r, ref in pairs
     ]
-    worker = partial(score, export=OUTPUT / "review" if split == "fresh" else None)
+    worker = partial(score, export=output / "review" if split == "fresh" else None)
     with get_context("spawn").Pool(5, initializer=banks.initialize) as pool:
         return [r for batch in pool.imap(worker, tasks) for r in batch]
 
@@ -107,6 +107,19 @@ def calibrate(cfg):
 
 
 @torch.no_grad()
+def strongest_peak(dataset, seed, pack, hashes):
+    parent, _ = joint.load_parent(seed)
+    state = load(joint.OUTPUT / f"seed-{seed}" / "native.pt", pack, seed, hashes)
+    if state["mode"] != "native" or state["settings"] != joint.read(joint.CONFIG):
+        raise ValueError("Wrong peak checkpoint")
+    # Use the per-item parent and full original joint network for the old strongest peak.
+    peak = joint.JointGrip(state["width"])
+    peak.load_state_dict(state["model"])
+    features = joint.extract(parent, dataset, state["settings"])
+    return joint.infer(peak, features, "native")[1][:, 1]
+
+
+@torch.no_grad()
 def freeze(dataset, cfg, policy):
     records = {}
     hashes = {}
@@ -129,15 +142,7 @@ def freeze(dataset, cfg, policy):
             != policy["hashes"][str(OUTPUT / f"{seed}-anatomy-{choice['anatomy']}.pt")]
         ):
             raise ValueError("Anatomical checkpoint changed after validation")
-        parent, _ = joint.load_parent(seed)
-        state = load(joint.OUTPUT / f"seed-{seed}" / "native.pt", pack, seed, hashes)
-        if state["mode"] != "native" or state["settings"] != joint.read(joint.CONFIG):
-            raise ValueError("Wrong peak checkpoint")
-        # Use the per-item parent and full original joint network for the old strongest peak.
-        peak = joint.JointGrip(state["width"])
-        peak.load_state_dict(state["model"])
-        features = joint.extract(parent, dataset, state["settings"])
-        pred = joint.infer(peak, features, "native")[1][:, 1]
+        pred = strongest_peak(dataset, seed, pack, hashes)
         records[seed] = {}
         landmarks[seed] = {}
         for i, key in enumerate(pack["folders"]):
@@ -149,9 +154,9 @@ def freeze(dataset, cfg, policy):
     return records, landmarks, digest(path)
 
 
-def summary(rows):
+def summary(rows, methods=METHODS):
     result = {}
-    for name in METHODS:
+    for name in methods:
         result[name] = {k: mean(r[name][k] for r in rows) for k in rows[0][name]}
         result[name]["zero"] = sum(r[name]["visible"] == 0 for r in rows)
     return result

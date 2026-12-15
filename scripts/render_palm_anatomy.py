@@ -79,11 +79,11 @@ def labels(index):
     print(profile, len(records), worst, flush=True)
 
 
-def fresh():
-    dest = OUTPUT / "fresh"
+def fresh(config=CONFIG, output=OUTPUT):
+    dest = output / "fresh"
     rows = []
     size, scale = 576, 2.64
-    for i, values in enumerate(CONFIG["profiles"]):
+    for i, values in enumerate(config["profiles"]):
         profile = f"fresh-{i}"
         body, rig, scene, camera = setup(values, size, scale)
         collection = equipment.make_collection(rig, body)
@@ -92,13 +92,13 @@ def fresh():
                 equipment.show(part.meshes, False)
                 for mesh in part.meshes:
                     mesh.color = (1, 1, 1, 1)
-        for view, location in CONFIG["views"].items():
+        for view, location in config["views"].items():
             camera.location = location
             pilot.aim(camera, (0, 0, 1.01))
             poses = [("neutral", "reference", equipment.REFERENCES["neutral"])]
-            for motion, (begin, end) in CONFIG["motions"].items():
-                for j in range(CONFIG["phases"]):
-                    t = j / (CONFIG["phases"] - 1)
+            for motion, (begin, end) in config["motions"].items():
+                for j in range(config["phases"]):
+                    t = j / (config["phases"] - 1)
                     poses.append(
                         (
                             f"{motion}-{j}",
@@ -111,7 +111,7 @@ def fresh():
                 folder = Path(profile) / view / pose
                 equipment.pose_rig(rig, values)
                 equipment.render(scene, dest / folder / "base.png")
-                for name in CONFIG["designs"]:
+                for name in config["designs"]:
                     category, parts = collection[name]
                     guides = equipment.render_equipment(
                         scene, camera, body, dest / folder / name, parts, reference
@@ -131,7 +131,7 @@ def fresh():
                         )
                     )
     (dest / "frames.json").write_text(
-        json.dumps(dict(size=size, ortho_scale=scale, frames=rows, config=CONFIG))
+        json.dumps(dict(size=size, ortho_scale=scale, frames=rows, config=config))
     )
 
 

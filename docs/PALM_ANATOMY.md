@@ -45,6 +45,8 @@ The clean image does contain a local signal. With a fixed 40 × 40 **native-pixe
 
 A useful next control is to render several wrist twists per fixed training arm, deliberately varying only that factor. Train a matched pairwise rotation loss and compare two crop scales at identical sampling centers. Reserve additional arm configurations and camera angles first. This test can distinguish inadequate training variation from lost local image detail.
 
+The [wrist rotation follow-up](WRIST_ROTATION.md) measures these effects separately on new arm poses and cameras.
+
 ## Training and verification
 
 The [Blender exporter](../scripts/render_palm_anatomy.py) replays the original camera and pose generation for each training body. Reprojecting one attached design reproduced the saved grip and primary vector exactly on all 3,072 poses. Both designs for each pose receive the same seven right-side landmarks, consisting of the shoulder, elbow, wrist and four knuckles.
