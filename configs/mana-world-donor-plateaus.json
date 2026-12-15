@@ -1,0 +1,28 @@
+{
+  "parent": "configs/mana-world-chop-transfer.json",
+  "validation": "configs/mana-world-authored-training.json",
+  "extra_items": [
+    "dagger",
+    "sword-jackal",
+    "sword-lider"
+  ],
+  "extra_actions": [
+    "walk",
+    "attack",
+    "attack_chop"
+  ],
+  "extra_grip": [
+    80,
+    102
+  ],
+  "sha256": {
+    "graphics/sprites/equipment/weapons/dagger.xml": "0bb0843966bbbb351c0fb0095bedb455013cd9840c05d905b113642261b88b8f",
+    "graphics/sprites/equipment/weapons/dagger.png": "420e58a020ff720703bb578ccdeeb2be2e89db0c95355cf5ac693d00c917f637",
+    "graphics/sprites/equipment/weapons/sword-jackal.xml": "ce1d79ff2892706990fbf51505931dab5d87ee4149d176824ba3397765286d59",
+    "graphics/sprites/equipment/weapons/sword-jackal.png": "978896bb008486b48544f0fbd585c3d3c29e27990bb8fdeca25888a7447bbedb",
+    "graphics/sprites/equipment/weapons/sword-lider.xml": "caba4be0d55d77cfbd165a2ee0feb46a0c806140bfa61e48c4c39aecda20d9ad",
+    "graphics/sprites/equipment/weapons/sword-lider.png": "021f9ee7c24d3c4f5c1dc27e32c076bf137c89ac34f3c818b53cf870a2d9f782"
+  },
+  "policy": "At each translation keep all circular runs of consecutive globally optimal integer angles. Prefer longest run, break ties by smallest translation magnitude then smallest absolute center angle. Use a central member nearest zero. Preserve all alternatives. Compare with locked sweep, dense first and dense upper middle.",
+  "evaluation": "Use original validation donors and original chop settings. Additional cohort uses sword-short as donor, same fixed pivot for all, both lateral directions, all explicitly shared actions with matched body timing and nonempty references and donor. Record exclusions. Score both per action and per item, never use target scores for selection. Keep the existing fitter unless all validation actions match or improve and additional transfer improves."
+}

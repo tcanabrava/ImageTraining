@@ -1,0 +1,437 @@
+{
+  "configuration": {
+    "train_designs": [
+      "arming-sword",
+      "curved-falchion",
+      "bearded-axe",
+      "broad-axe",
+      "kite-shield",
+      "heater-shield"
+    ],
+    "validation_designs": [
+      "leaf-sword",
+      "small-hatchet",
+      "round-boss-shield"
+    ],
+    "test_designs": [
+      "tapered-longsword",
+      "double-crescent-axe",
+      "pavise-shield"
+    ],
+    "steps": 650,
+    "batch_size": 24,
+    "seeds": [
+      42,
+      43
+    ],
+    "candidate_budget": 175
+  },
+  "test_bodies": [
+    "lean",
+    "broad"
+  ],
+  "test_poses": [
+    "advance",
+    "cross-body",
+    "low-guard",
+    "raised",
+    "recover",
+    "turn"
+  ],
+  "test_designs": [
+    "tapered-longsword",
+    "double-crescent-axe",
+    "pavise-shield"
+  ],
+  "legacy_checkpoint_used_for_common_prior_and_visibility": true,
+  "means_across_seeds": {
+    "all": {
+      "frames": 72,
+      "starting_amodal": 0.3191755606079574,
+      "learned_top_amodal": 0.28527205279598183,
+      "starting_visible": 0.30664356012113775,
+      "learned_top_visible": 0.27300558156870486,
+      "exact_attachment_amodal": 0.6607131313810687,
+      "grip_error_px": 14.30815073384581,
+      "endpoint_error_px": 42.81315661612009,
+      "best_local_amodal": 0.5061604181022225,
+      "best_wide_amodal": 0.4027453340436465,
+      "best_attachment_amodal": 0.460990818639628,
+      "best_learned_amodal": 0.5125986207117291
+    },
+    "sword": {
+      "frames": 24,
+      "starting_amodal": 0.1129615435906912,
+      "learned_top_amodal": 0.1158255314305788,
+      "starting_visible": 0.09922210445411854,
+      "learned_top_visible": 0.10386842070767746,
+      "exact_attachment_amodal": 0.6017938854003827,
+      "grip_error_px": 17.807350801265628,
+      "endpoint_error_px": 67.88385720941491,
+      "best_local_amodal": 0.3534195005744919,
+      "best_wide_amodal": 0.2213975120981376,
+      "best_attachment_amodal": 0.2987611501456892,
+      "best_learned_amodal": 0.38288889419260086
+    },
+    "axe": {
+      "frames": 24,
+      "starting_amodal": 0.11710250438623662,
+      "learned_top_amodal": 0.07553074004788857,
+      "starting_visible": 0.11233887201739542,
+      "learned_top_visible": 0.0700462440750596,
+      "exact_attachment_amodal": 0.4799810724738025,
+      "grip_error_px": 17.927998145845876,
+      "endpoint_error_px": 48.88591501079776,
+      "best_local_amodal": 0.3664045199394399,
+      "best_wide_amodal": 0.2445998678843132,
+      "best_attachment_amodal": 0.30219242173103233,
+      "best_learned_amodal": 0.35187351414133333
+    },
+    "shield": {
+      "frames": 24,
+      "starting_amodal": 0.7274626338469443,
+      "learned_top_amodal": 0.6644598869094781,
+      "starting_visible": 0.7083697038918992,
+      "learned_top_visible": 0.6451020799233775,
+      "exact_attachment_amodal": 0.9003644362690209,
+      "grip_error_px": 7.189103254425929,
+      "endpoint_error_px": 11.669697628147597,
+      "best_local_amodal": 0.7986572337927355,
+      "best_wide_amodal": 0.7422386221484887,
+      "best_attachment_amodal": 0.7820188840421624,
+      "best_learned_amodal": 0.8030334538012531
+    }
+  },
+  "runs": {
+    "42": {
+      "training": {
+        "split": {
+          "train": {
+            "examples": 9216,
+            "bodies": [
+              "train-00",
+              "train-01",
+              "train-02",
+              "train-03",
+              "train-04",
+              "train-05",
+              "train-06",
+              "train-07"
+            ],
+            "by_category": {
+              "sword": 3072,
+              "axe": 3072,
+              "shield": 3072
+            },
+            "by_clip": {
+              "clip-0": 576,
+              "clip-1": 576,
+              "clip-2": 576,
+              "clip-3": 576,
+              "geometry": 6912
+            }
+          },
+          "validation": {
+            "examples": 144,
+            "bodies": [
+              "validation-08",
+              "validation-09"
+            ],
+            "by_category": {
+              "sword": 48,
+              "shield": 48,
+              "axe": 48
+            },
+            "by_clip": {
+              "clip-0": 72,
+              "clip-1": 72
+            }
+          }
+        },
+        "seed": 42,
+        "best_validation_mean_error_px": 9.361892938613892,
+        "trace": [
+          {
+            "step": 1,
+            "training_loss": 7.892168045043945,
+            "grip_error_px": 51.75619888305664,
+            "axis_endpoint_error_px": 63.20998764038086
+          },
+          {
+            "step": 100,
+            "training_loss": 4.272016525268555,
+            "grip_error_px": 11.249932289123535,
+            "axis_endpoint_error_px": 21.39623260498047
+          },
+          {
+            "step": 200,
+            "training_loss": 3.9786436557769775,
+            "grip_error_px": 9.586498260498047,
+            "axis_endpoint_error_px": 14.534260749816895
+          },
+          {
+            "step": 300,
+            "training_loss": 4.016970157623291,
+            "grip_error_px": 8.433581352233887,
+            "axis_endpoint_error_px": 15.471699714660645
+          },
+          {
+            "step": 400,
+            "training_loss": 3.726508140563965,
+            "grip_error_px": 7.362541198730469,
+            "axis_endpoint_error_px": 14.786617279052734
+          },
+          {
+            "step": 500,
+            "training_loss": 3.648712158203125,
+            "grip_error_px": 7.123984336853027,
+            "axis_endpoint_error_px": 12.468185424804688
+          },
+          {
+            "step": 600,
+            "training_loss": 3.513608694076538,
+            "grip_error_px": 7.347249984741211,
+            "axis_endpoint_error_px": 13.402019500732422
+          },
+          {
+            "step": 650,
+            "training_loss": 3.3837430477142334,
+            "grip_error_px": 6.768514156341553,
+            "axis_endpoint_error_px": 11.95527172088623
+          }
+        ]
+      },
+      "test": {
+        "means": {
+          "all": {
+            "frames": 72,
+            "starting_amodal": 0.3191755606079574,
+            "learned_top_amodal": 0.28944289786486044,
+            "starting_visible": 0.30664356012113775,
+            "learned_top_visible": 0.2773879840254567,
+            "exact_attachment_amodal": 0.6607131313810687,
+            "grip_error_px": 13.184596414217053,
+            "endpoint_error_px": 40.42626602857165,
+            "best_local_amodal": 0.5061604181022225,
+            "best_wide_amodal": 0.4027453340436465,
+            "best_attachment_amodal": 0.460990818639628,
+            "best_learned_amodal": 0.5098923105282765
+          },
+          "sword": {
+            "frames": 24,
+            "starting_amodal": 0.1129615435906912,
+            "learned_top_amodal": 0.1146768068500404,
+            "starting_visible": 0.09922210445411854,
+            "learned_top_visible": 0.1015903732571513,
+            "exact_attachment_amodal": 0.6017938854003827,
+            "grip_error_px": 16.68735788064585,
+            "endpoint_error_px": 64.42381189351869,
+            "best_local_amodal": 0.3534195005744919,
+            "best_wide_amodal": 0.2213975120981376,
+            "best_attachment_amodal": 0.2987611501456892,
+            "best_learned_amodal": 0.3775052198911599
+          },
+          "axe": {
+            "frames": 24,
+            "starting_amodal": 0.11710250438623662,
+            "learned_top_amodal": 0.08741896502858973,
+            "starting_visible": 0.11233887201739542,
+            "learned_top_visible": 0.08199826037780683,
+            "exact_attachment_amodal": 0.4799810724738025,
+            "grip_error_px": 16.272114064502997,
+            "endpoint_error_px": 45.250710608093925,
+            "best_local_amodal": 0.3664045199394399,
+            "best_wide_amodal": 0.2445998678843132,
+            "best_attachment_amodal": 0.30219242173103233,
+            "best_learned_amodal": 0.3516357232888535
+          },
+          "shield": {
+            "frames": 24,
+            "starting_amodal": 0.7274626338469443,
+            "learned_top_amodal": 0.6662329217159512,
+            "starting_visible": 0.7083697038918992,
+            "learned_top_visible": 0.6485753184414121,
+            "exact_attachment_amodal": 0.9003644362690209,
+            "grip_error_px": 6.594317297502314,
+            "endpoint_error_px": 11.604275584102345,
+            "best_local_amodal": 0.7986572337927355,
+            "best_wide_amodal": 0.7422386221484887,
+            "best_attachment_amodal": 0.7820188840421624,
+            "best_learned_amodal": 0.8005359884048161
+          }
+        },
+        "canvas": 576,
+        "checkpoint_sha256": "16a481fb70784d501a69c3d162daf7db090d4e5d6ff0c1ffee540a04488aebd3",
+        "candidate_bank_sha256": "85568d6aaa99b9c63b494d395d443296d5813be8f1c06b1ec0ac6b454e0befd2",
+        "seed": 42,
+        "selected_step": 650,
+        "candidate_budget": 175
+      }
+    },
+    "43": {
+      "training": {
+        "split": {
+          "train": {
+            "examples": 9216,
+            "bodies": [
+              "train-00",
+              "train-01",
+              "train-02",
+              "train-03",
+              "train-04",
+              "train-05",
+              "train-06",
+              "train-07"
+            ],
+            "by_category": {
+              "sword": 3072,
+              "axe": 3072,
+              "shield": 3072
+            },
+            "by_clip": {
+              "clip-0": 576,
+              "clip-1": 576,
+              "clip-2": 576,
+              "clip-3": 576,
+              "geometry": 6912
+            }
+          },
+          "validation": {
+            "examples": 144,
+            "bodies": [
+              "validation-08",
+              "validation-09"
+            ],
+            "by_category": {
+              "sword": 48,
+              "shield": 48,
+              "axe": 48
+            },
+            "by_clip": {
+              "clip-0": 72,
+              "clip-1": 72
+            }
+          }
+        },
+        "seed": 43,
+        "best_validation_mean_error_px": 10.067562103271484,
+        "trace": [
+          {
+            "step": 1,
+            "training_loss": 8.009903907775879,
+            "grip_error_px": 50.82421112060547,
+            "axis_endpoint_error_px": 68.46635437011719
+          },
+          {
+            "step": 100,
+            "training_loss": 4.247111797332764,
+            "grip_error_px": 12.059195518493652,
+            "axis_endpoint_error_px": 22.75818634033203
+          },
+          {
+            "step": 200,
+            "training_loss": 4.016213417053223,
+            "grip_error_px": 11.083975791931152,
+            "axis_endpoint_error_px": 18.1934814453125
+          },
+          {
+            "step": 300,
+            "training_loss": 4.009287357330322,
+            "grip_error_px": 9.827580451965332,
+            "axis_endpoint_error_px": 15.461920738220215
+          },
+          {
+            "step": 400,
+            "training_loss": 3.6555731296539307,
+            "grip_error_px": 7.965749263763428,
+            "axis_endpoint_error_px": 12.764589309692383
+          },
+          {
+            "step": 500,
+            "training_loss": 3.452657461166382,
+            "grip_error_px": 7.710766315460205,
+            "axis_endpoint_error_px": 13.929309844970703
+          },
+          {
+            "step": 600,
+            "training_loss": 3.3857741355895996,
+            "grip_error_px": 7.574441909790039,
+            "axis_endpoint_error_px": 12.56068229675293
+          },
+          {
+            "step": 650,
+            "training_loss": 3.5031867027282715,
+            "grip_error_px": 7.675809383392334,
+            "axis_endpoint_error_px": 13.358870506286621
+          }
+        ]
+      },
+      "test": {
+        "means": {
+          "all": {
+            "frames": 72,
+            "starting_amodal": 0.3191755606079574,
+            "learned_top_amodal": 0.28110120772710323,
+            "starting_visible": 0.30664356012113775,
+            "learned_top_visible": 0.268623179111953,
+            "exact_attachment_amodal": 0.6607131313810687,
+            "grip_error_px": 15.431705053474568,
+            "endpoint_error_px": 45.200047203668525,
+            "best_local_amodal": 0.5061604181022225,
+            "best_wide_amodal": 0.4027453340436465,
+            "best_attachment_amodal": 0.460990818639628,
+            "best_learned_amodal": 0.5153049308951817
+          },
+          "sword": {
+            "frames": 24,
+            "starting_amodal": 0.1129615435906912,
+            "learned_top_amodal": 0.1169742560111172,
+            "starting_visible": 0.09922210445411854,
+            "learned_top_visible": 0.10614646815820362,
+            "exact_attachment_amodal": 0.6017938854003827,
+            "grip_error_px": 18.927343721885407,
+            "endpoint_error_px": 71.34390252531114,
+            "best_local_amodal": 0.3534195005744919,
+            "best_wide_amodal": 0.2213975120981376,
+            "best_attachment_amodal": 0.2987611501456892,
+            "best_learned_amodal": 0.38827256849404174
+          },
+          "axe": {
+            "frames": 24,
+            "starting_amodal": 0.11710250438623662,
+            "learned_top_amodal": 0.0636425150671874,
+            "starting_visible": 0.11233887201739542,
+            "learned_top_visible": 0.05809422777231238,
+            "exact_attachment_amodal": 0.4799810724738025,
+            "grip_error_px": 19.583882227188752,
+            "endpoint_error_px": 52.5211194135016,
+            "best_local_amodal": 0.3664045199394399,
+            "best_wide_amodal": 0.2445998678843132,
+            "best_attachment_amodal": 0.30219242173103233,
+            "best_learned_amodal": 0.35211130499381316
+          },
+          "shield": {
+            "frames": 24,
+            "starting_amodal": 0.7274626338469443,
+            "learned_top_amodal": 0.662686852103005,
+            "starting_visible": 0.7083697038918992,
+            "learned_top_visible": 0.6416288414053429,
+            "exact_attachment_amodal": 0.9003644362690209,
+            "grip_error_px": 7.783889211349543,
+            "endpoint_error_px": 11.73511967219285,
+            "best_local_amodal": 0.7986572337927355,
+            "best_wide_amodal": 0.7422386221484887,
+            "best_attachment_amodal": 0.7820188840421624,
+            "best_learned_amodal": 0.80553091919769
+          }
+        },
+        "canvas": 576,
+        "checkpoint_sha256": "b8d530979b43da5c782d6875442178a30db19fccde40121d4d085c912f381458",
+        "candidate_bank_sha256": "e8c2b7ce14aed92d8afb8fcb608f8931eb044fba289a4ff08d897fcc6b849924",
+        "seed": 43,
+        "selected_step": 600,
+        "candidate_budget": 175
+      }
+    }
+  }
+}

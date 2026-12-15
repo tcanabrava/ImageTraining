@@ -1,0 +1,778 @@
+{
+  "dataset_manifest_sha256": "c66ef9159d97b79c1de914eb9fec28162ac53b99c296aa124247832e3d1d1447",
+  "frames": {
+    "train": 175,
+    "validation": 80,
+    "test": 16
+  },
+  "proposal_stage": {
+    "candidate_bank_sha256": "f10b7fba6d3133fe6be4349ee0086383c78174d4452212f6b8f13527b836ca26",
+    "candidates_per_frame": 175,
+    "validation": {
+      "walk": {
+        "frames": 48,
+        "local": {
+          "starting_iou": 0.2063229601117654,
+          "best_iou": 0.4431521536168792,
+          "covered_at_50": 0.4791666666666667,
+          "covered_at_70": 0.125
+        },
+        "wide": {
+          "starting_iou": 0.2063229601117654,
+          "best_iou": 0.3558867167501421,
+          "covered_at_50": 0.22916666666666666,
+          "covered_at_70": 0.08333333333333333
+        },
+        "attachment": {
+          "starting_iou": 0.2063229601117654,
+          "best_iou": 0.4297257364016675,
+          "covered_at_50": 0.3541666666666667,
+          "covered_at_70": 0.10416666666666667
+        }
+      },
+      "attack_2hand": {
+        "frames": 16,
+        "local": {
+          "starting_iou": 0.5016947893201772,
+          "best_iou": 0.5277880284253257,
+          "covered_at_50": 0.5625,
+          "covered_at_70": 0.125
+        },
+        "wide": {
+          "starting_iou": 0.5016947893201772,
+          "best_iou": 0.5059466977352057,
+          "covered_at_50": 0.5625,
+          "covered_at_70": 0.125
+        },
+        "attachment": {
+          "starting_iou": 0.5016947893201772,
+          "best_iou": 0.5216648817478247,
+          "covered_at_50": 0.5625,
+          "covered_at_70": 0.125
+        }
+      },
+      "attack": {
+        "frames": 16,
+        "local": {
+          "starting_iou": 0.28852849170152306,
+          "best_iou": 0.41079223251911245,
+          "covered_at_50": 0.4375,
+          "covered_at_70": 0.0625
+        },
+        "wide": {
+          "starting_iou": 0.28852849170152306,
+          "best_iou": 0.3857622077537805,
+          "covered_at_50": 0.25,
+          "covered_at_70": 0
+        },
+        "attachment": {
+          "starting_iou": 0.28852849170152306,
+          "best_iou": 0.42637212582458023,
+          "covered_at_50": 0.4375,
+          "covered_at_70": 0
+        }
+      }
+    },
+    "validation_action_mean_best_iou": {
+      "local": 0.4605774715204391,
+      "wide": 0.4158652074130428,
+      "attachment": 0.45925424799135744
+    },
+    "selected_family": "local",
+    "reserved_chop": {
+      "axe-chop-left": {
+        "frames": 4,
+        "local": {
+          "starting_iou": 0.28100361694861065,
+          "best_iou": 0.49832008303649544,
+          "covered_at_50": 0.5,
+          "covered_at_70": 0
+        },
+        "wide": {
+          "starting_iou": 0.28100361694861065,
+          "best_iou": 0.4468488271638443,
+          "covered_at_50": 0.25,
+          "covered_at_70": 0
+        },
+        "attachment": {
+          "starting_iou": 0.28100361694861065,
+          "best_iou": 0.46454837364910506,
+          "covered_at_50": 0.25,
+          "covered_at_70": 0
+        }
+      },
+      "axe-chop-right": {
+        "frames": 4,
+        "local": {
+          "starting_iou": 0.29759140257057193,
+          "best_iou": 0.576770721388107,
+          "covered_at_50": 0.75,
+          "covered_at_70": 0
+        },
+        "wide": {
+          "starting_iou": 0.29759140257057193,
+          "best_iou": 0.550396029173539,
+          "covered_at_50": 0.5,
+          "covered_at_70": 0
+        },
+        "attachment": {
+          "starting_iou": 0.29759140257057193,
+          "best_iou": 0.5570025865505882,
+          "covered_at_50": 0.5,
+          "covered_at_70": 0
+        }
+      },
+      "sword-long-left": {
+        "frames": 4,
+        "local": {
+          "starting_iou": 0.5786954744994971,
+          "best_iou": 0.6187478915060998,
+          "covered_at_50": 1,
+          "covered_at_70": 0.25
+        },
+        "wide": {
+          "starting_iou": 0.5786954744994971,
+          "best_iou": 0.5786954744994971,
+          "covered_at_50": 0.75,
+          "covered_at_70": 0.25
+        },
+        "attachment": {
+          "starting_iou": 0.5786954744994971,
+          "best_iou": 0.6187478915060998,
+          "covered_at_50": 1,
+          "covered_at_70": 0.25
+        }
+      },
+      "sword-long-right": {
+        "frames": 4,
+        "local": {
+          "starting_iou": 0.653001553921878,
+          "best_iou": 0.6867889470842711,
+          "covered_at_50": 1,
+          "covered_at_70": 0.5
+        },
+        "wide": {
+          "starting_iou": 0.653001553921878,
+          "best_iou": 0.653001553921878,
+          "covered_at_50": 0.75,
+          "covered_at_70": 0.5
+        },
+        "attachment": {
+          "starting_iou": 0.653001553921878,
+          "best_iou": 0.6867889470842711,
+          "covered_at_50": 1,
+          "covered_at_70": 0.5
+        }
+      }
+    },
+    "reserved_chop_mean_best_iou": {
+      "local": 0.5951569107537433,
+      "wide": 0.5572354711896896,
+      "attachment": 0.581771949697516
+    }
+  },
+  "selection_stage": {
+    "candidate_bank_sha256": "f10b7fba6d3133fe6be4349ee0086383c78174d4452212f6b8f13527b836ca26",
+    "family": "local",
+    "folds": {
+      "attack": {
+        "baseline_iou": 0.28852849170152306,
+        "frames": 16,
+        "excluded_training_actions": [
+          "attack",
+          "attack_sword_stab"
+        ],
+        "training_pairs": 3044
+      },
+      "attack_2hand": {
+        "baseline_iou": 0.5016947893201772,
+        "frames": 16,
+        "excluded_training_actions": [
+          "attack_2hand"
+        ],
+        "training_pairs": 3694
+      },
+      "walk": {
+        "baseline_iou": 0.2063229601117654,
+        "frames": 48,
+        "excluded_training_actions": [
+          "walk"
+        ],
+        "training_pairs": 650
+      }
+    },
+    "features": [
+      "attachment_distance",
+      "translation",
+      "rotation",
+      "grip_body_support",
+      "body_overlap",
+      "retained_area",
+      "x_shift",
+      "y_shift",
+      "facing_cosine",
+      "facing_sine",
+      "grip_height"
+    ],
+    "calibration": {
+      "geometry": {
+        "trials": [
+          {
+            "penalty": null,
+            "margin": null,
+            "iou_by_action": {
+              "attack": 0.28852849170152306,
+              "attack_2hand": 0.5016947893201772,
+              "walk": 0.2063229601117654
+            },
+            "action_mean_iou": 0.3321820803778219,
+            "included_in_guarded_selection": true
+          },
+          {
+            "penalty": null,
+            "margin": 0.3,
+            "iou_by_action": {
+              "attack": 0.24302398209989493,
+              "attack_2hand": 0.3498617444823733,
+              "walk": 0.20314288665458569
+            },
+            "action_mean_iou": 0.26534287107895127,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": null,
+            "margin": 0.15,
+            "iou_by_action": {
+              "attack": 0.09246176220037773,
+              "attack_2hand": 0.08507089384292961,
+              "walk": 0.10062631565828085
+            },
+            "action_mean_iou": 0.09271965723386273,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": null,
+            "margin": 0.05,
+            "iou_by_action": {
+              "attack": 0.07619302966291265,
+              "attack_2hand": 0.08507089384292961,
+              "walk": 0.07463985599797338
+            },
+            "action_mean_iou": 0.07863459316793854,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": null,
+            "margin": 0.0,
+            "iou_by_action": {
+              "attack": 0.07619302966291265,
+              "attack_2hand": 0.08507089384292961,
+              "walk": 0.07463985599797338
+            },
+            "action_mean_iou": 0.07863459316793854,
+            "included_in_guarded_selection": false
+          }
+        ],
+        "selected": {
+          "penalty": null,
+          "margin": null,
+          "iou_by_action": {
+            "attack": 0.28852849170152306,
+            "attack_2hand": 0.5016947893201772,
+            "walk": 0.2063229601117654
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "included_in_guarded_selection": true
+        },
+        "weights": null
+      },
+      "pairwise": {
+        "trials": [
+          {
+            "penalty": 0.1,
+            "margin": null,
+            "iou_by_action": {
+              "attack": 0.28852849170152306,
+              "attack_2hand": 0.5016947893201772,
+              "walk": 0.2063229601117654
+            },
+            "action_mean_iou": 0.3321820803778219,
+            "included_in_guarded_selection": true
+          },
+          {
+            "penalty": 0.1,
+            "margin": 0.3,
+            "iou_by_action": {
+              "attack": 0.04440782228000393,
+              "attack_2hand": 0.060951249938804394,
+              "walk": 0.027496507061203747
+            },
+            "action_mean_iou": 0.04428519309333736,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.1,
+            "margin": 0.15,
+            "iou_by_action": {
+              "attack": 0.04244593887193218,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.027496507061203747
+            },
+            "action_mean_iou": 0.02798542020653647,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.1,
+            "margin": 0.05,
+            "iou_by_action": {
+              "attack": 0.04244593887193218,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.027496507061203747
+            },
+            "action_mean_iou": 0.02798542020653647,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.1,
+            "margin": 0.0,
+            "iou_by_action": {
+              "attack": 0.04244593887193218,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.027496507061203747
+            },
+            "action_mean_iou": 0.02798542020653647,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.01,
+            "margin": null,
+            "iou_by_action": {
+              "attack": 0.28852849170152306,
+              "attack_2hand": 0.5016947893201772,
+              "walk": 0.2063229601117654
+            },
+            "action_mean_iou": 0.3321820803778219,
+            "included_in_guarded_selection": true
+          },
+          {
+            "penalty": 0.01,
+            "margin": 0.3,
+            "iou_by_action": {
+              "attack": 0.029745404112573894,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.021661308184269812
+            },
+            "action_mean_iou": 0.021806842327772392,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.01,
+            "margin": 0.15,
+            "iou_by_action": {
+              "attack": 0.029745404112573894,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.021661308184269812
+            },
+            "action_mean_iou": 0.021806842327772392,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.01,
+            "margin": 0.05,
+            "iou_by_action": {
+              "attack": 0.029745404112573894,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.021661308184269812
+            },
+            "action_mean_iou": 0.021806842327772392,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.01,
+            "margin": 0.0,
+            "iou_by_action": {
+              "attack": 0.029745404112573894,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.021661308184269812
+            },
+            "action_mean_iou": 0.021806842327772392,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.001,
+            "margin": null,
+            "iou_by_action": {
+              "attack": 0.28852849170152306,
+              "attack_2hand": 0.5016947893201772,
+              "walk": 0.2063229601117654
+            },
+            "action_mean_iou": 0.3321820803778219,
+            "included_in_guarded_selection": true
+          },
+          {
+            "penalty": 0.001,
+            "margin": 0.3,
+            "iou_by_action": {
+              "attack": 0.029745404112573894,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.021885998012102677
+            },
+            "action_mean_iou": 0.021881738937050015,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.001,
+            "margin": 0.15,
+            "iou_by_action": {
+              "attack": 0.029745404112573894,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.021885998012102677
+            },
+            "action_mean_iou": 0.021881738937050015,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.001,
+            "margin": 0.05,
+            "iou_by_action": {
+              "attack": 0.029745404112573894,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.021885998012102677
+            },
+            "action_mean_iou": 0.021881738937050015,
+            "included_in_guarded_selection": false
+          },
+          {
+            "penalty": 0.001,
+            "margin": 0.0,
+            "iou_by_action": {
+              "attack": 0.029745404112573894,
+              "attack_2hand": 0.014013814686473476,
+              "walk": 0.021885998012102677
+            },
+            "action_mean_iou": 0.021881738937050015,
+            "included_in_guarded_selection": false
+          }
+        ],
+        "selected": {
+          "penalty": 0.1,
+          "margin": null,
+          "iou_by_action": {
+            "attack": 0.28852849170152306,
+            "attack_2hand": 0.5016947893201772,
+            "walk": 0.2063229601117654
+          },
+          "action_mean_iou": 0.3321820803778219,
+          "included_in_guarded_selection": true
+        },
+        "weights": [
+          -1.0210425406748307,
+          -0.7803915705848894,
+          0.25605447142834953,
+          0.33130100621974623,
+          -0.23844194688047887,
+          0.4146812093792008,
+          0.9620060119818012,
+          0.6093201984034865,
+          0.26489137557088654,
+          -0.15577955784113398,
+          0.6663924205603825
+        ]
+      }
+    },
+    "reserved_chop": {
+      "geometry": {
+        "by_case": {
+          "axe-chop-left": [
+            {
+              "index": 0,
+              "chosen_candidate": 0,
+              "starting_iou": 0.5859375,
+              "selected_iou": 0.5859375,
+              "best_candidate_iou": 0.5859375,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 1,
+              "chosen_candidate": 0,
+              "starting_iou": 0.0,
+              "selected_iou": 0.0,
+              "best_candidate_iou": 0.3968253968253968,
+              "selection_gap": 0.3968253968253968
+            },
+            {
+              "index": 2,
+              "chosen_candidate": 0,
+              "starting_iou": 0.4397163120567376,
+              "selected_iou": 0.4397163120567376,
+              "best_candidate_iou": 0.5748031496062992,
+              "selection_gap": 0.13508683754956158
+            },
+            {
+              "index": 3,
+              "chosen_candidate": 0,
+              "starting_iou": 0.09836065573770492,
+              "selected_iou": 0.09836065573770492,
+              "best_candidate_iou": 0.4357142857142857,
+              "selection_gap": 0.3373536299765808
+            }
+          ],
+          "axe-chop-right": [
+            {
+              "index": 0,
+              "chosen_candidate": 0,
+              "starting_iou": 0.6776859504132231,
+              "selected_iou": 0.6776859504132231,
+              "best_candidate_iou": 0.6776859504132231,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 1,
+              "chosen_candidate": 0,
+              "starting_iou": 0.0,
+              "selected_iou": 0.0,
+              "best_candidate_iou": 0.3968253968253968,
+              "selection_gap": 0.3968253968253968
+            },
+            {
+              "index": 2,
+              "chosen_candidate": 0,
+              "starting_iou": 0.48175182481751827,
+              "selected_iou": 0.48175182481751827,
+              "best_candidate_iou": 0.5984251968503937,
+              "selection_gap": 0.11667337203287548
+            },
+            {
+              "index": 3,
+              "chosen_candidate": 0,
+              "starting_iou": 0.030927835051546393,
+              "selected_iou": 0.030927835051546393,
+              "best_candidate_iou": 0.6341463414634146,
+              "selection_gap": 0.6032185064118682
+            }
+          ],
+          "sword-long-left": [
+            {
+              "index": 0,
+              "chosen_candidate": 0,
+              "starting_iou": 0.7719298245614035,
+              "selected_iou": 0.7719298245614035,
+              "best_candidate_iou": 0.7719298245614035,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 1,
+              "chosen_candidate": 0,
+              "starting_iou": 0.4296875,
+              "selected_iou": 0.4296875,
+              "best_candidate_iou": 0.5775862068965517,
+              "selection_gap": 0.1478987068965517
+            },
+            {
+              "index": 2,
+              "chosen_candidate": 0,
+              "starting_iou": 0.5619834710743802,
+              "selected_iou": 0.5619834710743802,
+              "best_candidate_iou": 0.5619834710743802,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 3,
+              "chosen_candidate": 0,
+              "starting_iou": 0.5511811023622047,
+              "selected_iou": 0.5511811023622047,
+              "best_candidate_iou": 0.5634920634920635,
+              "selection_gap": 0.012310961129858744
+            }
+          ],
+          "sword-long-right": [
+            {
+              "index": 0,
+              "chosen_candidate": 0,
+              "starting_iou": 0.7652173913043478,
+              "selected_iou": 0.7652173913043478,
+              "best_candidate_iou": 0.7652173913043478,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 1,
+              "chosen_candidate": 0,
+              "starting_iou": 0.4375,
+              "selected_iou": 0.4375,
+              "best_candidate_iou": 0.5726495726495726,
+              "selection_gap": 0.1351495726495726
+            },
+            {
+              "index": 2,
+              "chosen_candidate": 0,
+              "starting_iou": 0.7169811320754716,
+              "selected_iou": 0.7169811320754716,
+              "best_candidate_iou": 0.7169811320754716,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 3,
+              "chosen_candidate": 0,
+              "starting_iou": 0.6923076923076923,
+              "selected_iou": 0.6923076923076923,
+              "best_candidate_iou": 0.6923076923076923,
+              "selection_gap": 0.0
+            }
+          ]
+        },
+        "mean": {
+          "starting_iou": 0.4525730119851394,
+          "selected_iou": 0.4525730119851394,
+          "best_candidate_iou": 0.5951569107537433,
+          "selection_gap": 0.14258389876860392
+        }
+      },
+      "pairwise": {
+        "by_case": {
+          "axe-chop-left": [
+            {
+              "index": 0,
+              "chosen_candidate": 0,
+              "starting_iou": 0.5859375,
+              "selected_iou": 0.5859375,
+              "best_candidate_iou": 0.5859375,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 1,
+              "chosen_candidate": 0,
+              "starting_iou": 0.0,
+              "selected_iou": 0.0,
+              "best_candidate_iou": 0.3968253968253968,
+              "selection_gap": 0.3968253968253968
+            },
+            {
+              "index": 2,
+              "chosen_candidate": 0,
+              "starting_iou": 0.4397163120567376,
+              "selected_iou": 0.4397163120567376,
+              "best_candidate_iou": 0.5748031496062992,
+              "selection_gap": 0.13508683754956158
+            },
+            {
+              "index": 3,
+              "chosen_candidate": 0,
+              "starting_iou": 0.09836065573770492,
+              "selected_iou": 0.09836065573770492,
+              "best_candidate_iou": 0.4357142857142857,
+              "selection_gap": 0.3373536299765808
+            }
+          ],
+          "axe-chop-right": [
+            {
+              "index": 0,
+              "chosen_candidate": 0,
+              "starting_iou": 0.6776859504132231,
+              "selected_iou": 0.6776859504132231,
+              "best_candidate_iou": 0.6776859504132231,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 1,
+              "chosen_candidate": 0,
+              "starting_iou": 0.0,
+              "selected_iou": 0.0,
+              "best_candidate_iou": 0.3968253968253968,
+              "selection_gap": 0.3968253968253968
+            },
+            {
+              "index": 2,
+              "chosen_candidate": 0,
+              "starting_iou": 0.48175182481751827,
+              "selected_iou": 0.48175182481751827,
+              "best_candidate_iou": 0.5984251968503937,
+              "selection_gap": 0.11667337203287548
+            },
+            {
+              "index": 3,
+              "chosen_candidate": 0,
+              "starting_iou": 0.030927835051546393,
+              "selected_iou": 0.030927835051546393,
+              "best_candidate_iou": 0.6341463414634146,
+              "selection_gap": 0.6032185064118682
+            }
+          ],
+          "sword-long-left": [
+            {
+              "index": 0,
+              "chosen_candidate": 0,
+              "starting_iou": 0.7719298245614035,
+              "selected_iou": 0.7719298245614035,
+              "best_candidate_iou": 0.7719298245614035,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 1,
+              "chosen_candidate": 0,
+              "starting_iou": 0.4296875,
+              "selected_iou": 0.4296875,
+              "best_candidate_iou": 0.5775862068965517,
+              "selection_gap": 0.1478987068965517
+            },
+            {
+              "index": 2,
+              "chosen_candidate": 0,
+              "starting_iou": 0.5619834710743802,
+              "selected_iou": 0.5619834710743802,
+              "best_candidate_iou": 0.5619834710743802,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 3,
+              "chosen_candidate": 0,
+              "starting_iou": 0.5511811023622047,
+              "selected_iou": 0.5511811023622047,
+              "best_candidate_iou": 0.5634920634920635,
+              "selection_gap": 0.012310961129858744
+            }
+          ],
+          "sword-long-right": [
+            {
+              "index": 0,
+              "chosen_candidate": 0,
+              "starting_iou": 0.7652173913043478,
+              "selected_iou": 0.7652173913043478,
+              "best_candidate_iou": 0.7652173913043478,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 1,
+              "chosen_candidate": 0,
+              "starting_iou": 0.4375,
+              "selected_iou": 0.4375,
+              "best_candidate_iou": 0.5726495726495726,
+              "selection_gap": 0.1351495726495726
+            },
+            {
+              "index": 2,
+              "chosen_candidate": 0,
+              "starting_iou": 0.7169811320754716,
+              "selected_iou": 0.7169811320754716,
+              "best_candidate_iou": 0.7169811320754716,
+              "selection_gap": 0.0
+            },
+            {
+              "index": 3,
+              "chosen_candidate": 0,
+              "starting_iou": 0.6923076923076923,
+              "selected_iou": 0.6923076923076923,
+              "best_candidate_iou": 0.6923076923076923,
+              "selection_gap": 0.0
+            }
+          ]
+        },
+        "mean": {
+          "starting_iou": 0.4525730119851394,
+          "selected_iou": 0.4525730119851394,
+          "best_candidate_iou": 0.5951569107537433,
+          "selection_gap": 0.14258389876860392
+        }
+      }
+    }
+  }
+}

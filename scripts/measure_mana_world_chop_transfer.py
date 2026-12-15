@@ -90,7 +90,10 @@ def animation(sprite, action, view, config):
     return cels
 
 
-def calibrate(reference, target_frames, grip):
+def calibrate(reference, target_frames, grip, registration="original"):
+    if registration == "plateau":
+        from donor_registration import register
+        return [register(reference, target, grip) for _, _, target in target_frames]
     valid = np.ones(reference.size[::-1], dtype=bool)
     return [fit_silhouette([("stand", reference)], target, valid, grip) for _, _, target in target_frames]
 
@@ -168,9 +171,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
     parser.add_argument("--cache", type=Path, default=Path("data/cache/mana-world"))
-    parser.add_argument("--output", type=Path, default=Path("runs/mana-world-chop-transfer"))
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--registration", choices=("original", "plateau"), default="original",
+                        help="Resolve tied donor rotations on the integer grid. Target search stays fixed.")
     parser.add_argument("--fetch", action="store_true", help="Download missing pinned inputs")
     args = parser.parse_args()
+    if args.output is None:
+        suffix = "-plateau" if args.registration == "plateau" else ""
+        args.output = Path("runs/mana-world-chop-transfer" + suffix)
     config = json.loads(args.config.read_text())
     if config["variant"] != 0:
         raise ValueError("Only the base variant is part of this benchmark")
@@ -191,7 +199,7 @@ def main():
             if (len(donor_frames) != len(body_frames) or len({d for _, d, _ in donor_frames}) != 1
                     or len({d for _, d, _ in body_frames}) != 1):
                 raise ValueError("The locked phase mapping requires equal-length, evenly timed clips")
-            donor_tracks[view][label] = calibrate(donor_stand, donor_frames, donor_grip)
+            donor_tracks[view][label] = calibrate(donor_stand, donor_frames, donor_grip, args.registration)
         for name in config["test_items"]:
             grip = config["reference_grip_px"][name][view]
             output = args.output / f"{name}-{view}"
@@ -209,6 +217,8 @@ def main():
                "protocol": config["protocol"], "credits": attribution, "donor_calibration": donor_tracks,
                "scored_cels": sum(len(row["target_cels"]) for row in results.values()),
                "mean_iou": aggregate, "results": results}
+    if args.registration != "original":
+        summary["donor_registration"] = args.registration
     save_json(args.output / "summary.json", summary)
     print(json.dumps({"mean_iou": aggregate, "scored_cels": summary["scored_cels"]}, indent=2))
 

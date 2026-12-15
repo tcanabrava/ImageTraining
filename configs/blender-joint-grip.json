@@ -1,0 +1,11 @@
+{
+  "parent": "configs/blender-attachment-shortlists.json",
+  "seeds": [42, 43],
+  "steps": 800,
+  "batch_size": 32,
+  "check_every": 100,
+  "patch_side": 40,
+  "patch_fraction": 0.20,
+  "modes": ["coarse", "native"],
+  "protocol": "Same frozen relative-axis parent for each seed. Joint residual and confidence head at three grip hypotheses. Compare identical patch sampling from 80px and original body inputs. Select checkpoints by validation mean normalized grip and endpoint error, retain unmodified renderer and visibility. Compare visible IoU to parent per category and seed. Report grip, transverse grip, endpoint, direction, length and zero overlap. Test poses are isolated, no temporal interpolation."
+}

@@ -1,0 +1,284 @@
+{
+  "tracks_sha256": "31425bdbab746b99a8769004ef7df2a1b9eb1f1ad3f91915a7d964cd6ed8749e",
+  "revision": "fe76a0ca87ba41034c4aba4faa3e13650d57c540",
+  "config_sha256": "fe3aa7945c74e0c4bc17698ca37c09cb6528daa450bb3ad3d3075e9d57c98494",
+  "skipped": [
+    [
+      "sword-jackal",
+      "left",
+      "attack_chop",
+      "missing action"
+    ],
+    [
+      "sword-lider",
+      "left",
+      "attack_chop",
+      "missing action"
+    ],
+    [
+      "sword-jackal",
+      "right",
+      "attack_chop",
+      "missing action"
+    ],
+    [
+      "sword-lider",
+      "right",
+      "attack_chop",
+      "missing action"
+    ]
+  ],
+  "validation": {
+    "overall": {
+      "frames": 80,
+      "empty_targets": 0,
+      "tied": 36,
+      "multiple_peaks": 17,
+      "improved": 16,
+      "worse": 15,
+      "original": 0.28183843227139926,
+      "first": 0.2689142159567703,
+      "middle": 0.3234812145188663,
+      "plateau": 0.30174795838256335,
+      "best_tied_oracle": 0.34601991770665863
+    },
+    "action": {
+      "attack": {
+        "frames": 16,
+        "empty_targets": 0,
+        "tied": 6,
+        "multiple_peaks": 5,
+        "improved": 6,
+        "worse": 4,
+        "original": 0.28852849170152306,
+        "first": 0.2966790640005708,
+        "middle": 0.2961681132030146,
+        "plateau": 0.2964546593509972,
+        "best_tied_oracle": 0.3016885021101016
+      },
+      "attack_2hand": {
+        "frames": 16,
+        "empty_targets": 0,
+        "tied": 2,
+        "multiple_peaks": 2,
+        "improved": 4,
+        "worse": 4,
+        "original": 0.5016947893201772,
+        "first": 0.5016779202249537,
+        "middle": 0.5011824161722689,
+        "plateau": 0.5016779202249537,
+        "best_tied_oracle": 0.5016779202249537
+      },
+      "walk": {
+        "frames": 48,
+        "empty_targets": 0,
+        "tied": 28,
+        "multiple_peaks": 10,
+        "improved": 6,
+        "worse": 7,
+        "original": 0.2063229601117654,
+        "first": 0.18207136518610892,
+        "middle": 0.27335184773968274,
+        "plateau": 0.23686907077895528,
+        "best_tied_oracle": 0.30891105539941255
+      }
+    },
+    "item": {
+      "polearm-stab": {
+        "frames": 40,
+        "empty_targets": 0,
+        "tied": 16,
+        "multiple_peaks": 7,
+        "improved": 9,
+        "worse": 10,
+        "original": 0.38891102565961905,
+        "first": 0.3595649464267389,
+        "middle": 0.46978858208551794,
+        "plateau": 0.4249728834524844,
+        "best_tied_oracle": 0.4822957016061596
+      },
+      "sword-sandcutter": {
+        "frames": 40,
+        "empty_targets": 0,
+        "tied": 20,
+        "multiple_peaks": 10,
+        "improved": 7,
+        "worse": 5,
+        "original": 0.17476583888317956,
+        "first": 0.17826348548680163,
+        "middle": 0.1771738469522147,
+        "plateau": 0.1785230333126423,
+        "best_tied_oracle": 0.20974413380715767
+      }
+    }
+  },
+  "chop": {
+    "overall": {
+      "frames": 16,
+      "empty_targets": 0,
+      "tied": 4,
+      "multiple_peaks": 0,
+      "improved": 10,
+      "worse": 3,
+      "original": 0.4525730119851394,
+      "first": 0.47306046891527764,
+      "middle": 0.5103727626811939,
+      "plateau": 0.5103727626811939,
+      "best_tied_oracle": 0.5103727626811939
+    },
+    "action": {
+      "attack_chop": {
+        "frames": 16,
+        "empty_targets": 0,
+        "tied": 4,
+        "multiple_peaks": 0,
+        "improved": 10,
+        "worse": 3,
+        "original": 0.4525730119851394,
+        "first": 0.47306046891527764,
+        "middle": 0.5103727626811939,
+        "plateau": 0.5103727626811939,
+        "best_tied_oracle": 0.5103727626811939
+      }
+    },
+    "item": {
+      "axe-chop": {
+        "frames": 8,
+        "empty_targets": 0,
+        "tied": 2,
+        "multiple_peaks": 0,
+        "improved": 5,
+        "worse": 1,
+        "original": 0.2892975097595913,
+        "first": 0.3040540712482937,
+        "middle": 0.3220475509594235,
+        "plateau": 0.3220475509594235,
+        "best_tied_oracle": 0.3220475509594235
+      },
+      "sword-long": {
+        "frames": 8,
+        "empty_targets": 0,
+        "tied": 2,
+        "multiple_peaks": 0,
+        "improved": 5,
+        "worse": 2,
+        "original": 0.6158485142106875,
+        "first": 0.6420668665822616,
+        "middle": 0.6986979744029643,
+        "plateau": 0.6986979744029643,
+        "best_tied_oracle": 0.6986979744029643
+      }
+    }
+  },
+  "additional": {
+    "overall": {
+      "frames": 68,
+      "empty_targets": 2,
+      "tied": 40,
+      "multiple_peaks": 0,
+      "improved": 15,
+      "worse": 16,
+      "original": 0.3286524649977744,
+      "first": 0.33316624351835694,
+      "middle": 0.3309996600081763,
+      "plateau": 0.33064292204906454,
+      "best_tied_oracle": 0.34160157124534835
+    },
+    "nonempty": {
+      "frames": 66,
+      "empty_targets": 0,
+      "tied": 38,
+      "multiple_peaks": 0,
+      "improved": 15,
+      "worse": 16,
+      "original": 0.3386116306037676,
+      "first": 0.3432621902916405,
+      "middle": 0.3410299527356968,
+      "plateau": 0.3406624045353998,
+      "best_tied_oracle": 0.3519531340103589
+    },
+    "action": {
+      "attack": {
+        "frames": 24,
+        "empty_targets": 0,
+        "tied": 18,
+        "multiple_peaks": 0,
+        "improved": 5,
+        "worse": 4,
+        "original": 0.32428598406750997,
+        "first": 0.3232752265166932,
+        "middle": 0.32288853926940997,
+        "plateau": 0.3218777817185932,
+        "best_tied_oracle": 0.325695293516955
+      },
+      "attack_chop": {
+        "frames": 8,
+        "empty_targets": 2,
+        "tied": 4,
+        "multiple_peaks": 0,
+        "improved": 0,
+        "worse": 2,
+        "original": 0.16422558922558922,
+        "first": 0.16078736078736078,
+        "middle": 0.16078736078736078,
+        "plateau": 0.16078736078736078,
+        "best_tied_oracle": 0.16078736078736078
+      },
+      "walk": {
+        "frames": 36,
+        "empty_targets": 0,
+        "tied": 18,
+        "multiple_peaks": 0,
+        "improved": 10,
+        "worse": 10,
+        "original": 0.36810275801176967,
+        "first": 0.37806667323746523,
+        "middle": 0.374232029216424,
+        "plateau": 0.374232029216424,
+        "best_tied_oracle": 0.39238669205494114
+      }
+    },
+    "item": {
+      "dagger": {
+        "frames": 28,
+        "empty_targets": 2,
+        "tied": 16,
+        "multiple_peaks": 0,
+        "improved": 4,
+        "worse": 6,
+        "original": 0.6248623043919211,
+        "first": 0.6353082026747898,
+        "middle": 0.633850476727268,
+        "plateau": 0.6329793965878951,
+        "best_tied_oracle": 0.6361792828141627
+      },
+      "sword-jackal": {
+        "frames": 20,
+        "empty_targets": 0,
+        "tied": 12,
+        "multiple_peaks": 0,
+        "improved": 6,
+        "worse": 6,
+        "original": 0.12362609162956952,
+        "first": 0.12434052736848156,
+        "middle": 0.12065275539540282,
+        "plateau": 0.12065066405868474,
+        "best_tied_oracle": 0.12934894023681112
+      },
+      "sword-lider": {
+        "frames": 20,
+        "empty_targets": 0,
+        "tied": 12,
+        "multiple_peaks": 0,
+        "improved": 5,
+        "worse": 4,
+        "original": 0.11898506321417394,
+        "first": 0.11899321684922622,
+        "middle": 0.11735542121422146,
+        "plateau": 0.1173641156850814,
+        "best_tied_oracle": 0.1414454060575455
+      }
+    }
+  },
+  "passes": false
+}

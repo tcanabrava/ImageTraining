@@ -1,0 +1,9 @@
+{
+  "train_designs": ["arming-sword", "curved-falchion", "bearded-axe", "broad-axe", "kite-shield", "heater-shield"],
+  "validation_designs": ["leaf-sword", "small-hatchet", "round-boss-shield"],
+  "test_designs": ["tapered-longsword", "double-crescent-axe", "pavise-shield"],
+  "steps": 650,
+  "batch_size": 24,
+  "seeds": [42, 43],
+  "candidate_budget": 175
+}

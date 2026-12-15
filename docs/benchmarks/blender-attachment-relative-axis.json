@@ -1,0 +1,587 @@
+{
+  "training_updates_per_seed": 320,
+  "seeds": {
+    "42": {
+      "training": {
+        "split": {
+          "train": {
+            "examples": 9216,
+            "bodies": [
+              "train-00",
+              "train-01",
+              "train-02",
+              "train-03",
+              "train-04",
+              "train-05",
+              "train-06",
+              "train-07"
+            ],
+            "by_category": {
+              "sword": 3072,
+              "axe": 3072,
+              "shield": 3072
+            },
+            "by_clip": {
+              "clip-0": 576,
+              "clip-1": 576,
+              "clip-2": 576,
+              "clip-3": 576,
+              "geometry": 6912
+            }
+          },
+          "validation": {
+            "examples": 144,
+            "bodies": [
+              "validation-08",
+              "validation-09"
+            ],
+            "by_category": {
+              "sword": 48,
+              "shield": 48,
+              "axe": 48
+            },
+            "by_clip": {
+              "clip-0": 72,
+              "clip-1": 72
+            }
+          }
+        },
+        "seed": 42,
+        "best_validation_mean_error_px": 9.724368333816528,
+        "trace": [
+          {
+            "step": 1,
+            "training_loss": 0.34078484773635864,
+            "grip_error_px": 6.768514156341553,
+            "axis_endpoint_error_px": 20.107492446899414
+          },
+          {
+            "step": 100,
+            "training_loss": 0.17624619603157043,
+            "grip_error_px": 6.768514156341553,
+            "axis_endpoint_error_px": 13.80315113067627
+          },
+          {
+            "step": 200,
+            "training_loss": 0.16405968368053436,
+            "grip_error_px": 6.768514156341553,
+            "axis_endpoint_error_px": 12.971219062805176
+          },
+          {
+            "step": 300,
+            "training_loss": 0.25145453214645386,
+            "grip_error_px": 6.768514156341553,
+            "axis_endpoint_error_px": 12.680222511291504
+          },
+          {
+            "step": 320,
+            "training_loss": 0.11919662356376648,
+            "grip_error_px": 6.768514156341553,
+            "axis_endpoint_error_px": 13.452695846557617
+          }
+        ],
+        "axis_initialization_sha256": "16a481fb70784d501a69c3d162daf7db090d4e5d6ff0c1ffee540a04488aebd3"
+      },
+      "initial": {
+        "means": {
+          "all": {
+            "frames": 72,
+            "starting_amodal": 0.3191755606079574,
+            "learned_top_amodal": 0.28944289786486044,
+            "starting_visible": 0.30664356012113775,
+            "learned_top_visible": 0.2773879840254567,
+            "exact_attachment_amodal": 0.6607131313810687,
+            "grip_error_px": 13.184596414217053,
+            "endpoint_error_px": 40.42626602857165,
+            "best_local_amodal": 0.5061604181022225,
+            "best_wide_amodal": 0.4027453340436465,
+            "best_attachment_amodal": 0.460990818639628,
+            "best_learned_amodal": 0.5098923105282765,
+            "axis_angle_error_degrees": 13.923519072722103,
+            "axis_length_error_px": 31.01228227145653
+          },
+          "sword": {
+            "frames": 24,
+            "starting_amodal": 0.1129615435906912,
+            "learned_top_amodal": 0.1146768068500404,
+            "starting_visible": 0.09922210445411854,
+            "learned_top_visible": 0.1015903732571513,
+            "exact_attachment_amodal": 0.6017938854003827,
+            "grip_error_px": 16.68735788064585,
+            "endpoint_error_px": 64.42381189351869,
+            "best_local_amodal": 0.3534195005744919,
+            "best_wide_amodal": 0.2213975120981376,
+            "best_attachment_amodal": 0.2987611501456892,
+            "best_learned_amodal": 0.3775052198911599,
+            "axis_angle_error_degrees": 17.52860111924028,
+            "axis_length_error_px": 50.80081111172688
+          },
+          "axe": {
+            "frames": 24,
+            "starting_amodal": 0.11710250438623662,
+            "learned_top_amodal": 0.08741896502858973,
+            "starting_visible": 0.11233887201739542,
+            "learned_top_visible": 0.08199826037780683,
+            "exact_attachment_amodal": 0.4799810724738025,
+            "grip_error_px": 16.272114064502997,
+            "endpoint_error_px": 45.250710608093925,
+            "best_local_amodal": 0.3664045199394399,
+            "best_wide_amodal": 0.2445998678843132,
+            "best_attachment_amodal": 0.30219242173103233,
+            "best_learned_amodal": 0.3516357232888535,
+            "axis_angle_error_degrees": 17.08754180846618,
+            "axis_length_error_px": 29.091770521289607
+          },
+          "shield": {
+            "frames": 24,
+            "starting_amodal": 0.7274626338469443,
+            "learned_top_amodal": 0.6662329217159512,
+            "starting_visible": 0.7083697038918992,
+            "learned_top_visible": 0.6485753184414121,
+            "exact_attachment_amodal": 0.9003644362690209,
+            "grip_error_px": 6.594317297502314,
+            "endpoint_error_px": 11.604275584102345,
+            "best_local_amodal": 0.7986572337927355,
+            "best_wide_amodal": 0.7422386221484887,
+            "best_attachment_amodal": 0.7820188840421624,
+            "best_learned_amodal": 0.8005359884048161,
+            "axis_angle_error_degrees": 7.154414290459841,
+            "axis_length_error_px": 13.144265181353111
+          }
+        },
+        "checkpoint_sha256": "16a481fb70784d501a69c3d162daf7db090d4e5d6ff0c1ffee540a04488aebd3",
+        "selected_step": 650
+      },
+      "relative": {
+        "means": {
+          "all": {
+            "frames": 72,
+            "starting_amodal": 0.3191755606079574,
+            "learned_top_amodal": 0.3213907100708753,
+            "starting_visible": 0.30664356012113775,
+            "learned_top_visible": 0.3092032979075186,
+            "exact_attachment_amodal": 0.6607131313810687,
+            "grip_error_px": 13.184596414217053,
+            "endpoint_error_px": 39.17122504380809,
+            "best_local_amodal": 0.5061604181022225,
+            "best_wide_amodal": 0.4027453340436465,
+            "best_attachment_amodal": 0.460990818639628,
+            "best_learned_amodal": 0.521887938656172,
+            "axis_angle_error_degrees": 18.536819097082418,
+            "axis_length_error_px": 15.646042506632366
+          },
+          "sword": {
+            "frames": 24,
+            "starting_amodal": 0.1129615435906912,
+            "learned_top_amodal": 0.11596925177796565,
+            "starting_visible": 0.09922210445411854,
+            "learned_top_visible": 0.10390967419172535,
+            "exact_attachment_amodal": 0.6017938854003827,
+            "grip_error_px": 16.68735788064585,
+            "endpoint_error_px": 60.548087158589965,
+            "best_local_amodal": 0.3534195005744919,
+            "best_wide_amodal": 0.2213975120981376,
+            "best_attachment_amodal": 0.2987611501456892,
+            "best_learned_amodal": 0.37558080805909494,
+            "axis_angle_error_degrees": 24.60350342200881,
+            "axis_length_error_px": 25.952287100291198
+          },
+          "axe": {
+            "frames": 24,
+            "starting_amodal": 0.11710250438623662,
+            "learned_top_amodal": 0.1150948207789582,
+            "starting_visible": 0.11233887201739542,
+            "learned_top_visible": 0.11105184203527449,
+            "exact_attachment_amodal": 0.4799810724738025,
+            "grip_error_px": 16.272114064502997,
+            "endpoint_error_px": 44.108546758399136,
+            "best_local_amodal": 0.3664045199394399,
+            "best_wide_amodal": 0.2445998678843132,
+            "best_attachment_amodal": 0.30219242173103233,
+            "best_learned_amodal": 0.3691430087870578,
+            "axis_angle_error_degrees": 20.727450452256786,
+            "axis_length_error_px": 16.336502921015782
+          },
+          "shield": {
+            "frames": 24,
+            "starting_amodal": 0.7274626338469443,
+            "learned_top_amodal": 0.7331080576557019,
+            "starting_visible": 0.7083697038918992,
+            "learned_top_visible": 0.712648377495556,
+            "exact_attachment_amodal": 0.9003644362690209,
+            "grip_error_px": 6.594317297502314,
+            "endpoint_error_px": 12.857041214435169,
+            "best_local_amodal": 0.7986572337927355,
+            "best_wide_amodal": 0.7422386221484887,
+            "best_attachment_amodal": 0.7820188840421624,
+            "best_learned_amodal": 0.8209399991223633,
+            "axis_angle_error_degrees": 10.27950341698166,
+            "axis_length_error_px": 4.649337498590126
+          }
+        },
+        "checkpoint_sha256": "f82d86aab361f9d670841d9b77d61d79d74b588fe134e14dd548bd46219ee820",
+        "selected_step": 300
+      }
+    },
+    "43": {
+      "training": {
+        "split": {
+          "train": {
+            "examples": 9216,
+            "bodies": [
+              "train-00",
+              "train-01",
+              "train-02",
+              "train-03",
+              "train-04",
+              "train-05",
+              "train-06",
+              "train-07"
+            ],
+            "by_category": {
+              "sword": 3072,
+              "axe": 3072,
+              "shield": 3072
+            },
+            "by_clip": {
+              "clip-0": 576,
+              "clip-1": 576,
+              "clip-2": 576,
+              "clip-3": 576,
+              "geometry": 6912
+            }
+          },
+          "validation": {
+            "examples": 144,
+            "bodies": [
+              "validation-08",
+              "validation-09"
+            ],
+            "by_category": {
+              "sword": 48,
+              "shield": 48,
+              "axe": 48
+            },
+            "by_clip": {
+              "clip-0": 72,
+              "clip-1": 72
+            }
+          }
+        },
+        "seed": 43,
+        "best_validation_mean_error_px": 10.000454425811768,
+        "trace": [
+          {
+            "step": 1,
+            "training_loss": 0.2984248697757721,
+            "grip_error_px": 7.574441909790039,
+            "axis_endpoint_error_px": 19.490921020507812
+          },
+          {
+            "step": 100,
+            "training_loss": 0.2013980746269226,
+            "grip_error_px": 7.574441909790039,
+            "axis_endpoint_error_px": 12.426466941833496
+          },
+          {
+            "step": 200,
+            "training_loss": 0.21263083815574646,
+            "grip_error_px": 7.574441909790039,
+            "axis_endpoint_error_px": 15.337424278259277
+          },
+          {
+            "step": 300,
+            "training_loss": 0.14323031902313232,
+            "grip_error_px": 7.574441909790039,
+            "axis_endpoint_error_px": 14.061028480529785
+          },
+          {
+            "step": 320,
+            "training_loss": 0.14604434370994568,
+            "grip_error_px": 7.574441909790039,
+            "axis_endpoint_error_px": 14.60660457611084
+          }
+        ],
+        "axis_initialization_sha256": "b8d530979b43da5c782d6875442178a30db19fccde40121d4d085c912f381458"
+      },
+      "initial": {
+        "means": {
+          "all": {
+            "frames": 72,
+            "starting_amodal": 0.3191755606079574,
+            "learned_top_amodal": 0.28110120772710323,
+            "starting_visible": 0.30664356012113775,
+            "learned_top_visible": 0.268623179111953,
+            "exact_attachment_amodal": 0.6607131313810687,
+            "grip_error_px": 15.431705053474568,
+            "endpoint_error_px": 45.200047203668525,
+            "best_local_amodal": 0.5061604181022225,
+            "best_wide_amodal": 0.4027453340436465,
+            "best_attachment_amodal": 0.460990818639628,
+            "best_learned_amodal": 0.5153049308951817,
+            "axis_angle_error_degrees": 14.227415545169745,
+            "axis_length_error_px": 30.662890135445146
+          },
+          "sword": {
+            "frames": 24,
+            "starting_amodal": 0.1129615435906912,
+            "learned_top_amodal": 0.1169742560111172,
+            "starting_visible": 0.09922210445411854,
+            "learned_top_visible": 0.10614646815820362,
+            "exact_attachment_amodal": 0.6017938854003827,
+            "grip_error_px": 18.927343721885407,
+            "endpoint_error_px": 71.34390252531114,
+            "best_local_amodal": 0.3534195005744919,
+            "best_wide_amodal": 0.2213975120981376,
+            "best_attachment_amodal": 0.2987611501456892,
+            "best_learned_amodal": 0.38827256849404174,
+            "axis_angle_error_degrees": 18.609230185438314,
+            "axis_length_error_px": 49.99354847469818
+          },
+          "axe": {
+            "frames": 24,
+            "starting_amodal": 0.11710250438623662,
+            "learned_top_amodal": 0.0636425150671874,
+            "starting_visible": 0.11233887201739542,
+            "learned_top_visible": 0.05809422777231238,
+            "exact_attachment_amodal": 0.4799810724738025,
+            "grip_error_px": 19.583882227188752,
+            "endpoint_error_px": 52.5211194135016,
+            "best_local_amodal": 0.3664045199394399,
+            "best_wide_amodal": 0.2445998678843132,
+            "best_attachment_amodal": 0.30219242173103233,
+            "best_learned_amodal": 0.35211130499381316,
+            "axis_angle_error_degrees": 17.454109820676578,
+            "axis_length_error_px": 28.561997723494045
+          },
+          "shield": {
+            "frames": 24,
+            "starting_amodal": 0.7274626338469443,
+            "learned_top_amodal": 0.662686852103005,
+            "starting_visible": 0.7083697038918992,
+            "learned_top_visible": 0.6416288414053429,
+            "exact_attachment_amodal": 0.9003644362690209,
+            "grip_error_px": 7.783889211349543,
+            "endpoint_error_px": 11.73511967219285,
+            "best_local_amodal": 0.7986572337927355,
+            "best_wide_amodal": 0.7422386221484887,
+            "best_attachment_amodal": 0.7820188840421624,
+            "best_learned_amodal": 0.80553091919769,
+            "axis_angle_error_degrees": 6.6189066293943375,
+            "axis_length_error_px": 13.433124208143207
+          }
+        },
+        "checkpoint_sha256": "b8d530979b43da5c782d6875442178a30db19fccde40121d4d085c912f381458",
+        "selected_step": 600
+      },
+      "relative": {
+        "means": {
+          "all": {
+            "frames": 72,
+            "starting_amodal": 0.3191755606079574,
+            "learned_top_amodal": 0.32724623092569244,
+            "starting_visible": 0.30664356012113775,
+            "learned_top_visible": 0.3137005745464078,
+            "exact_attachment_amodal": 0.6607131313810687,
+            "grip_error_px": 15.431705053474568,
+            "endpoint_error_px": 48.42377332787805,
+            "best_local_amodal": 0.5061604181022225,
+            "best_wide_amodal": 0.4027453340436465,
+            "best_attachment_amodal": 0.460990818639628,
+            "best_learned_amodal": 0.5141051897480763,
+            "axis_angle_error_degrees": 20.680635144467683,
+            "axis_length_error_px": 15.596335368311701
+          },
+          "sword": {
+            "frames": 24,
+            "starting_amodal": 0.1129615435906912,
+            "learned_top_amodal": 0.14499857399580168,
+            "starting_visible": 0.09922210445411854,
+            "learned_top_visible": 0.13406992674911708,
+            "exact_attachment_amodal": 0.6017938854003827,
+            "grip_error_px": 18.927343721885407,
+            "endpoint_error_px": 72.89761282453986,
+            "best_local_amodal": 0.3534195005744919,
+            "best_wide_amodal": 0.2213975120981376,
+            "best_attachment_amodal": 0.2987611501456892,
+            "best_learned_amodal": 0.3707407345658764,
+            "axis_angle_error_degrees": 27.456336491163295,
+            "axis_length_error_px": 26.52493898449032
+          },
+          "axe": {
+            "frames": 24,
+            "starting_amodal": 0.11710250438623662,
+            "learned_top_amodal": 0.11736027998669304,
+            "starting_visible": 0.11233887201739542,
+            "learned_top_visible": 0.11156680448310133,
+            "exact_attachment_amodal": 0.4799810724738025,
+            "grip_error_px": 19.583882227188752,
+            "endpoint_error_px": 55.32191366636489,
+            "best_local_amodal": 0.3664045199394399,
+            "best_wide_amodal": 0.2445998678843132,
+            "best_attachment_amodal": 0.30219242173103233,
+            "best_learned_amodal": 0.35340621289033214,
+            "axis_angle_error_degrees": 23.588793828297185,
+            "axis_length_error_px": 15.975204723385671
+          },
+          "shield": {
+            "frames": 24,
+            "starting_amodal": 0.7274626338469443,
+            "learned_top_amodal": 0.7193798387945827,
+            "starting_visible": 0.7083697038918992,
+            "learned_top_visible": 0.6954649924070051,
+            "exact_attachment_amodal": 0.9003644362690209,
+            "grip_error_px": 7.783889211349543,
+            "endpoint_error_px": 17.051793492729395,
+            "best_local_amodal": 0.7986572337927355,
+            "best_wide_amodal": 0.7422386221484887,
+            "best_attachment_amodal": 0.7820188840421624,
+            "best_learned_amodal": 0.8181686217880204,
+            "axis_angle_error_degrees": 10.996775113942581,
+            "axis_length_error_px": 4.288862397059109
+          }
+        },
+        "checkpoint_sha256": "d08a0d7ae6585bc7875771588f982679843e34bb6f966d9f9547a8a02e668517",
+        "selected_step": 100
+      }
+    }
+  },
+  "means_across_seeds": {
+    "all": {
+      "endpoint_error_px": {
+        "initial": 42.81315661612009,
+        "relative": 43.79749918584307
+      },
+      "grip_error_px": {
+        "initial": 14.30815073384581,
+        "relative": 14.30815073384581
+      },
+      "starting_visible": {
+        "initial": 0.30664356012113775,
+        "relative": 0.30664356012113775
+      },
+      "learned_top_visible": {
+        "initial": 0.27300558156870486,
+        "relative": 0.3114519362269632
+      },
+      "best_local_amodal": {
+        "initial": 0.5061604181022225,
+        "relative": 0.5061604181022225
+      },
+      "best_learned_amodal": {
+        "initial": 0.5125986207117291,
+        "relative": 0.5179965642021241
+      },
+      "axis_angle_error_degrees": {
+        "initial": 14.075467308945925,
+        "relative": 19.60872712077505
+      },
+      "axis_length_error_px": {
+        "initial": 30.83758620345084,
+        "relative": 15.621188937472034
+      }
+    },
+    "sword": {
+      "endpoint_error_px": {
+        "initial": 67.88385720941491,
+        "relative": 66.72284999156491
+      },
+      "grip_error_px": {
+        "initial": 17.807350801265628,
+        "relative": 17.807350801265628
+      },
+      "starting_visible": {
+        "initial": 0.09922210445411854,
+        "relative": 0.09922210445411854
+      },
+      "learned_top_visible": {
+        "initial": 0.10386842070767746,
+        "relative": 0.11898980047042121
+      },
+      "best_local_amodal": {
+        "initial": 0.3534195005744919,
+        "relative": 0.3534195005744919
+      },
+      "best_learned_amodal": {
+        "initial": 0.38288889419260086,
+        "relative": 0.3731607713124857
+      },
+      "axis_angle_error_degrees": {
+        "initial": 18.0689156523393,
+        "relative": 26.029919956586053
+      },
+      "axis_length_error_px": {
+        "initial": 50.39717979321253,
+        "relative": 26.23861304239076
+      }
+    },
+    "axe": {
+      "endpoint_error_px": {
+        "initial": 48.88591501079776,
+        "relative": 49.71523021238201
+      },
+      "grip_error_px": {
+        "initial": 17.927998145845876,
+        "relative": 17.927998145845876
+      },
+      "starting_visible": {
+        "initial": 0.11233887201739542,
+        "relative": 0.11233887201739542
+      },
+      "learned_top_visible": {
+        "initial": 0.0700462440750596,
+        "relative": 0.11130932325918791
+      },
+      "best_local_amodal": {
+        "initial": 0.3664045199394399,
+        "relative": 0.3664045199394399
+      },
+      "best_learned_amodal": {
+        "initial": 0.35187351414133333,
+        "relative": 0.36127461083869494
+      },
+      "axis_angle_error_degrees": {
+        "initial": 17.27082581457138,
+        "relative": 22.158122140276987
+      },
+      "axis_length_error_px": {
+        "initial": 28.826884122391824,
+        "relative": 16.155853822200726
+      }
+    },
+    "shield": {
+      "endpoint_error_px": {
+        "initial": 11.669697628147597,
+        "relative": 14.954417353582283
+      },
+      "grip_error_px": {
+        "initial": 7.189103254425929,
+        "relative": 7.189103254425929
+      },
+      "starting_visible": {
+        "initial": 0.7083697038918992,
+        "relative": 0.7083697038918992
+      },
+      "learned_top_visible": {
+        "initial": 0.6451020799233775,
+        "relative": 0.7040566849512806
+      },
+      "best_local_amodal": {
+        "initial": 0.7986572337927355,
+        "relative": 0.7986572337927355
+      },
+      "best_learned_amodal": {
+        "initial": 0.8030334538012531,
+        "relative": 0.8195543104551919
+      },
+      "axis_angle_error_degrees": {
+        "initial": 6.886660459927089,
+        "relative": 10.63813926546212
+      },
+      "axis_length_error_px": {
+        "initial": 13.288694694748159,
+        "relative": 4.469099947824617
+      }
+    }
+  }
+}
