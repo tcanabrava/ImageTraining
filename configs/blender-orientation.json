@@ -1,0 +1,10 @@
+{
+  "seeds": [42, 43],
+  "angle_degrees": 15,
+  "candidate_budget": 3,
+  "training_phase_stride": 4,
+  "steps": 400,
+  "batch_size": 32,
+  "margins": [0.0, 0.02, 0.05, 0.1, 1.0],
+  "protocol": "Compare three original joint locations versus the strongest local heatmap peak at 0 and +/-15 degrees, keeping grip and projected length fixed. Use the same frozen native joint model for both. Train separate selectors on visible IoU distributions of rendered clip frames, two phases per eight-frame clip, cycling by body, view and clip. Select margin per bank across both seeds by validation visible IoU relative to the strongest peak. Use the higher validation bank on the 72 regression frames and report both banks. Keep test targets out of prediction and policy choice."
+}

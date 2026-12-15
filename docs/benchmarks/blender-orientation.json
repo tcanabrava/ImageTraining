@@ -1,0 +1,697 @@
+{
+  "calibration": {
+    "settings": {
+      "seeds": [
+        42,
+        43
+      ],
+      "angle_degrees": 15,
+      "candidate_budget": 3,
+      "training_phase_stride": 4,
+      "steps": 400,
+      "batch_size": 32,
+      "margins": [
+        0.0,
+        0.02,
+        0.05,
+        0.1,
+        1.0
+      ],
+      "protocol": "Compare three original joint locations versus the strongest local heatmap peak at 0 and +/-15 degrees, keeping grip and projected length fixed. Use the same frozen native joint model for both. Train separate selectors on visible IoU distributions of rendered clip frames, two phases per eight-frame clip, cycling by body, view and clip. Select margin per bank across both seeds by validation visible IoU relative to the strongest peak. Use the higher validation bank on the 72 regression frames and report both banks. Keep test targets out of prediction and policy choice."
+    },
+    "train_hash": "dc1b884ff9da06a3435396590d94a1f2204f488e7d0803af7391a616cd33c1bf",
+    "valid_hash": "b47f325846302afa5101e42cff6469cefd0105d347d894b816318a2d54972336",
+    "banks": {
+      "location": {
+        "selected": {
+          "margin": 0.0,
+          "visible": 0.37266357997852734,
+          "changes": 132
+        },
+        "trials": [
+          {
+            "margin": 0.0,
+            "visible": 0.37266357997852734,
+            "changes": 132
+          },
+          {
+            "margin": 0.02,
+            "visible": 0.3659681659362391,
+            "changes": 33
+          },
+          {
+            "margin": 0.05,
+            "visible": 0.36853380577925876,
+            "changes": 2
+          },
+          {
+            "margin": 0.1,
+            "visible": 0.36827089698084586,
+            "changes": 1
+          },
+          {
+            "margin": 1.0,
+            "visible": 0.3686951219540399,
+            "changes": 0
+          }
+        ],
+        "sha256": "e85a0049364fad529581737d1155950177c040baec4ee76dce56708cef5b7a0c"
+      },
+      "orientation": {
+        "selected": {
+          "margin": 0.0,
+          "visible": 0.36937310077714813,
+          "changes": 15
+        },
+        "trials": [
+          {
+            "margin": 0.0,
+            "visible": 0.36937310077714813,
+            "changes": 15
+          },
+          {
+            "margin": 0.02,
+            "visible": 0.3668774793953598,
+            "changes": 9
+          },
+          {
+            "margin": 0.05,
+            "visible": 0.36841083231003924,
+            "changes": 4
+          },
+          {
+            "margin": 0.1,
+            "visible": 0.3686951219540399,
+            "changes": 0
+          },
+          {
+            "margin": 1.0,
+            "visible": 0.3686951219540399,
+            "changes": 0
+          }
+        ],
+        "sha256": "91feb01eacec780fbe1cc794de6e0d2175b1af82ea07843bb9892ba7899b9eb6"
+      }
+    },
+    "policy": "location"
+  },
+  "train": {
+    "overall": {
+      "count": 1152,
+      "central": 0.4376058810361238,
+      "location": {
+        "visible": 0.4474846484309075,
+        "best": 0.47782422220810583,
+        "opportunities": 600,
+        "changed": 544,
+        "improved": 300,
+        "worse": 234,
+        "zero": 14,
+        "all_zero": 4
+      },
+      "orientation": {
+        "visible": 0.4428356539772858,
+        "best": 0.49558042682410974,
+        "opportunities": 544,
+        "changed": 134,
+        "improved": 85,
+        "worse": 45,
+        "zero": 17,
+        "all_zero": 10
+      }
+    },
+    "bank_sha256": "dc1b884ff9da06a3435396590d94a1f2204f488e7d0803af7391a616cd33c1bf",
+    "seed": {
+      "42": {
+        "count": 576,
+        "central": 0.44346140159378,
+        "location": {
+          "visible": 0.4492623955575798,
+          "best": 0.47521630664858816,
+          "opportunities": 279,
+          "changed": 289,
+          "improved": 145,
+          "worse": 137,
+          "zero": 7,
+          "all_zero": 1
+        },
+        "orientation": {
+          "visible": 0.44796562481971913,
+          "best": 0.49613324429087713,
+          "opportunities": 258,
+          "changed": 52,
+          "improved": 36,
+          "worse": 15,
+          "zero": 6,
+          "all_zero": 2
+        }
+      },
+      "43": {
+        "count": 576,
+        "central": 0.43175036047846765,
+        "location": {
+          "visible": 0.44570690130423524,
+          "best": 0.4804321377676235,
+          "opportunities": 321,
+          "changed": 255,
+          "improved": 155,
+          "worse": 97,
+          "zero": 7,
+          "all_zero": 3
+        },
+        "orientation": {
+          "visible": 0.4377056831348525,
+          "best": 0.4950276093573424,
+          "opportunities": 286,
+          "changed": 82,
+          "improved": 49,
+          "worse": 30,
+          "zero": 11,
+          "all_zero": 8
+        }
+      }
+    },
+    "category": {
+      "axe": {
+        "count": 384,
+        "central": 0.27008513878122664,
+        "location": {
+          "visible": 0.2827878190800031,
+          "best": 0.3174529404237403,
+          "opportunities": 196,
+          "changed": 187,
+          "improved": 102,
+          "worse": 76,
+          "zero": 10,
+          "all_zero": 3
+        },
+        "orientation": {
+          "visible": 0.27516387041094936,
+          "best": 0.3365376774279849,
+          "opportunities": 205,
+          "changed": 73,
+          "improved": 45,
+          "worse": 24,
+          "zero": 12,
+          "all_zero": 5
+        }
+      },
+      "shield": {
+        "count": 384,
+        "central": 0.7096070193394952,
+        "location": {
+          "visible": 0.7108104256780854,
+          "best": 0.7209698443067485,
+          "opportunities": 216,
+          "changed": 163,
+          "improved": 93,
+          "worse": 69,
+          "zero": 0,
+          "all_zero": 0
+        },
+        "orientation": {
+          "visible": 0.7089737535777643,
+          "best": 0.7234030749063711,
+          "opportunities": 126,
+          "changed": 8,
+          "improved": 2,
+          "worse": 6,
+          "zero": 0,
+          "all_zero": 0
+        }
+      },
+      "sword": {
+        "count": 384,
+        "central": 0.33312548498764966,
+        "location": {
+          "visible": 0.3488557005346341,
+          "best": 0.3950498818938286,
+          "opportunities": 188,
+          "changed": 194,
+          "improved": 105,
+          "worse": 89,
+          "zero": 4,
+          "all_zero": 1
+        },
+        "orientation": {
+          "visible": 0.3443693379431437,
+          "best": 0.4268005281379732,
+          "opportunities": 213,
+          "changed": 53,
+          "improved": 38,
+          "worse": 15,
+          "zero": 5,
+          "all_zero": 5
+        }
+      }
+    }
+  },
+  "validation": {
+    "overall": {
+      "count": 288,
+      "central": 0.36869512195404,
+      "location": {
+        "visible": 0.3726635799785273,
+        "best": 0.4211511261626001,
+        "opportunities": 162,
+        "changed": 132,
+        "improved": 63,
+        "worse": 67,
+        "zero": 9,
+        "all_zero": 3
+      },
+      "orientation": {
+        "visible": 0.36937310077714813,
+        "best": 0.437065077758227,
+        "opportunities": 187,
+        "changed": 15,
+        "improved": 9,
+        "worse": 6,
+        "zero": 11,
+        "all_zero": 6
+      }
+    },
+    "bank_sha256": "b47f325846302afa5101e42cff6469cefd0105d347d894b816318a2d54972336",
+    "seed": {
+      "42": {
+        "count": 144,
+        "central": 0.38278552514482883,
+        "location": {
+          "visible": 0.3808465014842248,
+          "best": 0.4227365980311839,
+          "opportunities": 77,
+          "changed": 53,
+          "improved": 26,
+          "worse": 27,
+          "zero": 3,
+          "all_zero": 1
+        },
+        "orientation": {
+          "visible": 0.38269664067048387,
+          "best": 0.45473498705805476,
+          "opportunities": 90,
+          "changed": 4,
+          "improved": 2,
+          "worse": 2,
+          "zero": 3,
+          "all_zero": 1
+        }
+      },
+      "43": {
+        "count": 144,
+        "central": 0.35460471876325106,
+        "location": {
+          "visible": 0.36448065847282984,
+          "best": 0.4195656542940163,
+          "opportunities": 85,
+          "changed": 79,
+          "improved": 37,
+          "worse": 40,
+          "zero": 6,
+          "all_zero": 2
+        },
+        "orientation": {
+          "visible": 0.3560495608838124,
+          "best": 0.41939516845839925,
+          "opportunities": 97,
+          "changed": 11,
+          "improved": 7,
+          "worse": 4,
+          "zero": 8,
+          "all_zero": 5
+        }
+      }
+    },
+    "category": {
+      "axe": {
+        "count": 96,
+        "central": 0.17372789246001863,
+        "location": {
+          "visible": 0.16628202794427746,
+          "best": 0.2132772562085805,
+          "opportunities": 56,
+          "changed": 44,
+          "improved": 20,
+          "worse": 23,
+          "zero": 4,
+          "all_zero": 2
+        },
+        "orientation": {
+          "visible": 0.1754750665304696,
+          "best": 0.2519829506902772,
+          "opportunities": 71,
+          "changed": 12,
+          "improved": 8,
+          "worse": 4,
+          "zero": 6,
+          "all_zero": 3
+        }
+      },
+      "shield": {
+        "count": 96,
+        "central": 0.6911721241993241,
+        "location": {
+          "visible": 0.6889089126614437,
+          "best": 0.7041254253941569,
+          "opportunities": 44,
+          "changed": 40,
+          "improved": 16,
+          "worse": 24,
+          "zero": 0,
+          "all_zero": 0
+        },
+        "orientation": {
+          "visible": 0.6911721241993241,
+          "best": 0.7044844092375583,
+          "opportunities": 58,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "zero": 0,
+          "all_zero": 0
+        }
+      },
+      "sword": {
+        "count": 96,
+        "central": 0.24118534920277712,
+        "location": {
+          "visible": 0.26279979932986064,
+          "best": 0.34605069688506296,
+          "opportunities": 62,
+          "changed": 48,
+          "improved": 27,
+          "worse": 20,
+          "zero": 5,
+          "all_zero": 1
+        },
+        "orientation": {
+          "visible": 0.24147211160165066,
+          "best": 0.3547278733468455,
+          "opportunities": 58,
+          "changed": 3,
+          "improved": 1,
+          "worse": 2,
+          "zero": 5,
+          "all_zero": 3
+        }
+      }
+    }
+  },
+  "test": {
+    "overall": {
+      "count": 144,
+      "central": 0.36981280574744896,
+      "location": {
+        "visible": 0.3653064335788589,
+        "best": 0.3911919895232335,
+        "opportunities": 65,
+        "changed": 81,
+        "improved": 35,
+        "worse": 40,
+        "zero": 11,
+        "all_zero": 5
+      },
+      "orientation": {
+        "visible": 0.36112659332667946,
+        "best": 0.41389397506928816,
+        "opportunities": 72,
+        "changed": 19,
+        "improved": 4,
+        "worse": 10,
+        "zero": 10,
+        "all_zero": 9
+      }
+    },
+    "bank_sha256": "3d3284cab978ca6ba80e2e24204e18dee815846eb174c9203edae033984580ea",
+    "seed": {
+      "42": {
+        "count": 72,
+        "central": 0.35741556337722086,
+        "location": {
+          "visible": 0.34948512067276516,
+          "best": 0.3775435786783894,
+          "opportunities": 32,
+          "changed": 37,
+          "improved": 16,
+          "worse": 19,
+          "zero": 2,
+          "all_zero": 2
+        },
+        "orientation": {
+          "visible": 0.35787222486378584,
+          "best": 0.4104174972035562,
+          "opportunities": 42,
+          "changed": 6,
+          "improved": 2,
+          "worse": 2,
+          "zero": 2,
+          "all_zero": 2
+        }
+      },
+      "43": {
+        "count": 72,
+        "central": 0.38221004811767706,
+        "location": {
+          "visible": 0.3811277464849526,
+          "best": 0.40484040036807756,
+          "opportunities": 33,
+          "changed": 44,
+          "improved": 19,
+          "worse": 21,
+          "zero": 9,
+          "all_zero": 3
+        },
+        "orientation": {
+          "visible": 0.3643809617895731,
+          "best": 0.4173704529350201,
+          "opportunities": 30,
+          "changed": 13,
+          "improved": 2,
+          "worse": 8,
+          "zero": 8,
+          "all_zero": 7
+        }
+      }
+    },
+    "category": {
+      "axe": {
+        "count": 48,
+        "central": 0.1876934230500532,
+        "location": {
+          "visible": 0.18794000229068128,
+          "best": 0.21273954487791538,
+          "opportunities": 21,
+          "changed": 26,
+          "improved": 12,
+          "worse": 11,
+          "zero": 5,
+          "all_zero": 3
+        },
+        "orientation": {
+          "visible": 0.1775471709950623,
+          "best": 0.2358565646610616,
+          "opportunities": 26,
+          "changed": 10,
+          "improved": 2,
+          "worse": 5,
+          "zero": 5,
+          "all_zero": 5
+        }
+      },
+      "shield": {
+        "count": 48,
+        "central": 0.7453105737347817,
+        "location": {
+          "visible": 0.7438625758627003,
+          "best": 0.7622129323888074,
+          "opportunities": 27,
+          "changed": 28,
+          "improved": 13,
+          "worse": 15,
+          "zero": 0,
+          "all_zero": 0
+        },
+        "orientation": {
+          "visible": 0.7449110309016096,
+          "best": 0.7602974869322066,
+          "opportunities": 14,
+          "changed": 1,
+          "improved": 0,
+          "worse": 1,
+          "zero": 0,
+          "all_zero": 0
+        }
+      },
+      "sword": {
+        "count": 48,
+        "central": 0.17643442045751198,
+        "location": {
+          "visible": 0.16411672258319507,
+          "best": 0.1986234913029777,
+          "opportunities": 17,
+          "changed": 27,
+          "improved": 10,
+          "worse": 14,
+          "zero": 6,
+          "all_zero": 2
+        },
+        "orientation": {
+          "visible": 0.16092157808336646,
+          "best": 0.24552787361459627,
+          "opportunities": 32,
+          "changed": 8,
+          "improved": 2,
+          "worse": 4,
+          "zero": 5,
+          "all_zero": 4
+        }
+      }
+    },
+    "pose": {
+      "advance": {
+        "count": 24,
+        "central": 0.49421692199485195,
+        "location": {
+          "visible": 0.46466736653407553,
+          "best": 0.5181491884075599,
+          "opportunities": 8,
+          "changed": 18,
+          "improved": 5,
+          "worse": 13,
+          "zero": 0,
+          "all_zero": 0
+        },
+        "orientation": {
+          "visible": 0.4780256989925353,
+          "best": 0.5350807322262358,
+          "opportunities": 9,
+          "changed": 2,
+          "improved": 0,
+          "worse": 2,
+          "zero": 0,
+          "all_zero": 0
+        }
+      },
+      "cross-body": {
+        "count": 24,
+        "central": 0.3469564383879913,
+        "location": {
+          "visible": 0.3461248679427122,
+          "best": 0.3602326695149456,
+          "opportunities": 9,
+          "changed": 12,
+          "improved": 8,
+          "worse": 4,
+          "zero": 0,
+          "all_zero": 0
+        },
+        "orientation": {
+          "visible": 0.3469564383879913,
+          "best": 0.3965996821574863,
+          "opportunities": 14,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "zero": 0,
+          "all_zero": 0
+        }
+      },
+      "low-guard": {
+        "count": 24,
+        "central": 0.38349058685314175,
+        "location": {
+          "visible": 0.3862701783229382,
+          "best": 0.4127519126202752,
+          "opportunities": 14,
+          "changed": 14,
+          "improved": 8,
+          "worse": 6,
+          "zero": 0,
+          "all_zero": 0
+        },
+        "orientation": {
+          "visible": 0.38243372862616376,
+          "best": 0.4213907067269478,
+          "opportunities": 14,
+          "changed": 7,
+          "improved": 3,
+          "worse": 4,
+          "zero": 0,
+          "all_zero": 0
+        }
+      },
+      "raised": {
+        "count": 24,
+        "central": 0.2933117924799319,
+        "location": {
+          "visible": 0.284527514038216,
+          "best": 0.30495247044765456,
+          "opportunities": 10,
+          "changed": 7,
+          "improved": 1,
+          "worse": 6,
+          "zero": 3,
+          "all_zero": 0
+        },
+        "orientation": {
+          "visible": 0.2933117924799319,
+          "best": 0.35138976659077936,
+          "opportunities": 14,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "zero": 2,
+          "all_zero": 2
+        }
+      },
+      "recover": {
+        "count": 24,
+        "central": 0.29078067897039234,
+        "location": {
+          "visible": 0.2907160592685265,
+          "best": 0.30854465351682425,
+          "opportunities": 14,
+          "changed": 17,
+          "improved": 7,
+          "worse": 4,
+          "zero": 8,
+          "all_zero": 5
+        },
+        "orientation": {
+          "visible": 0.293340692396975,
+          "best": 0.31070517371683515,
+          "opportunities": 11,
+          "changed": 6,
+          "improved": 1,
+          "worse": 0,
+          "zero": 8,
+          "all_zero": 7
+        }
+      },
+      "turn": {
+        "count": 24,
+        "central": 0.4101204157983845,
+        "location": {
+          "visible": 0.4195326153666848,
+          "best": 0.44252104263214154,
+          "opportunities": 10,
+          "changed": 13,
+          "improved": 6,
+          "worse": 7,
+          "zero": 0,
+          "all_zero": 0
+        },
+        "orientation": {
+          "visible": 0.37269120907647946,
+          "best": 0.46819778899744446,
+          "opportunities": 10,
+          "changed": 4,
+          "improved": 0,
+          "worse": 4,
+          "zero": 0,
+          "all_zero": 0
+        }
+      }
+    }
+  }
+}
