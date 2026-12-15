@@ -55,7 +55,7 @@ def angle_error(estimated, truth):
     return abs((estimated - truth + 180) % 360 - 180)
 
 
-def twists(dataset, records, cfg, motions, destination):
+def twist_samples(dataset, records, motions):
     groups = defaultdict(list)
     for r, _ in dataset[-1]:
         a, b = motions[r["clip"]]
@@ -78,9 +78,14 @@ def twists(dataset, records, cfg, motions, destination):
                     design=name,
                     motion=motion,
                     truth=truth,
-                    estimates={m: turn(first[m][2:], last[m][2:]) for m in methods(cfg)},
+                    estimates={m: turn(first[m][2:], last[m][2:]) for m in first},
                 )
             )
+    return samples
+
+
+def twists(dataset, records, cfg, motions, destination):
+    samples = twist_samples(dataset, records, motions)
     save_json(destination / "turns.json", samples)
 
     def combined(rows):

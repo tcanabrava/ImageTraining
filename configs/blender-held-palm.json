@@ -1,0 +1,16 @@
+{
+  "seeds": [42,43],
+  "shrink": 0.5,
+  "profiles": [[0.38,0.54,0.47,0.46],[0.61,0.43,0.69,0.58]],
+  "views": {"front": [-0.12,-4.5,1.37],"quarter": [-2.84,-3.76,1.36]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 4,
+  "motions": {
+    "low": [[7,-25,30,-0.46,-18,19,-37,10,-8,12],[7,-25,30,0.46,-18,19,-37,10,-8,12]],
+    "across": [[-31,44,49,-0.46,-26,-17,-45,4,21,6],[-31,44,49,0.46,-26,-17,-45,4,21,6]],
+    "high": [[-61,-22,39,-0.46,-34,9,-35,-5,-11,11],[-61,-22,39,0.46,-34,9,-35,-5,-11,11]],
+    "advance": [[-11,6,21,-0.06,-14,4,-21,-3,10,21],[-34,25,46,0.36,-23,-12,-46,6,21,-10]],
+    "recover": [[-10,46,54,0.38,-17,-17,-41,7,17,7],[17,38,33,0.29,-16,-23,-33,6,10,-14]]
+  },
+  "protocol": "Compare paired-80 refiners trained on four encoder-held bodies versus four seen bodies at step 800, matched within each frozen fold and seed. Primary metric is mean visible IoU over the four cells. Also test training on all eight, halving grip corrections with fixed axes, averaging the two folds per seed, and the original full-data paired-80. Diagnose misses and center errors below 0.025, below 0.05 and above in image units. Replay the crop experiment cohort. No selection on either cohort."
+}

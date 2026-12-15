@@ -61,7 +61,7 @@ An [exploratory rule](../scripts/check_center_gate.py) uses the shift-trained he
 * On the new set it switched 208 times and caught only 48 of the 168 large initial errors. It scored 16.06% with 126 complete misses. On the earlier set it scored 20.29% and caught 56 of 200 large errors.
 * Supplying true initial error and switching only at 5% or above would give 16.87% and 92 misses on the new set. This comparison uses labels. It is neither deployable nor an upper bound on other routing rules.
 
-The next useful test is to generate natural placement errors from a second encoder on held-out training profiles. Preserve the joint distribution of heatmap, local features and predicted center. Compare training on those errors against artificial shifts, with separate measurements for initially accurate grips and large misses.
+The [follow-up experiment](HELD_PALM.md) compares these artificial shifts with natural errors from encoders that held out each training body. It also measures how halving the grip correction affects each group.
 
 ## Protocol and reproduction
 

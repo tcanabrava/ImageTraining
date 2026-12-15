@@ -124,8 +124,8 @@ def labels(data):
     return torch.stack([torch.tensor(points(r["parts"][0], size), dtype=torch.float32) for r, _ in pairs])
 
 
-def load_parent(seed):
-    path = PARENT / f"seed-{seed}" / "attachment.pt"
+def load_parent(seed, path=None):
+    path = path or PARENT / f"seed-{seed}" / "attachment.pt"
     state = torch.load(path, map_location="cpu", weights_only=True)
     model = RelativeAxisHeatmaps().eval()
     model.load_state_dict(state["model"])

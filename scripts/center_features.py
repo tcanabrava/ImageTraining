@@ -68,6 +68,10 @@ def choose(indices, count, probability, generator):
 
 def make_augment(data, cfg):
     pack = torch.load(OUTPUT / f"crops-{data['seed']}.pt", weights_only=True, map_location="cpu")
+    return augment_from_pack(data, cfg, pack)
+
+
+def augment_from_pack(data, cfg, pack):
     if pack["config"] != cfg or pack["parent_sha256"] != data["parent_sha256"]:
         raise ValueError("Unmatched crops")
     n, k = pack["centers"].shape[:2]

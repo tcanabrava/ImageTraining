@@ -68,6 +68,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--centers", action="store_true", help="Render the separate crop perturbation cohort."
     )
+    parser.add_argument("--held-palm", action="store_true", help="Render the encoder holdout experiment.")
     parser.add_argument("profiles", type=int, nargs="*")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
@@ -77,3 +78,5 @@ if __name__ == "__main__":
         fresh(CFG, ROOT)
     if args.centers:
         fresh(json.loads(Path("configs/blender-centers.json").read_text()), Path("runs/blender-centers"))
+    if args.held_palm:
+        fresh(json.loads(Path("configs/blender-held-palm.json").read_text()), Path("runs/blender-held-palm"))

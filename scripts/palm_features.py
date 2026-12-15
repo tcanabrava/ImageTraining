@@ -29,7 +29,7 @@ def canonical(guide, size, length):
     return dict(origin=guide["origin"], axes=[marker.tolist()]), float(norm / (size * length))
 
 
-def extract(dataset, seed, shared, peak_offsets=None, side=None):
+def extract(dataset, seed, shared, peak_offsets=None, side=None, *, checkpoint=None):
     cfg = joint.read(CONFIG)
     root, size, scale, pairs = dataset
     rows = []
@@ -58,7 +58,7 @@ def extract(dataset, seed, shared, peak_offsets=None, side=None):
         scales.append(ratio)
     if shared and len(rows) != len({joint.base_path(root, r) for r, _ in pairs}):
         raise ValueError("Inconsistent palm references")
-    model, digest = joint.load_parent(seed)
+    model, digest = joint.load_parent(seed, checkpoint)
     settings = joint.read(joint.CONFIG)
     if side is not None:
         settings["patch_side"] = side
