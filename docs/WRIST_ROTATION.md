@@ -48,6 +48,8 @@ The overlap advantage follows the grip when the axes are held fixed. The seed ga
 
 Using the previous peak grip with the paired axis averaged 22.19% on the new set, but increased complete misses from 22 to 26. It improved across-body overlap from 21.61% to 27.98% and lowered high-sweep overlap from 8.95% to 6.78%. A useful next experiment is to cross encoder and refiner seeds during training and perturb training crop centers by measured localization errors. Keep the paired loss and track transverse grip error and complete misses on new profiles.
 
+The [crop center experiment](CROP_CENTERS.md) crosses the seeds and tests displaced crops on new motions.
+
 ## Protocol and checks
 
 The [configuration](../configs/blender-wrist.json) fixes the motions, data mixture, seeds and 800 updates. The [generator](../scripts/render_wrist.py) samples eight arm configurations for each of eight training bodies and three views. It renders three wrist twists for each, yielding 576 clean images and 1,152 labeled design rows. All three distinct phase pairs per design are eligible. The [loader](../scripts/wrist_features.py) checks that the projected shoulder, elbow and wrist remain fixed and keeps design, camera and profile together.

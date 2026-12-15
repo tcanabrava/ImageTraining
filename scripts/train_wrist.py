@@ -35,7 +35,7 @@ def batches(data, cfg, seed):
         yield ids, data["sweeps"][chosen].flatten()
 
 
-def fit(data, seed, side, mode, cfg):
+def optimize(data, seed, side, mode, cfg, order, augment=None):
     torch.manual_seed(seed)
     model = Palm(data["features"].shape[-1])
     opt = torch.optim.AdamW(model.parameters(), lr=0.0015, weight_decay=0.001)
@@ -43,13 +43,14 @@ def fit(data, seed, side, mode, cfg):
     inputs = dict(data, native=data["high"] if side == 80 else data["native"])
     if inputs["native"].shape[-2:] != (side, side):
         raise ValueError("Unexpected patch resolution")
-    for step, (ids, match) in enumerate(batches(data, cfg, seed), 1):
+    for step, (ids, match) in enumerate(batches(data, cfg, order), 1):
         if mode != "original":
             ids[-len(match) :] = match
-        pred = model(inputs, ids, False)
+        batch = inputs if augment is None else augment(inputs)
+        pred = model(batch, ids, False)
         truth = data["truth"][ids]
         loss = joint.objective(
-            pred[:, None], pred.new_zeros(len(ids), 1), data["centers"][data["index"][ids]], truth
+            pred[:, None], pred.new_zeros(len(ids), 1), batch["centers"][batch["index"][ids]], truth
         )
         if mode == "paired":
             loss = loss + cfg["pair_weight"] * relative_loss(pred[-len(match) :], truth[-len(match) :])
@@ -60,6 +61,11 @@ def fit(data, seed, side, mode, cfg):
         schedule.step()
         if step % 200 == 0:
             print(seed, side, mode, step, loss.item(), flush=True)
+    return model
+
+
+def fit(data, seed, side, mode, cfg):
+    model = optimize(data, seed, side, mode, cfg, seed)
     torch.save(
         dict(
             model=model.state_dict(),

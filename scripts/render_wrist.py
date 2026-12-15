@@ -65,6 +65,9 @@ def export(index):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fresh", action="store_true")
+    parser.add_argument(
+        "--centers", action="store_true", help="Render the separate crop perturbation cohort."
+    )
     parser.add_argument("profiles", type=int, nargs="*")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
@@ -72,3 +75,5 @@ if __name__ == "__main__":
         export(profile)
     if args.fresh:
         fresh(CFG, ROOT)
+    if args.centers:
+        fresh(json.loads(Path("configs/blender-centers.json").read_text()), Path("runs/blender-centers"))

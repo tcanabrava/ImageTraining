@@ -1,0 +1,32 @@
+{
+  "new": {
+    "threshold": 0.025,
+    "observations": 1280,
+    "routed": 208,
+    "routed_large": 48,
+    "large": 168,
+    "proxy": {
+      "visible": 0.16056005394071837,
+      "zero": 126
+    },
+    "true_large_only": {
+      "visible": 0.1687401370500648,
+      "zero": 92
+    }
+  },
+  "replay": {
+    "threshold": 0.025,
+    "observations": 1280,
+    "routed": 240,
+    "routed_large": 56,
+    "large": 200,
+    "proxy": {
+      "visible": 0.20290623695936266,
+      "zero": 55
+    },
+    "true_large_only": {
+      "visible": 0.1990007202280379,
+      "zero": 103
+    }
+  }
+}

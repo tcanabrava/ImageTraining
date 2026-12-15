@@ -66,7 +66,7 @@ def crops(body, centers, side, fraction):
 
 
 @torch.no_grad()
-def extract(parent, data, settings):
+def extract(parent, data, settings, peak_offsets=None):
     root, size, _, pairs = data
     batches = []
     for start in range(0, len(pairs), 24):
@@ -84,6 +84,12 @@ def extract(parent, data, settings):
         details = parent.encode(body, ref, source, cat)
         logits, pred = parent.inference(body, ref, source, cat)
         centers = hypotheses(logits[:, 0], parent.locations.flatten(1).T, pred[:, 0])
+        codes = torch.eye(3).expand(len(batch), -1, -1)
+        if peak_offsets is not None:
+            # Alternate crops of the strongest peak keep its identity and global estimate.
+            offsets = peak_offsets[start : start + len(batch)]
+            centers = centers[:, 1:2] + offsets
+            codes = codes[:, 1:2].expand(-1, centers.shape[1], -1)
         local = (
             F.grid_sample(details, centers[:, :, None] * 2 - 1, align_corners=False)
             .squeeze(-1)
@@ -95,16 +101,18 @@ def extract(parent, data, settings):
         )
         features = torch.cat(
             [
-                global_features[:, None].expand(-1, 3, -1),
+                global_features[:, None].expand(-1, centers.shape[1], -1),
                 local,
                 centers,
                 (centers - pred[:, :1]) * 10,
-                torch.eye(3).expand(len(batch), -1, -1),
+                codes,
             ],
             2,
         )
         pack = dict(features=features, centers=centers, parent=pred)
         for name, inputs in (("coarse", body), ("native", native[indices].float() / 255)):
+            if peak_offsets is not None and name == "coarse":
+                continue
             patch = crops(inputs, centers, settings["patch_side"], settings["patch_fraction"])
             pack[name] = (patch * 255).round().byte()
         batches.append(pack)

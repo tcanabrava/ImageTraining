@@ -1,0 +1,19 @@
+{
+  "seeds": [42,43],
+  "radii": [0.025,0.05],
+  "offset_seed": 1940,
+  "shift_probability": 0.5,
+  "stress_radius": 0.035,
+  "profiles": [[0.45,0.48,0.56,0.52],[0.68,0.61,0.64,0.39]],
+  "views": {"front": [0.1,-4.5,1.42],"quarter": [-2.96,-3.65,1.29]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 4,
+  "motions": {
+    "low": [[9,-28,28,-0.43,-17,18,-34,11,-7,11],[9,-28,28,0.43,-17,18,-34,11,-7,11]],
+    "across": [[-34,40,47,-0.43,-28,-18,-47,3,19,4],[-34,40,47,0.43,-28,-18,-47,3,19,4]],
+    "high": [[-64,-19,42,-0.43,-32,7,-37,-3,-9,12],[-64,-19,42,0.43,-32,7,-37,-3,-9,12]],
+    "advance": [[-14,4,19,-0.03,-15,3,-23,-4,9,23],[-31,27,48,0.33,-25,-14,-44,7,22,-9]],
+    "recover": [[-7,50,53,0.41,-15,-18,-44,8,18,8],[20,40,35,0.32,-14,-22,-35,7,12,-16]]
+  },
+  "protocol": "Cross frozen encoder, refiner initialization, and batch order independently. Compare paired-80 with and without crop shifts at fixed step 800 on new clean frames. Primary metric is mean visible palm IoU over all eight matched cells. Check misses, grip error and four cardinal center shifts on the same poses. Freeze all choices before joining test labels."
+}
