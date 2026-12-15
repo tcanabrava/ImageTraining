@@ -29,9 +29,9 @@ def canonical(guide, size, length):
     return dict(origin=guide["origin"], axes=[marker.tolist()]), float(norm / (size * length))
 
 
-def prepare(split, seed, shared):
+def extract(dataset, seed, shared):
     cfg = joint.read(CONFIG)
-    root, size, scale, pairs = cohort(split)
+    root, size, scale, pairs = dataset
     rows = []
     scales = []
     folders = []
@@ -71,9 +71,14 @@ def prepare(split, seed, shared):
         shared=shared,
         parent_sha256=digest,
     )
+    return data
+
+
+def prepare(split, seed, shared):
+    data = extract(cohort(split), seed, shared)
     name = "shared" if shared else "item"
     torch.save(data, OUTPUT / f"{split}-{name}-{seed}.pt")
-    print(split, name, seed, len(rows), flush=True)
+    print(split, name, seed, len(data["parent"]), flush=True)
 
 
 if __name__ == "__main__":

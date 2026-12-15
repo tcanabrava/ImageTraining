@@ -49,7 +49,7 @@ def freeze(split, cfg, selected):
 
 
 @torch.inference_mode()
-def score(task):
+def score(task, export=None):
     split, root, size, scale, row, ref, options = task
     key = row["folder"]
     cat = row["category"]
@@ -66,8 +66,8 @@ def score(task):
             visible = banks.apply_visibility(
                 banks.visibility, body, layer, cat, banks.CPU, banks.thresholds[cat]["threshold"]
             )
-            if split == "test":
-                path = OUTPUT / f"seed-{seed}" / key / f"{name}.png"
+            if split == "test" or export is not None:
+                path = (export or OUTPUT) / f"seed-{seed}" / key / f"{name}.png"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 visible.save(path)
                 visible = banks.image(path)

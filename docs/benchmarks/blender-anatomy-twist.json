@@ -1,0 +1,307 @@
+{
+  "max_span_error_deg": 0.0004023059001676075,
+  "records": [
+    {
+      "seed": 42,
+      "body": "fresh-0",
+      "view": "front",
+      "category": "sword",
+      "angles": {
+        "peak": -1.433327535651093,
+        "hybrid": -23.736585727498227,
+        "shared": -23.736585727498227,
+        "anatomy": -21.562958330060887,
+        "truth": -49.942927966208224,
+        "predicted_span": -24.324639670473914,
+        "fixed_window": -10.055201530456543,
+        "fixed_patch": 2.1802477836608887,
+        "fixed_context": -23.52507781982422
+      }
+    },
+    {
+      "seed": 42,
+      "body": "fresh-0",
+      "view": "front",
+      "category": "axe",
+      "angles": {
+        "peak": -11.173507092557012,
+        "hybrid": -23.736568101341444,
+        "shared": -23.736568101341444,
+        "anatomy": -21.562960650227723,
+        "truth": -49.94291270074404,
+        "predicted_span": -24.324639670473914,
+        "fixed_window": -10.055205345153809,
+        "fixed_patch": 2.180236339569092,
+        "fixed_context": -23.52507972717285
+      }
+    },
+    {
+      "seed": 42,
+      "body": "fresh-0",
+      "view": "quarter",
+      "category": "sword",
+      "angles": {
+        "peak": -0.9707814577200313,
+        "hybrid": -5.958082504060359,
+        "shared": -5.958082504060359,
+        "anatomy": -9.777486950350955,
+        "truth": -59.373585336628,
+        "predicted_span": -15.147117960403083,
+        "fixed_window": -23.227636337280273,
+        "fixed_patch": 2.0128002166748047,
+        "fixed_context": -11.248571395874023
+      }
+    },
+    {
+      "seed": 42,
+      "body": "fresh-0",
+      "view": "quarter",
+      "category": "axe",
+      "angles": {
+        "peak": -14.688351999361501,
+        "hybrid": -5.958086037819771,
+        "shared": -5.958086037819771,
+        "anatomy": -9.777490392287115,
+        "truth": -59.37359065102714,
+        "predicted_span": -15.147117960403083,
+        "fixed_window": -23.227651596069336,
+        "fixed_patch": 2.0127875804901123,
+        "fixed_context": -11.248571395874023
+      }
+    },
+    {
+      "seed": 42,
+      "body": "fresh-1",
+      "view": "front",
+      "category": "sword",
+      "angles": {
+        "peak": -9.232396657817011,
+        "hybrid": -24.996625885820052,
+        "shared": -24.996625885820052,
+        "anatomy": -19.501729977112426,
+        "truth": -50.21829496156712,
+        "predicted_span": -21.2273619325887,
+        "fixed_window": -12.250105857849121,
+        "fixed_patch": 1.131390929222107,
+        "fixed_context": -20.569820404052734
+      }
+    },
+    {
+      "seed": 42,
+      "body": "fresh-1",
+      "view": "front",
+      "category": "axe",
+      "angles": {
+        "peak": -20.842635882238252,
+        "hybrid": -24.996630349803507,
+        "shared": -24.996630349803507,
+        "anatomy": -19.50171885524178,
+        "truth": -50.218280186724606,
+        "predicted_span": -21.2273619325887,
+        "fixed_window": -12.250104904174805,
+        "fixed_patch": 1.1313937902450562,
+        "fixed_context": -20.56981658935547
+      }
+    },
+    {
+      "seed": 42,
+      "body": "fresh-1",
+      "view": "quarter",
+      "category": "sword",
+      "angles": {
+        "peak": -9.333612618168509,
+        "hybrid": -5.440078977409514,
+        "shared": -5.440078977409514,
+        "anatomy": 0.5088067153505218,
+        "truth": -60.288741611794364,
+        "predicted_span": 0.4315668228211944,
+        "fixed_window": -2.9135677814483643,
+        "fixed_patch": 1.4113491773605347,
+        "fixed_context": -0.9148615002632141
+      }
+    },
+    {
+      "seed": 42,
+      "body": "fresh-1",
+      "view": "quarter",
+      "category": "axe",
+      "angles": {
+        "peak": 2.880409000533295,
+        "hybrid": -5.4400968847477476,
+        "shared": -5.4400968847477476,
+        "anatomy": 0.5088081492040316,
+        "truth": -60.28872959776317,
+        "predicted_span": 0.4315668228211944,
+        "fixed_window": -2.9135618209838867,
+        "fixed_patch": 1.4113435745239258,
+        "fixed_context": -0.9148579835891724
+      }
+    },
+    {
+      "seed": 43,
+      "body": "fresh-0",
+      "view": "front",
+      "category": "sword",
+      "angles": {
+        "peak": -16.948666295338096,
+        "hybrid": -28.577185740355432,
+        "shared": -28.577185740355432,
+        "anatomy": -32.49485192694849,
+        "truth": -49.942927966208224,
+        "predicted_span": -38.05129161937847,
+        "fixed_window": -15.265417098999023,
+        "fixed_patch": 4.259699821472168,
+        "fixed_context": -35.88618469238281
+      }
+    },
+    {
+      "seed": 43,
+      "body": "fresh-0",
+      "view": "front",
+      "category": "axe",
+      "angles": {
+        "peak": -26.491736869452502,
+        "hybrid": -28.577203568364013,
+        "shared": -28.577203568364013,
+        "anatomy": -32.494857937613226,
+        "truth": -49.94291270074404,
+        "predicted_span": -38.05129161937847,
+        "fixed_window": -15.265419006347656,
+        "fixed_patch": 4.259697437286377,
+        "fixed_context": -35.88618850708008
+      }
+    },
+    {
+      "seed": 43,
+      "body": "fresh-0",
+      "view": "quarter",
+      "category": "sword",
+      "angles": {
+        "peak": -2.1950959930137253,
+        "hybrid": -11.377222455074122,
+        "shared": -11.377222455074122,
+        "anatomy": -19.48554672656567,
+        "truth": -59.373585336628,
+        "predicted_span": -13.923932369101946,
+        "fixed_window": -12.447400093078613,
+        "fixed_patch": 0.8594902157783508,
+        "fixed_context": -19.77802085876465
+      }
+    },
+    {
+      "seed": 43,
+      "body": "fresh-0",
+      "view": "quarter",
+      "category": "axe",
+      "angles": {
+        "peak": -9.830297545133197,
+        "hybrid": -11.377216271063766,
+        "shared": -11.377216271063766,
+        "anatomy": -19.485543265238903,
+        "truth": -59.37359065102714,
+        "predicted_span": -13.923932369101946,
+        "fixed_window": -12.44740104675293,
+        "fixed_patch": 0.8594943284988403,
+        "fixed_context": -19.778026580810547
+      }
+    },
+    {
+      "seed": 43,
+      "body": "fresh-1",
+      "view": "front",
+      "category": "sword",
+      "angles": {
+        "peak": -13.574530120979189,
+        "hybrid": -34.17371347866021,
+        "shared": -34.17371347866021,
+        "anatomy": -29.771838572757535,
+        "truth": -50.21829496156712,
+        "predicted_span": -28.74598086833457,
+        "fixed_window": -13.207913398742676,
+        "fixed_patch": 3.6262283325195312,
+        "fixed_context": -32.469356536865234
+      }
+    },
+    {
+      "seed": 43,
+      "body": "fresh-1",
+      "view": "front",
+      "category": "axe",
+      "angles": {
+        "peak": -20.444374550201044,
+        "hybrid": -34.173710099740525,
+        "shared": -34.173710099740525,
+        "anatomy": -29.77183066699689,
+        "truth": -50.218280186724606,
+        "predicted_span": -28.74598086833457,
+        "fixed_window": -13.207910537719727,
+        "fixed_patch": 3.626237630844116,
+        "fixed_context": -32.46934509277344
+      }
+    },
+    {
+      "seed": 43,
+      "body": "fresh-1",
+      "view": "quarter",
+      "category": "sword",
+      "angles": {
+        "peak": -0.32421123524556517,
+        "hybrid": -2.893950032426075,
+        "shared": -2.893950032426075,
+        "anatomy": -7.028158662163356,
+        "truth": -60.288741611794364,
+        "predicted_span": -6.328322924029196,
+        "fixed_window": -14.213879585266113,
+        "fixed_patch": 0.8872390985488892,
+        "fixed_context": -8.004661560058594
+      }
+    },
+    {
+      "seed": 43,
+      "body": "fresh-1",
+      "view": "quarter",
+      "category": "axe",
+      "angles": {
+        "peak": -2.526971081510418,
+        "hybrid": -2.893948515117563,
+        "shared": -2.893948515117563,
+        "anatomy": -7.028156533244367,
+        "truth": -60.28872959776317,
+        "predicted_span": -6.328322924029196,
+        "fixed_window": -14.213878631591797,
+        "fixed_patch": 0.8872402310371399,
+        "fixed_context": -8.004663467407227
+      }
+    }
+  ],
+  "front": {
+    "peak": -15.017646875529275,
+    "hybrid": -27.871027868947927,
+    "shared": -27.871027868947927,
+    "anatomy": -25.83284336461987,
+    "truth": -50.08060395381099,
+    "predicted_span": -28.087318522693913,
+    "fixed_window": -12.69465970993042,
+    "fixed_patch": 2.799391508102417,
+    "fixed_context": -28.112608671188354,
+    "changed_pixels": [
+      184,
+      209
+    ]
+  },
+  "quarter": {
+    "peak": -4.623614116202456,
+    "hybrid": -6.417335209714865,
+    "shared": -6.417335209714865,
+    "anatomy": -8.945595958161976,
+    "truth": -59.83116179930317,
+    "predicted_span": -8.741951607678258,
+    "fixed_window": -13.200622111558914,
+    "fixed_patch": 1.2927180528640747,
+    "fixed_context": -9.986529342830181,
+    "changed_pixels": [
+      176,
+      204
+    ]
+  }
+}

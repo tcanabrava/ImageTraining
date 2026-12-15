@@ -1,0 +1,18 @@
+{
+  "seeds": [42, 43],
+  "steps": 800,
+  "batch": 32,
+  "checkpoints": [400, 600, 800],
+  "landmarks": ["upperarm01.R", "lowerarm01.R", "wrist.R", "finger2-1.R", "finger3-1.R", "finger4-1.R", "finger5-1.R"],
+  "landmark_weight": 0.3,
+  "profiles": [[0.48,0.42,0.59,0.67],[0.69,0.68,0.41,0.36]],
+  "views": {"front": [0.35,-4.5,1.35], "quarter": [-2.7,-3.9,1.38]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 4,
+  "motions": {
+    "advance": [[-11,6,26,0.07,-17,13,-30,-7,4,22],[-31,30,49,0.36,-26,-9,-41,5,21,-12]],
+    "recovery": [[-8,57,51,0.49,-21,-14,-47,10,23,9],[21,32,34,0.31,-12,-22,-32,7,9,-16]],
+    "twist": [[-32,-27,38,-0.5,-18,8,-27,3,-13,15],[-32,-27,38,0.5,-18,8,-27,3,-13,15]]
+  },
+  "protocol": "Compare the previous peak, previous grip plus shared Cartesian axis, shared Cartesian alone, and that same head with auxiliary 2D landmark loss. Same two seeds and training draws. Select checkpoints only on original validation palm visible IoU. Freeze all choices before evaluating fresh clips. Primary comparison is auxiliary versus matched shared. Keep shields out."
+}

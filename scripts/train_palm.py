@@ -39,11 +39,15 @@ class Palm(joint.JointGrip):
         nn.init.zeros_(self.head[-1].bias)
         nn.init.normal_(self.head[-1].weight, std=0.005)
 
-    def forward(self, data, idx, polar):
+    def hidden(self, data, idx):
         ids = data["index"][idx]
         detail = self.patch(data["native"][ids, 0].float() / 255)
         context = self.context(data["features"][ids, 0])
-        delta = self.head(torch.cat([detail, context], 1))
+        return self.head[:-1](torch.cat([detail, context], 1))
+
+    def forward(self, data, idx, polar):
+        ids = data["index"][idx]
+        delta = self.head[-1](self.hidden(data, idx))
         parent = data["parent"][ids]
         return decode(data["centers"][ids, 0], parent[:, 1] - parent[:, 0], delta, data["ratio"][idx], polar)
 

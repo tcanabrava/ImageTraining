@@ -62,6 +62,8 @@ Excluding cross-body, the fully shared Cartesian model fell from a 1.71-point ga
 
 For a new evaluation, fix the previous grip plus shared Cartesian axis as a control before scoring fresh clips. Include advance, recovery and large wrist rotations, with multiple bodies per design. Test explicit wrist and elbow supervision against the remaining transverse grip errors. The current comparison uses the same legacy visibility and secondary-axis checkpoint as [the earlier audit](FITTING_IOU_AUDIT.md), with its existing exposure to prototype variants.
 
+The [anatomical supervision follow-up](PALM_ANATOMY.md) evaluates this combination on fresh motions and measures how the predicted axis responds to isolated wrist rotation.
+
 ## Reproduction
 
 The commands require the existing Blender datasets, relative-axis parents, frozen fitter and [joint experiment](JOINT_GRIP.md#reproduction) predictions and component scores. The optional `palm` dependencies include SciPy for training distance maps. Run from the repository root.
