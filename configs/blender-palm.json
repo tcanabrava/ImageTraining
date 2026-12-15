@@ -1,0 +1,13 @@
+{
+  "seeds": [42, 43],
+  "modes": ["item", "shared", "polar", "mask"],
+  "canonical_length": 0.11,
+  "steps": 800,
+  "batch": 32,
+  "checkpoints": [400, 600, 800],
+  "mask_start": 400,
+  "mask_side": 128,
+  "mask_weight": 0.25,
+  "distance_weight": 0.1,
+  "protocol": "Single strongest peak. Train only on right palm designs. Compare item Cartesian, shared Cartesian, shared polar and shared polar with rendered supervision. Same batches and validation visible IoU selection per seed. Keep shields at the frozen baseline. Reused regression frames, no production changes."
+}

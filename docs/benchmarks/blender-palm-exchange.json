@@ -1,0 +1,776 @@
+{
+  "validation": {
+    "palms": {
+      "peak/peak": {
+        "visible": 0.20745662083139788,
+        "zero": 11
+      },
+      "peak/shared": {
+        "visible": 0.24178891288343224,
+        "zero": 13
+      },
+      "peak/polar": {
+        "visible": 0.22126628918799263,
+        "zero": 14
+      },
+      "shared/peak": {
+        "visible": 0.21237534206337075,
+        "zero": 18
+      },
+      "shared/shared": {
+        "visible": 0.24905201419493428,
+        "zero": 24
+      },
+      "shared/polar": {
+        "visible": 0.2282853910119843,
+        "zero": 18
+      },
+      "polar/peak": {
+        "visible": 0.2215527010488786,
+        "zero": 12
+      },
+      "polar/shared": {
+        "visible": 0.2421244049763896,
+        "zero": 19
+      },
+      "polar/polar": {
+        "visible": 0.2318496044646668,
+        "zero": 21
+      }
+    }
+  },
+  "test": {
+    "palms": {
+      "peak/peak": {
+        "visible": 0.18206392175378258,
+        "zero": 10
+      },
+      "peak/shared": {
+        "visible": 0.2153904021844807,
+        "zero": 10
+      },
+      "peak/polar": {
+        "visible": 0.19176813450536667,
+        "zero": 9
+      },
+      "shared/peak": {
+        "visible": 0.1638884070224565,
+        "zero": 11
+      },
+      "shared/shared": {
+        "visible": 0.1991806147905395,
+        "zero": 13
+      },
+      "shared/polar": {
+        "visible": 0.18780497011652278,
+        "zero": 10
+      },
+      "polar/peak": {
+        "visible": 0.17101927770708683,
+        "zero": 8
+      },
+      "polar/shared": {
+        "visible": 0.19531452751231232,
+        "zero": 9
+      },
+      "polar/polar": {
+        "visible": 0.18877561612885865,
+        "zero": 9
+      }
+    },
+    "seed": {
+      "42": {
+        "peak/peak": {
+          "visible": 0.16530186199475938,
+          "zero": 2
+        },
+        "peak/shared": {
+          "visible": 0.2204584072841019,
+          "zero": 2
+        },
+        "peak/polar": {
+          "visible": 0.18044780059979493,
+          "zero": 2
+        },
+        "shared/peak": {
+          "visible": 0.13685570011203022,
+          "zero": 2
+        },
+        "shared/shared": {
+          "visible": 0.20226620452542163,
+          "zero": 3
+        },
+        "shared/polar": {
+          "visible": 0.18718738809138233,
+          "zero": 2
+        },
+        "polar/peak": {
+          "visible": 0.14117624834060355,
+          "zero": 1
+        },
+        "polar/shared": {
+          "visible": 0.18518371508175838,
+          "zero": 2
+        },
+        "polar/polar": {
+          "visible": 0.1816304717037731,
+          "zero": 2
+        }
+      },
+      "43": {
+        "peak/peak": {
+          "visible": 0.1988259815128058,
+          "zero": 8
+        },
+        "peak/shared": {
+          "visible": 0.21032239708485947,
+          "zero": 8
+        },
+        "peak/polar": {
+          "visible": 0.20308846841093844,
+          "zero": 7
+        },
+        "shared/peak": {
+          "visible": 0.19092111393288277,
+          "zero": 9
+        },
+        "shared/shared": {
+          "visible": 0.19609502505565735,
+          "zero": 10
+        },
+        "shared/polar": {
+          "visible": 0.18842255214166326,
+          "zero": 8
+        },
+        "polar/peak": {
+          "visible": 0.20086230707357008,
+          "zero": 7
+        },
+        "polar/shared": {
+          "visible": 0.20544533994286623,
+          "zero": 7
+        },
+        "polar/polar": {
+          "visible": 0.19592076055394417,
+          "zero": 7
+        }
+      }
+    },
+    "view": {
+      "front": {
+        "peak/peak": {
+          "visible": 0.15903694591095655,
+          "zero": 2
+        },
+        "peak/shared": {
+          "visible": 0.21164411645029954,
+          "zero": 2
+        },
+        "peak/polar": {
+          "visible": 0.18989425719167818,
+          "zero": 2
+        },
+        "shared/peak": {
+          "visible": 0.15754523430650824,
+          "zero": 2
+        },
+        "shared/shared": {
+          "visible": 0.20747628435495158,
+          "zero": 3
+        },
+        "shared/polar": {
+          "visible": 0.1988428240458424,
+          "zero": 2
+        },
+        "polar/peak": {
+          "visible": 0.1603578411756646,
+          "zero": 2
+        },
+        "polar/shared": {
+          "visible": 0.18691387433151424,
+          "zero": 2
+        },
+        "polar/polar": {
+          "visible": 0.19126883015949728,
+          "zero": 2
+        }
+      },
+      "quarter": {
+        "peak/peak": {
+          "visible": 0.20509089759660865,
+          "zero": 8
+        },
+        "peak/shared": {
+          "visible": 0.21913668791866184,
+          "zero": 8
+        },
+        "peak/polar": {
+          "visible": 0.19364201181905516,
+          "zero": 7
+        },
+        "shared/peak": {
+          "visible": 0.17023157973840472,
+          "zero": 9
+        },
+        "shared/shared": {
+          "visible": 0.1908849452261274,
+          "zero": 10
+        },
+        "shared/polar": {
+          "visible": 0.1767671161872032,
+          "zero": 8
+        },
+        "polar/peak": {
+          "visible": 0.18168071423850907,
+          "zero": 6
+        },
+        "polar/shared": {
+          "visible": 0.20371518069311037,
+          "zero": 7
+        },
+        "polar/polar": {
+          "visible": 0.18628240209822003,
+          "zero": 7
+        }
+      }
+    },
+    "category": {
+      "axe": {
+        "peak/peak": {
+          "visible": 0.1876934230500532,
+          "zero": 5
+        },
+        "peak/shared": {
+          "visible": 0.21078009037144446,
+          "zero": 5
+        },
+        "peak/polar": {
+          "visible": 0.18605318359964157,
+          "zero": 4
+        },
+        "shared/peak": {
+          "visible": 0.16771270763182947,
+          "zero": 5
+        },
+        "shared/shared": {
+          "visible": 0.19263626707064013,
+          "zero": 7
+        },
+        "shared/polar": {
+          "visible": 0.17577967139270873,
+          "zero": 5
+        },
+        "polar/peak": {
+          "visible": 0.1745332241408712,
+          "zero": 5
+        },
+        "polar/shared": {
+          "visible": 0.18968049638246634,
+          "zero": 6
+        },
+        "polar/polar": {
+          "visible": 0.18064681479785238,
+          "zero": 6
+        }
+      },
+      "sword": {
+        "peak/peak": {
+          "visible": 0.17643442045751198,
+          "zero": 5
+        },
+        "peak/shared": {
+          "visible": 0.2200007139975169,
+          "zero": 5
+        },
+        "peak/polar": {
+          "visible": 0.1974830854110918,
+          "zero": 5
+        },
+        "shared/peak": {
+          "visible": 0.1600641064130835,
+          "zero": 6
+        },
+        "shared/shared": {
+          "visible": 0.20572496251043884,
+          "zero": 6
+        },
+        "shared/polar": {
+          "visible": 0.19983026884033686,
+          "zero": 5
+        },
+        "polar/peak": {
+          "visible": 0.16750533127330247,
+          "zero": 3
+        },
+        "polar/shared": {
+          "visible": 0.20094855864215827,
+          "zero": 3
+        },
+        "polar/polar": {
+          "visible": 0.1969044174598649,
+          "zero": 3
+        }
+      }
+    },
+    "pose": {
+      "advance": {
+        "peak/peak": {
+          "visible": 0.31460386587354966,
+          "zero": 0
+        },
+        "peak/shared": {
+          "visible": 0.2936872372514039,
+          "zero": 0
+        },
+        "peak/polar": {
+          "visible": 0.2550855780621317,
+          "zero": 0
+        },
+        "shared/peak": {
+          "visible": 0.2843903050931539,
+          "zero": 0
+        },
+        "shared/shared": {
+          "visible": 0.2639395801006057,
+          "zero": 1
+        },
+        "shared/polar": {
+          "visible": 0.2269795555886932,
+          "zero": 0
+        },
+        "polar/peak": {
+          "visible": 0.28517512740688483,
+          "zero": 0
+        },
+        "polar/shared": {
+          "visible": 0.24311260848510488,
+          "zero": 0
+        },
+        "polar/polar": {
+          "visible": 0.20562670994590287,
+          "zero": 0
+        }
+      },
+      "cross-body": {
+        "peak/peak": {
+          "visible": 0.15800301106000064,
+          "zero": 0
+        },
+        "peak/shared": {
+          "visible": 0.2921450539782352,
+          "zero": 0
+        },
+        "peak/polar": {
+          "visible": 0.24510557044047981,
+          "zero": 0
+        },
+        "shared/peak": {
+          "visible": 0.17357900090852343,
+          "zero": 0
+        },
+        "shared/shared": {
+          "visible": 0.31083101404727875,
+          "zero": 0
+        },
+        "shared/polar": {
+          "visible": 0.2893749795098348,
+          "zero": 0
+        },
+        "polar/peak": {
+          "visible": 0.16545702156605663,
+          "zero": 0
+        },
+        "polar/shared": {
+          "visible": 0.2740538707961127,
+          "zero": 0
+        },
+        "polar/polar": {
+          "visible": 0.2556049385474257,
+          "zero": 0
+        }
+      },
+      "low-guard": {
+        "peak/peak": {
+          "visible": 0.18472060725920902,
+          "zero": 0
+        },
+        "peak/shared": {
+          "visible": 0.19971552404793014,
+          "zero": 0
+        },
+        "peak/polar": {
+          "visible": 0.17768658373517848,
+          "zero": 0
+        },
+        "shared/peak": {
+          "visible": 0.14919916238083908,
+          "zero": 0
+        },
+        "shared/shared": {
+          "visible": 0.17318416703344247,
+          "zero": 0
+        },
+        "shared/polar": {
+          "visible": 0.1555824020365967,
+          "zero": 0
+        },
+        "polar/peak": {
+          "visible": 0.148639043971859,
+          "zero": 0
+        },
+        "polar/shared": {
+          "visible": 0.17151971604974559,
+          "zero": 0
+        },
+        "polar/polar": {
+          "visible": 0.15743772893870467,
+          "zero": 0
+        }
+      },
+      "raised": {
+        "peak/peak": {
+          "visible": 0.13399608127035464,
+          "zero": 2
+        },
+        "peak/shared": {
+          "visible": 0.1347288095743123,
+          "zero": 2
+        },
+        "peak/polar": {
+          "visible": 0.14096246670202411,
+          "zero": 2
+        },
+        "shared/peak": {
+          "visible": 0.10467884772900247,
+          "zero": 3
+        },
+        "shared/shared": {
+          "visible": 0.10873978237662786,
+          "zero": 4
+        },
+        "shared/polar": {
+          "visible": 0.14371333257484167,
+          "zero": 3
+        },
+        "polar/peak": {
+          "visible": 0.1263100311544778,
+          "zero": 2
+        },
+        "polar/shared": {
+          "visible": 0.11174569035593353,
+          "zero": 2
+        },
+        "polar/polar": {
+          "visible": 0.1604236703368943,
+          "zero": 2
+        }
+      },
+      "recover": {
+        "peak/peak": {
+          "visible": 0.02597338704148643,
+          "zero": 8
+        },
+        "peak/shared": {
+          "visible": 0.03672570792730585,
+          "zero": 8
+        },
+        "peak/polar": {
+          "visible": 0.034773410043899354,
+          "zero": 7
+        },
+        "shared/peak": {
+          "visible": 0.027466837551834915,
+          "zero": 8
+        },
+        "shared/shared": {
+          "visible": 0.03267910749101145,
+          "zero": 8
+        },
+        "shared/polar": {
+          "visible": 0.0315432730692678,
+          "zero": 7
+        },
+        "polar/peak": {
+          "visible": 0.039501328397923696,
+          "zero": 6
+        },
+        "polar/shared": {
+          "visible": 0.04204142210940957,
+          "zero": 7
+        },
+        "polar/polar": {
+          "visible": 0.046897726268336874,
+          "zero": 7
+        }
+      },
+      "turn": {
+        "peak/peak": {
+          "visible": 0.27508657801809516,
+          "zero": 0
+        },
+        "peak/shared": {
+          "visible": 0.33534008032769674,
+          "zero": 0
+        },
+        "peak/polar": {
+          "visible": 0.29699519804848656,
+          "zero": 0
+        },
+        "shared/peak": {
+          "visible": 0.2440162884713851,
+          "zero": 0
+        },
+        "shared/shared": {
+          "visible": 0.3057100376942707,
+          "zero": 0
+        },
+        "shared/polar": {
+          "visible": 0.27963627791990253,
+          "zero": 0
+        },
+        "polar/peak": {
+          "visible": 0.26103311374531896,
+          "zero": 0
+        },
+        "polar/shared": {
+          "visible": 0.32941385727756756,
+          "zero": 0
+        },
+        "polar/polar": {
+          "visible": 0.3066629227358874,
+          "zero": 0
+        }
+      }
+    },
+    "without_pose": {
+      "advance": {
+        "peak/peak": {
+          "visible": 0.15555593292982917,
+          "zero": 10
+        },
+        "peak/shared": {
+          "visible": 0.19973103517109606,
+          "zero": 10
+        },
+        "peak/polar": {
+          "visible": 0.17910464579401367,
+          "zero": 9
+        },
+        "shared/peak": {
+          "visible": 0.139788027408317,
+          "zero": 11
+        },
+        "shared/shared": {
+          "visible": 0.18622882172852626,
+          "zero": 12
+        },
+        "shared/polar": {
+          "visible": 0.1799700530220887,
+          "zero": 10
+        },
+        "polar/peak": {
+          "visible": 0.1481881077671272,
+          "zero": 8
+        },
+        "polar/shared": {
+          "visible": 0.1857549113177538,
+          "zero": 9
+        },
+        "polar/polar": {
+          "visible": 0.1854053973654498,
+          "zero": 9
+        }
+      },
+      "cross-body": {
+        "peak/peak": {
+          "visible": 0.18687610389253898,
+          "zero": 10
+        },
+        "peak/shared": {
+          "visible": 0.2000394718257298,
+          "zero": 10
+        },
+        "peak/polar": {
+          "visible": 0.18110064731834405,
+          "zero": 9
+        },
+        "shared/peak": {
+          "visible": 0.1619502882452431,
+          "zero": 11
+        },
+        "shared/shared": {
+          "visible": 0.17685053493919164,
+          "zero": 13
+        },
+        "shared/polar": {
+          "visible": 0.1674909682378604,
+          "zero": 10
+        },
+        "polar/peak": {
+          "visible": 0.17213172893529285,
+          "zero": 8
+        },
+        "polar/shared": {
+          "visible": 0.17956665885555223,
+          "zero": 9
+        },
+        "polar/polar": {
+          "visible": 0.17540975164514522,
+          "zero": 9
+        }
+      },
+      "low-guard": {
+        "peak/peak": {
+          "visible": 0.1815325846526973,
+          "zero": 10
+        },
+        "peak/shared": {
+          "visible": 0.2185253778117908,
+          "zero": 10
+        },
+        "peak/polar": {
+          "visible": 0.19458444465940433,
+          "zero": 9
+        },
+        "shared/peak": {
+          "visible": 0.16682625595077996,
+          "zero": 11
+        },
+        "shared/shared": {
+          "visible": 0.2043799043419589,
+          "zero": 13
+        },
+        "shared/polar": {
+          "visible": 0.194249483732508,
+          "zero": 10
+        },
+        "polar/peak": {
+          "visible": 0.17549532445413238,
+          "zero": 8
+        },
+        "polar/shared": {
+          "visible": 0.20007348980482564,
+          "zero": 9
+        },
+        "polar/polar": {
+          "visible": 0.19504319356688943,
+          "zero": 9
+        }
+      },
+      "raised": {
+        "peak/peak": {
+          "visible": 0.19167748985046817,
+          "zero": 8
+        },
+        "peak/shared": {
+          "visible": 0.23152272070651436,
+          "zero": 8
+        },
+        "peak/polar": {
+          "visible": 0.2019292680660352,
+          "zero": 7
+        },
+        "shared/peak": {
+          "visible": 0.1757303188811473,
+          "zero": 8
+        },
+        "shared/shared": {
+          "visible": 0.2172687812733218,
+          "zero": 9
+        },
+        "shared/polar": {
+          "visible": 0.196623297624859,
+          "zero": 7
+        },
+        "polar/peak": {
+          "visible": 0.17996112701760864,
+          "zero": 6
+        },
+        "polar/shared": {
+          "visible": 0.21202829494358807,
+          "zero": 7
+        },
+        "polar/polar": {
+          "visible": 0.1944460052872515,
+          "zero": 7
+        }
+      },
+      "recover": {
+        "peak/peak": {
+          "visible": 0.21328202869624183,
+          "zero": 2
+        },
+        "peak/shared": {
+          "visible": 0.25112334103591566,
+          "zero": 2
+        },
+        "peak/polar": {
+          "visible": 0.22316707939766015,
+          "zero": 2
+        },
+        "shared/peak": {
+          "visible": 0.1911727209165808,
+          "zero": 3
+        },
+        "shared/shared": {
+          "visible": 0.2324809162504451,
+          "zero": 5
+        },
+        "shared/polar": {
+          "visible": 0.2190573095259738,
+          "zero": 3
+        },
+        "polar/peak": {
+          "visible": 0.19732286756891945,
+          "zero": 2
+        },
+        "polar/shared": {
+          "visible": 0.22596914859289285,
+          "zero": 2
+        },
+        "polar/polar": {
+          "visible": 0.217151194100963,
+          "zero": 2
+        }
+      },
+      "turn": {
+        "peak/peak": {
+          "visible": 0.1634593905009201,
+          "zero": 10
+        },
+        "peak/shared": {
+          "visible": 0.19140046655583748,
+          "zero": 10
+        },
+        "peak/polar": {
+          "visible": 0.1707227217967427,
+          "zero": 9
+        },
+        "shared/peak": {
+          "visible": 0.14786283073267076,
+          "zero": 11
+        },
+        "shared/shared": {
+          "visible": 0.17787473020979325,
+          "zero": 13
+        },
+        "shared/polar": {
+          "visible": 0.16943870855584683,
+          "zero": 10
+        },
+        "polar/peak": {
+          "visible": 0.1530165104994404,
+          "zero": 8
+        },
+        "polar/shared": {
+          "visible": 0.16849466155926127,
+          "zero": 9
+        },
+        "polar/polar": {
+          "visible": 0.1651981548074529,
+          "zero": 9
+        }
+      }
+    }
+  }
+}
