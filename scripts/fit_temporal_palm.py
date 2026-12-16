@@ -36,6 +36,8 @@ def fit(
     if method == "selected":
         method = policy["selected"]
     hashes = {str(banks.BASELINE): digest(banks.BASELINE)}
+    if method == "interior" and style != "flat":
+        raise ValueError("The interior fallback is calibrated for flat inputs only")
     mode = {"flat": "silhouette", "studio": "large"}[style]
     layer = joint.image(art)
     size = layer.width
@@ -47,7 +49,11 @@ def fit(
     if any(policy["hashes"][key] != value for key, value in hashes.items()):
         raise ValueError("A frozen checkpoint changed")
     points, bases, refs = [np.stack([v[k] for v in states]) for k in ("grips", "bases", "neutral")]
-    poses = options(points, bases, refs, axis, size)[method]
+    poses = options(points, bases, refs, axis, size)["track" if method == "interior" else method]
+    if method == "interior":
+        from arm_fit import interior_fit
+
+        poses, points, gate = interior_fit(reference, frames, poses, points, refs, axis, hashes)
     if directions is not None:
         poses = key_directions(poses, directions)
     if fixed_grip is not None:
@@ -63,6 +69,8 @@ def fit(
         row = export_layer(output, i, layer, source, image, category, frame, p, unit)
         gap = float(np.linalg.norm(points[0, i] - points[1, i]))
         row.update(seed_distance_px=gap, review=gap >= size * FRACTION / 2)
+        if method == "interior":
+            row.update(full_body=gate[i], review=row["review"] or gate[i])
         results.append(row)
     result = dict(
         reference=str(reference),
@@ -88,7 +96,7 @@ if __name__ == "__main__":
     parser.add_argument("--style", choices=("studio", "flat"), required=True)
     parser.add_argument(
         "--method",
-        choices=("selected", "independent", "track", "adaptive", "strong", "uniform"),
+        choices=("selected", "interior", "independent", "track", "adaptive", "strong", "uniform"),
         default="selected",
     )
     parser.add_argument(

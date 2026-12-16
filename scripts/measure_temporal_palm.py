@@ -32,22 +32,50 @@ def body_path(path, dest, style, root):
     return target
 
 
-def infer(dataset, dest, style, cfg, hashes):
-    root, size, _, pairs = dataset
+def group_clips(root, pairs):
     # Compute each clean frame once. The two designs use the same normalized source orientation.
     groups = defaultdict(dict)
     for row, ref in pairs:
         groups[joint.base_path(root, ref)].setdefault(row["clip"], {}).setdefault(
             joint.base_path(root, row), []
         ).append((row["folder"], ref["parts"][0]))
-    result = {}
-    for reference, clips in groups.items():
+    return groups
+
+
+def scale_marks(part, axis, grip, shared):
+    other = np.array(part["axes"][0][:2])
+    ratio = float(np.linalg.norm(other) / np.linalg.norm(axis))
+    if not np.allclose(other, ratio * axis, atol=0.001) or not np.allclose(
+        part["origin"][:2], grip, atol=0.001
+    ):
+        raise ValueError("Inconsistent source marks")
+    return {m: [*p[:2], p[2] * ratio, p[3] * ratio, *p[4:]] for m, p in shared.items()}
+
+
+def clip_inputs(dataset, dest, style):
+    root, _, _, pairs = dataset
+    for reference, clips in group_clips(root, pairs).items():
         ordered = [(path, entries) for frames in clips.values() for path, entries in frames.items()]
         paths = [body_path(p, dest, style, root) for p, _ in ordered]
         source = body_path(reference, dest, style, root)
         first = ordered[0][1][0][1]
         grip = first["origin"][:2]
         axis = np.array(first["axes"][0][:2])
+        slices = []
+        start = 0
+        for frames in clips.values():
+            indices = [int(p.parent.name.split("-")[-1]) for p in frames]
+            if indices != list(range(len(frames))):
+                raise ValueError("Missing or unordered phase")
+            slices.append(slice(start, start + len(frames)))
+            start += len(frames)
+        yield source, paths, grip, axis, slices, [entries for _, entries in ordered]
+
+
+def infer(dataset, dest, style, cfg, hashes):
+    size = dataset[1]
+    result = {}
+    for source, paths, grip, axis, slices, entries_by_frame in clip_inputs(dataset, dest, style):
         estimates = [
             observe(
                 source,
@@ -61,12 +89,7 @@ def infer(dataset, dest, style, cfg, hashes):
             )
             for seed in cfg["seeds"]
         ]
-        start = 0
-        for frames in clips.values():
-            sl = slice(start, start + len(frames))
-            indices = [int(p.parent.name.split("-")[-1]) for p in frames]
-            if indices != list(range(len(frames))):
-                raise ValueError("Missing or unordered phase")
+        for sl in slices:
             fused = options(
                 np.stack([v["grips"][sl] for v in estimates]),
                 np.stack([v["bases"][sl] for v in estimates]),
@@ -74,27 +97,18 @@ def infer(dataset, dest, style, cfg, hashes):
                 axis,
                 size,
             )
-            for i, entries in enumerate(frames.values()):
+            for i, entries in enumerate(entries_by_frame[sl]):
                 shared = {m: v[i] for m, v in fused.items()}
                 for seed, obs in zip(cfg["seeds"], estimates, strict=True):
                     for key in CONTROLS:
-                        shared[f"{key}_{seed}"] = obs[key][start + i]
+                        shared[f"{key}_{seed}"] = obs[key][sl.start + i]
                 for folder, part in entries:
-                    other = np.array(part["axes"][0][:2])
-                    ratio = float(np.linalg.norm(other) / np.linalg.norm(axis))
-                    if not np.allclose(other, ratio * axis, atol=0.001) or not np.allclose(
-                        part["origin"][:2], grip, atol=0.001
-                    ):
-                        raise ValueError("Inconsistent source marks")
-                    result[folder] = {
-                        m: [*p[:2], p[2] * ratio, p[3] * ratio, *p[4:]] for m, p in shared.items()
-                    }
-            start += len(frames)
+                    result[folder] = scale_marks(part, axis, grip, shared)
     return result
 
 
 @torch.inference_mode()
-def score(task):
+def score_layers(task):
     root, dest, row, ref, records = task
     key = row["folder"]
     cat = row["category"]
@@ -124,10 +138,16 @@ def score(task):
                     **errors(p[:4], row["parts"][0]),
                 )
             result[name] = cache[tuple(p)]
+        rows.append(result)
+    return rows
+
+
+def score(task):
+    rows = score_layers(task)
+    for result in rows:
         for control in CONTROLS:
             draws = [r for k, r in result.items() if k.startswith(control + "_")]
             result[control] = {k: mean(r[k] for r in draws) for k in draws[0]}
-        rows.append(result)
     return rows
 
 

@@ -1,5 +1,6 @@
 """Replay the clip fitter on the older native styles and verify fresh output layers."""
 
+import argparse
 from collections import defaultdict
 from statistics import mean
 
@@ -16,9 +17,9 @@ from temporal_palm import CONFIG, OUTPUT
 import train_joint_grip as joint
 
 
-def check(dataset, stage):
+def check(dataset, stage, *, output=OUTPUT, interior=False):
     root, _, _, pairs = dataset
-    dest = OUTPUT / stage
+    dest = output / stage
     groups = defaultdict(list)
     if stage == "replay":
         saved = joint.read(previous.OUTPUT / "replay/validation/frames.json")
@@ -26,13 +27,15 @@ def check(dataset, stage):
         for r in saved:
             legacy[r["folder"]].append(r["relative"]["visible"])
         for r, ref in pairs:
+            if interior and r["style"] == "studio":
+                continue
             groups[r["style"], ref["folder"], r["clip"]].append((r, ref))
     else:
-        # Fixed subset across every camera and motion, with both shades and designs.
+        # Fixed subset across every camera and motion, with both designs.
         predictions = joint.read(dest / "predictions.json")["records"]
         for r, ref in pairs:
             if r["body"] == "fresh-0":
-                for style in ("studio", "flat"):
+                for style in (("flat",) if interior else ("studio", "flat")):
                     groups[style, ref["folder"], r["clip"]].append((r, ref))
     scores = defaultdict(list)
     delta = defaultdict(list)
@@ -52,6 +55,7 @@ def check(dataset, stage):
             ref["category"],
             "studio" if style == "studio" else "flat",
             folder,
+            method="interior" if interior else "selected",
         )
         for (r, _), row in zip(frames, result["frames"], strict=True):
             key = r["folder"]
@@ -63,11 +67,13 @@ def check(dataset, stage):
             if stage == "replay":
                 delta[style].append(mean(legacy[key]))
             else:
-                delta[style].append(
-                    float(
-                        np.abs(np.subtract(row["transform"], predictions[style][key][result["method"]])).max()
-                    )
-                )
+                if interior:
+                    if row["full_body"] != predictions[key]["gate"]:
+                        raise ValueError(f"Different gate for {key}")
+                    expected = predictions[key]["poses"]["fallback_global"]
+                else:
+                    expected = predictions[style][key][result["method"]]
+                delta[style].append(float(np.abs(np.subtract(row["transform"], expected)).max()))
     summary = {k: dict(n=len(v), visible=mean(v), zero=v.count(0.0)) for k, v in scores.items()}
     for k, v in delta.items():
         if stage == "replay":
@@ -80,5 +86,14 @@ def check(dataset, stage):
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
-    check(palm.cohort("validation"), "replay")
-    check(fresh(joint.read(CONFIG), OUTPUT), "confirmation")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--interior", action="store_true")
+    args = parser.parse_args()
+    if args.interior:
+        import arm_data
+
+        output, config = arm_data.OUTPUT, arm_data.CONFIG
+    else:
+        output, config = OUTPUT, CONFIG
+    check(palm.cohort("validation"), "replay", output=output, interior=args.interior)
+    check(fresh(joint.read(config), output), "confirmation", output=output, interior=args.interior)

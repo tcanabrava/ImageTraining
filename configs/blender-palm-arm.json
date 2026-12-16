@@ -1,0 +1,20 @@
+{
+  "seeds": [42,43],
+  "steps": 3200,
+  "batch": 32,
+  "profiles": [[0.56,0.41,0.52,0.70],[0.39,0.48,0.65,0.58],[0.67,0.55,0.72,0.37]],
+  "views": {"front": [0.07,-4.50,1.35],"quarter": [-2.84,-3.65,1.45],"reverse": [1.73,-4.15,1.36]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 6,
+  "motions": {
+    "cross": [[-28,41,46,-0.41,-29,-16,-38,4,19,4],[-28,41,46,0.41,-29,-16,-38,4,19,4]],
+    "side": [[8,-38,32,-0.45,-11,16,-44,8,-14,9],[8,-38,32,0.45,-11,16,-44,8,-14,9]],
+    "inward": [[-49,40,58,0.28,-17,-18,-46,6,9,15],[17,39,24,-0.14,-14,-13,-33,6,12,-14]],
+    "high": [[-63,-20,42,0.32,-34,17,-32,6,-14,12],[-20,17,36,-0.4,-12,6,-31,5,12,8]],
+    "reach": [[8,-51,14,-0.25,-13,28,-34,11,-15,22],[-52,54,24,0.23,-39,-24,-48,-7,26,-18]],
+    "sweep": [[-38,-54,32,0.35,-29,26,-20,0,-16,13],[-17,43,52,-0.31,-28,-14,-39,6,23,17]],
+    "fold": [[17,53,18,0.07,-24,-12,-32,4,18,13],[-41,35,57,-0.22,-24,-17,-47,5,18,-15]]
+  },
+  "timing": {"sweep":[0,0.03,0.12,0.84,0.97,1],"fold":[0,0.45,0.98,1,0.5,0.12]},
+  "protocol": "Rank flat two-mark automatic methods by visible IoU on the temporal clips before fresh scoring. Compare arm heatmaps to grip-only at matched seed, data and schedule. Report at a grip depth of 0.022 canvas widths inside the silhouette, and across all poses. Depth is diagnostic only."
+}

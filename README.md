@@ -25,6 +25,8 @@ The [local palm fitter](docs/PALM_PROJECTION.md) uses two marks on a neutral ref
 
 The [clip fitter](docs/TEMPORAL_PALM.md) tracks grips through ordered frames, supports flat silhouettes and accepts optional corrections for hidden wrist turns.
 
+The [full-body fallback](docs/ARM_PLACEMENT.md) reduced complete misses from 20 to 2 on 756 new flat layers. It remains optional because it lost accuracy on oblique views and the earlier validation replay.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.
