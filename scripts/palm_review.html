@@ -28,7 +28,7 @@ i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 1
 <label><input id="axis" type="checkbox"> Predicted grip and axis</label></nav>
 <p id="key"></p><p id="notice"></p>
 <main>
-<article><header><b>Original paired model</b><strong></strong></header><canvas></canvas><footer></footer></article>
+<article><header><b id="baseline"></b><strong></strong></header><canvas></canvas><footer></footer></article>
 <article><header><b id="winner"></b><strong></strong></header><canvas></canvas><footer></footer></article>
 </main>
 <section><span><i style="background:#fff"></i>Overlap</span><span><i style="background:#46daca"></i>Target only</span><span><i style="background:#ff8c56"></i>Prediction only</span><span><i style="background:#394e60"></i>Body</span></section>
@@ -46,6 +46,7 @@ function select(key,label,values){
 }
 for(const k of keys)select(k,k[0].toUpperCase()+k.slice(1),[['All',''],...[...new Set(data.frames.map(r=>r[k]))].sort().map(v=>[v,v])]);
 select('order','Order',[['Frame order','frame'],['Largest losses','loss'],['Largest gains','gain'],['Lowest new IoU','low']]);
+el('baseline').textContent=data.baseline;
 el('winner').textContent=data.method.replaceAll('_',' ');
 el('intro').textContent='Confirmation review · '+data.frames.length+' observations · '+size+' × '+size+' pixels';
 function filter(){

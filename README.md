@@ -21,6 +21,8 @@ remain outside Git.
 
 The [spatial palm experiment](docs/SPATIAL_PALM.md) measures joint grip and direction prediction on independent Blender clips and includes a command-line predictor and an offline mask review.
 
+The [local palm fitter](docs/PALM_PROJECTION.md) uses two marks on a neutral reference to fit aligned RGBA layers. It reached 59.41% visible IoU on new Blender clips.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

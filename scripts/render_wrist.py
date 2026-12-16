@@ -15,15 +15,19 @@ ROOT = Path("runs/blender-wrist")
 CFG = json.loads(Path("configs/blender-wrist.json").read_text())
 DENSE = json.loads(Path("configs/blender-palm-dense.json").read_text())
 DENSE_ROOT = Path("runs/blender-palm-dense")
+PROJECTION = json.loads(Path("configs/blender-palm-projection.json").read_text())
+PROJECTION_ROOT = Path("runs/blender-palm-projection")
 
 
-def export(index, studio=False, expanded=False):
+def export(index, studio=False, expanded=False, projection=False):
     cfg = DENSE if expanded else CFG
     studio = studio or expanded
     profile = f"train-{index:02}"
     target = (Path("runs/blender-palm-loss") if studio else ROOT) / "extra"
     if expanded:
         target = DENSE_ROOT / "extra"
+    if projection:
+        cfg, target, studio = PROJECTION, PROJECTION_ROOT / "extra", True
     size, scale = (576, 2.64) if studio else (train.SIZE, train.ORTHO_SCALE)
     allowed = json.loads(Path("configs/blender-attachment-shortlists.json").read_text())["train_designs"]
     body, rig, scene, camera = setup(train.PROFILE_VALUES[index], size, scale)
@@ -42,7 +46,7 @@ def export(index, studio=False, expanded=False):
         for arm, _, values in train.geometry_poses(
             cfg["arm_count"], cfg.get("pose_seed", 28400) + 10 * index + j
         ):
-            for phase, twist in enumerate(cfg["train_twists"]):
+            for phase, twist in enumerate((values[3],) if projection else cfg["train_twists"]):
                 poses.append((arm, phase, (*values[:3], twist, *values[4:])))
         for arm, phase, values in poses:
             reference = phase < 0
@@ -86,12 +90,16 @@ if __name__ == "__main__":
         "--studio", action="store_true", help="Repeat the training sweeps in evaluation lighting and framing."
     )
     parser.add_argument("--expanded", action="store_true")
+    parser.add_argument("--projection", action="store_true", help="Sample independent continuous wrist angles.")
+    parser.add_argument("--projection-test", action="store_true")
     parser.add_argument("--confirm", action="store_true")
     parser.add_argument("profiles", type=int, nargs="*")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
     for profile in args.profiles:
-        export(profile, args.studio, args.expanded)
+        export(profile, args.studio, args.expanded, args.projection)
+    if args.projection_test:
+        fresh(PROJECTION, PROJECTION_ROOT)
     if args.confirm:
         fresh(DENSE, DENSE_ROOT)
     if args.fresh:

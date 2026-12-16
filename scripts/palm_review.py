@@ -18,14 +18,14 @@ def encode(mask):
     return base64.b64encode(zlib.compress(packed, 6)).decode("ascii")
 
 
-def build(source, folder, method, output):
+def build(source, folder, method, output, baseline="Original paired model"):
     report = joint.read(folder / "comparison.json")
     path = folder / "predictions.json"
     if digest(path) != report["prediction_sha256"]:
         raise ValueError("Prediction hash mismatch")
     predictions = joint.read(path)["records"]
     size = joint.read(source / "frames.json")["size"]
-    data = dict(size=size, method=method, frames=[], masks={})
+    data = dict(size=size, baseline=baseline, method=method, frames=[], masks={})
     names = ("baseline", method)
     for row in joint.read(folder / "frames.json"):
         key, seed = row["folder"], str(row["seed"])
