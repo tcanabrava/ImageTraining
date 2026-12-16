@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palm placement · Confirmation review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 4%;max-width:1600px;background:#101820;color:#eee;font:16px system-ui;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(26px,4vw,40px);margin:0;letter-spacing:-.03em}
+p,small,footer{color:#bbcad5}section,nav,header,aside{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+label{color:#c4d2da;font-size:14px}select,button{display:block;color:white;background:#202e3a;border:1px solid #485d6c;padding:8px 11px;font:inherit;border-radius:6px;margin-top:3px}
+button{cursor:pointer}button:hover,select:hover{border-color:#7ddace}button:disabled{opacity:.5}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{background:#1b2936;border-radius:10px;padding:14px}canvas{display:block;width:100%;image-rendering:pixelated;background:#101820}
+b{color:#fff;font-size:18px}strong{font-size:22px}
+header{margin:0 0 12px;justify-content:space-between}footer{margin-top:12px;font-size:14px}
+aside{padding:14px 0;border-block:1px solid #334956;justify-content:space-between}
+input[type=range]{flex:1;min-width:100px;accent-color:#58ded1}input{accent-color:#58ded1}
+i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 12px}
+#key{overflow-wrap:anywhere}#notice{color:#ffbfa2}
+@media(max-width:700px){body{padding:16px}main{grid-template-columns:1fr}}
+</style>
+<h1>Palm placement</h1>
+<p id="intro"></p>
+<section id="filters"></section>
+<aside><div id="count"></div><div id="summary"></div></aside>
+<nav><button id="prev">Previous</button><input id="pos" aria-label="Frame number" type="range" min="0" value="0">
+<button id="next">Next</button><span id="index"></span>
+<label><input id="zoom" type="checkbox" checked> Zoom to masks</label>
+<label><input id="axis" type="checkbox"> Predicted grip and axis</label></nav>
+<p id="key"></p><p id="notice"></p>
+<main>
+<article><header><b>Original paired model</b><strong></strong></header><canvas></canvas><footer></footer></article>
+<article><header><b id="winner"></b><strong></strong></header><canvas></canvas><footer></footer></article>
+</main>
+<section><span><i style="background:#fff"></i>Overlap</span><span><i style="background:#46daca"></i>Target only</span><span><i style="background:#ff8c56"></i>Prediction only</span><span><i style="background:#394e60"></i>Body</span></section>
+<small>Each score uses the visible mask at alpha ≥ 128. Both panels share the same crop. The summary includes every observation matching the filters. Seeds and designs reuse body frames.</small>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id),keys=['motion','view','body','design','seed'],size=data.size;
+const pct=v=>(100*v).toFixed(2)+'%', score=(r,i)=>r.options[i].metrics.visible, gain=r=>score(r,1)-score(r,0);
+let rows=[],generation=0;
+function select(key,label,values){
+ const holder=document.createElement('label'),widget=document.createElement('select');
+ holder.textContent=label;widget.id=key;
+ for(const [text,value] of values)widget.add(new Option(text,value));
+ holder.append(widget);el('filters').append(holder);widget.onchange=filter;
+}
+for(const k of keys)select(k,k[0].toUpperCase()+k.slice(1),[['All',''],...[...new Set(data.frames.map(r=>r[k]))].sort().map(v=>[v,v])]);
+select('order','Order',[['Frame order','frame'],['Largest losses','loss'],['Largest gains','gain'],['Lowest new IoU','low']]);
+el('winner').textContent=data.method.replaceAll('_',' ');
+el('intro').textContent='Confirmation review · '+data.frames.length+' observations · '+size+' × '+size+' pixels';
+function filter(){
+ rows=data.frames.filter(r=>keys.every(k=>!el(k).value||el(k).value===r[k]));
+ const order=el('order').value;
+ if(order==='loss')rows.sort((a,b)=>gain(a)-gain(b));
+ if(order==='gain')rows.sort((a,b)=>gain(b)-gain(a));
+ if(order==='low')rows.sort((a,b)=>score(a,1)-score(b,1));
+ const average=i=>rows.reduce((s,r)=>s+score(r,i),0)/rows.length;
+ el('pos').max=rows.length-1;el('pos').value=0;
+ el('count').textContent=rows.length+' observations';
+ el('summary').textContent='Mean visible IoU   '+pct(average(0))+'  →  '+pct(average(1));
+ show();
+}
+async function unpack(bits){
+ const bytes=Uint8Array.from(atob(bits),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+ const raw=new Uint8Array(await new Response(stream).arrayBuffer());
+ return Uint8Array.from({length:size*size},(_,i)=>(raw[i>>3]>>(7-(i&7)))&1);
+}
+async function draw(){
+ const seq=++generation,i=+el('pos').value,row=rows[i];
+ el('prev').disabled=!i;el('next').disabled=i===rows.length-1;
+ el('index').textContent=(i+1)+' / '+rows.length;
+ el('key').textContent=row.key+'  ·  Seed '+row.seed;
+ const [body,target,a,b]=await Promise.all([data.masks[row.key.slice(0,row.key.lastIndexOf('/'))],data.masks[row.key],...row.options.map(o=>o.bits)].map(unpack));
+ if(seq!==generation)return;
+ let x0=0,y0=0,side=size;
+ if(el('zoom').checked){
+   let l=size,t=size,r=0,d=0;
+   for(let p=0;p<target.length;p++)if(target[p]|a[p]|b[p]){
+     const x=p%size,y=Math.floor(p/size);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);d=Math.max(d,y);
+   }
+   side=Math.min(size,Math.max(100,r-l+40,d-t+40));
+   const clamp=v=>Math.max(0,Math.min(size-side,Math.floor(v)));
+   x0=clamp((l+r-side)/2);y0=clamp((t+d-side)/2);
+ }
+ const colors=[[16,24,32,255],[57,78,96,255],[70,218,202,255],[255,140,86,255],[255,255,255,255]];
+ document.querySelectorAll('article').forEach((panel,n)=>{
+   const canvas=panel.querySelector('canvas'),option=row.options[n],m=option.metrics,pred=[a,b][n];
+   canvas.width=canvas.height=side;
+   const ctx=canvas.getContext('2d'),image=ctx.createImageData(side,side);
+   for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+     const p=(y0+y)*size+x0+x;
+     image.data.set(colors[target[p]?(pred[p]?4:2):(pred[p]?3:body[p])],4*(y*side+x));
+   }
+   ctx.putImageData(image,0,0);
+   if(el('axis').checked){
+     const [x,y,u,v]=option.pose;ctx.strokeStyle='#ffdf55';ctx.lineWidth=1.5;ctx.beginPath();
+     ctx.moveTo(x-x0,y-y0);ctx.lineTo(x+u-x0,y+v-y0);ctx.stroke();ctx.beginPath();ctx.arc(x-x0,y-y0,3,0,2*Math.PI);ctx.stroke();
+   }
+   panel.querySelector('strong').textContent=pct(m.visible);
+   panel.querySelector('footer').textContent='Grip '+m.grip_px.toFixed(1)+' px  ·  Perpendicular '+m.transverse_px.toFixed(1)+' px  ·  Direction '+m.degrees.toFixed(1)+'°';
+ });
+}
+function show(){draw().catch(error=>{el('notice').textContent=String(error)})}
+function move(step){el('pos').value=+el('pos').value+step;show()}
+el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);el('pos').oninput=show;el('axis').oninput=show;el('zoom').oninput=show;
+filter();
+</script></html>

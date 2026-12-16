@@ -49,7 +49,7 @@ Averaging both components improved advance by 6.02, 3.57, 6.92 and 1.29 points i
 
 Keeping seed 42’s grip and averaging the two axes scored **23.39%, 19.40%, 23.43% and 21.63%** respectively. It improved the two newest sets and hurt the two oldest compared with seed 42 alone. This particular combination was examined after observing the seed gap. The benchmark file labels the seeds `a` and `b` in order, and this combination is `da`. Choosing a seed on these scores would reuse evaluation labels.
 
-A useful next test would vary how strongly the [existing geometric loss](../scripts/train_joint_grip.py) penalizes transverse error at the grip. It currently averages the absolute perpendicular errors at the grip and endpoint. Separate those two weights, keeping the paired wrist loss and all training examples fixed. The high sweep and recovery should both be included when checking complete misses on new profiles.
+The [follow-up experiment](SPATIAL_PALM.md) checks those losses, camera sampling, training duration and a spatial readout on a separate confirmation set.
 
 ## How the training comparison works
 

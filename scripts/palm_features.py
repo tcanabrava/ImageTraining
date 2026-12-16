@@ -29,7 +29,7 @@ def canonical(guide, size, length):
     return dict(origin=guide["origin"], axes=[marker.tolist()]), float(norm / (size * length))
 
 
-def extract(dataset, seed, shared, peak_offsets=None, side=None, *, checkpoint=None):
+def extract(dataset, seed, shared, peak_offsets=None, side=None, *, checkpoint=None, images=None):
     cfg = joint.read(CONFIG)
     root, size, scale, pairs = dataset
     rows = []
@@ -64,7 +64,7 @@ def extract(dataset, seed, shared, peak_offsets=None, side=None, *, checkpoint=N
         settings["patch_side"] = side
     if peak_offsets is not None and len(peak_offsets) != len(rows):
         raise ValueError("Provide offsets for each distinct reference and pose")
-    pack = joint.extract(model, (root, size, scale, rows), settings, peak_offsets)
+    pack = joint.extract(model, (root, size, scale, rows), settings, peak_offsets, images=images)
     data = {
         k: pack[k][:, 1:2].clone() if peak_offsets is None else pack[k]
         for k in ("native", "features", "centers")

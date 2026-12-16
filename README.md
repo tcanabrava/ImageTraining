@@ -19,6 +19,8 @@ Research PDFs remain in `papers/` locally; Git tracks their index and download
 manifest rather than the large binary files. Datasets and model checkpoints also
 remain outside Git.
 
+The [spatial palm experiment](docs/SPATIAL_PALM.md) measures joint grip and direction prediction on independent Blender clips and includes a command-line predictor and an offline mask review.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

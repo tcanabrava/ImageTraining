@@ -13,24 +13,36 @@ from render_palm_anatomy import equipment, fresh, landmarks, pilot, setup, train
 
 ROOT = Path("runs/blender-wrist")
 CFG = json.loads(Path("configs/blender-wrist.json").read_text())
+DENSE = json.loads(Path("configs/blender-palm-dense.json").read_text())
+DENSE_ROOT = Path("runs/blender-palm-dense")
 
 
-def export(index):
+def export(index, studio=False, expanded=False):
+    cfg = DENSE if expanded else CFG
+    studio = studio or expanded
     profile = f"train-{index:02}"
-    target = ROOT / "extra"
+    target = (Path("runs/blender-palm-loss") if studio else ROOT) / "extra"
+    if expanded:
+        target = DENSE_ROOT / "extra"
+    size, scale = (576, 2.64) if studio else (train.SIZE, train.ORTHO_SCALE)
     allowed = json.loads(Path("configs/blender-attachment-shortlists.json").read_text())["train_designs"]
-    body, rig, scene, camera = setup(train.PROFILE_VALUES[index], train.SIZE, train.ORTHO_SCALE)
+    body, rig, scene, camera = setup(train.PROFILE_VALUES[index], size, scale)
     items = train.training_items(rig, body, index)
     rows = []
-    for j, az in enumerate((-45, -15, 20)):
+    for j, az in enumerate(cfg.get("camera_azimuths", (-45, -15, 20))):
         view = f"view-{j}"
-        train.configure_style(scene, body, train.STYLES[(index + j) % 3])
+        if studio:
+            equipment.flat_matte(scene, False)
+        else:
+            train.configure_style(scene, body, train.STYLES[(index + j) % 3])
         angle = math.radians(az)
         camera.location = (4.5 * math.sin(angle), -4.5 * math.cos(angle), 1.30 + 0.045 * (index % 4))
         pilot.aim(camera, (0, 0, 1.02))
         poses = [("neutral", -1, equipment.REFERENCES["neutral"])]
-        for arm, _, values in train.geometry_poses(CFG["arm_count"], 28400 + 10 * index + j):
-            for phase, twist in enumerate(CFG["train_twists"]):
+        for arm, _, values in train.geometry_poses(
+            cfg["arm_count"], cfg.get("pose_seed", 28400) + 10 * index + j
+        ):
+            for phase, twist in enumerate(cfg["train_twists"]):
                 poses.append((arm, phase, (*values[:3], twist, *values[4:])))
         for arm, phase, values in poses:
             reference = phase < 0
@@ -58,7 +70,7 @@ def export(index):
                     )
                 )
     (target / profile / "frames.json").write_text(
-        json.dumps(dict(size=train.SIZE, ortho_scale=train.ORTHO_SCALE, config=CFG, frames=rows))
+        json.dumps(dict(size=size, ortho_scale=scale, config=cfg, frames=rows))
     )
 
 
@@ -69,14 +81,24 @@ if __name__ == "__main__":
         "--centers", action="store_true", help="Render the separate crop perturbation cohort."
     )
     parser.add_argument("--held-palm", action="store_true", help="Render the encoder holdout experiment.")
+    parser.add_argument("--palm-loss", action="store_true", help="Render the loss and sampling cohort.")
+    parser.add_argument(
+        "--studio", action="store_true", help="Repeat the training sweeps in evaluation lighting and framing."
+    )
+    parser.add_argument("--expanded", action="store_true")
+    parser.add_argument("--confirm", action="store_true")
     parser.add_argument("profiles", type=int, nargs="*")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
     for profile in args.profiles:
-        export(profile)
+        export(profile, args.studio, args.expanded)
+    if args.confirm:
+        fresh(DENSE, DENSE_ROOT)
     if args.fresh:
         fresh(CFG, ROOT)
     if args.centers:
         fresh(json.loads(Path("configs/blender-centers.json").read_text()), Path("runs/blender-centers"))
     if args.held_palm:
         fresh(json.loads(Path("configs/blender-held-palm.json").read_text()), Path("runs/blender-held-palm"))
+    if args.palm_loss:
+        fresh(json.loads(Path("configs/blender-palm-loss.json").read_text()), Path("runs/blender-palm-loss"))

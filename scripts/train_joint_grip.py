@@ -16,6 +16,7 @@ from train_attachment_shortlists import CATEGORIES, RelativeAxisHeatmaps, TRAIN,
 from train_mpfb_equipment_fitting import base_path, image, neutral_reference, read_frames, reference_banks
 from train_mpfb_weapon_guides import TEST_ROOT, conv, grid
 
+EXTRACT_BATCH = 24
 CONFIG = Path("configs/blender-joint-grip.json")
 PARENT = Path("runs/blender-attachment-relative-axis")
 OUTPUT = Path("runs/blender-joint-grip")
@@ -66,17 +67,24 @@ def crops(body, centers, side, fraction):
 
 
 @torch.no_grad()
-def extract(parent, data, settings, peak_offsets=None):
+def extract(parent, data, settings, peak_offsets=None, *, images=None):
     root, size, _, pairs = data
+
+    def native_input(path):
+        return images[path][0] if images is not None else torch.from_numpy(image_channels(image(path)))
+
+    def tile(path):
+        return images[path][1] if images is not None else body_tile(path)
+
     batches = []
-    for start in range(0, len(pairs), 24):
-        batch = pairs[start : start + 24]
+    for start in range(0, len(pairs), EXTRACT_BATCH):
+        batch = pairs[start : start + EXTRACT_BATCH]
         paths = [base_path(root, r) for r, _ in batch]
         unique = list(dict.fromkeys(paths))
         indices = torch.tensor([unique.index(p) for p in paths])
-        native = torch.stack([torch.from_numpy(image_channels(image(p))) for p in unique])
-        body = torch.stack([body_tile(p) for p in paths]).float() / 255
-        ref = torch.stack([body_tile(base_path(root, r)) for _, r in batch]).float() / 255
+        native = torch.stack([native_input(p) for p in unique])
+        body = torch.stack([tile(p) for p in paths]).float() / 255
+        ref = torch.stack([tile(base_path(root, r)) for _, r in batch]).float() / 255
         source = torch.stack(
             [torch.tensor(points(r["parts"][0], size), dtype=torch.float32) for _, r in batch]
         )
@@ -160,7 +168,7 @@ class JointGrip(nn.Module):
         return torch.stack([grip, grip + axis], 2), result[..., 4]
 
 
-def objective(pred, confidence, centers, target):
+def objective(pred, confidence, centers, target, *, transverse_weights=(5, 5)):
     # All hypotheses get local supervision. Favor those centered near the true mount.
     distance = (centers - target[:, :1]).norm(dim=-1)
     weights = (-distance / 0.025).softmax(1)
@@ -170,11 +178,13 @@ def objective(pred, confidence, centers, target):
     axis = pred[:, :, 1] - pred[:, :, 0]
     unit = F.normalize(desired, dim=-1, eps=0.005)
     cross = (pred - gt) * torch.stack([-unit[..., 1], unit[..., 0]], -1)[:, :, None]
-    transverse = cross.sum(-1).abs().mean(-1)
+    grip, end = cross.sum(-1).abs().unbind(-1)
+    a, b = transverse_weights
+    transverse = a * (grip + end) if a == b else a * grip + b * end
     angle = (1 - F.cosine_similarity(axis, desired, dim=-1, eps=0.005)) * (desired.norm(dim=-1) / 0.1).clamp(
         max=1
     )
-    loss = 20 * coordinate[:, :, 0] + 8 * coordinate[:, :, 1] + 10 * transverse + 0.35 * angle
+    loss = 20 * coordinate[:, :, 0] + 8 * coordinate[:, :, 1] + transverse + 0.35 * angle
     return (weights * loss).sum(1).mean() + 0.12 * F.cross_entropy(confidence, weights)
 
 

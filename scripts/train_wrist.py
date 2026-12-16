@@ -35,9 +35,22 @@ def batches(data, cfg, seed):
         yield ids, data["sweeps"][chosen].flatten()
 
 
-def optimize(data, seed, side, mode, cfg, order, augment=None):
+def optimize(
+    data,
+    seed,
+    side,
+    mode,
+    cfg,
+    order,
+    augment=None,
+    *,
+    transverse_weights=(5, 5),
+    auxiliary=None,
+    model_factory=Palm,
+    spatial_weight=0,
+):
     torch.manual_seed(seed)
-    model = Palm(data["features"].shape[-1])
+    model = model_factory(data["features"].shape[-1])
     opt = torch.optim.AdamW(model.parameters(), lr=0.0015, weight_decay=0.001)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, cfg["steps"], eta_min=0.0001)
     inputs = dict(data, native=data["high"] if side == 80 else data["native"])
@@ -47,13 +60,24 @@ def optimize(data, seed, side, mode, cfg, order, augment=None):
         if mode != "original":
             ids[-len(match) :] = match
         batch = inputs if augment is None else augment(inputs)
-        pred = model(batch, ids, False)
         truth = data["truth"][ids]
+        if spatial_weight:
+            pred, spatial = model.training_prediction(batch, ids, truth)
+        else:
+            pred = model(batch, ids, False)
         loss = joint.objective(
-            pred[:, None], pred.new_zeros(len(ids), 1), batch["centers"][batch["index"][ids]], truth
+            pred[:, None],
+            pred.new_zeros(len(ids), 1),
+            batch["centers"][batch["index"][ids]],
+            truth,
+            transverse_weights=transverse_weights,
         )
         if mode == "paired":
             loss = loss + cfg["pair_weight"] * relative_loss(pred[-len(match) :], truth[-len(match) :])
+        if spatial_weight:
+            loss = loss + spatial_weight * spatial
+        if auxiliary is not None:
+            loss = loss + auxiliary(step, pred, ids)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 5, error_if_nonfinite=True)

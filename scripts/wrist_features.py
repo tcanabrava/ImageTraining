@@ -14,17 +14,17 @@ OUTPUT = Path("runs/blender-wrist")
 CONFIG = Path("configs/blender-wrist.json")
 
 
-def extra(cfg):
-    root = OUTPUT / "extra"
+def extra(cfg, output=OUTPUT, dimensions=(384, 2.85)):
+    root = output / "extra"
     rows = []
     for i in range(8):
         doc = joint.read(root / f"train-{i:02}" / "frames.json")
-        if doc["config"] != cfg or (doc["size"], doc["ortho_scale"]) != (384, 2.85):
+        if doc["config"] != cfg or (doc["size"], doc["ortho_scale"]) != dimensions:
             raise ValueError("Unexpected wrist rendering configuration")
         rows.extend(doc["frames"])
     refs = joint.reference_banks(rows)
     pairs = [(r, joint.neutral_reference(refs[joint.match_key(r)])) for r in rows if not r["reference"]]
-    return root, 384, 2.85, pairs
+    return root, *dimensions, pairs
 
 
 def paired_rows(pairs, phases):

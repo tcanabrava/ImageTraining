@@ -1,0 +1,21 @@
+{
+  "seeds": [42,43],
+  "transverse": {"baseline": [5,5], "grip": [9,1], "end": [1,9], "mask": [5,5]},
+  "mask_start": 400,
+  "mask_weight": 0.25,
+  "distance_weight": 0.10,
+  "phase_px": 0.5,
+  "profiles": [[0.56,0.42,0.58,0.64],[0.44,0.62,0.66,0.41]],
+  "views": {"front": [0.23,-4.5,1.35],"quarter": [-3.16,-3.47,1.46]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 4,
+  "motions": {
+    "low": [[4,-32,23,-0.47,-14,22,-31,9,-10,13],[4,-32,23,0.47,-14,22,-31,9,-10,13]],
+    "across": [[-37,34,41,-0.47,-27,-14,-44,4,17,5],[-37,34,41,0.47,-27,-14,-44,4,17,5]],
+    "high": [[-67,-14,36,-0.47,-32,11,-39,-4,-10,10],[-67,-14,36,0.47,-32,11,-39,-4,-10,10]],
+    "advance": [[-9,11,24,-0.09,-13,2,-26,-4,12,22],[-38,31,43,0.40,-24,-10,-42,7,18,-12]],
+    "recover": [[-8,53,51,0.45,-13,-20,-39,8,15,9],[16,34,31,0.23,-12,-25,-31,5,14,-10]],
+    "outward": [[-49,-58,17,0.42,-20,17,-20,-4,-17,9],[-21,-42,48,-0.35,-31,13,-35,7,-24,18]]
+  },
+  "protocol": "Full-data paired 80 at step 800. Compare transverse weights and mask supervision with the two matched seeds. Test mapping clean inputs to the training camera scale and averaging the inverse projections at four half-pixel translations plus center. Primary inference comparison is scale plus translations vs baseline using the original weights. Report all, including the novel outward motion. Replay held-palm, centers and wrist cohorts."
+}
