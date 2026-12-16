@@ -96,6 +96,7 @@ if __name__ == "__main__":
     parser.add_argument("--projection-test", action="store_true")
     parser.add_argument("--consensus-profile", type=int, choices=range(4))
     parser.add_argument("--routing-profile", type=int, choices=range(4))
+    parser.add_argument("--residual-profile", type=int, choices=range(4))
     parser.add_argument("--arm", action="store_true")
     parser.add_argument("--temporal", action="store_true")
     parser.add_argument("--confirm", action="store_true")
@@ -106,6 +107,12 @@ if __name__ == "__main__":
         export(profile, args.studio, args.expanded, args.projection)
     if args.projection_test:
         fresh(PROJECTION, PROJECTION_ROOT)
+    if args.residual_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-residual.json").read_text()),
+            Path("runs/blender-palm-residual"),
+            profile_index=args.residual_profile,
+        )
     if args.routing_profile is not None:
         fresh(
             json.loads(Path("configs/blender-palm-routing.json").read_text()),

@@ -68,13 +68,15 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
             if stage == "replay":
                 delta[style].append(mean(legacy[key]))
             else:
-                if method in ("consensus", "joint", "routed"):
+                if method in ("consensus", "joint", "routed", "residual"):
                     if row["review"] != predictions[key]["review"]:
                         raise ValueError(f"Different review decision for {key}")
                     poses = predictions[key]["poses"]
                     if method == "routed" and row["arc_applied"] != (
                         poses["arc"] != poses["fallback_global"]
                     ):
+                        raise ValueError(f"Different curve decision for {key}")
+                    if method == "residual" and row["arc_applied"] != predictions[key]["arc_applied"]:
                         raise ValueError(f"Different curve decision for {key}")
                     expected = poses[result["rule"]]
                 elif method == "interior":
@@ -102,9 +104,15 @@ if __name__ == "__main__":
     group.add_argument("--consensus", action="store_true")
     group.add_argument("--routed", action="store_true")
     group.add_argument("--joint", action="store_true")
+    group.add_argument("--residual", action="store_true")
     args = parser.parse_args()
     method = "selected"
-    if args.routed or args.joint:
+    if args.residual:
+        import palm_residual
+
+        output, config = palm_residual.OUTPUT, palm_residual.CONFIG
+        method = "residual"
+    elif args.routed or args.joint:
         import palm_consensus
 
         output, config = palm_consensus.ROUTING_OUTPUT, palm_consensus.ROUTING_CONFIG
@@ -124,7 +132,7 @@ if __name__ == "__main__":
     check(palm.cohort("validation"), "replay", output=output, method=method)
     check(
         fresh(joint.read(config), output),
-        "fresh-test" if args.consensus or args.routed or args.joint else "confirmation",
+        "fresh-test" if args.consensus or args.routed or args.joint or args.residual else "confirmation",
         output=output,
         method=method,
     )

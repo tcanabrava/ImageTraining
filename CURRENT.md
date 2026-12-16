@@ -110,6 +110,12 @@ resolve disagreements between two models. The estimated wrist turn changes
 the drawing’s projected length, width and shear. On flat sprites, optional
 whole-body estimates help when the hand disappears against the torso.
 
+An optional [correction pass](scripts/palm_residual.py) compares the
+predicted pose, body outline and a crop around the grip with earlier
+examples. It adjusts position, direction and projected length together.
+When the tracker uses a short motion forecast, that forecast takes
+precedence.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

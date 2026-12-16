@@ -29,6 +29,8 @@ The [full-body fallback](docs/ARM_PLACEMENT.md) reduced complete misses from 20 
 
 The [joint blend and motion study](docs/PALM_CONSENSUS.md) tests when to trust five competing fits. On a separate 960-layer stress test the combined method cut complete misses from nine to one and layers below 10% IoU from 51 to 43.
 
+The [silhouette correction study](docs/PALM_RESIDUAL.md) learns recurring errors in the blended pose. On 1,152 new synthetic flat layers it raised visible IoU from 44.45% to 47.09% and reduced layers below 10% IoU from 40 to 17.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

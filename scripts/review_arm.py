@@ -45,8 +45,12 @@ def render(task):
     return frame, encode(alpha(body) >= 128), encode(alpha(target) >= 128)
 
 
-def review(consensus=False, routed=False):
-    if routed:
+def review(consensus=False, routed=False, residual=False):
+    if residual:
+        import palm_residual
+
+        config, output = palm_residual.CONFIG, palm_residual.OUTPUT
+    elif routed:
         import palm_consensus
 
         config, output = palm_consensus.ROUTING_CONFIG, palm_consensus.ROUTING_OUTPUT
@@ -57,13 +61,15 @@ def review(consensus=False, routed=False):
     else:
         config, output = CONFIG, OUTPUT
     root, size, _, pairs = fresh(joint.read(config), output)
-    dest = output / ("fresh-test" if consensus or routed else "confirmation")
+    dest = output / ("fresh-test" if consensus or routed or residual else "confirmation")
     report = joint.read(dest / "comparison.json")
     path = dest / "predictions.json"
     if digest(path) != report["prediction_sha256"]:
         raise ValueError("Changed predictions")
     predictions = joint.read(path)["records"]
-    if routed:
+    if residual:
+        names = ("routed", "residual")
+    elif routed:
         names = ("fallback_global", "routed")
     elif consensus:
         names = ("fallback_global", "arc")
@@ -80,6 +86,8 @@ def review(consensus=False, routed=False):
         frames=[],
         masks={},
     )
+    if residual:
+        data.update(baseline="Joint blend with curve correction", method="Silhouette residual correction")
     tasks = [
         (root, dest, r, ref, predictions[r["folder"]]["poses"], scores[r["folder"]], names)
         for r, ref in pairs
@@ -87,7 +95,7 @@ def review(consensus=False, routed=False):
     with get_context("spawn").Pool(5, initializer=banks.initialize) as pool:
         for frame, body, target in pool.imap(render, tasks, chunksize=4):
             key = frame["key"]
-            if consensus or routed:
+            if consensus or routed or residual:
                 item = predictions[key]
                 frame.update(review="Flagged" if item["review"] else "Unflagged", risk=item["review_score"])
             data["frames"].append(frame)
@@ -101,4 +109,5 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--consensus", action="store_true")
     group.add_argument("--routed", action="store_true")
+    group.add_argument("--residual", action="store_true")
     review(**vars(parser.parse_args()))

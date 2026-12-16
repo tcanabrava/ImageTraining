@@ -125,17 +125,18 @@ def expand(block, models, records, reviewer=None, *, arc=None, route=False):
                 records[k].update(review_score=float(risk[i]), review=bool(risk[i] >= reviewer["threshold"]))
 
 
-def metrics(rows):
-    methods = (*METHODS, "arc", "arc_position") if "arc" in rows[0] else METHODS
-    if "routed" in rows[0]:
-        methods = ("track", BASELINE, "joint", "arc", "routed")
+def metrics(rows, methods=None):
+    if methods is None:
+        methods = (*METHODS, "arc", "arc_position") if "arc" in rows[0] else METHODS
+        if "routed" in rows[0]:
+            methods = ("track", BASELINE, "joint", "arc", "routed")
     results = summary(rows, methods)
     for m in methods:
         results[m]["below_10"] = sum(r[m]["visible"] < 0.1 for r in rows)
     return results
 
 
-def score(dataset, source, dest, records, policy):
+def score(dataset, source, dest, records, policy, *, methods=None):
     path = dest / "predictions.json"
     root, _, _, pairs = dataset
     if sorted(records) != sorted(r["folder"] for r, _ in pairs):
@@ -151,7 +152,7 @@ def score(dataset, source, dest, records, policy):
         prediction_sha256=sha,
         frames_sha256=digest(dest / "frames.json"),
         layers=len(rows),
-        scores=metrics(rows),
+        scores=metrics(rows, methods),
     )
     save_json(dest / "comparison.json", result)
     print(
