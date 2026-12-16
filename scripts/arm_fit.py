@@ -99,14 +99,18 @@ def interior_fit(reference, paths, poses, prior_points, neutral, axis, hashes):
 
 
 @torch.inference_mode()
-def proposals(reference, paths, grip, axis, clips, ratio, hashes):
+def proposals(reference, paths, grip, axis, clips, ratio, hashes, *, observations=None):
     cfg = joint.read(CONFIG)
     images = [joint.image(p) for p in paths]
     size = images[0].width
     inputs = body_inputs(reference, images)
     frames = [flat(im) for im in images]
     seeds = cfg["seeds"]
-    old = [observe(reference, paths, grip, np.add(grip, axis), seed, "silhouette", hashes) for seed in seeds]
+    old = observations
+    if old is None:
+        old = [
+            observe(reference, paths, grip, np.add(grip, axis), seed, "silhouette", hashes) for seed in seeds
+        ]
     neutral = proper(np.mean([d["neutral"] for d in old], axis=0))
     prior = combine(np.stack([d["grips"] for d in old]), np.stack([d["bases"] for d in old]), size, clips)
     poses = {"track": transforms(*prior, neutral, axis)}

@@ -36,8 +36,9 @@ def fit(
     if method == "selected":
         method = policy["selected"]
     hashes = {str(banks.BASELINE): digest(banks.BASELINE)}
-    if method == "interior" and style != "flat":
-        raise ValueError("The interior fallback is calibrated for flat inputs only")
+    use_review = method in ("consensus", "joint", "routed")
+    if (method == "interior" or use_review) and style != "flat":
+        raise ValueError(f"{method} is calibrated for flat inputs only")
     mode = {"flat": "silhouette", "studio": "large"}[style]
     layer = joint.image(art)
     size = layer.width
@@ -49,7 +50,14 @@ def fit(
     if any(policy["hashes"][key] != value for key, value in hashes.items()):
         raise ValueError("A frozen checkpoint changed")
     points, bases, refs = [np.stack([v[k] for v in states]) for k in ("grips", "bases", "neutral")]
-    poses = options(points, bases, refs, axis, size)["track" if method == "interior" else method]
+    if use_review:
+        from palm_consensus import consensus_fit
+
+        poses, risk, reviewer, rule, applied = consensus_fit(
+            reference, frames, grip, axis, states, hashes, method=method
+        )
+    else:
+        poses = options(points, bases, refs, axis, size)["track" if method == "interior" else method]
     if method == "interior":
         from arm_fit import interior_fit
 
@@ -68,7 +76,15 @@ def fit(
         distinct.add(sha256(joint.image_channels(image).tobytes()).digest())
         row = export_layer(output, i, layer, source, image, category, frame, p, unit)
         gap = float(np.linalg.norm(points[0, i] - points[1, i]))
-        row.update(seed_distance_px=gap, review=gap >= size * FRACTION / 2)
+        if use_review:
+            row.update(
+                initial_seed_distance_px=gap,
+                arc_applied=bool(applied[i]),
+                review_score=float(risk[i]),
+                review=bool(risk[i] >= reviewer["threshold"]),
+            )
+        else:
+            row.update(seed_distance_px=gap, review=gap >= size * FRACTION / 2)
         if method == "interior":
             row.update(full_body=gate[i], review=row["review"] or gate[i])
         results.append(row)
@@ -87,6 +103,8 @@ def fit(
         identical_inputs=len(frames) > 1 and len(distinct) == 1,
         frames=results,
     )
+    if use_review:
+        result.update(rule=rule, review_threshold=reviewer["threshold"])
     save_json(output / "placements.json", result)
     return result
 
@@ -96,7 +114,18 @@ if __name__ == "__main__":
     parser.add_argument("--style", choices=("studio", "flat"), required=True)
     parser.add_argument(
         "--method",
-        choices=("selected", "interior", "independent", "track", "adaptive", "strong", "uniform"),
+        choices=(
+            "selected",
+            "interior",
+            "consensus",
+            "joint",
+            "routed",
+            "independent",
+            "track",
+            "adaptive",
+            "strong",
+            "uniform",
+        ),
         default="selected",
     )
     parser.add_argument(

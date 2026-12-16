@@ -17,9 +17,10 @@ from temporal_palm import CONFIG, OUTPUT
 import train_joint_grip as joint
 
 
-def check(dataset, stage, *, output=OUTPUT, interior=False):
+def check(dataset, stage, *, output=OUTPUT, method="selected"):
     root, _, _, pairs = dataset
     dest = output / stage
+    subdir = "cli-joint" if method == "joint" else "cli"
     groups = defaultdict(list)
     if stage == "replay":
         saved = joint.read(previous.OUTPUT / "replay/validation/frames.json")
@@ -27,7 +28,7 @@ def check(dataset, stage, *, output=OUTPUT, interior=False):
         for r in saved:
             legacy[r["folder"]].append(r["relative"]["visible"])
         for r, ref in pairs:
-            if interior and r["style"] == "studio":
+            if method != "selected" and r["style"] == "studio":
                 continue
             groups[r["style"], ref["folder"], r["clip"]].append((r, ref))
     else:
@@ -35,16 +36,16 @@ def check(dataset, stage, *, output=OUTPUT, interior=False):
         predictions = joint.read(dest / "predictions.json")["records"]
         for r, ref in pairs:
             if r["body"] == "fresh-0":
-                for style in (("flat",) if interior else ("studio", "flat")):
+                for style in (("flat",) if method != "selected" else ("studio", "flat")):
                     groups[style, ref["folder"], r["clip"]].append((r, ref))
     scores = defaultdict(list)
     delta = defaultdict(list)
     for (style, reference, clip), frames in groups.items():
         frames.sort(key=lambda pair: int(pair[0]["pose"].split("-")[-1]))
-        folder = dest / "cli" / style / reference / clip
+        folder = dest / subdir / style / reference / clip
         ref = frames[0][1]
         source = ref["parts"][0]
-        body = dest / "flat" if stage == "confirmation" and style == "flat" else root
+        body = dest / "flat" if stage != "replay" and style == "flat" else root
         paths = [joint.base_path(body, r) for r, _ in frames]
         result = fit(
             joint.base_path(body, ref),
@@ -55,7 +56,7 @@ def check(dataset, stage, *, output=OUTPUT, interior=False):
             ref["category"],
             "studio" if style == "studio" else "flat",
             folder,
-            method="interior" if interior else "selected",
+            method=method,
         )
         for (r, _), row in zip(frames, result["frames"], strict=True):
             key = r["folder"]
@@ -67,7 +68,16 @@ def check(dataset, stage, *, output=OUTPUT, interior=False):
             if stage == "replay":
                 delta[style].append(mean(legacy[key]))
             else:
-                if interior:
+                if method in ("consensus", "joint", "routed"):
+                    if row["review"] != predictions[key]["review"]:
+                        raise ValueError(f"Different review decision for {key}")
+                    poses = predictions[key]["poses"]
+                    if method == "routed" and row["arc_applied"] != (
+                        poses["arc"] != poses["fallback_global"]
+                    ):
+                        raise ValueError(f"Different curve decision for {key}")
+                    expected = poses[result["rule"]]
+                elif method == "interior":
                     if row["full_body"] != predictions[key]["gate"]:
                         raise ValueError(f"Different gate for {key}")
                     expected = predictions[key]["poses"]["fallback_global"]
@@ -81,19 +91,40 @@ def check(dataset, stage, *, output=OUTPUT, interior=False):
         else:
             summary[k]["max_transform_difference"] = max(v)
     print(stage, summary, flush=True)
-    save_json(dest / "cli.json", summary)
+    save_json(dest / f"{subdir}.json", summary)
 
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--interior", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--interior", action="store_true")
+    group.add_argument("--consensus", action="store_true")
+    group.add_argument("--routed", action="store_true")
+    group.add_argument("--joint", action="store_true")
     args = parser.parse_args()
-    if args.interior:
+    method = "selected"
+    if args.routed or args.joint:
+        import palm_consensus
+
+        output, config = palm_consensus.ROUTING_OUTPUT, palm_consensus.ROUTING_CONFIG
+        method = "routed" if args.routed else "joint"
+    elif args.consensus:
+        import palm_consensus
+
+        output, config = palm_consensus.OUTPUT, palm_consensus.CONFIG
+        method = "consensus"
+    elif args.interior:
         import arm_data
 
         output, config = arm_data.OUTPUT, arm_data.CONFIG
+        method = "interior"
     else:
         output, config = OUTPUT, CONFIG
-    check(palm.cohort("validation"), "replay", output=output, interior=args.interior)
-    check(fresh(joint.read(config), output), "confirmation", output=output, interior=args.interior)
+    check(palm.cohort("validation"), "replay", output=output, method=method)
+    check(
+        fresh(joint.read(config), output),
+        "fresh-test" if args.consensus or args.routed or args.joint else "confirmation",
+        output=output,
+        method=method,
+    )

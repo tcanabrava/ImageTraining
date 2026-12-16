@@ -1,0 +1,15 @@
+{
+  "profiles": [[0.59,0.68,0.48,0.44],[0.44,0.52,0.71,0.63],[0.69,0.39,0.52,0.55],[0.36,0.49,0.47,0.4]],
+  "views": {"front": [0.19,-4.50,1.44],"quarter": [-2.46,-3.83,1.30],"reverse": [1.84,-4.21,1.44],"diagonal": [-1.19,-4.28,1.33]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 6,
+  "motions": {
+    "reach": [[8,-57,13,-0.23,-18,25,-35,7,-13,22],[-54,51,25,0.26,-34,-23,-45,-6,26,-18]],
+    "hesitate": [[16,-45,15,0.18,-19,21,-33,10,-16,17],[-42,56,31,-0.19,-36,-20,-41,-9,27,-22]],
+    "high": [[-60,-26,45,0.42,-27,22,-32,7,-17,13],[-15,26,38,-0.39,-14,7,-32,7,9,10]],
+    "carry": [[-5,28,33,0.19,-16,-15,-28,-2,18,-15],[-38,49,52,-0.41,-21,-17,-39,8,15,9]],
+    "reverse": [[-50,38,53,0.39,-22,-13,-39,7,11,13],[15,-37,25,-0.21,-13,22,-42,7,-9,-18]]
+  },
+  "timing": {"hesitate":[0,0.2,0.4,0.6,0.65,1],"reverse":[0,0.32,0.83,1,0.6,0.12]},
+  "protocol": "Independent stress test after inspecting the consensus study. Use the already frozen joint model everywhere except when the previously specified curve correction acts on the interior fallback. No refit. Compare against both constituents and interior. Count zero and sub-10% overlaps before mean visible IoU."
+}

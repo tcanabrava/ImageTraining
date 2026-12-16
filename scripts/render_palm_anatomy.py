@@ -79,11 +79,13 @@ def labels(index):
     print(profile, len(records), worst, flush=True)
 
 
-def fresh(config=CONFIG, output=OUTPUT):
+def fresh(config=CONFIG, output=OUTPUT, *, profile_index=None):
     dest = output / "fresh"
     rows = []
     size, scale = 576, 2.64
     for i, values in enumerate(config["profiles"]):
+        if profile_index is not None and i != profile_index:
+            continue
         profile = f"fresh-{i}"
         body, rig, scene, camera = setup(values, size, scale)
         collection = equipment.make_collection(rig, body)
@@ -131,7 +133,8 @@ def fresh(config=CONFIG, output=OUTPUT):
                             landmarks=landmarks(rig, scene, camera),
                         )
                     )
-    (dest / "frames.json").write_text(
+    manifest = "frames.json" if profile_index is None else f"fresh-{profile_index}.json"
+    (dest / manifest).write_text(
         json.dumps(dict(size=size, ortho_scale=scale, frames=rows, config=config))
     )
 

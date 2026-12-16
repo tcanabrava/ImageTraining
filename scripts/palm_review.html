@@ -14,6 +14,7 @@ b{color:#fff;font-size:18px}strong{font-size:22px}
 header{margin:0 0 12px;justify-content:space-between}footer{margin-top:12px;font-size:14px}
 aside{padding:14px 0;border-block:1px solid #334956;justify-content:space-between}
 input[type=range]{flex:1;min-width:100px;accent-color:#58ded1}input{accent-color:#58ded1}
+[hidden]{display:none!important}
 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 12px}
 #key{overflow-wrap:anywhere}#notice{color:#ffbfa2}
 @media(max-width:700px){body{padding:16px}main{grid-template-columns:1fr}}
@@ -44,18 +45,26 @@ function select(key,label,values){
  for(const [text,value] of values)widget.add(new Option(text,value));
  holder.append(widget);el('filters').append(holder);widget.onchange=filter;
 }
+if(data.frames[0].review)keys.push("review");
 for(const k of keys)select(k,k[0].toUpperCase()+k.slice(1),[['All',''],...[...new Set(data.frames.map(r=>r[k]))].sort().map(v=>[v,v])]);
 select('order','Order',[['Frame order','frame'],['Largest losses','loss'],['Largest gains','gain'],['Lowest new IoU','low']]);
+if(data.frames[0].review)el('order').add(new Option('Review priority','risk'));
 el('baseline').textContent=data.baseline;
 el('winner').textContent=data.method.replaceAll('_',' ');
 el('intro').textContent=(data.caption||'Confirmation review')+' · '+data.frames.length+' observations · '+size+' × '+size+' pixels';
 function filter(){
  rows=data.frames.filter(r=>keys.every(k=>!el(k).value||el(k).value===r[k]));
  const order=el('order').value;
+ if(order==='risk')rows.sort((a,b)=>b.risk-a.risk);
  if(order==='loss')rows.sort((a,b)=>gain(a)-gain(b));
  if(order==='gain')rows.sort((a,b)=>gain(b)-gain(a));
  if(order==='low')rows.sort((a,b)=>score(a,1)-score(b,1));
  const average=i=>rows.reduce((s,r)=>s+score(r,i),0)/rows.length;
+ document.querySelector('main').hidden=!rows.length;
+ document.querySelector('nav').hidden=!rows.length;
+ if(!rows.length){
+   ++generation;el('count').textContent='No matching frames';el('key').textContent=el('summary').textContent='';return;
+ }
  el('pos').max=rows.length-1;el('pos').value=0;
  el('count').textContent=rows.length+' observations';
  el('summary').textContent='Mean visible IoU   '+pct(average(0))+'  →  '+pct(average(1));
@@ -71,7 +80,7 @@ async function draw(){
  const seq=++generation,i=+el('pos').value,row=rows[i];
  el('prev').disabled=!i;el('next').disabled=i===rows.length-1;
  el('index').textContent=(i+1)+' / '+rows.length;
- el('key').textContent=row.key+'  ·  Seed '+row.seed;
+ el('key').textContent=row.key+'  ·  Seed '+row.seed+(row.review?'  ·  '+row.review+'  ·  Review score '+row.risk.toFixed(2):'');
  const [body,target,a,b]=await Promise.all([data.masks[row.key.slice(0,row.key.lastIndexOf('/'))],data.masks[row.key],...row.options.map(o=>o.bits)].map(unpack));
  if(seq!==generation)return;
  let x0=0,y0=0,side=size;

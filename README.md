@@ -27,6 +27,8 @@ The [clip fitter](docs/TEMPORAL_PALM.md) tracks grips through ordered frames, su
 
 The [full-body fallback](docs/ARM_PLACEMENT.md) reduced complete misses from 20 to 2 on 756 new flat layers. It remains optional because it lost accuracy on oblique views and the earlier validation replay.
 
+The [joint blend and motion study](docs/PALM_CONSENSUS.md) tests when to trust five competing fits. On a separate 960-layer stress test the combined method cut complete misses from nine to one and layers below 10% IoU from 51 to 43.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

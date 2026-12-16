@@ -1,0 +1,1689 @@
+{
+  "selection": {
+    "selected": "fallback_global",
+    "config": {
+      "profiles": [
+        [
+          0.45,
+          0.64,
+          0.55,
+          0.42
+        ],
+        [
+          0.61,
+          0.46,
+          0.39,
+          0.66
+        ],
+        [
+          0.37,
+          0.4,
+          0.71,
+          0.48
+        ],
+        [
+          0.71,
+          0.53,
+          0.6,
+          0.52
+        ]
+      ],
+      "views": {
+        "front": [
+          -0.24,
+          -4.5,
+          1.31
+        ],
+        "quarter": [
+          -2.96,
+          -3.47,
+          1.34
+        ],
+        "reverse": [
+          1.32,
+          -4.3,
+          1.49
+        ],
+        "diagonal": [
+          -1.32,
+          -4.3,
+          1.43
+        ]
+      },
+      "designs": [
+        "tapered-longsword",
+        "double-crescent-axe"
+      ],
+      "phases": 7,
+      "motions": {
+        "turn": [
+          [
+            -34,
+            44,
+            51,
+            -0.46,
+            -27,
+            -14,
+            -43,
+            6,
+            16,
+            8
+          ],
+          [
+            -34,
+            44,
+            51,
+            0.46,
+            -27,
+            -14,
+            -43,
+            6,
+            16,
+            8
+          ]
+        ],
+        "low": [
+          [
+            12,
+            -28,
+            36,
+            0.43,
+            -17,
+            18,
+            -41,
+            10,
+            -16,
+            11
+          ],
+          [
+            12,
+            -28,
+            36,
+            -0.43,
+            -17,
+            18,
+            -41,
+            10,
+            -16,
+            11
+          ]
+        ],
+        "open": [
+          [
+            -57,
+            36,
+            54,
+            0.31,
+            -23,
+            -14,
+            -47,
+            3,
+            12,
+            17
+          ],
+          [
+            12,
+            26,
+            19,
+            -0.16,
+            -11,
+            19,
+            -37,
+            6,
+            5,
+            -11
+          ]
+        ],
+        "high": [
+          [
+            -65,
+            -23,
+            38,
+            0.35,
+            -31,
+            17,
+            -29,
+            5,
+            -15,
+            14
+          ],
+          [
+            -18,
+            23,
+            41,
+            -0.31,
+            -16,
+            9,
+            -38,
+            3,
+            10,
+            9
+          ]
+        ],
+        "reach": [
+          [
+            14,
+            -49,
+            19,
+            -0.25,
+            -11,
+            23,
+            -31,
+            8,
+            -17,
+            16
+          ],
+          [
+            -50,
+            57,
+            20,
+            0.37,
+            -35,
+            -24,
+            -40,
+            -6,
+            25,
+            -20
+          ]
+        ],
+        "sweep": [
+          [
+            -41,
+            -47,
+            33,
+            -0.38,
+            -26,
+            20,
+            -21,
+            2,
+            -17,
+            13
+          ],
+          [
+            -20,
+            38,
+            46,
+            0.43,
+            -30,
+            -16,
+            -41,
+            4,
+            19,
+            15
+          ]
+        ],
+        "fold": [
+          [
+            15,
+            56,
+            19,
+            0.13,
+            -19,
+            -16,
+            -36,
+            3,
+            19,
+            12
+          ],
+          [
+            -45,
+            42,
+            61,
+            -0.29,
+            -22,
+            -19,
+            -44,
+            7,
+            15,
+            -18
+          ]
+        ],
+        "lower": [
+          [
+            -62,
+            11,
+            26,
+            0.4,
+            -32,
+            21,
+            -40,
+            -11,
+            -20,
+            17
+          ],
+          [
+            16,
+            -35,
+            32,
+            -0.26,
+            -14,
+            -21,
+            -36,
+            9,
+            15,
+            -18
+          ]
+        ],
+        "carry": [
+          [
+            4,
+            32,
+            28,
+            0.25,
+            -16,
+            -12,
+            -30,
+            -3,
+            15,
+            -16
+          ],
+          [
+            -28,
+            55,
+            45,
+            -0.37,
+            -24,
+            -19,
+            -36,
+            7,
+            17,
+            6
+          ]
+        ]
+      },
+      "timing": {
+        "sweep": [
+          0,
+          0,
+          0.1,
+          0.79,
+          0.94,
+          1,
+          1
+        ],
+        "fold": [
+          0,
+          0.55,
+          0.98,
+          1,
+          0.6,
+          0.2,
+          0
+        ],
+        "lower": [
+          0,
+          0.2,
+          0.4,
+          0.68,
+          0.95,
+          0.92,
+          0.83
+        ]
+      },
+      "protocol": "Compare the previous tracker and interior fallback against joint consensus and learned trust on flat silhouettes. Select by fewest zero-overlap layers then mean visible IoU on predictions from holding out each previous cohort in turn. Freeze before fresh evaluation. Report low overlaps below 10%, errors and camera splits."
+    },
+    "hashes": {
+      "runs/mpfb-equipment-fitting-full/equipment-fit.pt": "0b6bd63a41f4c8ceb12e3f8848975d77b4c460bcd7222757bee1d1f7ad1605b8",
+      "runs/blender-palm-dense/42-spatial-expanded.pt": "c0c9d21d04c9842d3fa9893b066a7972b69993d44f7b3a5561cb6c0c8484c5b6",
+      "runs/blender-attachment-relative-axis/seed-42/attachment.pt": "f82d86aab361f9d670841d9b77d61d79d74b588fe134e14dd548bd46219ee820",
+      "runs/blender-palm-projection/silhouette-42.pt": "fa91c96619e7486bb04b0c7ddc3b079c490114a102fba57227c217fc739960db",
+      "runs/blender-palm-dense/43-spatial-expanded.pt": "04a5ee58cdd09634951e85e3f6fd5cc8b57c573e80d097d9af3f7a23b9d97f2d",
+      "runs/blender-attachment-relative-axis/seed-43/attachment.pt": "d08a0d7ae6585bc7875771588f982679843e34bb6f966d9f9547a8a02e668517",
+      "runs/blender-palm-projection/silhouette-43.pt": "c5b1e19d91c5de3b48425543c0ade1dc8ee313878c5a5b032965b78f77a136bc",
+      "runs/blender-palm-arm/arm-42.pt": "c0a9dccd0c333fd8b82fd576e53e20e7cc85720d5fb028a46911ad82b6b91fce",
+      "runs/blender-palm-arm/arm-43.pt": "9e0087da37019c6ffa28a621773a0ada630ebf4bb1f12e5d91ed0e78cda923aa",
+      "runs/blender-palm-arm/grip-42.pt": "490008be9130bf8828b9672e99e180cce754c70e9c94c8e716e2e96f41220062",
+      "runs/blender-palm-arm/grip-43.pt": "ad0544e94f37c99e73502df8f9e94f4a9fbf6297edc0ed5b8386246e1849eb74"
+    },
+    "ratio": 0.3365625739097595,
+    "source": {
+      "development": {
+        "predictions": "532bd5ae192f1910063b2da17aa16bc4dc8cffc795625514c9bcbb24b5e99bb9",
+        "scores": "1a0ba26d1bf99769aa71050b9714e133d16c7912fe87e9220d802e158dd0960b",
+        "fold": {
+          "prediction_sha256": "e4b30f97f1ec685c0e0877899d756fab4d07894b05e9fc305f734340f25c84b7",
+          "frames_sha256": "568fda70a732f1341f14f41a2ea6ae8110cdf754b91f67058f9e0cef03f89eb8",
+          "layers": 756,
+          "scores": {
+            "track": {
+              "visible": 0.4073981050624751,
+              "amodal": 0.4196974510966892,
+              "grip_px": 3.4255853727101155,
+              "endpoint_px": 13.398443125372529,
+              "transverse_px": 2.853230617002349,
+              "length_px": 5.665827600769029,
+              "degrees": 5.163766584962069,
+              "zero": 16,
+              "below_10": 74
+            },
+            "fallback_global": {
+              "visible": 0.42446681920174467,
+              "amodal": 0.43699360494834555,
+              "grip_px": 2.8070208082194896,
+              "endpoint_px": 11.599009521186451,
+              "transverse_px": 2.344447860841661,
+              "length_px": 4.348463153511618,
+              "degrees": 4.688755235473593,
+              "zero": 2,
+              "below_10": 53
+            },
+            "equal": {
+              "visible": 0.3359462735098922,
+              "amodal": 0.34905439814483674,
+              "grip_px": 3.397631292124463,
+              "endpoint_px": 15.227568442184166,
+              "transverse_px": 2.897350915511861,
+              "length_px": 5.480126846728985,
+              "degrees": 7.112129439397318,
+              "zero": 5,
+              "below_10": 75
+            },
+            "rank": {
+              "visible": 0.4247036695769593,
+              "amodal": 0.4368075451760796,
+              "grip_px": 2.720700103494428,
+              "endpoint_px": 11.738630539275764,
+              "transverse_px": 2.327225545282161,
+              "length_px": 4.594874575101626,
+              "degrees": 5.0222184442645705,
+              "zero": 2,
+              "below_10": 50
+            },
+            "soft": {
+              "visible": 0.4092304638272215,
+              "amodal": 0.42092956595474523,
+              "grip_px": 2.924692327666406,
+              "endpoint_px": 12.04939018133414,
+              "transverse_px": 2.536699192964647,
+              "length_px": 4.616902067830481,
+              "degrees": 5.2266668504433165,
+              "zero": 3,
+              "below_10": 51
+            },
+            "joint": {
+              "visible": 0.42157454804799194,
+              "amodal": 0.4333874528135104,
+              "grip_px": 2.7609674750003497,
+              "endpoint_px": 11.46844300896868,
+              "transverse_px": 2.388839022543286,
+              "length_px": 4.716038502931786,
+              "degrees": 4.6937613069595505,
+              "zero": 2,
+              "below_10": 43
+            },
+            "split": {
+              "visible": 0.4218303616611066,
+              "amodal": 0.4339640024770785,
+              "grip_px": 2.6430872139551647,
+              "endpoint_px": 11.413391782686524,
+              "transverse_px": 2.272034649830296,
+              "length_px": 4.814084274050801,
+              "degrees": 4.665449343223296,
+              "zero": 1,
+              "below_10": 48
+            }
+          }
+        }
+      },
+      "confirmation": {
+        "predictions": "95b7fdca4e578432b898140edd915ada44014f1900bbab437a886471e621fe00",
+        "scores": "aebc6b327b86e5c474a0f4999e856674d12307e711309b2521b29b68c1f6bb95",
+        "fold": {
+          "prediction_sha256": "20a5b87c19acf704f0345a55aae8f534c2013ef0d7eb495e1b80dc18c9bc6edb",
+          "frames_sha256": "fac0f3acd556f6b2c121a719c7cb3fb415475e73242ddd488c0d8eea4dcf8eea",
+          "layers": 756,
+          "scores": {
+            "track": {
+              "visible": 0.43037996939977424,
+              "amodal": 0.44076016089858955,
+              "grip_px": 3.8933350248663636,
+              "endpoint_px": 15.04713783276454,
+              "transverse_px": 3.379696192333758,
+              "length_px": 4.566505547829566,
+              "degrees": 5.603770815186475,
+              "zero": 20,
+              "below_10": 83
+            },
+            "fallback_global": {
+              "visible": 0.44236002975146166,
+              "amodal": 0.45280343560932357,
+              "grip_px": 2.809281491650932,
+              "endpoint_px": 12.017020818375423,
+              "transverse_px": 2.3659576654542462,
+              "length_px": 4.217962349314048,
+              "degrees": 4.61331300605127,
+              "zero": 2,
+              "below_10": 56
+            },
+            "equal": {
+              "visible": 0.3657530524105448,
+              "amodal": 0.3789894727630357,
+              "grip_px": 3.4447531549675383,
+              "endpoint_px": 14.496480439997242,
+              "transverse_px": 2.872866104405243,
+              "length_px": 4.703227694534706,
+              "degrees": 6.101445483586618,
+              "zero": 3,
+              "below_10": 74
+            },
+            "rank": {
+              "visible": 0.44988509658262454,
+              "amodal": 0.4606181554538236,
+              "grip_px": 2.6871950646404823,
+              "endpoint_px": 11.636853681409235,
+              "transverse_px": 2.1475531661187723,
+              "length_px": 4.1945757802387895,
+              "degrees": 4.69183926905707,
+              "zero": 4,
+              "below_10": 36
+            },
+            "soft": {
+              "visible": 0.4411223788419512,
+              "amodal": 0.45210552490893274,
+              "grip_px": 2.8740858836424614,
+              "endpoint_px": 11.589598328181204,
+              "transverse_px": 2.423504742992959,
+              "length_px": 4.005260948842599,
+              "degrees": 4.475887100566162,
+              "zero": 2,
+              "below_10": 40
+            },
+            "joint": {
+              "visible": 0.45020455237369444,
+              "amodal": 0.46106846950666097,
+              "grip_px": 2.650631837820395,
+              "endpoint_px": 11.233908511357846,
+              "transverse_px": 2.2118690672627532,
+              "length_px": 3.949580220596107,
+              "degrees": 4.455229840384614,
+              "zero": 3,
+              "below_10": 38
+            },
+            "split": {
+              "visible": 0.4583764820533099,
+              "amodal": 0.4691978631060749,
+              "grip_px": 2.6261099278632782,
+              "endpoint_px": 11.044533435889065,
+              "transverse_px": 2.1964884022688533,
+              "length_px": 3.8939781828085147,
+              "degrees": 4.230275598847942,
+              "zero": 4,
+              "below_10": 38
+            }
+          }
+        }
+      }
+    },
+    "scores": {
+      "track": {
+        "visible": 0.4188890372311247,
+        "amodal": 0.43022880599763935,
+        "grip_px": 3.65946019878824,
+        "endpoint_px": 14.222790479068534,
+        "transverse_px": 3.1164634046680537,
+        "length_px": 5.116166574299298,
+        "degrees": 5.383768700074272,
+        "zero": 36,
+        "below_10": 157
+      },
+      "fallback_global": {
+        "visible": 0.43341342447660314,
+        "amodal": 0.4448985202788346,
+        "grip_px": 2.8081511499352105,
+        "endpoint_px": 11.808015169780937,
+        "transverse_px": 2.3552027631479535,
+        "length_px": 4.283212751412833,
+        "degrees": 4.651034120762431,
+        "zero": 4,
+        "below_10": 109
+      },
+      "equal": {
+        "visible": 0.35084966296021847,
+        "amodal": 0.3640219354539362,
+        "grip_px": 3.421192223546001,
+        "endpoint_px": 14.862024441090705,
+        "transverse_px": 2.8851085099585516,
+        "length_px": 5.091677270631846,
+        "degrees": 6.606787461491968,
+        "zero": 8,
+        "below_10": 149
+      },
+      "rank": {
+        "visible": 0.4372943830797919,
+        "amodal": 0.4487128503149516,
+        "grip_px": 2.703947584067455,
+        "endpoint_px": 11.6877421103425,
+        "transverse_px": 2.2373893557004667,
+        "length_px": 4.394725177670208,
+        "degrees": 4.85702885666082,
+        "zero": 6,
+        "below_10": 86
+      },
+      "soft": {
+        "visible": 0.42517642133458633,
+        "amodal": 0.43651754543183896,
+        "grip_px": 2.8993891056544334,
+        "endpoint_px": 11.819494254757672,
+        "transverse_px": 2.480101967978803,
+        "length_px": 4.31108150833654,
+        "degrees": 4.85127697550474,
+        "zero": 5,
+        "below_10": 91
+      },
+      "joint": {
+        "visible": 0.4358895502108432,
+        "amodal": 0.4472279611600857,
+        "grip_px": 2.705799656410372,
+        "endpoint_px": 11.351175760163263,
+        "transverse_px": 2.3003540449030195,
+        "length_px": 4.332809361763947,
+        "degrees": 4.574495573672082,
+        "zero": 5,
+        "below_10": 81
+      },
+      "split": {
+        "visible": 0.44010342185720824,
+        "amodal": 0.45158093279157674,
+        "grip_px": 2.6345985709092212,
+        "endpoint_px": 11.228962609287795,
+        "transverse_px": 2.2342615260495746,
+        "length_px": 4.354031228429657,
+        "degrees": 4.447862471035618,
+        "zero": 5,
+        "below_10": 86
+      }
+    }
+  },
+  "selection_sha256": "b6b747052bc316e494c2be0b70c77b38d7618c20e81345ed7c78d29d0001d4fc",
+  "reviewer_sha256": "40ae3beff151e768d7b00818e81c149ac68a39bf6f9d84c5a78181ddd08bb936",
+  "test": {
+    "prediction_sha256": "943c2d2d6853e927a958a248746502f770582a4e75db84d15d436b57e3b92f32",
+    "frames_sha256": "dbb421c3d540c200738d816b177a14d4bdccc92828e679e498a38954024f7e7a",
+    "layers": 960,
+    "scores": {
+      "track": {
+        "visible": 0.4526775792740477,
+        "amodal": 0.46284397837541186,
+        "grip_px": 3.429592446101941,
+        "endpoint_px": 11.039449624393967,
+        "transverse_px": 2.814141746473204,
+        "length_px": 3.9082974940870594,
+        "degrees": 4.119498961197955,
+        "zero": 20,
+        "below_10": 54
+      },
+      "fallback_global": {
+        "visible": 0.45199216338788323,
+        "amodal": 0.4620455513210372,
+        "grip_px": 3.0287650756269406,
+        "endpoint_px": 10.600060344847577,
+        "transverse_px": 2.413366017880325,
+        "length_px": 3.7660700870319848,
+        "degrees": 3.9461654831033015,
+        "zero": 9,
+        "below_10": 51
+      },
+      "joint": {
+        "visible": 0.4580260777567767,
+        "amodal": 0.4686375810319085,
+        "grip_px": 2.5135311872352966,
+        "endpoint_px": 9.951350726280738,
+        "transverse_px": 1.9807242207738993,
+        "length_px": 3.789483953662562,
+        "degrees": 3.699194799352461,
+        "zero": 1,
+        "below_10": 47
+      },
+      "arc": {
+        "visible": 0.45434771292770115,
+        "amodal": 0.4645357442725526,
+        "grip_px": 3.0500424999432556,
+        "endpoint_px": 10.281838953119713,
+        "transverse_px": 2.3500611827892275,
+        "length_px": 3.7660700870319848,
+        "degrees": 3.8490846254679107,
+        "zero": 6,
+        "below_10": 44
+      },
+      "routed": {
+        "visible": 0.45856988321256564,
+        "amodal": 0.46918743130123497,
+        "grip_px": 2.661407858179408,
+        "endpoint_px": 9.8115049248625,
+        "transverse_px": 2.0447872413874704,
+        "length_px": 3.793128502292575,
+        "degrees": 3.629061831045458,
+        "zero": 1,
+        "below_10": 43
+      }
+    }
+  },
+  "review": {
+    "frames": 480,
+    "flagged": 100,
+    "misses": 6,
+    "flagged_misses": 5,
+    "low": 34,
+    "flagged_low": 26
+  },
+  "switch_only": {
+    "frames": 480,
+    "flagged": 91,
+    "misses": 6,
+    "flagged_misses": 3,
+    "low": 34,
+    "flagged_low": 20
+  },
+  "threshold": 1.6365856676079122,
+  "against_interior": {
+    "track": {
+      "paired": {
+        "clips": {
+          "n": 80,
+          "better": 31,
+          "worse": 27,
+          "mean": 0.0006854158861644714,
+          "worst": [
+            "fresh-2",
+            "front",
+            "carry"
+          ],
+          "change": -0.10530403235377325
+        },
+        "frames": {
+          "n": 480,
+          "better": 45,
+          "worse": 46,
+          "mean": 0.0006854158861644718,
+          "worst": [
+            "fresh-1",
+            "reverse",
+            "hesitate-5"
+          ],
+          "change": -0.4401438698477327
+        }
+      },
+      "rescued": 3,
+      "new_misses": 14,
+      "rescued_to_10": 3
+    },
+    "joint": {
+      "paired": {
+        "clips": {
+          "n": 80,
+          "better": 49,
+          "worse": 31,
+          "mean": 0.00603391436889341,
+          "worst": [
+            "fresh-3",
+            "front",
+            "hesitate"
+          ],
+          "change": -0.08584507833183794
+        },
+        "frames": {
+          "n": 480,
+          "better": 275,
+          "worse": 205,
+          "mean": 0.00603391436889341,
+          "worst": [
+            "fresh-1",
+            "front",
+            "hesitate-4"
+          ],
+          "change": -0.5769906367012014
+        }
+      },
+      "rescued": 9,
+      "new_misses": 1,
+      "rescued_to_10": 1
+    },
+    "arc": {
+      "paired": {
+        "clips": {
+          "n": 80,
+          "better": 5,
+          "worse": 3,
+          "mean": 0.0023555495398179084,
+          "worst": [
+            "fresh-2",
+            "front",
+            "reach"
+          ],
+          "change": -0.08951638396062207
+        },
+        "frames": {
+          "n": 480,
+          "better": 9,
+          "worse": 3,
+          "mean": 0.002355549539817908,
+          "worst": [
+            "fresh-2",
+            "front",
+            "reach-5"
+          ],
+          "change": -0.5370983037637325
+        }
+      },
+      "rescued": 4,
+      "new_misses": 1,
+      "rescued_to_10": 3
+    },
+    "routed": {
+      "paired": {
+        "clips": {
+          "n": 80,
+          "better": 47,
+          "worse": 33,
+          "mean": 0.006577719824682399,
+          "worst": [
+            "fresh-3",
+            "front",
+            "hesitate"
+          ],
+          "change": -0.08584507833183794
+        },
+        "frames": {
+          "n": 480,
+          "better": 276,
+          "worse": 204,
+          "mean": 0.006577719824682398,
+          "worst": [
+            "fresh-1",
+            "front",
+            "hesitate-4"
+          ],
+          "change": -0.5769906367012014
+        }
+      },
+      "rescued": 9,
+      "new_misses": 1,
+      "rescued_to_10": 3
+    }
+  },
+  "cli": {
+    "flat": {
+      "n": 240,
+      "visible": 0.4768556576639706,
+      "zero": 0,
+      "max_transform_difference": 0.00018903381122470364
+    }
+  },
+  "replay": {
+    "hard-edge": {
+      "n": 32,
+      "visible": 0.48892822802941116,
+      "zero": 0,
+      "legacy": 0.4586504224832896
+    },
+    "flat": {
+      "n": 32,
+      "visible": 0.4052412987738316,
+      "zero": 0,
+      "legacy": 0.34924947129003303
+    }
+  },
+  "view": {
+    "diagonal": {
+      "track": {
+        "visible": 0.44409354667170137,
+        "zero": 0,
+        "below_10": 9
+      },
+      "fallback_global": {
+        "visible": 0.4367684311289052,
+        "zero": 0,
+        "below_10": 12
+      },
+      "joint": {
+        "visible": 0.4528447757128591,
+        "zero": 0,
+        "below_10": 6
+      },
+      "arc": {
+        "visible": 0.43551093136758856,
+        "zero": 1,
+        "below_10": 14
+      },
+      "routed": {
+        "visible": 0.45137227829536786,
+        "zero": 1,
+        "below_10": 8
+      }
+    },
+    "front": {
+      "track": {
+        "visible": 0.5005386741297738,
+        "zero": 4,
+        "below_10": 20
+      },
+      "fallback_global": {
+        "visible": 0.5096790180329912,
+        "zero": 0,
+        "below_10": 5
+      },
+      "joint": {
+        "visible": 0.512610362920075,
+        "zero": 0,
+        "below_10": 8
+      },
+      "arc": {
+        "visible": 0.5075474446184691,
+        "zero": 0,
+        "below_10": 5
+      },
+      "routed": {
+        "visible": 0.5055479917029504,
+        "zero": 0,
+        "below_10": 8
+      }
+    },
+    "quarter": {
+      "track": {
+        "visible": 0.3471630696364082,
+        "zero": 0,
+        "below_10": 3
+      },
+      "fallback_global": {
+        "visible": 0.3338954733149612,
+        "zero": 3,
+        "below_10": 17
+      },
+      "joint": {
+        "visible": 0.33830298075327836,
+        "zero": 0,
+        "below_10": 14
+      },
+      "arc": {
+        "visible": 0.3338954733149612,
+        "zero": 3,
+        "below_10": 17
+      },
+      "routed": {
+        "visible": 0.33830298075327836,
+        "zero": 0,
+        "below_10": 14
+      }
+    },
+    "reverse": {
+      "track": {
+        "visible": 0.5189150266583075,
+        "zero": 16,
+        "below_10": 22
+      },
+      "fallback_global": {
+        "visible": 0.5276257310746755,
+        "zero": 6,
+        "below_10": 17
+      },
+      "joint": {
+        "visible": 0.5283461916408941,
+        "zero": 1,
+        "below_10": 19
+      },
+      "arc": {
+        "visible": 0.5404370024097858,
+        "zero": 2,
+        "below_10": 8
+      },
+      "routed": {
+        "visible": 0.539056282098666,
+        "zero": 0,
+        "below_10": 13
+      }
+    }
+  },
+  "body": {
+    "fresh-0": {
+      "track": {
+        "visible": 0.45248308056608405,
+        "zero": 8,
+        "below_10": 15
+      },
+      "fallback_global": {
+        "visible": 0.4590968318989065,
+        "zero": 2,
+        "below_10": 6
+      },
+      "joint": {
+        "visible": 0.4739969837691498,
+        "zero": 1,
+        "below_10": 9
+      },
+      "arc": {
+        "visible": 0.466365297608555,
+        "zero": 0,
+        "below_10": 3
+      },
+      "routed": {
+        "visible": 0.4768539667778838,
+        "zero": 0,
+        "below_10": 7
+      }
+    },
+    "fresh-1": {
+      "track": {
+        "visible": 0.4525868216197783,
+        "zero": 6,
+        "below_10": 16
+      },
+      "fallback_global": {
+        "visible": 0.44856565058876074,
+        "zero": 4,
+        "below_10": 20
+      },
+      "joint": {
+        "visible": 0.4493713855874274,
+        "zero": 0,
+        "below_10": 17
+      },
+      "arc": {
+        "visible": 0.4523511281073273,
+        "zero": 3,
+        "below_10": 18
+      },
+      "routed": {
+        "visible": 0.45076528267737165,
+        "zero": 1,
+        "below_10": 15
+      }
+    },
+    "fresh-2": {
+      "track": {
+        "visible": 0.4395544579421351,
+        "zero": 4,
+        "below_10": 16
+      },
+      "fallback_global": {
+        "visible": 0.44286087996430906,
+        "zero": 2,
+        "below_10": 13
+      },
+      "joint": {
+        "visible": 0.44701325982231765,
+        "zero": 0,
+        "below_10": 13
+      },
+      "arc": {
+        "visible": 0.4410916285793784,
+        "zero": 2,
+        "below_10": 11
+      },
+      "routed": {
+        "visible": 0.4452623715113224,
+        "zero": 0,
+        "below_10": 13
+      }
+    },
+    "fresh-3": {
+      "track": {
+        "visible": 0.4660859569681934,
+        "zero": 2,
+        "below_10": 7
+      },
+      "fallback_global": {
+        "visible": 0.45744529109955673,
+        "zero": 1,
+        "below_10": 12
+      },
+      "joint": {
+        "visible": 0.4617226818482118,
+        "zero": 0,
+        "below_10": 8
+      },
+      "arc": {
+        "visible": 0.45758279741554386,
+        "zero": 1,
+        "below_10": 12
+      },
+      "routed": {
+        "visible": 0.46139791188368473,
+        "zero": 0,
+        "below_10": 8
+      }
+    }
+  },
+  "motion": {
+    "carry": {
+      "track": {
+        "visible": 0.35193323853122976,
+        "zero": 2,
+        "below_10": 12
+      },
+      "fallback_global": {
+        "visible": 0.3681273708676975,
+        "zero": 0,
+        "below_10": 2
+      },
+      "joint": {
+        "visible": 0.37446674241279165,
+        "zero": 0,
+        "below_10": 7
+      },
+      "arc": {
+        "visible": 0.3681273708676975,
+        "zero": 0,
+        "below_10": 2
+      },
+      "routed": {
+        "visible": 0.37446674241279165,
+        "zero": 0,
+        "below_10": 7
+      }
+    },
+    "hesitate": {
+      "track": {
+        "visible": 0.4723034213770277,
+        "zero": 2,
+        "below_10": 11
+      },
+      "fallback_global": {
+        "visible": 0.47520117093561365,
+        "zero": 2,
+        "below_10": 10
+      },
+      "joint": {
+        "visible": 0.4567309311940175,
+        "zero": 0,
+        "below_10": 12
+      },
+      "arc": {
+        "visible": 0.47520117093561365,
+        "zero": 2,
+        "below_10": 10
+      },
+      "routed": {
+        "visible": 0.4567309311940175,
+        "zero": 0,
+        "below_10": 12
+      }
+    },
+    "high": {
+      "track": {
+        "visible": 0.4559039839883602,
+        "zero": 0,
+        "below_10": 4
+      },
+      "fallback_global": {
+        "visible": 0.4476348553987741,
+        "zero": 0,
+        "below_10": 9
+      },
+      "joint": {
+        "visible": 0.4671380806646579,
+        "zero": 0,
+        "below_10": 6
+      },
+      "arc": {
+        "visible": 0.4476348553987741,
+        "zero": 0,
+        "below_10": 9
+      },
+      "routed": {
+        "visible": 0.4671380806646579,
+        "zero": 0,
+        "below_10": 6
+      }
+    },
+    "reach": {
+      "track": {
+        "visible": 0.46232834850930327,
+        "zero": 16,
+        "below_10": 24
+      },
+      "fallback_global": {
+        "visible": 0.4584728541366494,
+        "zero": 6,
+        "below_10": 24
+      },
+      "joint": {
+        "visible": 0.4729309901481262,
+        "zero": 1,
+        "below_10": 16
+      },
+      "arc": {
+        "visible": 0.4702506018357389,
+        "zero": 3,
+        "below_10": 17
+      },
+      "routed": {
+        "visible": 0.4756500174270711,
+        "zero": 1,
+        "below_10": 12
+      }
+    },
+    "reverse": {
+      "track": {
+        "visible": 0.5209189039643177,
+        "zero": 0,
+        "below_10": 3
+      },
+      "fallback_global": {
+        "visible": 0.5105245656006816,
+        "zero": 1,
+        "below_10": 6
+      },
+      "joint": {
+        "visible": 0.5188636443642901,
+        "zero": 0,
+        "below_10": 6
+      },
+      "arc": {
+        "visible": 0.5105245656006816,
+        "zero": 1,
+        "below_10": 6
+      },
+      "routed": {
+        "visible": 0.5188636443642901,
+        "zero": 0,
+        "below_10": 6
+      }
+    }
+  },
+  "category": {
+    "axe": {
+      "track": {
+        "visible": 0.457259001356389,
+        "zero": 10,
+        "below_10": 23
+      },
+      "fallback_global": {
+        "visible": 0.4582960595796686,
+        "zero": 6,
+        "below_10": 22
+      },
+      "joint": {
+        "visible": 0.4635231769689915,
+        "zero": 0,
+        "below_10": 18
+      },
+      "arc": {
+        "visible": 0.4606649111804751,
+        "zero": 5,
+        "below_10": 18
+      },
+      "routed": {
+        "visible": 0.46427569773131533,
+        "zero": 1,
+        "below_10": 16
+      }
+    },
+    "sword": {
+      "track": {
+        "visible": 0.44809615719170637,
+        "zero": 10,
+        "below_10": 31
+      },
+      "fallback_global": {
+        "visible": 0.4456882671960979,
+        "zero": 3,
+        "below_10": 29
+      },
+      "joint": {
+        "visible": 0.4525289785445618,
+        "zero": 1,
+        "below_10": 29
+      },
+      "arc": {
+        "visible": 0.4480305146749272,
+        "zero": 1,
+        "below_10": 26
+      },
+      "routed": {
+        "visible": 0.45286406869381596,
+        "zero": 0,
+        "below_10": 27
+      }
+    }
+  },
+  "arc_adjustments": {
+    "layers": 24,
+    "scores": {
+      "track": {
+        "visible": 0.17743275351078064,
+        "amodal": 0.1804932317204261,
+        "grip_px": 26.733619706358606,
+        "endpoint_px": 48.60781309547687,
+        "transverse_px": 26.153079283657082,
+        "length_px": 3.266360767518764,
+        "degrees": 11.143254291509859,
+        "zero": 14,
+        "below_10": 16
+      },
+      "fallback_global": {
+        "visible": 0.19826681558219053,
+        "amodal": 0.201773033847686,
+        "grip_px": 10.910198359233851,
+        "endpoint_px": 32.71173422486295,
+        "transverse_px": 9.422240473879397,
+        "length_px": 2.9258947887438858,
+        "degrees": 11.089270797696683,
+        "zero": 4,
+        "below_10": 12
+      },
+      "joint": {
+        "visible": 0.27073657894334735,
+        "amodal": 0.27938674113524387,
+        "grip_px": 5.846228494121988,
+        "endpoint_px": 25.57671061247788,
+        "transverse_px": 4.327526245692639,
+        "length_px": 2.7801128435433538,
+        "degrees": 10.011355224561182,
+        "zero": 1,
+        "below_10": 9
+      },
+      "arc": {
+        "visible": 0.29248879717490683,
+        "amodal": 0.301380751908303,
+        "grip_px": 11.761295331886448,
+        "endpoint_px": 19.982878555748382,
+        "transverse_px": 6.890047070235485,
+        "length_px": 2.9258947887438826,
+        "degrees": 7.206036492281044,
+        "zero": 1,
+        "below_10": 5
+      },
+      "routed": {
+        "visible": 0.29248879717490683,
+        "amodal": 0.301380751908303,
+        "grip_px": 11.761295331886448,
+        "endpoint_px": 19.982878555748382,
+        "transverse_px": 6.890047070235485,
+        "length_px": 2.9258947887438826,
+        "degrees": 7.206036492281044,
+        "zero": 1,
+        "below_10": 5
+      }
+    },
+    "motions": [
+      "reach"
+    ]
+  },
+  "config": {
+    "profiles": [
+      [
+        0.59,
+        0.68,
+        0.48,
+        0.44
+      ],
+      [
+        0.44,
+        0.52,
+        0.71,
+        0.63
+      ],
+      [
+        0.69,
+        0.39,
+        0.52,
+        0.55
+      ],
+      [
+        0.36,
+        0.49,
+        0.47,
+        0.4
+      ]
+    ],
+    "views": {
+      "front": [
+        0.19,
+        -4.5,
+        1.44
+      ],
+      "quarter": [
+        -2.46,
+        -3.83,
+        1.3
+      ],
+      "reverse": [
+        1.84,
+        -4.21,
+        1.44
+      ],
+      "diagonal": [
+        -1.19,
+        -4.28,
+        1.33
+      ]
+    },
+    "designs": [
+      "tapered-longsword",
+      "double-crescent-axe"
+    ],
+    "phases": 6,
+    "motions": {
+      "reach": [
+        [
+          8,
+          -57,
+          13,
+          -0.23,
+          -18,
+          25,
+          -35,
+          7,
+          -13,
+          22
+        ],
+        [
+          -54,
+          51,
+          25,
+          0.26,
+          -34,
+          -23,
+          -45,
+          -6,
+          26,
+          -18
+        ]
+      ],
+      "hesitate": [
+        [
+          16,
+          -45,
+          15,
+          0.18,
+          -19,
+          21,
+          -33,
+          10,
+          -16,
+          17
+        ],
+        [
+          -42,
+          56,
+          31,
+          -0.19,
+          -36,
+          -20,
+          -41,
+          -9,
+          27,
+          -22
+        ]
+      ],
+      "high": [
+        [
+          -60,
+          -26,
+          45,
+          0.42,
+          -27,
+          22,
+          -32,
+          7,
+          -17,
+          13
+        ],
+        [
+          -15,
+          26,
+          38,
+          -0.39,
+          -14,
+          7,
+          -32,
+          7,
+          9,
+          10
+        ]
+      ],
+      "carry": [
+        [
+          -5,
+          28,
+          33,
+          0.19,
+          -16,
+          -15,
+          -28,
+          -2,
+          18,
+          -15
+        ],
+        [
+          -38,
+          49,
+          52,
+          -0.41,
+          -21,
+          -17,
+          -39,
+          8,
+          15,
+          9
+        ]
+      ],
+      "reverse": [
+        [
+          -50,
+          38,
+          53,
+          0.39,
+          -22,
+          -13,
+          -39,
+          7,
+          11,
+          13
+        ],
+        [
+          15,
+          -37,
+          25,
+          -0.21,
+          -13,
+          22,
+          -42,
+          7,
+          -9,
+          -18
+        ]
+      ]
+    },
+    "timing": {
+      "hesitate": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.65,
+        1
+      ],
+      "reverse": [
+        0,
+        0.32,
+        0.83,
+        1,
+        0.6,
+        0.12
+      ]
+    },
+    "protocol": "Independent stress test after inspecting the consensus study. Use the already frozen joint model everywhere except when the previously specified curve correction acts on the interior fallback. No refit. Compare against both constituents and interior. Count zero and sub-10% overlaps before mean visible IoU."
+  },
+  "routed_review": {
+    "frames": 480,
+    "flagged": 100,
+    "misses": 1,
+    "flagged_misses": 1,
+    "low": 30,
+    "flagged_low": 24
+  },
+  "joint_review": {
+    "frames": 480,
+    "flagged": 100,
+    "misses": 1,
+    "flagged_misses": 1,
+    "low": 32,
+    "flagged_low": 25
+  },
+  "joint_cli": {
+    "flat": {
+      "n": 240,
+      "visible": 0.4739986746552366,
+      "zero": 1,
+      "max_transform_difference": 0.00018903381122470364
+    }
+  },
+  "joint_replay": {
+    "hard-edge": {
+      "n": 32,
+      "visible": 0.4986444174559048,
+      "zero": 1,
+      "legacy": 0.4586504224832896
+    },
+    "flat": {
+      "n": 32,
+      "visible": 0.4052412987738316,
+      "zero": 0,
+      "legacy": 0.34924947129003303
+    }
+  },
+  "against_joint": {
+    "paired": {
+      "clips": {
+        "n": 80,
+        "better": 3,
+        "worse": 5,
+        "mean": 0.0005438054557889882,
+        "worst": [
+          "fresh-2",
+          "front",
+          "reach"
+        ],
+        "change": -0.08362778748977402
+      },
+      "frames": {
+        "n": 480,
+        "better": 7,
+        "worse": 5,
+        "mean": 0.0005438054557889882,
+        "worst": [
+          "fresh-2",
+          "front",
+          "reach-5"
+        ],
+        "change": -0.5017667249386442
+      }
+    },
+    "rescued": 1,
+    "new_misses": 1,
+    "rescued_to_10": 1
+  },
+  "misses": [
+    {
+      "key": "fresh-0/reverse/reach-4/tapered-longsword",
+      "review": true,
+      "overlap": {
+        "track": 0.0,
+        "fallback_global": 0.0,
+        "joint": 0.09451046972269384,
+        "arc": 0.0717557251908397,
+        "routed": 0.0717557251908397
+      }
+    },
+    {
+      "key": "fresh-0/reverse/reach-4/double-crescent-axe",
+      "review": true,
+      "overlap": {
+        "track": 0.0,
+        "fallback_global": 0.0,
+        "joint": 0.11538461538461539,
+        "arc": 0.20328010358221837,
+        "routed": 0.20328010358221837
+      }
+    },
+    {
+      "key": "fresh-1/quarter/hesitate-3/double-crescent-axe",
+      "review": true,
+      "overlap": {
+        "track": 0.2549917567320022,
+        "fallback_global": 0.0,
+        "joint": 0.020207344930592164,
+        "arc": 0.0,
+        "routed": 0.020207344930592164
+      }
+    },
+    {
+      "key": "fresh-1/quarter/reverse-1/double-crescent-axe",
+      "review": true,
+      "overlap": {
+        "track": 0.2706681766704417,
+        "fallback_global": 0.0,
+        "joint": 0.04707535569998243,
+        "arc": 0.0,
+        "routed": 0.04707535569998243
+      }
+    },
+    {
+      "key": "fresh-1/reverse/reach-4/tapered-longsword",
+      "review": false,
+      "overlap": {
+        "track": 0.0,
+        "fallback_global": 0.0,
+        "joint": 0.060193072118114706,
+        "arc": 0.12683916793505834,
+        "routed": 0.12683916793505834
+      }
+    },
+    {
+      "key": "fresh-1/reverse/reach-4/double-crescent-axe",
+      "review": false,
+      "overlap": {
+        "track": 0.0,
+        "fallback_global": 0.0,
+        "joint": 0.0684575389948007,
+        "arc": 0.20357578220235675,
+        "routed": 0.20357578220235675
+      }
+    },
+    {
+      "key": "fresh-1/diagonal/reach-4/double-crescent-axe",
+      "review": true,
+      "overlap": {
+        "track": 0.4613486842105263,
+        "fallback_global": 0.1930703857049466,
+        "joint": 0.22065934065934065,
+        "arc": 0.0,
+        "routed": 0.0
+      }
+    },
+    {
+      "key": "fresh-2/reverse/reach-5/tapered-longsword",
+      "review": true,
+      "overlap": {
+        "track": 0.0,
+        "fallback_global": 0.0,
+        "joint": 0.057971014492753624,
+        "arc": 0.0,
+        "routed": 0.057971014492753624
+      }
+    },
+    {
+      "key": "fresh-2/reverse/reach-5/double-crescent-axe",
+      "review": true,
+      "overlap": {
+        "track": 0.0,
+        "fallback_global": 0.0,
+        "joint": 0.054995417048579284,
+        "arc": 0.0,
+        "routed": 0.054995417048579284
+      }
+    },
+    {
+      "key": "fresh-3/quarter/hesitate-3/double-crescent-axe",
+      "review": true,
+      "overlap": {
+        "track": 0.258955223880597,
+        "fallback_global": 0.0,
+        "joint": 0.018824771287825476,
+        "arc": 0.0,
+        "routed": 0.018824771287825476
+      }
+    }
+  ]
+}
