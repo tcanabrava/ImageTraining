@@ -1,90 +1,128 @@
-# How the current palm fitter works
+# How equipment fitting works
 
-The [clip fitter](scripts/fit_temporal_palm.py) places an RGBA equipment layer in
-the character’s right hand. It processes one uninterrupted clip in playback
-order. The character pixels, poses and frame order stay unchanged.
+We fit a transparent equipment layer to each pose of an existing character.
+The key question is **what moves together?** A hat follows one point on the
+head. Boots can move apart or overlap. A jacket changes shape as the arms
+bend. A rigid tool turns around a grip.
 
-The default method is **`track`** for both shaded (`studio`) and flat (`flat`)
-sprites. Flat sprites also support a full-body fallback, a learned blend and
-short motion forecasts.
+Grip Studio supports headwear, grips and rigid motion profiles. The
+`infer` command fits garments and footwear using a compatible trained
+model. Separate scripts handle geometric shoe placement, multi-part
+equipment and automatic palm tracking.
 
-## Shared passes
+## 1. Establish the reference
 
-1. **Define the attachment.** The clean neutral body, unoccluded artwork and
-   clean animation frames share a square canvas. Two marks on the neutral
-   artwork define the grip and an endpoint. Their difference gives the
-   reference direction and projected length.
+Start with clean character frames on a common canvas. For a spritesheet,
+the layout identifies each frame’s cell and duration. Use artwork drawn
+for the character’s facing.
 
-2. **Locate the palm.** A model compares the neutral and current bodies to
-   find the hand. A [spatial model](scripts/train_dense_palm.py) combines
-   whole-body context with a detailed crop. It places the grip at the
-   probability-weighted center of a heatmap and uses the same probabilities
-   to gather features for predicting direction.
+- **Marked artwork** gives us a point on the item and its matching point
+  on the body. A second pair of points also gives direction and length.
+- **Aligned artwork** shows how an item fits one pose. The clean reference
+  body and its equipment layer occupy exactly the same frame coordinates.
+- **Standalone footwear** supplies the appearance of the boots. The fitter
+  must find their destination from the target body alone.
 
-3. **Refine the pose.** The [local model](scripts/refine_palm.py) reads the
-   palm at the predicted angle and at offsets of ±0.16 radians. It combines
-   the three estimates in canvas coordinates to correct the grip, screen
-   direction and 3D orientation. Flat mode preserves alpha and replaces
-   shading with constant gray for this pass. Studio mode keeps the shading.
+## 2. Find where the item belongs and fit its shape
 
-4. **Track through the clip.** Two independently trained copies of the models
-   produce a pair of estimates per frame. Where they agree, the
-   [tracker](scripts/temporal_palm.py) takes their midpoint. Where they
-   disagree, it considers both estimates and their midpoint. Dynamic
-   programming favors a path with small changes in velocity and rotation.
-   Clips shorter than three frames use the midpoint throughout.
+### Hats and helmets
 
-5. **Project the artwork.** Comparing the estimated palm orientation in the
-   neutral and current frames gives the change in projected length, shear
-   and signed width. These join the grip and screen direction in a single
-   2D transform. This lets the artwork shorten as it turns away from the
-   viewer.
+In [Grip Studio](docs/GRIP-EDITOR.md#fit-and-reuse-a-headwear-placement),
+mark where the hat sits on one clear frame. The [head locator](scripts/headwear_fit.py)
+looks near that mark. It finds the top occupied row and the horizontal
+midpoint of a narrow band of silhouette just below the top. An optional
+trained locator estimates head motion from image crops.
 
-## Choosing a pose on flat sprites
+We add the **change** in head position to the artist’s mark. If the brim
+sits four pixels below the crown, it keeps that offset as the head bobs.
+Additional marks constrain the search. The editor interpolates marked
+rotations around the attachment point. Once reviewed, the track works
+for other hats on the same animation and facing.
 
-When the hand crosses the torso, its outline can disappear. The
-[full-body models](scripts/arm_fit.py) use the neutral and current silhouettes
-to estimate the pose from the rest of the body. One also learns shoulder,
-elbow and wrist locations during training. Each model produces a direct
-estimate and a locally refined estimate. Together with the tracked pose,
-that gives five candidates.
+### Boots and shoes
 
-| Method | Which pose reaches the renderer |
-|---|---|
-| `track` | The tracked pose from the shared passes. |
-| `interior` | The direct arm model estimate if the tracked grip lies well inside the silhouette. Otherwise the tracked pose. |
-| `consensus` | The same interior rule, with a learned review score from all five candidates. |
-| `joint` | A learned blend of the five candidates, using the same weights for grip and orientation. |
-| `routed` | The joint blend except where a motion forecast corrects the interior estimate. There it uses the complete corrected pose. |
+During a walk, one foot can lift while the other stays planted. We have
+three ways to handle footwear, depending on the reference.
 
-**Interior test.** Center a disk on the predicted grip with a radius of 2.2%
-of the canvas width. Every pixel whose center lies inside the disk must have
-alpha of at least 128. This measures distance from the outline. It cannot
-tell which body part is in front.
+- **Aligned boots** use the garment method below. The model predicts both
+  boots together in each pose, so their spacing and visible shapes can change.
+- **A centered reference** uses a [footwear checkpoint](src/equipment_fitter/canonical.py).
+  We center the visible artwork on the training-sized canvas. With the
+  `feet` setting, the model can place pixels only in the lower third of
+  the body bounds, padded by two pixels. This region limits the search.
+  The model still has to infer each boot’s shape and position.
+- **A standalone icon** can also use an [offline geometric fit](src/equipment_fitter/geometric_footwear.py).
+  It scans the bottom seven rows of the body silhouette for up to two
+  separate spans of occupied columns. If both the icon and the body show
+  two separate shapes, it pairs them left to right. Otherwise it reuses
+  the widest icon piece for each span. It scales each shoe proportionally,
+  centers it over its span and aligns its bottom to the local sole.
+  Overlapping feet can merge into one span, and a raised foot can leave
+  the search band entirely.
 
-**Joint blend.** The [weighting model](scripts/palm_consensus.py) checks body
-alpha around each grip, projected shape, disagreement between candidates and
-changes in motion. It averages unit directions separately from lengths so
-angle disagreement does not shrink the artwork.
+### Clothing and other fitted layers
 
-**Motion forecast.** After four frames of agreement along a curve, a sudden
-divergence in grip estimates can trigger a forecast for up to two frames.
-The fitter checks speed, direction and distance before moving the grip
-toward the forecast. It also extends the recent turn when the angles are
-consistent.
+For jackets, trousers, gloves and aligned boots, [inference](src/equipment_fitter/inference.py)
+compares the clean target pose with the aligned reference body and item.
+A [U-Net](src/equipment_fitter/model.py) predicts the visible equipment
+pixels for each frame. This lets a sleeve bend at the elbow while the
+rest of the jacket stays on the torso. Pose-conditioned checkpoints also
+use supplied joint positions as heatmaps.
 
-## Review and export
+The direct model predicts color and opacity together. The reference
+transfer model predicts opacity and learns which visible reference pixels
+should contribute color to each output pixel. The centered footwear model
+uses this same color transfer technique.
 
-The learned reviewer prioritizes frames for inspection in `consensus`,
-`joint` and `routed`. It estimates difficulty for the interior rule. Its
-score never changes the pose. The tracker flags large disagreements between
-the two model copies. The interior method also flags every substitution.
+### Shields and multi-part armor
 
-Identical silhouettes can hide a wrist turn. Optional corrections can pin
-a stationary grip or interpolate the shorter turn between two supplied
-screen angles. The fitter applies these corrections before rendering.
+The [offline placement model](scripts/train_mpfb_equipment_fitting.py)
+predicts a mount point and projected axes for each rigid part from the
+reference guides and the two body poses. A shield follows the forearm.
+[Armor](scripts/mpfb_equipment_designs.py) has separate mounts for the
+torso, shoulders and, on some designs, thighs. Raising an arm can turn
+a shoulder piece independently of the chest.
 
-The [renderer](scripts/fit_local_palm.py) warps the neutral artwork once per
-frame. A [visibility model](scripts/mpfb_equipment_learning.py) reduces alpha
-where the body hides the layer. The output is one aligned, equipment-only
-PNG per frame and a `placements.json` file with transforms and review flags.
+The [renderer](scripts/measure_mpfb_equipment_variations.py) chooses the
+available reference view closest to the predicted orientation, warps each
+part to its new axes and combines the pieces in depth order.
+
+### Handheld items
+
+A [rigid motion profile](src/equipment_fitter/rigid_motion.py) stores each
+frame’s shift and rotation around the grip. Two marks can also stretch the
+drawing along its length. A frame can select a different drawing when the
+item turns to show another side.
+
+Grip Studio interpolates between marked frames. Optional point tracking
+proposes grip positions and falls back to interpolation when the hand
+disappears or neighboring tracks disagree. We can also [recover motion
+from an existing equipment animation](scripts/measure_mana_world_chop_transfer.py)
+by finding the rotations and shifts that best overlap its silhouettes,
+then applying that motion to another item.
+
+The [automatic palm fitter](scripts/fit_temporal_palm.py) starts with
+a grip and endpoint marked on the neutral artwork. It compares the
+neutral body with each frame of an ordered clip to estimate the
+right-hand grip and direction.
+It refines the pose in rotated hand crops and uses motion continuity to
+resolve disagreements between two models. The estimated wrist turn changes
+the drawing’s projected length, width and shear. On flat sprites, optional
+whole-body estimates help when the hand disappears against the torso.
+
+## 3. Resolve visibility and export
+
+Placement determines where the artwork lands. Visibility determines which
+pixels survive. For example, a hand can cover the middle of a correctly
+placed handle while both ends remain visible.
+
+- Garment models learn visibility directly in the output alpha.
+- The palm and multi-part fitters use a [visibility model](scripts/mpfb_equipment_learning.py)
+  to trim the transformed artwork where the body covers it.
+- Rigid profiles can put an item behind the body on individual frames.
+  Grip Studio’s grip editor also supports manual hide and reveal strokes.
+
+Review the layer over the character, then export the equipment alone.
+Sheet exports preserve cell positions and timing. The palm clip fitter
+writes one transparent PNG per frame plus `placements.json` with the
+transforms and review flags. The original character stays unchanged.
