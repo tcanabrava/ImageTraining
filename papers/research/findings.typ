@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Follow-up through `b39e23a` on 2026-12-16.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-16 with the slowdown studies.]
 ]
 
 = Summary
 
-*Latest result.* On 48 synthetic clips emphasizing restarts, checking the pace
-of silhouette change reduced complete misses from 19 to 8 across 672 layers.
-Mean visible IoU rose from 51.26% to 52.06%. All eight remaining misses
-occurred during gradual slowdowns. See @timing for the comparison and its limits.
+*Latest result.* On 504 synthetic layers, limiting the distance of a
+slowdown correction raised visible IoU from 47.62% to 49.79% over
+bounded pace. It recovered all five complete misses, but 26 layers
+remained below 10%. On three curved frames, grip accuracy fell. See @restart.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -1549,6 +1549,68 @@ differed by one pixel each and miss counts agreed. See
 
 #pagebreak(weak: true)
 
+== Does seeing a restart help? <restart>
+
+We rendered 48 new ten-frame clips and scored only their first seven
+frames. A cut after frame seven let us test the same slowdown with
+and without three later poses. Each body frame carries two designs.
+We independently varied the frames available to the tracker and to
+the bounded pace correction from @timing. The correction-only test
+held the first seven direct estimates fixed.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Method on 672 layers], [IoU], [Zero], [Below 10%], [Grip error],
+  [Bounded pace, seven frames], [48.80%], [6], [47], [2.60 px],
+  [Later frames for correction only], [48.59%], [4], [53], [2.70 px],
+  [Later frames for tracker only], [48.49%], [7], [52], [2.70 px],
+  [Later frames for both stages], [48.38%], [4], [52], [2.68 px],
+  [Continue grip alone, seven frames], [49.34%], [2], [31], [2.19 px],
+  [Continue grip and full turn, seven frames], [49.30%], [2], [33], [2.19 px],
+  [Continue grip and half turn, seven frames], [49.92%], [2], [30], [2.19 px],
+)
+
+The restart helped some clips. In the 28 clips with at least one later
+pose within four pixels and five degrees of the rig, using the full
+sequence gained 0.44 points on average. In the other 20 it cost 1.60
+points. This grouping uses labels after scoring. It also depends on the
+path and camera.
+
+We tested a second approach on the same seven frames. When the review
+score indicates a reliable approach followed by an uncertain fit, we
+scale the last reliable grip displacement by cumulative silhouette
+change. We carry half the corresponding turn and keep projected length
+and shape. The rule stops after three short steps or one large step's
+worth of silhouette change. It improved ten body frames and hurt two.
+On the final three shared frames alone it raised IoU from 32.86% to
+35.49%. Both remaining misses came from one frame where accumulated
+change reached 1.06 times the limit. The rule discarded its correction,
+leaving a 38-pixel grip error.
+
+== Capping the distance of a correction
+
+We tested keeping the correction at the maximum distance when progress
+exceeds one stride. On the clips that inspired this change it recovered
+both misses. A separate test used 36 new clips with two gradual
+slowdowns and a curved control.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Method on 504 layers], [IoU], [Zero], [Below 10%], [Grip], [Angle],
+  [Bounded pace], [47.62%], [5], [48], [2.78 px], [3.54°],
+  [Discard beyond one stride], [48.39%], [3], [40], [2.45 px], [3.30°],
+  [Cap at one stride], [49.79%], [0], [26], [2.13 px], [3.08°],
+)
+
+Compared with bounded pace, 23 layers reached at least 10% and one
+fell below. All five recovered misses reached at least 10%. On the three
+curved body frames where the fit changed, IoU rose from 16.21% to 19.73%
+while grip error rose from 5.43 to 15.85 pixels. Two improved mask scores
+concealed worse placement. Both studies use one rig and familiar designs.
+See `docs/PALM_RESTART.md` for paired results and reproduction commands.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -1734,13 +1796,12 @@ unreliable, so they must not enter any test set.
 #block(breakable: false)[
 = Open questions
 
-*Palm placement.* All six body frames with remaining misses in @timing
-fall near the end of a slowdown. Does a later reliable pose allow the
-tracker to recover? Render matched clips sharing the same slowdown,
-then end one clip there and extend the other through a restart. Score
-only the shared frames. Repeat with the direct pose estimates held fixed
-to separate the effect of future frames on the tracker from their effect
-on the correction.
+*Palm placement.* Can we detect a change in the direction of hand
+motion before extrapolating? The curved frames in @restart show why
+the test should measure grip and angle alongside mask overlap. On fresh
+curves, compare the present rule with one that checks the direction of
+the first slow displacement against the incoming motion. Include straight
+paths where an early grip error could make that check misleading.
 
 *Data and representation*
 

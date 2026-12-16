@@ -35,6 +35,8 @@ The [pose similarity study](docs/PALM_CONTEXT.md) compares shared and separate c
 
 The [palm timing study](docs/BIDIRECTIONAL_PALM.md) checks both sides of a grip jump and limits corrections during slowdowns. On 672 new synthetic layers emphasizing restarts, bounded pace raised visible IoU from 51.26% to 52.06% and reduced complete misses from 19 to 8 versus the earlier pause rule.
 
+The [matched slowdown study](docs/PALM_RESTART.md) measures whether seeing a restart improves the preceding frames. A separate 504-layer test of the optional `cap` method raised visible IoU from 47.62% to 49.79% and recovered all five complete misses. On three curved frames, the new fits increased grip error.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

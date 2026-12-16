@@ -77,14 +77,19 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
                     "shared",
                     "bidirectional",
                     "bounded",
+                    "coast",
+                    "cap",
                 ):
                     if row["review"] != predictions[key]["review"]:
                         raise ValueError(f"Different review decision for {key}")
                     poses = predictions[key]["poses"]
-                    if method in ("bidirectional", "bounded") and (
-                        row["arc_applied"] or row["motion_repaired"] != (poses[method] != poses["direct"])
+                    direct = "direct_short" if method == "coast" else "direct"
+                    if method in ("bidirectional", "bounded", "coast") and (
+                        row["arc_applied"] or row["motion_repaired"] != (poses[method] != poses[direct])
                     ):
                         raise ValueError(f"Different {method} decision for {key}")
+                    if method == "cap" and row["arc_applied"]:
+                        raise ValueError(f"Unexpected forecast for {key}")
                     if method == "routed" and row["arc_applied"] != (
                         poses["arc"] != poses["fallback_global"]
                     ):
@@ -124,9 +129,21 @@ if __name__ == "__main__":
     group.add_argument("--shared", action="store_true")
     group.add_argument("--bidirectional", action="store_true")
     group.add_argument("--bounded", action="store_true")
+    group.add_argument("--coast", action="store_true")
+    group.add_argument("--cap", action="store_true")
     args = parser.parse_args()
     method = "selected"
-    if args.bounded:
+    if args.cap:
+        import measure_cap
+
+        output, config = measure_cap.OUTPUT, measure_cap.CONFIG
+        method = "cap"
+    elif args.coast:
+        import measure_restart
+
+        output, config = measure_restart.OUTPUT, measure_restart.CONFIG
+        method = "coast"
+    elif args.bounded:
         import measure_bounded
 
         output, config = measure_bounded.OUTPUT, measure_bounded.CONFIG
@@ -164,8 +181,14 @@ if __name__ == "__main__":
     else:
         output, config = OUTPUT, CONFIG
     check(palm.cohort("validation"), "replay", output=output, method=method)
+    cfg = joint.read(config)
+    dataset = fresh(cfg, output)
+    if args.coast:
+        # Pass only the prefix files to the command. No continuation images are available.
+        prefix = [(r, ref) for r, ref in dataset[-1] if int(r["pose"].split("-")[-1]) < cfg["prefix"]]
+        dataset = (*dataset[:-1], prefix)
     check(
-        fresh(joint.read(config), output),
+        dataset,
         "confirmation" if method in ("selected", "interior") else "fresh-test",
         output=output,
         method=method,

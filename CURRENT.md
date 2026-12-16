@@ -136,6 +136,16 @@ together. It checks both playback directions. A [final check](scripts/measure_bo
 accepts this extra correction only if a nearby grip estimate reaches
 at least as far in the proposed direction.
 
+The [slowdown correction](scripts/palm_coast.py) can use the last reliable
+approach when a clip ends with several small steps. It starts with the
+bounded estimate and checks the review scores of the approach and the
+current frame. If they indicate a reliable approach and an uncertain
+fit, it can carry the last displacement and half the turn forward for
+up to three steps. It retains the current projected length and shape.
+The `coast` option stops when the accumulated silhouette change exceeds
+the last large step. The `cap` option limits the correction to that
+step's distance.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

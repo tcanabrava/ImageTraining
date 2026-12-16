@@ -225,13 +225,14 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
     p, x = evidence(poses, images, axis, clips)
     if method == "consensus":
         method = policy["selected"]
+    risk = review_scores(x, reviewer)
     applied = np.zeros(len(frames), dtype=bool)
-    if method in ("routed", "residual", "context", "shared", "bidirectional", "bounded"):
+    if method in ("routed", "residual", "context", "shared", "bidirectional", "bounded", "coast", "cap"):
         blended = predict(p, x, models)["joint"]
         if method != "routed":
             import palm_residual
 
-            if method in ("context", "shared", "bidirectional", "bounded"):
+            if method in ("context", "shared", "bidirectional", "bounded", "coast", "cap"):
                 import palm_context
 
                 model = palm_context.load(hashes)
@@ -242,16 +243,20 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
                 model = palm_residual.load(hashes)
                 changes = palm_residual.corrections(model, blended, images, grip, axis)
             blended = palm_residual.correct(blended, changes, images[0].width)
-        if method in ("bidirectional", "bounded"):
+        if method in ("bidirectional", "bounded", "coast", "cap"):
             from bidirectional_palm import repair
 
             repaired = repair(blended, images, clips)
-            if method == "bounded":
+            if method in ("bounded", "coast", "cap"):
                 from measure_bounded import bounded
                 from palm_pace import adapt
 
                 proposed = adapt(blended, images, clips)
                 repaired = bounded(blended, repaired, proposed, clips)
+            if method in ("coast", "cap"):
+                from palm_coast import coast
+
+                repaired = coast(blended, repaired, images, risk, clips, cap=method == "cap")
             applied = np.any(repaired != blended, axis=1)
             chosen = repaired.tolist()
         else:
@@ -261,7 +266,7 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
             chosen = route_poses(base, arc, blended).tolist()
     else:
         chosen = poses[method] if method in poses else predict(p, x, models)[method].tolist()
-    return chosen, review_scores(x, reviewer), reviewer, method, applied
+    return chosen, risk, reviewer, method, applied
 
 
 def continue_arc(poses, candidates, size, clips):

@@ -45,9 +45,30 @@ def render(task):
     return frame, encode(alpha(body) >= 128), encode(alpha(target) >= 128)
 
 
-def review(consensus=False, routed=False, residual=False, context=False, bidirectional=False, bounded=False):
-    with_review = consensus or routed or residual or context or bidirectional or bounded
-    if bounded:
+def review(
+    consensus=False,
+    routed=False,
+    residual=False,
+    context=False,
+    bidirectional=False,
+    bounded=False,
+    coast=False,
+    cap=False,
+):
+    with_review = consensus or routed or residual or context or bidirectional or bounded or coast or cap
+    if cap:
+        import measure_cap
+
+        config, output = measure_cap.CONFIG, measure_cap.OUTPUT
+        names = ("bounded", "cap")
+        labels = ("Bounded pace", "Capped slowdown correction")
+    elif coast:
+        import measure_restart
+
+        config, output = measure_restart.CONFIG, measure_restart.OUTPUT
+        names = ("bounded_short", "coast")
+        labels = ("Bounded pace", "Continue through slowdown")
+    elif bounded:
         import measure_bounded
 
         config, output = measure_bounded.CONFIG, measure_bounded.OUTPUT
@@ -85,7 +106,10 @@ def review(consensus=False, routed=False, residual=False, context=False, bidirec
         labels = ("Interior fallback", "Curve correction")
     else:
         config, output = CONFIG, OUTPUT
-    root, size, _, pairs = fresh(joint.read(config), output)
+    cfg = joint.read(config)
+    root, size, _, pairs = fresh(cfg, output)
+    if coast:
+        pairs = [(r, ref) for r, ref in pairs if int(r["pose"].split("-")[-1]) < cfg["prefix"]]
     dest = output / ("fresh-test" if with_review else "confirmation")
     report = joint.read(dest / "comparison.json")
     path = dest / "predictions.json"
@@ -129,4 +153,6 @@ if __name__ == "__main__":
     group.add_argument("--context", action="store_true")
     group.add_argument("--bidirectional", action="store_true")
     group.add_argument("--bounded", action="store_true")
+    group.add_argument("--coast", action="store_true")
+    group.add_argument("--cap", action="store_true")
     review(**vars(parser.parse_args()))

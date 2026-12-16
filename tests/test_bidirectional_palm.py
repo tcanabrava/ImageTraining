@@ -100,3 +100,65 @@ def test_repair_transfers_rotation_and_length_from_the_trusted_pose(motion):
     np.testing.assert_allclose(corrected[4, 2:4], truth[4, 2:4], atol=0.001)
     np.testing.assert_allclose(corrected[4, 4:], truth[4, 4:])
     np.testing.assert_allclose(np.linalg.norm(corrected[4, 2:4]), 5)
+
+
+def test_coast_keeps_projected_length_and_corrects_through_third_step(motion):
+    from palm_coast import coast
+
+    truth, images = example([10, 20, 30, 40, 45, 48, 50])
+    poses = truth.copy()
+    poses[2, 2:4] = [5, 0]
+    poses[3, 2:4] = 5 * np.array([np.cos(0.4), np.sin(0.4)])
+    poses[4:, 0] += 6
+    poses[4:, 2:4] = (6, 8)
+    risk = [0.5] * 4 + [2.0] * 3
+    corrected = coast(poses, poses, images, risk, [slice(None)])
+    np.testing.assert_allclose(corrected[:, :2], truth[:, :2])
+    np.testing.assert_allclose(corrected[-1, 2:4], 10 * np.array([np.cos(0.6), np.sin(0.6)]))
+    np.testing.assert_array_equal(corrected[:4], poses[:4])
+    np.testing.assert_array_equal(corrected[:, 4:], poses[:, 4:])
+    assert poses[-1, 0] == 56
+
+
+@pytest.mark.parametrize("reason", ["untrusted_anchor", "trusted_fit", "cut", "too_far", "reversal"])
+def test_coast_abstains(motion, reason):
+    from palm_coast import coast
+
+    last = {"too_far": 52, "reversal": 46}.get(reason, 50)
+    poses, images = example([10, 20, 30, 40, 45, 48, last])
+    poses[-1, 0] += 7
+    risk = [0.5] * 6 + [2.0]
+    clips = [slice(None)]
+    if reason == "untrusted_anchor":
+        risk[3] = 2
+    if reason == "trusted_fit":
+        risk[-1] = 0.5
+    if reason == "cut":
+        clips = [slice(0, 4), slice(4, 7)]
+    np.testing.assert_array_equal(coast(poses, poses, images, risk, clips), poses)
+
+
+def test_matched_comparison_separates_tracker_and_correction_context(motion):
+    from measure_restart import compare
+
+    truth, images = example([10, 20, 30, 40, 41, 51, 61, 71])
+    short = truth[:5].copy()
+    short[-1, 0] += 5
+    fits = compare(short, truth, images, np.zeros(5), np.zeros(8))
+    assert all(v.shape == short.shape for v in fits.values())
+    np.testing.assert_array_equal(fits["bounded_short"], short)
+    np.testing.assert_allclose(fits["suffix_only"], truth[:5])
+    np.testing.assert_allclose(fits["tracker_only"], truth[:5])
+    np.testing.assert_array_equal(fits["bounded_long"], truth[:5])
+    np.testing.assert_array_equal(fits["coast"], short)
+
+
+def test_capping_stops_after_one_stride(motion):
+    from palm_coast import coast
+
+    poses, images = example([10, 20, 30, 40, 45, 48, 52])
+    poses[-1, 0] = 57
+    risk = [0.5] * 6 + [2.0]
+    corrected = coast(poses, poses, images, risk, [slice(None)], cap=True)
+    np.testing.assert_array_equal(corrected[:-1], poses[:-1])
+    assert corrected[-1, 0] == 50

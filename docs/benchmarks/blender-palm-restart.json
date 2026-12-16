@@ -1,0 +1,2099 @@
+{
+  "test": {
+    "prediction_sha256": "6c8e348588c4df2597a4cb788d2f68e37470c9c347851e38913d00eb1aee2f41",
+    "frames_sha256": "2b0d35e8806efc22b023bd10e240117fb7b3e2af77973523251ec78a9f4fad9a",
+    "layers": 672,
+    "scores": {
+      "direct_short": {
+        "visible": 0.4832456216704499,
+        "amodal": 0.491850928123127,
+        "grip_px": 3.186016502358869,
+        "endpoint_px": 10.030082787370143,
+        "transverse_px": 2.864040305045784,
+        "length_px": 1.543526303402006,
+        "degrees": 3.698107972149693,
+        "zero": 17,
+        "below_10": 62
+      },
+      "direct_long": {
+        "visible": 0.48047422258749833,
+        "amodal": 0.48899531676832,
+        "grip_px": 3.268111439521208,
+        "endpoint_px": 10.125125807860625,
+        "transverse_px": 2.913143019277429,
+        "length_px": 1.5902208676485179,
+        "degrees": 3.639071762849536,
+        "zero": 17,
+        "below_10": 67
+      },
+      "bounded_short": {
+        "visible": 0.4879536241448195,
+        "amodal": 0.49693618854492316,
+        "grip_px": 2.60314161594753,
+        "endpoint_px": 8.746378071163525,
+        "transverse_px": 2.2942952857277614,
+        "length_px": 1.61971503446535,
+        "degrees": 3.3337899236053654,
+        "zero": 6,
+        "below_10": 47
+      },
+      "suffix_only": {
+        "visible": 0.48589108075722987,
+        "amodal": 0.4946550849932339,
+        "grip_px": 2.704274178208817,
+        "endpoint_px": 8.877531266403752,
+        "transverse_px": 2.400318976119854,
+        "length_px": 1.6321905437341757,
+        "degrees": 3.3557535387091066,
+        "zero": 4,
+        "below_10": 53
+      },
+      "tracker_only": {
+        "visible": 0.48487635944332663,
+        "amodal": 0.49375278351585145,
+        "grip_px": 2.703949053621025,
+        "endpoint_px": 8.90693502849167,
+        "transverse_px": 2.3606310736484764,
+        "length_px": 1.662945163334283,
+        "degrees": 3.300838043032554,
+        "zero": 7,
+        "below_10": 52
+      },
+      "bounded_long": {
+        "visible": 0.4838217230332908,
+        "amodal": 0.49256647567963374,
+        "grip_px": 2.6820745296836384,
+        "endpoint_px": 8.758134182965318,
+        "transverse_px": 2.3360496827575514,
+        "length_px": 1.6675114531312738,
+        "degrees": 3.2258263933309865,
+        "zero": 4,
+        "below_10": 52
+      },
+      "grip": {
+        "visible": 0.49341634865823003,
+        "amodal": 0.5025646479531402,
+        "grip_px": 2.18974929865552,
+        "endpoint_px": 8.167316342870249,
+        "transverse_px": 1.8428057201622225,
+        "length_px": 1.61971503446535,
+        "degrees": 3.3337899236053654,
+        "zero": 2,
+        "below_10": 31
+      },
+      "full_turn": {
+        "visible": 0.49296313138929226,
+        "amodal": 0.5022107791317316,
+        "grip_px": 2.18974929865552,
+        "endpoint_px": 8.284292825930681,
+        "transverse_px": 1.8428057201622225,
+        "length_px": 1.61971503446535,
+        "degrees": 3.4089081254540923,
+        "zero": 2,
+        "below_10": 33
+      },
+      "coast": {
+        "visible": 0.4992368816665213,
+        "amodal": 0.5086628102761792,
+        "grip_px": 2.18974929865552,
+        "endpoint_px": 7.74145073382874,
+        "transverse_px": 1.8428057201622225,
+        "length_px": 1.61971503446535,
+        "degrees": 3.1446142750479953,
+        "zero": 2,
+        "below_10": 30
+      },
+      "coast_long": {
+        "visible": 0.49552743719901804,
+        "amodal": 0.5047979910143342,
+        "grip_px": 2.358743313281997,
+        "endpoint_px": 7.9149124253188194,
+        "transverse_px": 1.9693707616252132,
+        "length_px": 1.6675114531312738,
+        "degrees": 3.066869447171135,
+        "zero": 2,
+        "below_10": 35
+      }
+    }
+  },
+  "development": {
+    "policy": {
+      "config": {
+        "profiles": [
+          [
+            0.41,
+            0.56,
+            0.51,
+            0.61
+          ],
+          [
+            0.59,
+            0.46,
+            0.58,
+            0.55
+          ],
+          [
+            0.56,
+            0.63,
+            0.45,
+            0.48
+          ],
+          [
+            0.39,
+            0.52,
+            0.46,
+            0.65
+          ]
+        ],
+        "views": {
+          "front": [
+            -0.15,
+            -4.47,
+            1.4
+          ],
+          "near": [
+            0.23,
+            -4.49,
+            1.34
+          ],
+          "diagonal": [
+            -1.42,
+            -4.23,
+            1.38
+          ]
+        },
+        "designs": [
+          "tapered-longsword",
+          "double-crescent-axe"
+        ],
+        "phases": 10,
+        "prefix": 7,
+        "motions": {
+          "ease": [
+            [
+              10,
+              -46,
+              17,
+              -0.23,
+              -17,
+              22,
+              -37,
+              7,
+              -13,
+              23
+            ],
+            [
+              -53,
+              50,
+              23,
+              0.25,
+              -33,
+              -18,
+              -42,
+              -6,
+              25,
+              -20
+            ]
+          ],
+          "drift": [
+            [
+              7,
+              -43,
+              18,
+              0.24,
+              -20,
+              21,
+              -34,
+              6,
+              -14,
+              18
+            ],
+            [
+              -50,
+              52,
+              21,
+              -0.25,
+              -31,
+              -19,
+              -44,
+              -6,
+              23,
+              -17
+            ]
+          ],
+          "backstep": [
+            [
+              8,
+              -47,
+              15,
+              -0.28,
+              -19,
+              23,
+              -36,
+              8,
+              -12,
+              21
+            ],
+            [
+              -51,
+              49,
+              22,
+              0.21,
+              -33,
+              -20,
+              -42,
+              -4,
+              24,
+              -19
+            ]
+          ],
+          "arc": [
+            [
+              9,
+              -42,
+              24,
+              -0.25,
+              -17,
+              20,
+              -38,
+              7,
+              -13,
+              14
+            ],
+            [
+              -47,
+              49,
+              26,
+              0.28,
+              -30,
+              -22,
+              -43,
+              -6,
+              23,
+              -16
+            ]
+          ]
+        },
+        "controls": {
+          "arc": [
+            -56,
+            -14,
+            51,
+            0.14,
+            -28,
+            20,
+            -35,
+            7,
+            -18,
+            11
+          ]
+        },
+        "timing": {
+          "ease": [
+            0,
+            0.2,
+            0.42,
+            0.63,
+            0.68,
+            0.72,
+            0.76,
+            0.89,
+            0.98,
+            1
+          ],
+          "drift": [
+            0,
+            0.18,
+            0.39,
+            0.58,
+            0.64,
+            0.69,
+            0.73,
+            0.85,
+            0.96,
+            1
+          ],
+          "backstep": [
+            0,
+            0.19,
+            0.41,
+            0.62,
+            0.67,
+            0.71,
+            0.75,
+            0.55,
+            0.34,
+            0.12
+          ],
+          "arc": [
+            0,
+            0.21,
+            0.4,
+            0.59,
+            0.65,
+            0.7,
+            0.74,
+            0.87,
+            0.97,
+            1
+          ]
+        },
+        "protocol": "Matched prefix experiment. Score only the first seven frames with and without a three-frame continuation. Primary comparison: bounded correction using the short clip versus the full clip. Also hold the seven direct poses fixed in both directions. Report all prefix layers, final three prefix frames and each path separately. Two forward restarts, a reversal and a curved path. Any new correction must be frozen before scoring."
+      },
+      "context": "32d621487e53a589d86575a6e40c72514b9e3b6bcfeb5231e6b5cb12b734f2d1",
+      "rule": "00a2e63f52171a722cc752d274c89f0a4c8cba287ce9c1126c269c10869869fc",
+      "pace": "373f787071b054997c437d904c04be00c0ea9e23b5104703fd28a1a4aca07089",
+      "comparison": "e636de0fe2f2b405c1a885ef8116d1dd6435a1c0d86d953319d733879229ebb8",
+      "guard": "525ad99ab4ffea968e7e52abcfa03951c82fd0f154a5091541258e5c376c51d6",
+      "diagnostic_limits": {
+        "grip_px": 4,
+        "degrees": 5
+      },
+      "coast": "b2260b275302240176892e428acfd5ce126f4404793236adde3526d14eab7c73",
+      "experiment": "439107109a90081ddcfcdad6f737f57ce4f4c43867402404a4962954e697f74a",
+      "selection": "b6b747052bc316e494c2be0b70c77b38d7618c20e81345ed7c78d29d0001d4fc",
+      "reviewer": "40ae3beff151e768d7b00818e81c149ac68a39bf6f9d84c5a78181ddd08bb936"
+    },
+    "changed_layers": 18,
+    "scores": {
+      "bounded": {
+        "visible": 0.5205877468397537,
+        "amodal": 0.5288889224570514,
+        "grip_px": 2.607517305941172,
+        "endpoint_px": 7.659473283099193,
+        "transverse_px": 2.3011730803155177,
+        "length_px": 1.8925801292804065,
+        "degrees": 2.7452996241256544,
+        "zero": 8,
+        "below_10": 39
+      },
+      "coast": {
+        "visible": 0.532762279834157,
+        "amodal": 0.5415610383353382,
+        "grip_px": 2.025377478425628,
+        "endpoint_px": 6.256830848391055,
+        "transverse_px": 1.7229413018905722,
+        "length_px": 1.8925801292804065,
+        "degrees": 2.3245144418745878,
+        "zero": 0,
+        "below_10": 22
+      }
+    },
+    "paired": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 6,
+          "worse": 0,
+          "mean": 0.012174532994403239,
+          "worst": [
+            "fresh-0",
+            "front",
+            "resume"
+          ],
+          "change": 0.0
+        },
+        "frames": {
+          "n": 336,
+          "better": 9,
+          "worse": 0,
+          "mean": 0.01217453299440324,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease-0"
+          ],
+          "change": 0.0
+        }
+      },
+      "rescued": 8,
+      "new_misses": 0,
+      "rescued_to_10": 8
+    }
+  },
+  "continuation": {
+    "sha256": "f7f51fb28312d934d696156d9b03b7e83cfec543b79b97a67b0f1f63f4912003",
+    "clips": 48,
+    "frames": 144,
+    "within_limits": 67,
+    "first": {
+      "layers": 168,
+      "paired": {
+        "paired": {
+          "clips": {
+            "n": 12,
+            "better": 8,
+            "worse": 4,
+            "mean": 0.010623423341330556,
+            "worst": [
+              "fresh-1",
+              "diagonal",
+              "backstep"
+            ],
+            "change": -0.021077548965539875
+          },
+          "frames": {
+            "n": 84,
+            "better": 12,
+            "worse": 9,
+            "mean": 0.010623423341330556,
+            "worst": [
+              "fresh-1",
+              "diagonal",
+              "backstep-6"
+            ],
+            "change": -0.14272094014733427
+          }
+        },
+        "rescued": 2,
+        "new_misses": 0,
+        "rescued_to_10": 1,
+        "reached_10": 10,
+        "fell_below_10": 4
+      }
+    },
+    "any": {
+      "layers": 392,
+      "paired": {
+        "paired": {
+          "clips": {
+            "n": 28,
+            "better": 14,
+            "worse": 14,
+            "mean": 0.004351450822746312,
+            "worst": [
+              "fresh-1",
+              "diagonal",
+              "ease"
+            ],
+            "change": -0.046260824932937455
+          },
+          "frames": {
+            "n": 196,
+            "better": 28,
+            "worse": 24,
+            "mean": 0.004351450822746312,
+            "worst": [
+              "fresh-1",
+              "diagonal",
+              "ease-5"
+            ],
+            "change": -0.4372500144358312
+          }
+        },
+        "rescued": 2,
+        "new_misses": 0,
+        "rescued_to_10": 1,
+        "reached_10": 12,
+        "fell_below_10": 10
+      }
+    },
+    "none": {
+      "layers": 280,
+      "paired": {
+        "paired": {
+          "clips": {
+            "n": 20,
+            "better": 6,
+            "worse": 14,
+            "mean": -0.01600859381951371,
+            "worst": [
+              "fresh-1",
+              "front",
+              "drift"
+            ],
+            "change": -0.08992888837520817
+          },
+          "frames": {
+            "n": 140,
+            "better": 10,
+            "worse": 18,
+            "mean": -0.01600859381951371,
+            "worst": [
+              "fresh-1",
+              "front",
+              "ease-6"
+            ],
+            "change": -0.5920458422739414
+          }
+        },
+        "rescued": 0,
+        "new_misses": 0,
+        "rescued_to_10": 0,
+        "reached_10": 1,
+        "fell_below_10": 8
+      }
+    }
+  },
+  "paired": {
+    "bounded_short_vs_bounded_long": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 20,
+          "worse": 28,
+          "mean": -0.004131901111528696,
+          "worst": [
+            "fresh-1",
+            "front",
+            "drift"
+          ],
+          "change": -0.08992888837520817
+        },
+        "frames": {
+          "n": 336,
+          "better": 38,
+          "worse": 42,
+          "mean": -0.004131901111528696,
+          "worst": [
+            "fresh-1",
+            "front",
+            "ease-6"
+          ],
+          "change": -0.5920458422739414
+        }
+      },
+      "rescued": 2,
+      "new_misses": 0,
+      "rescued_to_10": 1,
+      "reached_10": 13,
+      "fell_below_10": 18
+    },
+    "bounded_short_vs_tracker_only": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 20,
+          "worse": 28,
+          "mean": -0.003077264701492887,
+          "worst": [
+            "fresh-1",
+            "front",
+            "drift"
+          ],
+          "change": -0.08992888837520817
+        },
+        "frames": {
+          "n": 336,
+          "better": 35,
+          "worse": 38,
+          "mean": -0.0030772647014928873,
+          "worst": [
+            "fresh-1",
+            "front",
+            "ease-6"
+          ],
+          "change": -0.5920458422739414
+        }
+      },
+      "rescued": 0,
+      "new_misses": 1,
+      "rescued_to_10": 0,
+      "reached_10": 11,
+      "fell_below_10": 16
+    },
+    "bounded_short_vs_suffix_only": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 2,
+          "worse": 5,
+          "mean": -0.0020625433875896557,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "arc"
+          ],
+          "change": -0.04080295385558429
+        },
+        "frames": {
+          "n": 336,
+          "better": 3,
+          "worse": 5,
+          "mean": -0.002062543387589656,
+          "worst": [
+            "fresh-1",
+            "diagonal",
+            "ease-5"
+          ],
+          "change": -0.4372500144358312
+        }
+      },
+      "rescued": 2,
+      "new_misses": 0,
+      "rescued_to_10": 0,
+      "reached_10": 0,
+      "fell_below_10": 6
+    },
+    "bounded_short_vs_coast": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 10,
+          "worse": 2,
+          "mean": 0.011283257521701817,
+          "worst": [
+            "fresh-3",
+            "near",
+            "arc"
+          ],
+          "change": -0.01268510322342231
+        },
+        "frames": {
+          "n": 336,
+          "better": 10,
+          "worse": 2,
+          "mean": 0.011283257521701817,
+          "worst": [
+            "fresh-3",
+            "near",
+            "arc-6"
+          ],
+          "change": -0.08879572256395617
+        }
+      },
+      "rescued": 4,
+      "new_misses": 0,
+      "rescued_to_10": 4,
+      "reached_10": 17,
+      "fell_below_10": 0
+    },
+    "bounded_long_vs_coast_long": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 11,
+          "worse": 2,
+          "mean": 0.011705714165727254,
+          "worst": [
+            "fresh-3",
+            "near",
+            "arc"
+          ],
+          "change": -0.013611806999966147
+        },
+        "frames": {
+          "n": 336,
+          "better": 11,
+          "worse": 2,
+          "mean": 0.011705714165727254,
+          "worst": [
+            "fresh-3",
+            "near",
+            "arc-6"
+          ],
+          "change": -0.09528264899976303
+        }
+      },
+      "rescued": 2,
+      "new_misses": 0,
+      "rescued_to_10": 2,
+      "reached_10": 17,
+      "fell_below_10": 0
+    },
+    "grip_vs_coast": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 9,
+          "worse": 3,
+          "mean": 0.0058205330082912584,
+          "worst": [
+            "fresh-3",
+            "near",
+            "arc"
+          ],
+          "change": -0.025130438944602648
+        },
+        "frames": {
+          "n": 336,
+          "better": 9,
+          "worse": 3,
+          "mean": 0.005820533008291259,
+          "worst": [
+            "fresh-3",
+            "near",
+            "arc-6"
+          ],
+          "change": -0.17591307261221853
+        }
+      },
+      "rescued": 0,
+      "new_misses": 0,
+      "rescued_to_10": 0,
+      "reached_10": 1,
+      "fell_below_10": 0
+    },
+    "full_turn_vs_coast": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 12,
+          "worse": 0,
+          "mean": 0.006273750277229068,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease"
+          ],
+          "change": 0.0
+        },
+        "frames": {
+          "n": 336,
+          "better": 12,
+          "worse": 0,
+          "mean": 0.006273750277229067,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease-0"
+          ],
+          "change": 0.0
+        }
+      },
+      "rescued": 0,
+      "new_misses": 0,
+      "rescued_to_10": 0,
+      "reached_10": 3,
+      "fell_below_10": 0
+    }
+  },
+  "review": {
+    "frames": 336,
+    "flagged": 105,
+    "misses": 1,
+    "flagged_misses": 1,
+    "low": 22,
+    "flagged_low": 12
+  },
+  "last_three": {
+    "direct_short": {
+      "visible": 0.31762951427434627,
+      "amodal": 0.326227088679926,
+      "grip_px": 6.669652939628788,
+      "endpoint_px": 17.73634354607405,
+      "transverse_px": 6.130912143007093,
+      "length_px": 1.9366064137214094,
+      "degrees": 6.094787367110061,
+      "zero": 17,
+      "below_10": 52
+    },
+    "direct_long": {
+      "visible": 0.31116291641412597,
+      "amodal": 0.31956399551870973,
+      "grip_px": 6.861207793007579,
+      "endpoint_px": 17.958110593885177,
+      "transverse_px": 6.245485142880931,
+      "length_px": 2.0455603969632703,
+      "degrees": 5.957036212076361,
+      "zero": 17,
+      "below_10": 57
+    },
+    "bounded_short": {
+      "visible": 0.3286148533812087,
+      "amodal": 0.3380926963307838,
+      "grip_px": 5.30961153800233,
+      "endpoint_px": 14.74103254159194,
+      "transverse_px": 4.801507097931707,
+      "length_px": 2.1143801195358787,
+      "degrees": 5.244711920506631,
+      "zero": 6,
+      "below_10": 37
+    },
+    "suffix_only": {
+      "visible": 0.3238022521434995,
+      "amodal": 0.33277012137684214,
+      "grip_px": 5.545587516612001,
+      "endpoint_px": 15.047056663819138,
+      "transverse_px": 5.0488957088465884,
+      "length_px": 2.143489641163139,
+      "degrees": 5.295960355748693,
+      "zero": 4,
+      "below_10": 43
+    },
+    "tracker_only": {
+      "visible": 0.32143456907772533,
+      "amodal": 0.33066475126294975,
+      "grip_px": 5.54482889257382,
+      "endpoint_px": 15.11566544202428,
+      "transverse_px": 4.956290603080042,
+      "length_px": 2.215250420230056,
+      "degrees": 5.16782419917007,
+      "zero": 7,
+      "below_10": 42
+    },
+    "bounded_long": {
+      "visible": 0.3189737507876418,
+      "amodal": 0.32789669964510854,
+      "grip_px": 5.493788336719917,
+      "endpoint_px": 14.76846346912946,
+      "transverse_px": 4.898934024334551,
+      "length_px": 2.2259050964230345,
+      "degrees": 4.992797016533079,
+      "zero": 4,
+      "below_10": 42
+    },
+    "grip": {
+      "visible": 0.3413612105791667,
+      "amodal": 0.35122576828329005,
+      "grip_px": 4.345029464320974,
+      "endpoint_px": 13.389888508907632,
+      "transverse_px": 3.74803144494545,
+      "length_px": 2.1143801195358787,
+      "degrees": 5.244711920506631,
+      "zero": 2,
+      "below_10": 21
+    },
+    "full_turn": {
+      "visible": 0.3403037036183118,
+      "amodal": 0.3504000743666703,
+      "grip_px": 4.345029464320974,
+      "endpoint_px": 13.66283363604864,
+      "transverse_px": 3.74803144494545,
+      "length_px": 2.1143801195358787,
+      "degrees": 5.419987724820326,
+      "zero": 2,
+      "below_10": 23
+    },
+    "coast": {
+      "visible": 0.3549424542651796,
+      "amodal": 0.3654548137037147,
+      "grip_px": 4.345029464320974,
+      "endpoint_px": 12.396202087810778,
+      "transverse_px": 3.74803144494545,
+      "length_px": 2.1143801195358787,
+      "degrees": 4.803302073872767,
+      "zero": 2,
+      "below_10": 20
+    },
+    "coast_long": {
+      "visible": 0.34628708384100537,
+      "amodal": 0.3564369020927428,
+      "grip_px": 4.7393488317827535,
+      "endpoint_px": 12.800946034620962,
+      "transverse_px": 4.043349875025761,
+      "length_px": 2.225905096423034,
+      "degrees": 4.621897475493426,
+      "zero": 2,
+      "below_10": 25
+    }
+  },
+  "motion": {
+    "arc": {
+      "direct_short": {
+        "visible": 0.4278296491792128,
+        "zero": 0,
+        "below_10": 13
+      },
+      "direct_long": {
+        "visible": 0.43421010045286423,
+        "zero": 0,
+        "below_10": 12
+      },
+      "bounded_short": {
+        "visible": 0.4278296491792128,
+        "zero": 0,
+        "below_10": 13
+      },
+      "suffix_only": {
+        "visible": 0.42442940302458076,
+        "zero": 0,
+        "below_10": 15
+      },
+      "tracker_only": {
+        "visible": 0.43421010045286423,
+        "zero": 0,
+        "below_10": 12
+      },
+      "bounded_long": {
+        "visible": 0.4314217117370198,
+        "zero": 0,
+        "below_10": 13
+      },
+      "grip": {
+        "visible": 0.4320638995715552,
+        "zero": 0,
+        "below_10": 12
+      },
+      "full_turn": {
+        "visible": 0.4239565910537464,
+        "zero": 0,
+        "below_10": 15
+      },
+      "coast": {
+        "visible": 0.4265243707919283,
+        "zero": 0,
+        "below_10": 12
+      },
+      "coast_long": {
+        "visible": 0.43020861966997676,
+        "zero": 0,
+        "below_10": 12
+      }
+    },
+    "backstep": {
+      "direct_short": {
+        "visible": 0.49780121450279635,
+        "zero": 9,
+        "below_10": 23
+      },
+      "direct_long": {
+        "visible": 0.5089804690384354,
+        "zero": 9,
+        "below_10": 17
+      },
+      "bounded_short": {
+        "visible": 0.5060269200049248,
+        "zero": 2,
+        "below_10": 16
+      },
+      "suffix_only": {
+        "visible": 0.50396298525881,
+        "zero": 0,
+        "below_10": 19
+      },
+      "tracker_only": {
+        "visible": 0.5142888170128196,
+        "zero": 3,
+        "below_10": 12
+      },
+      "bounded_long": {
+        "visible": 0.5166503433462553,
+        "zero": 0,
+        "below_10": 10
+      },
+      "grip": {
+        "visible": 0.5146589896502713,
+        "zero": 0,
+        "below_10": 7
+      },
+      "full_turn": {
+        "visible": 0.520769154379326,
+        "zero": 0,
+        "below_10": 6
+      },
+      "coast": {
+        "visible": 0.5305554913663586,
+        "zero": 0,
+        "below_10": 6
+      },
+      "coast_long": {
+        "visible": 0.5303390049470865,
+        "zero": 0,
+        "below_10": 6
+      }
+    },
+    "drift": {
+      "direct_short": {
+        "visible": 0.5184716916757133,
+        "zero": 4,
+        "below_10": 9
+      },
+      "direct_long": {
+        "visible": 0.5042020505377431,
+        "zero": 4,
+        "below_10": 14
+      },
+      "bounded_short": {
+        "visible": 0.5184716916757133,
+        "zero": 4,
+        "below_10": 9
+      },
+      "suffix_only": {
+        "visible": 0.5184716916757133,
+        "zero": 4,
+        "below_10": 9
+      },
+      "tracker_only": {
+        "visible": 0.5042020505377431,
+        "zero": 4,
+        "below_10": 14
+      },
+      "bounded_long": {
+        "visible": 0.5042020505377431,
+        "zero": 4,
+        "below_10": 14
+      },
+      "grip": {
+        "visible": 0.5222568522870735,
+        "zero": 2,
+        "below_10": 5
+      },
+      "full_turn": {
+        "visible": 0.5228347826183247,
+        "zero": 2,
+        "below_10": 5
+      },
+      "coast": {
+        "visible": 0.527934718668045,
+        "zero": 2,
+        "below_10": 5
+      },
+      "coast_long": {
+        "visible": 0.513672527866982,
+        "zero": 2,
+        "below_10": 10
+      }
+    },
+    "ease": {
+      "direct_short": {
+        "visible": 0.48887993132407714,
+        "zero": 4,
+        "below_10": 17
+      },
+      "direct_long": {
+        "visible": 0.4745042703209504,
+        "zero": 4,
+        "below_10": 24
+      },
+      "bounded_short": {
+        "visible": 0.49948623571942724,
+        "zero": 0,
+        "below_10": 9
+      },
+      "suffix_only": {
+        "visible": 0.4967002430698154,
+        "zero": 0,
+        "below_10": 10
+      },
+      "tracker_only": {
+        "visible": 0.4868044697698795,
+        "zero": 0,
+        "below_10": 14
+      },
+      "bounded_long": {
+        "visible": 0.48301278651214496,
+        "zero": 0,
+        "below_10": 15
+      },
+      "grip": {
+        "visible": 0.5046856531240201,
+        "zero": 0,
+        "below_10": 7
+      },
+      "full_turn": {
+        "visible": 0.5042919975057718,
+        "zero": 0,
+        "below_10": 7
+      },
+      "coast": {
+        "visible": 0.5119329458397534,
+        "zero": 0,
+        "below_10": 7
+      },
+      "coast_long": {
+        "visible": 0.5078895963120269,
+        "zero": 0,
+        "below_10": 7
+      }
+    }
+  },
+  "view": {
+    "diagonal": {
+      "direct_short": {
+        "visible": 0.4666423844413925,
+        "zero": 0,
+        "below_10": 4
+      },
+      "direct_long": {
+        "visible": 0.47604237406001026,
+        "zero": 0,
+        "below_10": 2
+      },
+      "bounded_short": {
+        "visible": 0.4666423844413925,
+        "zero": 0,
+        "below_10": 4
+      },
+      "suffix_only": {
+        "visible": 0.46200270533820964,
+        "zero": 0,
+        "below_10": 7
+      },
+      "tracker_only": {
+        "visible": 0.47604237406001026,
+        "zero": 0,
+        "below_10": 2
+      },
+      "bounded_long": {
+        "visible": 0.47110732007982603,
+        "zero": 0,
+        "below_10": 4
+      },
+      "grip": {
+        "visible": 0.4666423844413925,
+        "zero": 0,
+        "below_10": 4
+      },
+      "full_turn": {
+        "visible": 0.4666423844413925,
+        "zero": 0,
+        "below_10": 4
+      },
+      "coast": {
+        "visible": 0.4666423844413925,
+        "zero": 0,
+        "below_10": 4
+      },
+      "coast_long": {
+        "visible": 0.47110732007982603,
+        "zero": 0,
+        "below_10": 4
+      }
+    },
+    "front": {
+      "direct_short": {
+        "visible": 0.46754569013709274,
+        "zero": 12,
+        "below_10": 34
+      },
+      "direct_long": {
+        "visible": 0.45447710456804036,
+        "zero": 12,
+        "below_10": 40
+      },
+      "bounded_short": {
+        "visible": 0.4794816794143934,
+        "zero": 2,
+        "below_10": 21
+      },
+      "suffix_only": {
+        "visible": 0.4791529306792722,
+        "zero": 2,
+        "below_10": 23
+      },
+      "tracker_only": {
+        "visible": 0.46768351513552525,
+        "zero": 2,
+        "below_10": 25
+      },
+      "bounded_long": {
+        "visible": 0.46683603279003855,
+        "zero": 2,
+        "below_10": 26
+      },
+      "grip": {
+        "visible": 0.4884272744752628,
+        "zero": 0,
+        "below_10": 10
+      },
+      "full_turn": {
+        "visible": 0.48994104037873626,
+        "zero": 0,
+        "below_10": 10
+      },
+      "coast": {
+        "visible": 0.5010610393743381,
+        "zero": 0,
+        "below_10": 10
+      },
+      "coast_long": {
+        "visible": 0.4937965734685183,
+        "zero": 0,
+        "below_10": 14
+      }
+    },
+    "near": {
+      "direct_short": {
+        "visible": 0.5155487904328644,
+        "zero": 5,
+        "below_10": 24
+      },
+      "direct_long": {
+        "visible": 0.5109031891344443,
+        "zero": 5,
+        "below_10": 25
+      },
+      "bounded_short": {
+        "visible": 0.5177368085786725,
+        "zero": 4,
+        "below_10": 22
+      },
+      "suffix_only": {
+        "visible": 0.5165176062542076,
+        "zero": 2,
+        "below_10": 23
+      },
+      "tracker_only": {
+        "visible": 0.5109031891344443,
+        "zero": 5,
+        "below_10": 25
+      },
+      "bounded_long": {
+        "visible": 0.5135218162300078,
+        "zero": 2,
+        "below_10": 22
+      },
+      "grip": {
+        "visible": 0.5251793870580348,
+        "zero": 2,
+        "below_10": 17
+      },
+      "full_turn": {
+        "visible": 0.522305969347748,
+        "zero": 2,
+        "below_10": 19
+      },
+      "coast": {
+        "visible": 0.5300072211838334,
+        "zero": 2,
+        "below_10": 16
+      },
+      "coast_long": {
+        "visible": 0.5216784180487098,
+        "zero": 2,
+        "below_10": 17
+      }
+    }
+  },
+  "body": {
+    "fresh-0": {
+      "direct_short": {
+        "visible": 0.4894646768634114,
+        "zero": 3,
+        "below_10": 10
+      },
+      "direct_long": {
+        "visible": 0.49315844055579805,
+        "zero": 3,
+        "below_10": 11
+      },
+      "bounded_short": {
+        "visible": 0.4946198110362898,
+        "zero": 0,
+        "below_10": 6
+      },
+      "suffix_only": {
+        "visible": 0.49460861533605965,
+        "zero": 0,
+        "below_10": 7
+      },
+      "tracker_only": {
+        "visible": 0.49831357472867654,
+        "zero": 0,
+        "below_10": 7
+      },
+      "bounded_long": {
+        "visible": 0.4975362404519439,
+        "zero": 0,
+        "below_10": 8
+      },
+      "grip": {
+        "visible": 0.49820589907266344,
+        "zero": 0,
+        "below_10": 4
+      },
+      "full_turn": {
+        "visible": 0.4957647932872583,
+        "zero": 0,
+        "below_10": 5
+      },
+      "coast": {
+        "visible": 0.49892832599430487,
+        "zero": 0,
+        "below_10": 4
+      },
+      "coast_long": {
+        "visible": 0.5069266588961845,
+        "zero": 0,
+        "below_10": 5
+      }
+    },
+    "fresh-1": {
+      "direct_short": {
+        "visible": 0.5018594991572985,
+        "zero": 0,
+        "below_10": 11
+      },
+      "direct_long": {
+        "visible": 0.48423769073977846,
+        "zero": 1,
+        "below_10": 17
+      },
+      "bounded_short": {
+        "visible": 0.5018594991572985,
+        "zero": 0,
+        "below_10": 11
+      },
+      "suffix_only": {
+        "visible": 0.4990735065076868,
+        "zero": 0,
+        "below_10": 12
+      },
+      "tracker_only": {
+        "visible": 0.4859315857933575,
+        "zero": 1,
+        "below_10": 15
+      },
+      "bounded_long": {
+        "visible": 0.48424266682809164,
+        "zero": 0,
+        "below_10": 14
+      },
+      "grip": {
+        "visible": 0.5018594991572985,
+        "zero": 0,
+        "below_10": 11
+      },
+      "full_turn": {
+        "visible": 0.5018594991572985,
+        "zero": 0,
+        "below_10": 11
+      },
+      "coast": {
+        "visible": 0.5018594991572985,
+        "zero": 0,
+        "below_10": 11
+      },
+      "coast_long": {
+        "visible": 0.48979682190455553,
+        "zero": 0,
+        "below_10": 12
+      }
+    },
+    "fresh-2": {
+      "direct_short": {
+        "visible": 0.4590961354614898,
+        "zero": 11,
+        "below_10": 24
+      },
+      "direct_long": {
+        "visible": 0.4626743791552561,
+        "zero": 11,
+        "below_10": 23
+      },
+      "bounded_short": {
+        "visible": 0.4649190830387383,
+        "zero": 6,
+        "below_10": 19
+      },
+      "suffix_only": {
+        "visible": 0.46439740144449515,
+        "zero": 4,
+        "below_10": 20
+      },
+      "tracker_only": {
+        "visible": 0.46849732673250455,
+        "zero": 6,
+        "below_10": 18
+      },
+      "bounded_long": {
+        "visible": 0.46731079409515225,
+        "zero": 4,
+        "below_10": 17
+      },
+      "grip": {
+        "visible": 0.47411967558826473,
+        "zero": 2,
+        "below_10": 12
+      },
+      "full_turn": {
+        "visible": 0.4747131408657453,
+        "zero": 2,
+        "below_10": 12
+      },
+      "coast": {
+        "visible": 0.48485301169376865,
+        "zero": 2,
+        "below_10": 11
+      },
+      "coast_long": {
+        "visible": 0.48009724599663567,
+        "zero": 2,
+        "below_10": 12
+      }
+    },
+    "fresh-3": {
+      "direct_short": {
+        "visible": 0.48256217519959976,
+        "zero": 3,
+        "below_10": 17
+      },
+      "direct_long": {
+        "visible": 0.4818263798991606,
+        "zero": 2,
+        "below_10": 16
+      },
+      "bounded_short": {
+        "visible": 0.4904161033469513,
+        "zero": 0,
+        "below_10": 11
+      },
+      "suffix_only": {
+        "visible": 0.48548479974067776,
+        "zero": 0,
+        "below_10": 14
+      },
+      "tracker_only": {
+        "visible": 0.48676295051876783,
+        "zero": 0,
+        "below_10": 12
+      },
+      "bounded_long": {
+        "visible": 0.48619719075797535,
+        "zero": 0,
+        "below_10": 13
+      },
+      "grip": {
+        "visible": 0.49948032081469346,
+        "zero": 0,
+        "below_10": 4
+      },
+      "full_turn": {
+        "visible": 0.49951509224686685,
+        "zero": 0,
+        "below_10": 5
+      },
+      "coast": {
+        "visible": 0.5113066898207131,
+        "zero": 0,
+        "below_10": 4
+      },
+      "coast_long": {
+        "visible": 0.5052890219986965,
+        "zero": 0,
+        "below_10": 6
+      }
+    }
+  },
+  "cases": [
+    {
+      "folder": "fresh-0/front/ease-4/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.31867633726201267,
+        "suffix_only": 0.31867633726201267,
+        "tracker_only": 0.31867633726201267,
+        "bounded_long": 0.31867633726201267,
+        "grip": 0.31867633726201267,
+        "full_turn": 0.31867633726201267,
+        "coast": 0.31867633726201267,
+        "coast_long": 0.31867633726201267
+      }
+    },
+    {
+      "folder": "fresh-0/front/backstep-5/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.12308533916849015,
+        "suffix_only": 0.07241100323624595,
+        "tracker_only": 0.12308533916849015,
+        "bounded_long": 0.07002360346184107,
+        "grip": 0.12308533916849015,
+        "full_turn": 0.12308533916849015,
+        "coast": 0.12308533916849015,
+        "coast_long": 0.3040767386091127
+      }
+    },
+    {
+      "folder": "fresh-0/front/backstep-5/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.19321731369924142,
+        "suffix_only": 0.24201077199281867,
+        "tracker_only": 0.19321731369924142,
+        "bounded_long": 0.11568689091480666,
+        "grip": 0.19321731369924142,
+        "full_turn": 0.19321731369924142,
+        "coast": 0.19321731369924142,
+        "coast_long": 0.44282238442822386
+      }
+    },
+    {
+      "folder": "fresh-0/front/backstep-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.013922518159806295,
+        "direct_long": 0.12994802079168333,
+        "bounded_short": 0.013922518159806295,
+        "suffix_only": 0.013922518159806295,
+        "tracker_only": 0.12994802079168333,
+        "bounded_long": 0.12994802079168333,
+        "grip": 0.17967651195499296,
+        "full_turn": 0.19671545876472687,
+        "coast": 0.3955629970699037,
+        "coast_long": 0.12994802079168333
+      }
+    },
+    {
+      "folder": "fresh-0/front/backstep-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.04582338902147971,
+        "direct_long": 0.1981162715167262,
+        "bounded_short": 0.04582338902147971,
+        "suffix_only": 0.04582338902147971,
+        "tracker_only": 0.1981162715167262,
+        "bounded_long": 0.1981162715167262,
+        "grip": 0.24453280318091453,
+        "full_turn": 0.28676039835969536,
+        "coast": 0.45689655172413796,
+        "coast_long": 0.1981162715167262
+      }
+    },
+    {
+      "folder": "fresh-0/near/arc-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.135328271549799,
+        "direct_long": 0.11915269196822595,
+        "bounded_short": 0.135328271549799,
+        "suffix_only": 0.135328271549799,
+        "tracker_only": 0.11915269196822595,
+        "bounded_long": 0.11915269196822595,
+        "grip": 0.2759674134419552,
+        "full_turn": 0.11599297012302284,
+        "coast": 0.15293040293040294,
+        "coast_long": 0.15254237288135594
+      }
+    },
+    {
+      "folder": "fresh-0/near/arc-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.24507251766455931,
+        "direct_long": 0.2236024844720497,
+        "bounded_short": 0.24507251766455931,
+        "suffix_only": 0.24507251766455931,
+        "tracker_only": 0.2236024844720497,
+        "bounded_long": 0.2236024844720497,
+        "grip": 0.3424327579285428,
+        "full_turn": 0.033034887310898424,
+        "coast": 0.15858725761772854,
+        "coast_long": 0.15904365904365905
+      }
+    },
+    {
+      "folder": "fresh-1/near/backstep-6/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.35309768148992776,
+        "direct_long": 0.0,
+        "bounded_short": 0.35309768148992776,
+        "suffix_only": 0.35309768148992776,
+        "tracker_only": 0.0,
+        "bounded_long": 0.21918249114901833,
+        "grip": 0.35309768148992776,
+        "full_turn": 0.35309768148992776,
+        "coast": 0.35309768148992776,
+        "coast_long": 0.21918249114901833
+      }
+    },
+    {
+      "folder": "fresh-2/front/ease-4/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.16918918918918918,
+        "suffix_only": 0.16918918918918918,
+        "tracker_only": 0.16918918918918918,
+        "bounded_long": 0.16918918918918918,
+        "grip": 0.16918918918918918,
+        "full_turn": 0.16918918918918918,
+        "coast": 0.16918918918918918,
+        "coast_long": 0.16918918918918918
+      }
+    },
+    {
+      "folder": "fresh-2/front/ease-4/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.21818181818181817,
+        "suffix_only": 0.21818181818181817,
+        "tracker_only": 0.21818181818181817,
+        "bounded_long": 0.21818181818181817,
+        "grip": 0.21818181818181817,
+        "full_turn": 0.21818181818181817,
+        "coast": 0.21818181818181817,
+        "coast_long": 0.21818181818181817
+      }
+    },
+    {
+      "folder": "fresh-2/front/ease-5/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.20219690805532953,
+        "suffix_only": 0.20219690805532953,
+        "tracker_only": 0.20219690805532953,
+        "bounded_long": 0.20219690805532953,
+        "grip": 0.20219690805532953,
+        "full_turn": 0.20219690805532953,
+        "coast": 0.20219690805532953,
+        "coast_long": 0.20219690805532953
+      }
+    },
+    {
+      "folder": "fresh-2/front/drift-5/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.0,
+        "suffix_only": 0.0,
+        "tracker_only": 0.0,
+        "bounded_long": 0.0,
+        "grip": 0.1378104232249038,
+        "full_turn": 0.14810887239307174,
+        "coast": 0.34575569358178054,
+        "coast_long": 0.34349851757729777
+      }
+    },
+    {
+      "folder": "fresh-2/front/drift-5/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.0,
+        "suffix_only": 0.0,
+        "tracker_only": 0.0,
+        "bounded_long": 0.0,
+        "grip": 0.1531580374085118,
+        "full_turn": 0.22628999711732486,
+        "coast": 0.3875488917861799,
+        "coast_long": 0.39105772439105774
+      }
+    },
+    {
+      "folder": "fresh-2/front/backstep-5/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.09776833156216791,
+        "suffix_only": 0.028218013142636257,
+        "tracker_only": 0.09776833156216791,
+        "bounded_long": 0.12227414330218069,
+        "grip": 0.09776833156216791,
+        "full_turn": 0.09776833156216791,
+        "coast": 0.09776833156216791,
+        "coast_long": 0.2009987515605493
+      }
+    },
+    {
+      "folder": "fresh-2/front/backstep-5/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.1383515559293524,
+        "suffix_only": 0.06139279169211973,
+        "tracker_only": 0.1383515559293524,
+        "bounded_long": 0.14964949710454128,
+        "grip": 0.1383515559293524,
+        "full_turn": 0.1383515559293524,
+        "coast": 0.1383515559293524,
+        "coast_long": 0.34463075276489474
+      }
+    },
+    {
+      "folder": "fresh-2/front/backstep-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.002036659877800407,
+        "direct_long": 0.24269005847953215,
+        "bounded_short": 0.002036659877800407,
+        "suffix_only": 0.002036659877800407,
+        "tracker_only": 0.24269005847953215,
+        "bounded_long": 0.24269005847953215,
+        "grip": 0.14309428950863215,
+        "full_turn": 0.15991902834008098,
+        "coast": 0.2347232207045291,
+        "coast_long": 0.24269005847953215
+      }
+    },
+    {
+      "folder": "fresh-2/front/backstep-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.005141962888441762,
+        "direct_long": 0.3195666892349357,
+        "bounded_short": 0.005141962888441762,
+        "suffix_only": 0.005141962888441762,
+        "tracker_only": 0.3195666892349357,
+        "bounded_long": 0.3195666892349357,
+        "grip": 0.1214534594325535,
+        "full_turn": 0.23289545703338807,
+        "coast": 0.3631403455592604,
+        "coast_long": 0.3195666892349357
+      }
+    },
+    {
+      "folder": "fresh-2/near/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.029944289693593314,
+        "direct_long": 0.005040957781978576,
+        "bounded_short": 0.029944289693593314,
+        "suffix_only": 0.029944289693593314,
+        "tracker_only": 0.005040957781978576,
+        "bounded_long": 0.005040957781978576,
+        "grip": 0.2547689699025011,
+        "full_turn": 0.22277227722772278,
+        "coast": 0.5817694369973191,
+        "coast_long": 0.588469184890656
+      }
+    },
+    {
+      "folder": "fresh-2/near/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.12042639008931144,
+        "direct_long": 0.029945999018163968,
+        "bounded_short": 0.12042639008931144,
+        "suffix_only": 0.12042639008931144,
+        "tracker_only": 0.029945999018163968,
+        "bounded_long": 0.029945999018163968,
+        "grip": 0.3850533807829182,
+        "full_turn": 0.33071135430916554,
+        "coast": 0.6118475559237779,
+        "coast_long": 0.5684446102200671
+      }
+    },
+    {
+      "folder": "fresh-2/near/drift-6/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.0,
+        "suffix_only": 0.0,
+        "tracker_only": 0.0,
+        "bounded_long": 0.0,
+        "grip": 0.0,
+        "full_turn": 0.0,
+        "coast": 0.0,
+        "coast_long": 0.0
+      }
+    },
+    {
+      "folder": "fresh-2/near/drift-6/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.0,
+        "suffix_only": 0.0,
+        "tracker_only": 0.0,
+        "bounded_long": 0.0,
+        "grip": 0.0,
+        "full_turn": 0.0,
+        "coast": 0.0,
+        "coast_long": 0.0
+      }
+    },
+    {
+      "folder": "fresh-2/near/backstep-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.0,
+        "suffix_only": 0.02055033089515848,
+        "tracker_only": 0.0,
+        "bounded_long": 0.08770614692653673,
+        "grip": 0.1312316715542522,
+        "full_turn": 0.2199367088607595,
+        "coast": 0.4968492486669898,
+        "coast_long": 0.08770614692653673
+      }
+    },
+    {
+      "folder": "fresh-2/near/backstep-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.0,
+        "suffix_only": 0.03831624392876417,
+        "tracker_only": 0.0,
+        "bounded_long": 0.14560192134494146,
+        "grip": 0.07755863539445629,
+        "full_turn": 0.3530789825970549,
+        "coast": 0.4576271186440678,
+        "coast_long": 0.14560192134494146
+      }
+    },
+    {
+      "folder": "fresh-2/near/arc-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.07462074620746208,
+        "direct_long": 0.07389558232931727,
+        "bounded_short": 0.07462074620746208,
+        "suffix_only": 0.07462074620746208,
+        "tracker_only": 0.07389558232931727,
+        "bounded_long": 0.07389558232931727,
+        "grip": 0.22776470588235295,
+        "full_turn": 0.1031578947368421,
+        "coast": 0.12703862660944207,
+        "coast_long": 0.1270578303081469
+      }
+    },
+    {
+      "folder": "fresh-2/near/arc-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.14128989361702127,
+        "direct_long": 0.15197368421052632,
+        "bounded_short": 0.14128989361702127,
+        "suffix_only": 0.14128989361702127,
+        "tracker_only": 0.15197368421052632,
+        "bounded_long": 0.15197368421052632,
+        "grip": 0.28726591760299625,
+        "full_turn": 0.02199108469539376,
+        "coast": 0.11605981794538361,
+        "coast_long": 0.11674641148325358
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.0674457429048414,
+        "direct_long": 0.044457978075517664,
+        "bounded_short": 0.0674457429048414,
+        "suffix_only": 0.0674457429048414,
+        "tracker_only": 0.044457978075517664,
+        "bounded_long": 0.044457978075517664,
+        "grip": 0.23035439137134053,
+        "full_turn": 0.239813736903376,
+        "coast": 0.5560999510044096,
+        "coast_long": 0.5473493429995469
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.133998382313292,
+        "direct_long": 0.07494033412887828,
+        "bounded_short": 0.133998382313292,
+        "suffix_only": 0.133998382313292,
+        "tracker_only": 0.07494033412887828,
+        "bounded_long": 0.07494033412887828,
+        "grip": 0.35514018691588783,
+        "full_turn": 0.3658854166666667,
+        "coast": 0.6931451612903226,
+        "coast_long": 0.6487573099415205
+      }
+    },
+    {
+      "folder": "fresh-3/front/drift-5/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.018794556059624108,
+        "direct_long": 0.018794556059624108,
+        "bounded_short": 0.018794556059624108,
+        "suffix_only": 0.018794556059624108,
+        "tracker_only": 0.018794556059624108,
+        "bounded_long": 0.018794556059624108,
+        "grip": 0.171875,
+        "full_turn": 0.1748695003728561,
+        "coast": 0.49384469696969696,
+        "coast_long": 0.49384469696969696
+      }
+    },
+    {
+      "folder": "fresh-3/front/drift-5/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.07327249022164277,
+        "direct_long": 0.07327249022164277,
+        "bounded_short": 0.07327249022164277,
+        "suffix_only": 0.07327249022164277,
+        "tracker_only": 0.07327249022164277,
+        "bounded_long": 0.07327249022164277,
+        "grip": 0.26513056835637483,
+        "full_turn": 0.27579795475674,
+        "coast": 0.45470629865534323,
+        "coast_long": 0.45470629865534323
+      }
+    },
+    {
+      "folder": "fresh-3/front/backstep-5/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.12906784335355764,
+        "suffix_only": 0.12467644521138913,
+        "tracker_only": 0.12906784335355764,
+        "bounded_long": 0.08375535644721464,
+        "grip": 0.12906784335355764,
+        "full_turn": 0.12906784335355764,
+        "coast": 0.12906784335355764,
+        "coast_long": 0.33637236084452976
+      }
+    },
+    {
+      "folder": "fresh-3/front/backstep-5/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.0,
+        "bounded_short": 0.21031207598371776,
+        "suffix_only": 0.289453717754173,
+        "tracker_only": 0.21031207598371776,
+        "bounded_long": 0.1605769230769231,
+        "grip": 0.21031207598371776,
+        "full_turn": 0.21031207598371776,
+        "coast": 0.21031207598371776,
+        "coast_long": 0.4638091386979377
+      }
+    },
+    {
+      "folder": "fresh-3/front/backstep-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.03529782540182792,
+        "direct_long": 0.15372233400402416,
+        "bounded_short": 0.03529782540182792,
+        "suffix_only": 0.03529782540182792,
+        "tracker_only": 0.15372233400402416,
+        "bounded_long": 0.15372233400402416,
+        "grip": 0.19162112932604736,
+        "full_turn": 0.20058672533920058,
+        "coast": 0.43407796758650896,
+        "coast_long": 0.15372233400402416
+      }
+    },
+    {
+      "folder": "fresh-3/front/backstep-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.07541969431220245,
+        "direct_long": 0.2433146252888742,
+        "bounded_short": 0.07541969431220245,
+        "suffix_only": 0.07541969431220245,
+        "tracker_only": 0.2433146252888742,
+        "bounded_long": 0.2433146252888742,
+        "grip": 0.281119714115545,
+        "full_turn": 0.30640753112663227,
+        "coast": 0.48942807625649914,
+        "coast_long": 0.2433146252888742
+      }
+    },
+    {
+      "folder": "fresh-3/near/backstep-5/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "direct_short": 0.0,
+        "direct_long": 0.16050220563284695,
+        "bounded_short": 0.3026460859977949,
+        "suffix_only": 0.10737111205794632,
+        "tracker_only": 0.16050220563284695,
+        "bounded_long": 0.16050220563284695,
+        "grip": 0.3026460859977949,
+        "full_turn": 0.3026460859977949,
+        "coast": 0.3026460859977949,
+        "coast_long": 0.16050220563284695
+      }
+    },
+    {
+      "folder": "fresh-3/near/backstep-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.017773306505700873,
+        "direct_long": 0.03160112359550562,
+        "bounded_short": 0.017773306505700873,
+        "suffix_only": 0.017773306505700873,
+        "tracker_only": 0.03160112359550562,
+        "bounded_long": 0.03160112359550562,
+        "grip": 0.15592832634388104,
+        "full_turn": 0.2921108742004264,
+        "coast": 0.4870668618838458,
+        "coast_long": 0.47749114820435
+      }
+    },
+    {
+      "folder": "fresh-3/near/backstep-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.021510883482714467,
+        "direct_long": 0.07788944723618091,
+        "bounded_short": 0.021510883482714467,
+        "suffix_only": 0.021510883482714467,
+        "tracker_only": 0.07788944723618091,
+        "bounded_long": 0.07788944723618091,
+        "grip": 0.14089739925693054,
+        "full_turn": 0.4452104499274311,
+        "coast": 0.5223538402751242,
+        "coast_long": 0.5409508589692369
+      }
+    },
+    {
+      "folder": "fresh-3/near/arc-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.17756142790913307,
+        "direct_long": 0.18202871699861048,
+        "bounded_short": 0.17756142790913307,
+        "suffix_only": 0.17756142790913307,
+        "tracker_only": 0.18202871699861048,
+        "bounded_long": 0.18202871699861048,
+        "grip": 0.3020238713025428,
+        "full_turn": 0.11633011413520632,
+        "coast": 0.15084052703316675,
+        "coast_long": 0.1506787330316742
+      }
+    },
+    {
+      "folder": "fresh-3/near/arc-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "direct_short": 0.2969533359043579,
+        "direct_long": 0.3058139534883721,
+        "bounded_short": 0.2969533359043579,
+        "suffix_only": 0.2969533359043579,
+        "tracker_only": 0.3058139534883721,
+        "bounded_long": 0.3058139534883721,
+        "grip": 0.3467255926074729,
+        "full_turn": 0.029645476772616138,
+        "coast": 0.1460827916524119,
+        "coast_long": 0.1465986394557823
+      }
+    }
+  ],
+  "alpha": {
+    "training_unique": 4522,
+    "test_unique": 480,
+    "test_in_training": 0
+  },
+  "cli": {
+    "n": 168,
+    "visible": 0.498927435319851,
+    "zero": 0,
+    "max_transform_difference": 0.0007592144551598068,
+    "benchmark": 0.49892832599430487,
+    "within_transform_tolerance": true,
+    "different_pixels": {
+      "fresh-0/diagonal/backstep-5/tapered-longsword": 1
+    }
+  },
+  "replay": {
+    "hard-edge": {
+      "n": 32,
+      "visible": 0.49689910160659206,
+      "zero": 2,
+      "legacy": 0.4586504224832896
+    },
+    "flat": {
+      "n": 32,
+      "visible": 0.43338965361999954,
+      "zero": 1,
+      "legacy": 0.34924947129003303
+    }
+  }
+}

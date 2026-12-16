@@ -1,0 +1,1015 @@
+{
+  "test": {
+    "prediction_sha256": "53d09d740eaf69443c8624147349600f81af55bbd30002415cf44cb8e286b8ce",
+    "frames_sha256": "105b75c69c8264992b02aa56d2b3feccc79d61cf9a334280e9c491a0e537cc10",
+    "layers": 504,
+    "scores": {
+      "bounded": {
+        "visible": 0.4761977147538399,
+        "amodal": 0.48502618034294537,
+        "grip_px": 2.7765798996224733,
+        "endpoint_px": 9.368374567372372,
+        "transverse_px": 2.421571731023981,
+        "length_px": 1.4792519290155988,
+        "degrees": 3.5438641259096997,
+        "zero": 5,
+        "below_10": 48
+      },
+      "coast": {
+        "visible": 0.4838777014285831,
+        "amodal": 0.4930254359822183,
+        "grip_px": 2.4503277834180968,
+        "endpoint_px": 8.572680087376765,
+        "transverse_px": 2.101462171141983,
+        "length_px": 1.4792519290155988,
+        "degrees": 3.2999777806396344,
+        "zero": 3,
+        "below_10": 40
+      },
+      "cap": {
+        "visible": 0.49792945531325217,
+        "amodal": 0.5070105699271192,
+        "grip_px": 2.133765042069014,
+        "endpoint_px": 7.518036726685613,
+        "transverse_px": 1.70604056910293,
+        "length_px": 1.4792519290155988,
+        "degrees": 3.0788711501414516,
+        "zero": 0,
+        "below_10": 26
+      }
+    }
+  },
+  "development": {
+    "policy": {
+      "config": {
+        "profiles": [
+          [
+            0.44,
+            0.54,
+            0.47,
+            0.62
+          ],
+          [
+            0.63,
+            0.48,
+            0.55,
+            0.54
+          ],
+          [
+            0.53,
+            0.59,
+            0.43,
+            0.46
+          ],
+          [
+            0.42,
+            0.49,
+            0.52,
+            0.65
+          ]
+        ],
+        "views": {
+          "front": [
+            -0.12,
+            -4.47,
+            1.42
+          ],
+          "near": [
+            0.24,
+            -4.46,
+            1.36
+          ],
+          "diagonal": [
+            -1.4,
+            -4.24,
+            1.39
+          ]
+        },
+        "designs": [
+          "tapered-longsword",
+          "double-crescent-axe"
+        ],
+        "phases": 7,
+        "motions": {
+          "drift": [
+            [
+              8,
+              -44,
+              17,
+              0.26,
+              -18,
+              22,
+              -36,
+              7,
+              -15,
+              18
+            ],
+            [
+              -52,
+              51,
+              22,
+              -0.23,
+              -33,
+              -18,
+              -43,
+              -6,
+              25,
+              -18
+            ]
+          ],
+          "ease": [
+            [
+              11,
+              -45,
+              15,
+              -0.25,
+              -17,
+              23,
+              -34,
+              6,
+              -13,
+              22
+            ],
+            [
+              -54,
+              50,
+              21,
+              0.26,
+              -31,
+              -19,
+              -44,
+              -7,
+              26,
+              -18
+            ]
+          ],
+          "arc": [
+            [
+              8,
+              -41,
+              25,
+              -0.24,
+              -19,
+              20,
+              -38,
+              7,
+              -14,
+              13
+            ],
+            [
+              -49,
+              47,
+              24,
+              0.27,
+              -32,
+              -21,
+              -44,
+              -5,
+              24,
+              -15
+            ]
+          ]
+        },
+        "controls": {
+          "arc": [
+            -54,
+            -12,
+            49,
+            0.16,
+            -29,
+            21,
+            -36,
+            7,
+            -19,
+            10
+          ]
+        },
+        "timing": {
+          "drift": [
+            0,
+            0.19,
+            0.4,
+            0.58,
+            0.64,
+            0.695,
+            0.745
+          ],
+          "ease": [
+            0,
+            0.21,
+            0.43,
+            0.605,
+            0.665,
+            0.72,
+            0.77
+          ],
+          "arc": [
+            0,
+            0.2,
+            0.42,
+            0.58,
+            0.65,
+            0.715,
+            0.775
+          ]
+        },
+        "protocol": "Separate test of capping cumulative progress at one stride versus abstaining beyond it. Compare bounded pace, coast and capped coast on two gradual slowdowns plus a curved control. Freeze before scoring. Report visible IoU, zero and sub-10% layers, grip and direction, changes and regressions."
+      },
+      "context": "32d621487e53a589d86575a6e40c72514b9e3b6bcfeb5231e6b5cb12b734f2d1",
+      "rule": "00a2e63f52171a722cc752d274c89f0a4c8cba287ce9c1126c269c10869869fc",
+      "pace": "373f787071b054997c437d904c04be00c0ea9e23b5104703fd28a1a4aca07089",
+      "comparison": "e636de0fe2f2b405c1a885ef8116d1dd6435a1c0d86d953319d733879229ebb8",
+      "guard": "525ad99ab4ffea968e7e52abcfa03951c82fd0f154a5091541258e5c376c51d6",
+      "diagnostic_limits": {
+        "grip_px": 4,
+        "degrees": 5
+      },
+      "coast": "b2260b275302240176892e428acfd5ce126f4404793236adde3526d14eab7c73",
+      "experiment": "439107109a90081ddcfcdad6f737f57ce4f4c43867402404a4962954e697f74a",
+      "selection": "b6b747052bc316e494c2be0b70c77b38d7618c20e81345ed7c78d29d0001d4fc",
+      "reviewer": "40ae3beff151e768d7b00818e81c149ac68a39bf6f9d84c5a78181ddd08bb936",
+      "cap_test": "7aa616d302ec56106e187dfd0ac737e3aa92933a9bc1423b77d802410433e0be"
+    },
+    "changed_layers": 8,
+    "scores": {
+      "coast": {
+        "visible": 0.4992368816665213,
+        "amodal": 0.5086628102761792,
+        "grip_px": 2.18974929865552,
+        "endpoint_px": 7.74145073382874,
+        "transverse_px": 1.8428057201622225,
+        "length_px": 1.61971503446535,
+        "degrees": 3.1446142750479953,
+        "zero": 2,
+        "below_10": 30
+      },
+      "cap": {
+        "visible": 0.5024830828397467,
+        "amodal": 0.5120340900494685,
+        "grip_px": 2.0068228681250297,
+        "endpoint_px": 7.484436390005261,
+        "transverse_px": 1.6451992040591839,
+        "length_px": 1.61971503446535,
+        "degrees": 3.128697428047538,
+        "zero": 0,
+        "below_10": 26
+      }
+    },
+    "paired": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 4,
+          "worse": 0,
+          "mean": 0.003246201173225466,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease"
+          ],
+          "change": 0.0
+        },
+        "frames": {
+          "n": 336,
+          "better": 4,
+          "worse": 0,
+          "mean": 0.003246201173225466,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease-0"
+          ],
+          "change": 0.0
+        }
+      },
+      "rescued": 2,
+      "new_misses": 0,
+      "rescued_to_10": 2
+    }
+  },
+  "review": {
+    "frames": 252,
+    "flagged": 70,
+    "misses": 0,
+    "flagged_misses": 0,
+    "low": 22,
+    "flagged_low": 6
+  },
+  "min_visible": 0.01952662721893491,
+  "paired": {
+    "bounded_vs_coast": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 3,
+          "worse": 0,
+          "mean": 0.007679986674743245,
+          "worst": [
+            "fresh-0",
+            "front",
+            "drift"
+          ],
+          "change": 0.0
+        },
+        "frames": {
+          "n": 252,
+          "better": 4,
+          "worse": 0,
+          "mean": 0.007679986674743245,
+          "worst": [
+            "fresh-0",
+            "front",
+            "drift-0"
+          ],
+          "change": 0.0
+        }
+      },
+      "rescued": 2,
+      "new_misses": 0,
+      "rescued_to_10": 2,
+      "reached_10": 8,
+      "fell_below_10": 0
+    },
+    "bounded_vs_cap": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 13,
+          "worse": 1,
+          "mean": 0.021731740559412314,
+          "worst": [
+            "fresh-3",
+            "front",
+            "arc"
+          ],
+          "change": -0.012646162540000746
+        },
+        "frames": {
+          "n": 252,
+          "better": 16,
+          "worse": 1,
+          "mean": 0.021731740559412314,
+          "worst": [
+            "fresh-3",
+            "front",
+            "arc-6"
+          ],
+          "change": -0.08852313778000523
+        }
+      },
+      "rescued": 5,
+      "new_misses": 0,
+      "rescued_to_10": 5,
+      "reached_10": 23,
+      "fell_below_10": 1
+    },
+    "coast_vs_cap": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 12,
+          "worse": 1,
+          "mean": 0.014051753884669067,
+          "worst": [
+            "fresh-3",
+            "front",
+            "arc"
+          ],
+          "change": -0.012646162540000746
+        },
+        "frames": {
+          "n": 252,
+          "better": 12,
+          "worse": 1,
+          "mean": 0.014051753884669067,
+          "worst": [
+            "fresh-3",
+            "front",
+            "arc-6"
+          ],
+          "change": -0.08852313778000523
+        }
+      },
+      "rescued": 3,
+      "new_misses": 0,
+      "rescued_to_10": 3,
+      "reached_10": 15,
+      "fell_below_10": 1
+    }
+  },
+  "motion": {
+    "drift": {
+      "bounded": {
+        "visible": 0.5061403185832235,
+        "amodal": 0.5143848043563992,
+        "grip_px": 2.5363822569614807,
+        "endpoint_px": 8.12694020627085,
+        "transverse_px": 2.2827270320772395,
+        "length_px": 2.32914690605154,
+        "degrees": 2.948456537411317,
+        "zero": 3,
+        "below_10": 7
+      },
+      "coast": {
+        "visible": 0.5061403185832235,
+        "amodal": 0.5143848043563992,
+        "grip_px": 2.5363822569614807,
+        "endpoint_px": 8.12694020627085,
+        "transverse_px": 2.2827270320772395,
+        "length_px": 2.32914690605154,
+        "degrees": 2.948456537411317,
+        "zero": 3,
+        "below_10": 7
+      },
+      "cap": {
+        "visible": 0.5131806720912107,
+        "amodal": 0.5215039355245761,
+        "grip_px": 1.8750647688087867,
+        "endpoint_px": 7.416606333534668,
+        "transverse_px": 1.537698766674553,
+        "length_px": 2.3291469060515397,
+        "degrees": 2.834709031950496,
+        "zero": 0,
+        "below_10": 3
+      }
+    },
+    "ease": {
+      "bounded": {
+        "visible": 0.49049685348580135,
+        "amodal": 0.4974073905593802,
+        "grip_px": 3.838533795627407,
+        "endpoint_px": 9.582993962087457,
+        "transverse_px": 3.6136043591804787,
+        "length_px": 1.0124453037066437,
+        "degrees": 3.1104897400648883,
+        "zero": 2,
+        "below_10": 25
+      },
+      "coast": {
+        "visible": 0.5135368135100311,
+        "amodal": 0.5214051574771992,
+        "grip_px": 2.859777447014277,
+        "endpoint_px": 7.195910522100634,
+        "transverse_px": 2.653275679534484,
+        "length_px": 1.012445303706644,
+        "degrees": 2.378830704254692,
+        "zero": 0,
+        "below_10": 17
+      },
+      "cap": {
+        "visible": 0.547394800033416,
+        "amodal": 0.5553617243752758,
+        "grip_px": 2.1994199449337284,
+        "endpoint_px": 5.091952168328715,
+        "transverse_px": 1.8414255024601334,
+        "length_px": 1.0124453037066439,
+        "degrees": 1.6878792227364323,
+        "zero": 0,
+        "below_10": 8
+      }
+    },
+    "arc": {
+      "bounded": {
+        "visible": 0.4319559721924947,
+        "amodal": 0.4432863461130566,
+        "grip_px": 1.9548236462785322,
+        "endpoint_px": 10.39518953375881,
+        "transverse_px": 1.3683838018142254,
+        "length_px": 1.0961635772886125,
+        "degrees": 4.572646100252895,
+        "zero": 0,
+        "below_10": 16
+      },
+      "coast": {
+        "visible": 0.4319559721924947,
+        "amodal": 0.4432863461130566,
+        "grip_px": 1.9548236462785322,
+        "endpoint_px": 10.39518953375881,
+        "transverse_px": 1.3683838018142254,
+        "length_px": 1.0961635772886125,
+        "degrees": 4.572646100252895,
+        "zero": 0,
+        "below_10": 16
+      },
+      "cap": {
+        "visible": 0.43321289381512984,
+        "amodal": 0.444166049881506,
+        "grip_px": 2.3268104124645266,
+        "endpoint_px": 10.045551678193458,
+        "transverse_px": 1.7389974381741031,
+        "length_px": 1.0961635772886125,
+        "degrees": 4.714025195737426,
+        "zero": 0,
+        "below_10": 15
+      }
+    }
+  },
+  "cases": [
+    {
+      "folder": "fresh-0/front/ease-5/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "bounded": 0.038952745849297574,
+        "coast": 0.5550239234449761,
+        "cap": 0.5550239234449761
+      },
+      "grip_px": {
+        "bounded": 14.796994493953061,
+        "coast": 1.780966600364261,
+        "cap": 1.780966600364261
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-5/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "bounded": 0.09500514933058703,
+        "coast": 0.5523149835946044,
+        "cap": 0.5523149835946044
+      },
+      "grip_px": {
+        "bounded": 14.796994493953061,
+        "coast": 1.780966600364261,
+        "cap": 1.780966600364261
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.06183692027887239,
+        "coast": 0.06183692027887239,
+        "cap": 0.5273762593079282
+      },
+      "grip_px": {
+        "bounded": 12.442541629402852,
+        "coast": 12.442541629402852,
+        "cap": 4.589950711669637
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.12372386971317452,
+        "coast": 0.12372386971317452,
+        "cap": 0.565365025466893
+      },
+      "grip_px": {
+        "bounded": 12.442541629402852,
+        "coast": 12.442541629402852,
+        "cap": 4.589950711669637
+      }
+    },
+    {
+      "folder": "fresh-0/near/drift-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.0,
+        "coast": 0.0,
+        "cap": 0.15750528541226216
+      },
+      "grip_px": {
+        "bounded": 31.291335998275912,
+        "coast": 31.291335998275912,
+        "cap": 5.782267617243694
+      }
+    },
+    {
+      "folder": "fresh-0/near/drift-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.0,
+        "coast": 0.0,
+        "cap": 0.2666279407493465
+      },
+      "grip_px": {
+        "bounded": 31.291335998275912,
+        "coast": 31.291335998275912,
+        "cap": 5.782267617243694
+      }
+    },
+    {
+      "folder": "fresh-0/near/ease-5/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "bounded": 0.013067400275103164,
+        "coast": 0.4642857142857143,
+        "cap": 0.4642857142857143
+      },
+      "grip_px": {
+        "bounded": 20.6696096583117,
+        "coast": 1.1553056617558974,
+        "cap": 1.1553056617558974
+      }
+    },
+    {
+      "folder": "fresh-0/near/ease-5/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "bounded": 0.011926367643246047,
+        "coast": 0.5404658507698381,
+        "cap": 0.5404658507698381
+      },
+      "grip_px": {
+        "bounded": 20.6696096583117,
+        "coast": 1.1553056617558974,
+        "cap": 1.1553056617558974
+      }
+    },
+    {
+      "folder": "fresh-0/near/arc-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.09639084507042253,
+        "coast": 0.09639084507042253,
+        "cap": 0.15514018691588785
+      },
+      "grip_px": {
+        "bounded": 5.719612090895708,
+        "coast": 5.719612090895708,
+        "cap": 15.351960412439647
+      }
+    },
+    {
+      "folder": "fresh-0/near/arc-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.12299282541851725,
+        "coast": 0.12299282541851725,
+        "cap": 0.25842266462480856
+      },
+      "grip_px": {
+        "bounded": 5.719612090895708,
+        "coast": 5.719612090895708,
+        "cap": 15.351960412439647
+      }
+    },
+    {
+      "folder": "fresh-1/front/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.055573401863154515,
+        "coast": 0.055573401863154515,
+        "cap": 0.6392625809666168
+      },
+      "grip_px": {
+        "bounded": 12.182796565364889,
+        "coast": 12.182796565364889,
+        "cap": 4.838880074995279
+      }
+    },
+    {
+      "folder": "fresh-1/front/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.16281569048898442,
+        "coast": 0.16281569048898442,
+        "cap": 0.6111318640268958
+      },
+      "grip_px": {
+        "bounded": 12.182796565364889,
+        "coast": 12.182796565364889,
+        "cap": 4.838880074995279
+      }
+    },
+    {
+      "folder": "fresh-1/near/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.07359467455621302,
+        "coast": 0.07359467455621302,
+        "cap": 0.2281144781144781
+      },
+      "grip_px": {
+        "bounded": 9.28863098772748,
+        "coast": 9.28863098772748,
+        "cap": 5.063664147562839
+      }
+    },
+    {
+      "folder": "fresh-1/near/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.2002503128911139,
+        "coast": 0.2002503128911139,
+        "cap": 0.3425569176882662
+      },
+      "grip_px": {
+        "bounded": 9.28863098772748,
+        "coast": 9.28863098772748,
+        "cap": 5.063664147562839
+      }
+    },
+    {
+      "folder": "fresh-2/front/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.05425400739827373,
+        "coast": 0.05425400739827373,
+        "cap": 0.5766016713091922
+      },
+      "grip_px": {
+        "bounded": 13.403368173225543,
+        "coast": 13.403368173225543,
+        "cap": 4.661348309981006
+      }
+    },
+    {
+      "folder": "fresh-2/front/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.13544813695871097,
+        "coast": 0.13544813695871097,
+        "cap": 0.5812565812565813
+      },
+      "grip_px": {
+        "bounded": 13.403368173225543,
+        "coast": 13.403368173225543,
+        "cap": 4.661348309981006
+      }
+    },
+    {
+      "folder": "fresh-2/near/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.004125128910278446,
+        "coast": 0.004125128910278446,
+        "cap": 0.4606516290726817
+      },
+      "grip_px": {
+        "bounded": 17.522150112901887,
+        "coast": 17.522150112901887,
+        "cap": 5.054517963126395
+      }
+    },
+    {
+      "folder": "fresh-2/near/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.03421545041432772,
+        "coast": 0.03421545041432772,
+        "cap": 0.5224056603773585
+      },
+      "grip_px": {
+        "bounded": 17.522150112901887,
+        "coast": 17.522150112901887,
+        "cap": 5.054517963126395
+      }
+    },
+    {
+      "folder": "fresh-2/near/arc-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.08783204798628963,
+        "coast": 0.08783204798628963,
+        "cap": 0.15656565656565657
+      },
+      "grip_px": {
+        "bounded": 7.106365363867653,
+        "coast": 7.106365363867653,
+        "cap": 15.731485023880726
+      }
+    },
+    {
+      "folder": "fresh-2/near/arc-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.12116154873164219,
+        "coast": 0.12116154873164219,
+        "cap": 0.2464578672632364
+      },
+      "grip_px": {
+        "bounded": 7.106365363867653,
+        "coast": 7.106365363867653,
+        "cap": 15.731485023880726
+      }
+    },
+    {
+      "folder": "fresh-3/front/drift-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.13244100035223672,
+        "coast": 0.13244100035223672,
+        "cap": 0.3485930281394372
+      },
+      "grip_px": {
+        "bounded": 12.257828336574295,
+        "coast": 12.257828336574295,
+        "cap": 4.223170470969123
+      }
+    },
+    {
+      "folder": "fresh-3/front/drift-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.30168970814132107,
+        "coast": 0.30168970814132107,
+        "cap": 0.46928149947934744
+      },
+      "grip_px": {
+        "bounded": 12.257828336574295,
+        "coast": 12.257828336574295,
+        "cap": 4.223170470969123
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-4/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "bounded": 0.0,
+        "coast": 0.39368222536539366,
+        "cap": 0.39368222536539366
+      },
+      "grip_px": {
+        "bounded": 33.66125946323457,
+        "coast": 2.82491532450213,
+        "cap": 2.82491532450213
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-4/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "bounded": 0.0,
+        "coast": 0.4374537379718727,
+        "cap": 0.4374537379718727
+      },
+      "grip_px": {
+        "bounded": 33.66125946323457,
+        "coast": 2.82491532450213,
+        "cap": 2.82491532450213
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-5/tapered-longsword",
+      "changed": false,
+      "visible": {
+        "bounded": 0.008925823330255463,
+        "coast": 0.5619047619047619,
+        "cap": 0.5619047619047619
+      },
+      "grip_px": {
+        "bounded": 20.580635217942877,
+        "coast": 1.7317779633169654,
+        "cap": 1.7317779633169654
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-5/double-crescent-axe",
+      "changed": false,
+      "visible": {
+        "bounded": 0.027950310559006212,
+        "coast": 0.5614098837209303,
+        "cap": 0.5614098837209303
+      },
+      "grip_px": {
+        "bounded": 20.580635217942877,
+        "coast": 1.7317779633169654,
+        "cap": 1.7317779633169654
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.0581319399085565,
+        "coast": 0.0581319399085565,
+        "cap": 0.5279091769157994
+      },
+      "grip_px": {
+        "bounded": 11.916869495599439,
+        "coast": 11.916869495599439,
+        "cap": 4.562190181500075
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.10144553433144037,
+        "coast": 0.10144553433144037,
+        "cap": 0.6000749625187406
+      },
+      "grip_px": {
+        "bounded": 11.916869495599439,
+        "coast": 11.916869495599439,
+        "cap": 4.562190181500075
+      }
+    },
+    {
+      "folder": "fresh-3/front/arc-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.19682959048877147,
+        "coast": 0.19682959048877147,
+        "cap": 0.09039775010044195
+      },
+      "grip_px": {
+        "bounded": 3.4655028417461446,
+        "coast": 3.4655028417461446,
+        "cap": 16.454923219812674
+      }
+    },
+    {
+      "folder": "fresh-3/front/arc-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.3473842679713963,
+        "coast": 0.3473842679713963,
+        "cap": 0.2767698327997154
+      },
+      "grip_px": {
+        "bounded": 3.4655028417461446,
+        "coast": 3.4655028417461446,
+        "cap": 16.454923219812674
+      }
+    },
+    {
+      "folder": "fresh-3/near/drift-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.0,
+        "coast": 0.0,
+        "cap": 0.1557528671846097
+      },
+      "grip_px": {
+        "bounded": 27.726482902292716,
+        "coast": 27.726482902292716,
+        "cap": 5.719540144103793
+      }
+    },
+    {
+      "folder": "fresh-3/near/drift-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.014752889107450208,
+        "coast": 0.014752889107450208,
+        "cap": 0.23390236597783767
+      },
+      "grip_px": {
+        "bounded": 27.726482902292716,
+        "coast": 27.726482902292716,
+        "cap": 5.719540144103793
+      }
+    },
+    {
+      "folder": "fresh-3/near/ease-6/tapered-longsword",
+      "changed": true,
+      "visible": {
+        "bounded": 0.04854027435807246,
+        "coast": 0.04854027435807246,
+        "cap": 0.28688524590163933
+      },
+      "grip_px": {
+        "bounded": 12.026690552045054,
+        "coast": 12.026690552045054,
+        "cap": 4.542465952665849
+      }
+    },
+    {
+      "folder": "fresh-3/near/ease-6/double-crescent-axe",
+      "changed": true,
+      "visible": {
+        "bounded": 0.09121153313002495,
+        "coast": 0.09121153313002495,
+        "cap": 0.4237165582067968
+      },
+      "grip_px": {
+        "bounded": 12.026690552045054,
+        "coast": 12.026690552045054,
+        "cap": 4.542465952665849
+      }
+    }
+  ],
+  "alpha": {
+    "training_unique": 5002,
+    "test_unique": 252,
+    "test_in_training": 0
+  },
+  "cli": {
+    "n": 126,
+    "visible": 0.5075310810196847,
+    "zero": 0,
+    "max_transform_difference": 0.0007653739760851153,
+    "benchmark": 0.5075306601284011,
+    "within_transform_tolerance": true,
+    "different_pixels": {
+      "fresh-0/near/ease-4/double-crescent-axe": 1
+    }
+  },
+  "replay": {
+    "hard-edge": {
+      "n": 32,
+      "visible": 0.49689910160659206,
+      "zero": 2,
+      "legacy": 0.4586504224832896
+    },
+    "flat": {
+      "n": 32,
+      "visible": 0.43338965361999954,
+      "zero": 1,
+      "legacy": 0.34924947129003303
+    }
+  }
+}

@@ -102,6 +102,8 @@ if __name__ == "__main__":
     parser.add_argument("--bidirectional-profile", type=int, choices=range(4))
     parser.add_argument("--pace-profile", type=int, choices=range(4))
     parser.add_argument("--bounded-profile", type=int, choices=range(4))
+    parser.add_argument("--restart-profile", type=int, choices=range(4))
+    parser.add_argument("--cap-profile", type=int, choices=range(4))
     parser.add_argument("--arm", action="store_true")
     parser.add_argument("--temporal", action="store_true")
     parser.add_argument("--confirm", action="store_true")
@@ -141,6 +143,18 @@ if __name__ == "__main__":
             json.loads(Path("configs/blender-palm-bounded.json").read_text()),
             Path("runs/blender-palm-bounded"),
             profile_index=args.bounded_profile,
+        )
+    if args.restart_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-restart.json").read_text()),
+            Path("runs/blender-palm-restart"),
+            profile_index=args.restart_profile,
+        )
+    if args.cap_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-cap.json").read_text()),
+            Path("runs/blender-palm-cap"),
+            profile_index=args.cap_profile,
         )
     if args.residual_profile is not None:
         fresh(
