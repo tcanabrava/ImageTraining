@@ -9,10 +9,17 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Review of the repository at commit `b474d0f`, written 2026-11-11]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Follow-up through `b39e23a` on 2026-12-16.]
 ]
 
 = Summary
+
+*Latest result.* On 48 synthetic clips emphasizing restarts, checking the pace
+of silhouette change reduced complete misses from 19 to 8 across 672 layers.
+Mean visible IoU rose from 51.26% to 52.06%. All eight remaining misses
+occurred during gradual slowdowns. See @timing for the comparison and its limits.
+
+*Initial audit.* The following findings describe the original footwear study.
 
 - The numbers reported in `docs/RESULTS.md` and `docs/PLAN.md` are reproduced by the
   versioned benchmark files, and the training code has no defect that invalidates training.
@@ -25,7 +32,7 @@
 - Limited data is a plausible constraint: six training design families, one body, one
   animation. @plan describes how to test the effect of expanding coverage.
 
-= Scope of this review
+= Scope of the initial audit
 
 #tbl(
   columns: (auto, 1fr),
@@ -43,7 +50,7 @@
 The initial audit at `b474d0f` was read-only. The follow-up verification section
 records the checks performed after the fixes.
 
-= What was verified
+= What the initial audit verified
 
 - *Headline metrics.* The 22.1% and 39.0% foreground-error improvements, the canonical
   IoU of about 0.76, the stress-test table and the canonical ablation means all match
@@ -1406,6 +1413,142 @@ shield's reserved IoU from 0.7041 to 0.7221, but reduced the pooled
 IoU to 0.3024. Each category had one validation design.
 See `docs/benchmarks/blender-attachment-axis-components.json`.
 
+#pagebreak(weak: true)
+
+== What limits right-palm placement?
+
+The later studies isolate two sources of error. The model can locate the
+wrong part of the body, or it can place the grip accurately and still
+misjudge the projected direction and length. We use visible alpha IoU
+after occlusion to measure their combined effect. The right-palm studies
+exclude the forearm-mounted shield. Two designs share each body pose.
+
+*Rotating around a misplaced grip.* On the earlier 72-frame regression
+set including shields, a selector trained on predictions for held-out
+bodies improved validation IoU from 36.87% to 37.60% but fell from
+36.98% to 36.51% on regression. Even choosing the best of three directions
+with the target mask left nine of 144 observations at zero overlap.
+Each equipment frame appeared once per upstream seed.
+
+*Which way the grip moves matters.* On 640 new palm observations,
+training on errors from unfamiliar bodies reduced mean grip distance
+from 9.68 to 9.30 pixels. The component perpendicular to the true axis
+grew from 7.06 to 7.23 pixels. A shift across a narrow shape can remove
+most of its overlap. Swapping the two models' grips and projected axes
+independently attributed +0.43 IoU points to the new axis and −0.38 to
+the new grip, averaged over both swap orders. This measures the whole
+grip change. It cannot isolate the effect of perpendicular error alone.
+
+*Preserving spatial detail.* A local heatmap let the direction model read
+features at the predicted grip. With the same expanded training data and
+2,000 updates, this raised IoU from 28.19% with pooled features to 37.37%
+across 252 new body frames. In a separate study of 360 frames, the
+spatial baseline scored 35.62%. Refining a rotated crop and estimating
+relative length from two marks on the neutral artwork reached 59.41%.
+Holding length fixed in that two-mark model gave 54.90%. Each study
+scored the two seeds separately before averaging.
+
+== What remains visible on a flat sprite? <palm>
+
+We replaced body color with constant gray, preserving alpha, pose,
+artwork and targets on 378 body frames. With the same two marks, the
+clip tracker scored 60.40% in studio lighting and 40.74% on flat bodies.
+Using neighboring frames added only 0.39 points on flat inputs over
+combining both seeds independently per frame. Thirteen of the 16 flat
+misses came from one clip.
+
+Each row below compares two methods on the same flat layers at
+576 × 576 pixels. Motion and camera mix change between rows. A miss
+means zero visible overlap.
+
+#tbl(
+  columns: (1fr, auto, auto, auto),
+  [Change from the comparison method], [Layers], [Visible IoU], [Misses],
+  [Use the whole body for interior grips], [756], [43.04% → 44.24%], [20 → 2],
+  [Blend estimates and forecast short arcs], [960], [45.20% → 45.86%], [9 → 1],
+  [Correct errors using similar silhouettes], [1,152], [44.45% → 47.09%], [0 → 0],
+  [Refit and learn a shared similarity measure], [1,152], [45.47% → 47.74%], [6 → 6],
+)
+
+The whole-body fallback lost overlap on both oblique views. Correcting
+recurring errors cut layers below 10% from 40 to 17 even though both
+methods had zero misses. In the last row, refitting with more data alone
+reached 46.50%. Learning separate corrections for position, direction
+and length reached 47.52%. All six variants missed the same three frames.
+
+Study records in `docs/` include `VISUAL_SELECTOR.md`, `HELD_PALM.md`,
+`SPATIAL_PALM.md`, `PALM_PROJECTION.md`, `TEMPORAL_PALM.md`, `ARM_PLACEMENT.md`,
+`PALM_CONSENSUS.md`, `PALM_RESIDUAL.md` and `PALM_CONTEXT.md`.
+
+#pagebreak(weak: true)
+
+== Which end of a grip jump is wrong? <timing>
+
+On a reversal, the earlier pause rule trusted a grip that was already
+34 pixels off. The next grip was within one pixel of the target.
+Propagating the earlier error cost 52.20 IoU points on that frame,
+averaged across both designs. We tested three changes in sequence,
+freezing predictions before scoring each new set. All three use the
+same learned model with separate corrections from @palm.
+
+*Look on both sides.* We measure each step by summing absolute changes
+in body alpha. When the outline barely changes but the grip jumps, we
+leave both suspect frames out of a local quadratic fit. The closer pose
+supplies the anchor and the curve supplies displacement and turn. On
+1,008 new layers the bidirectional fit raised IoU from 48.08% to 48.41%
+over the pause rule. Layers below 10% fell from 40 to 36, but misses
+rose from zero to two. Both came from one gradual slowdown. Several
+short steps had lowered the local median enough to hide the first one.
+
+*Estimate pace before the slowdown.* We scaled movement and turn by the
+change in silhouette relative to two preceding faster steps, also reading
+the sequence backwards for restarts. On 504 new layers this raised IoU
+from 49.79% to 50.89% over the bidirectional fit. Misses doubled from
+three to six. We recovered one miss and introduced four by propagating
+a 32-pixel anchor error backwards across two frames.
+
+*Limit extrapolation.* We now accept a pace correction only if a direct
+grip estimate within two frames reaches at least as far in the proposed
+direction. Replaying the 504 layers removed all four new misses and
+rejected one helpful correction. We used those errors to design the
+check. The table gives its first separate test on 48 new seven-frame
+clips with two restart paths, one slowdown and a reversal per view.
+IoU measures visible overlap. Zero counts are included in the column
+below 10%. Grip and angle report mean position and direction errors.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Method on 672 layers], [IoU], [Zero], [Below 10%], [Grip], [Angle],
+  [Earlier pause rule], [51.26%], [19], [55], [3.34 px], [3.04°],
+  [Direct estimate], [51.43%], [17], [55], [3.24 px], [3.14°],
+  [Forward fit], [51.33%], [12], [52], [3.07 px], [2.98°],
+  [Bidirectional fit], [51.52%], [17], [54], [3.19 px], [3.10°],
+  [Add pace estimate], [51.99%], [8], [40], [2.64 px], [2.77°],
+  [Bounded pace], [*52.06%*], [*8*], [*39*], [*2.61 px*], [*2.75°*],
+)
+
+Relative to the pause rule, bounded pace improved 16 clips and hurt
+three. It recovered 11 missed layers, nine to at least 10% IoU, without
+introducing a new miss. In total 20 layers reached the 10% threshold
+and four dropped below it. The limit on extrapolation changed just one
+frame and prevented no complete misses on this test. Most of the gain
+came from the pace estimate.
+
+One restart path accounted for six recovered misses. On the other,
+mean IoU fell from 43.87% to 43.60%. All eight remaining misses came
+from six body frames in the final three steps of gradual slowdowns.
+The reviewer flagged five of those frames.
+
+The 2,184 layers share 1,092 distinct body silhouettes and two familiar
+designs on one rig. Transfer to hand-drawn art remains untested. Both
+methods remain optional. Maximum transform differences between batch
+and command exports exceeded the 0.001 tolerance for both bidirectional
+(0.001744) and bounded (0.001281) fits. Six of 420 thresholded masks
+differed by one pixel each and miss counts agreed. See
+`docs/BIDIRECTIONAL_PALM.md` for protocols and frozen benchmarks.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -1588,10 +1731,22 @@ unreliable, so they must not enter any test set.
   [5], [Synthetic and real reference pairs.], [The real paired test fails: reference handling needs a pretrained encoder.],
 )
 
+#block(breakable: false)[
 = Open questions
+
+*Palm placement.* All six body frames with remaining misses in @timing
+fall near the end of a slowdown. Does a later reliable pose allow the
+tracker to recover? Render matched clips sharing the same slowdown,
+then end one clip there and extend the other through a restart. Score
+only the shared frames. Repeat with the direct pose estimates held fixed
+to separate the effect of future frames on the tracker from their effect
+on the correction.
+
+*Data and representation*
 
 - What the collection actually contains, and in what proportions. Everything after
   stage 0 depends on this.
 - Whether the rights attached to the images allow training a publicly served model.
-- Which pretrained RGBA encoder, if any, preserves one-pixel detail on real sprites.
-  This is the unrun gate from the literature review.
+- How well the RGBA codec preserves one-pixel details beyond the small
+  footwear sample that passed the reconstruction check at 256 by 256.
+]
