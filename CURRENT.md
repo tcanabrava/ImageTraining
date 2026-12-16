@@ -146,6 +146,16 @@ The `coast` option stops when the accumulated silhouette change exceeds
 the last large step. The `cap` option limits the correction to that
 step's distance.
 
+Two optional methods learn to correct the capped pose on flat clips.
+The [history pass](scripts/palm_history.py) looks at the last three
+changes in grip position and direction. It also compares the current
+and previous outlines in the same window around the estimated hand.
+At the start of each clip it repeats the first observation to fill any
+missing history. It adjusts the grip, angle and projected length together.
+The `history` method learns from earlier clips. The `paired` method
+also learns from [matched clips](scripts/train_wristpair.py) where the
+arm follows the same path while the wrist turns the opposite way.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

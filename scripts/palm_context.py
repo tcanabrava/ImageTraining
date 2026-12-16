@@ -59,9 +59,9 @@ FIELDS = (
 HEADS = ("grip", "direction", "scale")
 
 
-def distances(x):
+def distances(x, boundaries=BOUNDARIES):
     return torch.stack(
-        [torch.cdist(x[:, i:j], x[:, i:j]).square() for i, j in zip(BOUNDARIES, BOUNDARIES[1:])]
+        [torch.cdist(x[:, i:j], x[:, i:j]).square() for i, j in zip(boundaries, boundaries[1:])]
     )
 
 
@@ -69,7 +69,7 @@ def unpack(params):
     return params[:, :-2].exp(), params[:, -2].exp(), params[:, -1].exp()
 
 
-def optimize(x, y, labels, *, steps=100, shared=False, train_size=512):
+def optimize(x, y, labels, *, steps=100, shared=False, train_size=512, boundaries=BOUNDARIES):
     """Sample whole study holdouts. Optimize similarity on signed errors in held-out poses."""
     gen = torch.Generator().manual_seed(420)
     x = torch.as_tensor(x, dtype=torch.float32)
@@ -77,8 +77,10 @@ def optimize(x, y, labels, *, steps=100, shared=False, train_size=512):
     groups = torch.as_tensor(labels)
     if len(torch.unique(groups)) < 2 or len(groups) != len(x) or len(y) != len(x):
         raise ValueError("Expected matching examples from at least two studies")
-    ds = distances(x)
-    initial = torch.tensor([1.0] * 8 + [0.5, 0.5, 0.1, 0.7]).log()
+    if boundaries[-1] != x.shape[1] or tuple(boundaries[: len(BOUNDARIES)]) != BOUNDARIES:
+        raise ValueError("Expected standard pose features followed by optional extra blocks")
+    ds = distances(x, boundaries)
+    initial = torch.tensor([1.0] * 8 + [0.5] * (len(boundaries) - 9) + [0.1, 0.7]).log()
     params = initial.repeat(1 if shared else 3, 1).requires_grad_()
     opt = torch.optim.Adam([params], lr=0.065)
     history = []
@@ -110,17 +112,17 @@ def optimize(x, y, labels, *, steps=100, shared=False, train_size=512):
     return torch.stack(history).mean(0).double().numpy()
 
 
-def expand(scales):
-    return np.repeat(scales, np.diff(BOUNDARIES))
+def expand(scales, boundaries=BOUNDARIES):
+    return np.repeat(scales, np.diff(boundaries))
 
 
-def fit(x, y, params):
+def fit(x, y, params, *, boundaries=BOUNDARIES):
     examples = torch.as_tensor(x, dtype=torch.float64)
     targets = torch.as_tensor(y, dtype=torch.float64)
     heads = []
     for row in params:
         factors = np.exp(row)
-        weights = torch.tensor(expand(factors[:-2]))
+        weights = torch.tensor(expand(factors[:-2], boundaries))
         data = examples * weights
         gram = prior.kernel(data, data)
         gram.diagonal().add_(float(factors[-2]))

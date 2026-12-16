@@ -104,6 +104,9 @@ if __name__ == "__main__":
     parser.add_argument("--bounded-profile", type=int, choices=range(4))
     parser.add_argument("--restart-profile", type=int, choices=range(4))
     parser.add_argument("--cap-profile", type=int, choices=range(4))
+    parser.add_argument("--bend-profile", type=int, choices=range(4))
+    parser.add_argument("--counterturn-profile", type=int, choices=range(4))
+    parser.add_argument("--wristpair-profile", type=int, choices=range(4))
     parser.add_argument("--arm", action="store_true")
     parser.add_argument("--temporal", action="store_true")
     parser.add_argument("--confirm", action="store_true")
@@ -155,6 +158,24 @@ if __name__ == "__main__":
             json.loads(Path("configs/blender-palm-cap.json").read_text()),
             Path("runs/blender-palm-cap"),
             profile_index=args.cap_profile,
+        )
+    if args.bend_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-bend.json").read_text()),
+            Path("runs/blender-palm-bend"),
+            profile_index=args.bend_profile,
+        )
+    if args.counterturn_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-counterturn.json").read_text()),
+            Path("runs/blender-palm-counterturn"),
+            profile_index=args.counterturn_profile,
+        )
+    if args.wristpair_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-wristpair.json").read_text()),
+            Path("runs/blender-palm-wristpair"),
+            profile_index=args.wristpair_profile,
         )
     if args.residual_profile is not None:
         fresh(

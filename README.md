@@ -37,6 +37,8 @@ The [palm timing study](docs/BIDIRECTIONAL_PALM.md) checks both sides of a grip 
 
 The [matched slowdown study](docs/PALM_RESTART.md) measures whether seeing a restart improves the preceding frames. A separate 504-layer test of the optional `cap` method raised visible IoU from 47.62% to 49.79% and recovered all five complete misses. On three curved frames, the new fits increased grip error.
 
+The [motion history and wrist study](docs/PALM_HISTORY.md) tests opposite wrist turns on matched arm paths. On 1,008 new synthetic layers, paired training improved visible IoU from 51.15% to 57.16% over the original history model and reduced layers below 10% from 31 to zero. Both methods lost overlap on the older flat replay and remain optional.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

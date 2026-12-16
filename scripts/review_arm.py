@@ -54,9 +54,34 @@ def review(
     bounded=False,
     coast=False,
     cap=False,
+    history=False,
+    paired=False,
 ):
-    with_review = consensus or routed or residual or context or bidirectional or bounded or coast or cap
-    if cap:
+    with_review = (
+        consensus
+        or routed
+        or residual
+        or context
+        or bidirectional
+        or bounded
+        or coast
+        or cap
+        or history
+        or paired
+    )
+    if paired:
+        import train_wristpair
+
+        config, output = train_wristpair.CONFIG, train_wristpair.OUTPUT
+        names = ("history", "paired")
+        labels = ("Motion history", "Paired wrist training")
+    elif history:
+        import palm_history
+
+        config, output = palm_history.CONFIG, palm_history.OUTPUT
+        names = ("cap", "history")
+        labels = ("Capped slowdown correction", "Motion history")
+    elif cap:
         import measure_cap
 
         config, output = measure_cap.CONFIG, measure_cap.OUTPUT
@@ -155,4 +180,6 @@ if __name__ == "__main__":
     group.add_argument("--bounded", action="store_true")
     group.add_argument("--coast", action="store_true")
     group.add_argument("--cap", action="store_true")
+    group.add_argument("--history", action="store_true")
+    group.add_argument("--paired", action="store_true")
     review(**vars(parser.parse_args()))

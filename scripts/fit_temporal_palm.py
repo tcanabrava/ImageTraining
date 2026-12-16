@@ -47,6 +47,8 @@ def fit(
         "bounded",
         "coast",
         "cap",
+        "history",
+        "paired",
     )
     if (method == "interior" or use_review) and style != "flat":
         raise ValueError(f"{method} is calibrated for flat inputs only")
@@ -79,6 +81,7 @@ def fit(
         poses = fixed_position(poses, fixed_grip)
     banks.initialize()
     output.mkdir(parents=True, exist_ok=True)
+    uses_motion = method in ("bidirectional", "bounded", "coast", "cap", "history", "paired")
     results = []
     distinct = set()
     for i, (frame, p) in enumerate(zip(frames, poses, strict=True)):
@@ -90,11 +93,11 @@ def fit(
         if use_review:
             row.update(
                 initial_seed_distance_px=gap,
-                arc_applied=method not in ("bidirectional", "bounded", "coast", "cap") and bool(applied[i]),
+                arc_applied=not uses_motion and bool(applied[i]),
                 review_score=float(risk[i]),
                 review=bool(risk[i] >= reviewer["threshold"]),
             )
-            if method in ("bidirectional", "bounded", "coast", "cap"):
+            if uses_motion:
                 row["motion_repaired"] = bool(applied[i])
         else:
             row.update(seed_distance_px=gap, review=gap >= size * FRACTION / 2)
@@ -140,6 +143,8 @@ if __name__ == "__main__":
             "bounded",
             "coast",
             "cap",
+            "history",
+            "paired",
             "independent",
             "track",
             "adaptive",

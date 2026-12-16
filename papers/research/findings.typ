@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-16 with the slowdown studies.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-16 with the paired wrist studies.]
 ]
 
 = Summary
 
-*Latest result.* On 504 synthetic layers, limiting the distance of a
-slowdown correction raised visible IoU from 47.62% to 49.79% over
-bounded pace. It recovered all five complete misses, but 26 layers
-remained below 10%. On three curved frames, grip accuracy fell. See @restart.
+*Latest result.* On 1,008 synthetic layers, training on opposite wrist
+turns raised visible IoU from 51.15% to 57.16% over the original motion
+history model. Layers below 10% fell from 31 to zero. The older flat
+replay lost overlap. See @wristpair.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -1611,6 +1611,66 @@ See `docs/PALM_RESTART.md` for paired results and reproduction commands.
 
 #pagebreak(weak: true)
 
+== Can we see which way the wrist turns? <wristpair>
+
+The curved paths in @restart exposed a problem with extending the last
+reliable step. We tested the first slow step as a warning on 72 new clips.
+Four paths use quadratic joint interpolation and two use linear controls.
+On the four curves, canceling the correction when the first slow step
+turned by at least 10° reduced grip error from 2.58 to 2.35 pixels.
+Requiring a consistent earlier turn gave 2.22 pixels. Bounded pace alone
+still did better at 2.10 pixels.
+
+We learned to correct the remaining grip, angle and length errors after
+the capped fit, using 1,842 body frames from six earlier studies.
+Current pose and silhouette features raised visible IoU from 46.21%
+to 52.21% across all 1,008 layers. Adding the last three changes of
+grip and direction plus the change in outline around the hand raised
+it to 54.85%. Curved grip error fell to 1.48 pixels. Two curved paths
+lost overlap despite better grips. Both reversed the wrist motion
+seen on the other curves.
+
+*Matched test.* We rendered three new arm paths with both signs of the
+wrist rotation, holding the other joints, body, camera and timing fixed.
+The primary outcome was direction error on the two curved paths with
+both signs. Each refit adds 504 rows. Broad uses all six paths from
+the first test. Repeat uses three curves twice. Paired uses those three
+curves and the same motions with the wrist reversed.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Second test], [Curved angle], [All angles], [Grip], [IoU], [Below 10%],
+  [Cap], [4.63°], [3.82°], [1.98 px], [47.29%], [49],
+  [Original history], [4.49°], [3.39°], [1.04 px], [51.15%], [31],
+  [Broad], [3.58°], [2.77°], [0.80 px], [54.65%], [4],
+  [Repeat], [3.70°], [2.86°], [0.86 px], [53.95%], [8],
+  [Paired], [2.55°], [2.15°], [0.75 px], [57.16%], [0],
+)
+
+No method missed a layer completely. Paired training reduced direction
+error on the harder sign from 5.21° to 2.64°. On the easier sign error
+rose from 1.56° to 1.66°. On linear controls IoU fell from 62.49% to
+61.72%.
+
+*What the outline hides.* In 32 of 252 matched frame pairs, the
+silhouettes were pixel-identical and the correct projected directions
+differed by 10.58° on average. A single answer per pair must average
+at least 5.29° of error. The paired clip model reached 4.62°. We kept
+each current pose fixed and exchanged the last three changes of
+direction between the two clips. Error rose to 6.61°. Exchanging only
+the grip changes gave 4.66° and exchanging only the outline changes
+gave 4.62°. These swaps test what the model uses on short hidden endings.
+
+These are related motions on one rig. Each test uses four body profiles,
+three views and two designs per pose. The older flat replay fell from
+43.34% with cap to 35.74% with paired training on 32 layers. Both new
+methods remain optional. On 504 command exports, 17 exceeded the
+0.001 transform tolerance. Twelve thresholded pixels differed across
+the two tests. See `docs/PALM_HISTORY.md` for the regression checks
+and reproduction commands.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -1796,12 +1856,11 @@ unreliable, so they must not enter any test set.
 #block(breakable: false)[
 = Open questions
 
-*Palm placement.* Can we detect a change in the direction of hand
-motion before extrapolating? The curved frames in @restart show why
-the test should measure grip and angle alongside mask overlap. On fresh
-curves, compare the present rule with one that checks the direction of
-the first slow displacement against the incoming motion. Include straight
-paths where an early grip error could make that check misleading.
+*Palm placement.* How long does the last visible wrist turn remain
+informative? Vary how many identical silhouettes end a matched pair
+and test a reversal while the hand is hidden. Measure direction error,
+grip and mask overlap, including a separate family of motions to check
+the replay regression in @wristpair.
 
 *Data and representation*
 

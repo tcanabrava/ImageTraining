@@ -227,12 +227,23 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
         method = policy["selected"]
     risk = review_scores(x, reviewer)
     applied = np.zeros(len(frames), dtype=bool)
-    if method in ("routed", "residual", "context", "shared", "bidirectional", "bounded", "coast", "cap"):
+    with_history = method in ("history", "paired")
+    motion_method = "cap" if with_history else method
+    if motion_method in (
+        "routed",
+        "residual",
+        "context",
+        "shared",
+        "bidirectional",
+        "bounded",
+        "coast",
+        "cap",
+    ):
         blended = predict(p, x, models)["joint"]
         if method != "routed":
             import palm_residual
 
-            if method in ("context", "shared", "bidirectional", "bounded", "coast", "cap"):
+            if motion_method in ("context", "shared", "bidirectional", "bounded", "coast", "cap"):
                 import palm_context
 
                 model = palm_context.load(hashes)
@@ -243,21 +254,33 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
                 model = palm_residual.load(hashes)
                 changes = palm_residual.corrections(model, blended, images, grip, axis)
             blended = palm_residual.correct(blended, changes, images[0].width)
-        if method in ("bidirectional", "bounded", "coast", "cap"):
+        if motion_method in ("bidirectional", "bounded", "coast", "cap"):
             from bidirectional_palm import repair
 
             repaired = repair(blended, images, clips)
-            if method in ("bounded", "coast", "cap"):
+            if motion_method in ("bounded", "coast", "cap"):
                 from measure_bounded import bounded
                 from palm_pace import adapt
 
                 proposed = adapt(blended, images, clips)
                 repaired = bounded(blended, repaired, proposed, clips)
-            if method in ("coast", "cap"):
+            if motion_method in ("coast", "cap"):
                 from palm_coast import coast
 
-                repaired = coast(blended, repaired, images, risk, clips, cap=method == "cap")
+                repaired = coast(blended, repaired, images, risk, clips, cap=motion_method == "cap")
             applied = np.any(repaired != blended, axis=1)
+            if with_history:
+                import palm_history
+
+                if method == "paired":
+                    from train_wristpair import load_models
+
+                    models = load_models(hashes)
+                else:
+                    models = palm_history.load(hashes)
+                features = palm_history.describe(repaired, images, grip, axis)
+                delta = palm_history.predict(models, method, features)
+                repaired = palm_residual.correct(repaired, delta, images[0].width)
             chosen = repaired.tolist()
         else:
             base = poses["fallback_global"]
