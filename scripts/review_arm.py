@@ -56,6 +56,8 @@ def review(
     cap=False,
     history=False,
     paired=False,
+    lookahead=False,
+    hidden=False,
 ):
     with_review = (
         consensus
@@ -68,8 +70,19 @@ def review(
         or cap
         or history
         or paired
+        or lookahead
+        or hidden
     )
-    if paired:
+    if lookahead or hidden:
+        import palm_lookahead
+
+        config, output = palm_lookahead.CONFIG, palm_lookahead.OUTPUT
+        names = ("paired", "lookahead")
+        labels = ("Forward correction", "Learned two-way correction")
+        if hidden:
+            names = ("cut", "lookahead")
+            labels = ("Before the wrist reappears", "After the wrist reappears")
+    elif paired:
         import train_wristpair
 
         config, output = train_wristpair.CONFIG, train_wristpair.OUTPUT
@@ -136,20 +149,29 @@ def review(
     if coast:
         pairs = [(r, ref) for r, ref in pairs if int(r["pose"].split("-")[-1]) < cfg["prefix"]]
     dest = output / ("fresh-test" if with_review else "confirmation")
-    report = joint.read(dest / "comparison.json")
-    path = dest / "predictions.json"
+    results = output / "hidden" if hidden else dest
+    report = joint.read(results / "comparison.json")
+    path = results / "predictions.json"
     if digest(path) != report["prediction_sha256"]:
         raise ValueError("Changed predictions")
     predictions = joint.read(path)["records"]
     if not with_review:
         names = ("track", report["policy"]["selected"])
         labels = ("Previous tracker", names[1])
-    scores = {r["folder"]: r for r in joint.read(dest / "frames.json")}
+    scores = {r["folder"]: r for r in joint.read(results / "frames.json")}
+    if hidden:
+        pairs = [(r, ref) for r, ref in pairs if r["folder"] in predictions]
+        if len(pairs) != report["layers"]:
+            raise ValueError("Missing hidden layers")
     data = dict(
         size=size,
         baseline=labels[0],
         method=labels[1],
-        caption="Automatic fits on flat confirmation clips",
+        caption=(
+            "Same hidden frame with two lookahead windows"
+            if hidden
+            else "Automatic fits on flat confirmation clips"
+        ),
         frames=[],
         masks={},
     )
@@ -160,13 +182,13 @@ def review(
     with get_context("spawn").Pool(5, initializer=banks.initialize) as pool:
         for frame, body, target in pool.imap(render, tasks, chunksize=4):
             key = frame["key"]
-            if with_review:
+            if with_review and not hidden:
                 item = predictions[key]
                 frame.update(review="Flagged" if item["review"] else "Unflagged", risk=item["review_score"])
             data["frames"].append(frame)
             data["masks"][key.rsplit("/", 1)[0]] = body
             data["masks"][key] = target
-    write_review(data, output / "review.html")
+    write_review(data, output / ("hidden.html" if hidden else "review.html"))
 
 
 if __name__ == "__main__":
@@ -182,4 +204,6 @@ if __name__ == "__main__":
     group.add_argument("--cap", action="store_true")
     group.add_argument("--history", action="store_true")
     group.add_argument("--paired", action="store_true")
+    group.add_argument("--lookahead", action="store_true")
+    group.add_argument("--hidden", action="store_true")
     review(**vars(parser.parse_args()))

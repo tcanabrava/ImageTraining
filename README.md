@@ -39,6 +39,8 @@ The [matched slowdown study](docs/PALM_RESTART.md) measures whether seeing a res
 
 The [motion history and wrist study](docs/PALM_HISTORY.md) tests opposite wrist turns on matched arm paths. On 1,008 new synthetic layers, paired training improved visible IoU from 51.15% to 57.16% over the original history model and reduced layers below 10% from 31 to zero. Both methods lost overlap on the older flat replay and remain optional.
 
+The [lookahead study](docs/PALM_LOOKAHEAD.md) tests whether seeing a wrist emerge helps fit earlier frames. On 128 layers with identical input prefixes, later images reduced direction error from 6.63° to 4.20° but increased grip error. Across 1,664 synthetic layers, learned fusion improved visible IoU from 52.29% to 56.31% over forward correction.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

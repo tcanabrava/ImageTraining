@@ -156,6 +156,17 @@ The `history` method learns from earlier clips. The `paired` method
 also learns from [matched clips](scripts/train_wristpair.py) where the
 arm follows the same path while the wrist turns the opposite way.
 
+The optional [lookahead pass](scripts/palm_lookahead.py) uses the whole
+clip. From the same initial track, it runs the motion corrections and
+the paired model in both playback directions. That gives the fitter
+two estimates for a hidden hand, one using the approach and the other
+using what happens after the hand emerges. A small network compares
+nearby motion, how much of the area around the grip lies inside the
+silhouette, the review score and disagreement between the estimates.
+It weights grip position, direction and projected length separately.
+Angles follow the shorter turn between the two estimates. Run
+`--method lookahead` on one uninterrupted flat clip at a time.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

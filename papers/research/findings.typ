@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-16 with the paired wrist studies.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-16 with the lookahead study.]
 ]
 
 = Summary
 
-*Latest result.* On 1,008 synthetic layers, training on opposite wrist
-turns raised visible IoU from 51.15% to 57.16% over the original motion
-history model. Layers below 10% fell from 31 to zero. The older flat
-replay lost overlap. See @wristpair.
+*Latest result.* On 1,664 synthetic layers, combining forward and
+backward corrections raised visible IoU from 52.29% to 56.31%. On
+128 layers with identical input prefixes, later frames reduced direction
+error from 6.63° to 4.20° but increased grip error. See @lookahead.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -1671,6 +1671,65 @@ and reproduction commands.
 
 #pagebreak(weak: true)
 
+== Does seeing the wrist emerge help? <lookahead>
+
+The ambiguous frames in @wristpair came at the ends of clips. We moved
+the ambiguity into the middle. For each approach, the wrist can reverse
+or continue through zero as the arm turns back. In the diagonal view
+both exits gave identical silhouettes for the first nine frames. The
+correct directions already differed in frames eight and nine. The first
+distinguishing image arrived at frame ten.
+
+We ran the paired correction in both playback directions on one shared
+track. A small network learns how much to trust each direction for grip,
+angle and projected length separately. It uses recent motion, outline
+coverage near the grip, review scores and disagreement between fits.
+We trained it on the previous 504 body frames, reusing them to form
+216 sequences with different return paths.
+
+*Same hidden frames, different amounts of future information.* We cut
+each pair just before the silhouettes first differed and restored one
+frame at a time. We measured the same 32 pairs of body frames at
+every step, with two designs each.
+
+#tbl(
+  columns: (1fr, auto, auto, auto),
+  [Fusion on 128 layers], [Angle error], [Grip error], [IoU],
+  [Shared prefix], [6.63°], [3.34 px], [33.25%],
+  [One more frame], [5.99°], [3.48 px], [34.66%],
+  [Two more frames], [5.39°], [3.87 px], [35.79%],
+  [Three more frames], [4.21°], [4.19 px], [34.89%],
+  [Full clip, four more frames], [4.20°], [4.18 px], [34.98%],
+)
+
+The target directions differed by 9.47° on average. A single answer
+per shared prefix must average at least 4.73° error. The model beat
+that bound with three more frames. Full fusion recovered the sign of
+the difference in 28 of 32 pairs but predicted only 3.27° separation
+on average. Backward correction alone reached 4.22° error.
+
+The grip regression was concentrated on the higher arm path. In a
+follow-up on the same frames, keeping the prefix grip and taking the
+other components from full fusion reached 38.14% IoU. Locating the
+cut required both exits. This diagnostic needs an independent way to
+choose the grip before we can use it on a single clip.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [All 1,664 layers], [Angle error], [Grip error], [IoU], [Below 10%],
+  [Forward], [2.68°], [1.51 px], [52.29%], [10],
+  [Backward], [2.77°], [1.41 px], [52.34%], [2],
+  [Equal weights], [2.57°], [1.32 px], [52.33%], [0],
+  [Learned fusion], [1.94°], [1.32 px], [56.31%], [0],
+)
+
+Fusion improved 60 of 64 clips over the forward correction. All methods
+had zero complete misses. The study covers two related arm paths on a
+single rig. See `docs/PALM_LOOKAHEAD.md` for the older replay, export
+check and reproduction commands.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -1856,11 +1915,11 @@ unreliable, so they must not enter any test set.
 #block(breakable: false)[
 = Open questions
 
-*Palm placement.* How long does the last visible wrist turn remain
-informative? Vary how many identical silhouettes end a matched pair
-and test a reversal while the hand is hidden. Measure direction error,
-grip and mask overlap, including a separate family of motions to check
-the replay regression in @wristpair.
+*Palm placement.* Can we keep a reliable grip when the wrist reappears
+and still use the later frames to update direction? Test that decision
+on single clips without access to the matching exit in @lookahead.
+Vary how long the wrist remains hidden and reserve a new motion family
+to test transfer.
 
 *Data and representation*
 

@@ -109,6 +109,8 @@ def fresh(config=CONFIG, output=OUTPUT, *, profile_index=None):
                             (1 - t) ** 2 * a + 2 * t * (1 - t) * c + t**2 * b
                             for a, c, b in zip(begin, control, end, strict=True)
                         )
+                    if "wrist" in config:
+                        values = (*values[:3], config["wrist"][motion][j], *values[4:])
                     poses.append((f"{motion}-{j}", motion, values))
             for pose, motion, values in poses:
                 reference = motion == "reference"

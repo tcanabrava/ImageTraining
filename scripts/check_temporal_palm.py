@@ -81,6 +81,7 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
                     "cap",
                     "history",
                     "paired",
+                    "lookahead",
                 ):
                     if row["review"] != predictions[key]["review"]:
                         raise ValueError(f"Different review decision for {key}")
@@ -90,7 +91,7 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
                         row["arc_applied"] or row["motion_repaired"] != (poses[method] != poses[direct])
                     ):
                         raise ValueError(f"Different {method} decision for {key}")
-                    if method in ("cap", "history", "paired") and row["arc_applied"]:
+                    if method in ("cap", "history", "paired", "lookahead") and row["arc_applied"]:
                         raise ValueError(f"Unexpected forecast for {key}")
                     if method == "routed" and row["arc_applied"] != (
                         poses["arc"] != poses["fallback_global"]
@@ -135,9 +136,15 @@ if __name__ == "__main__":
     group.add_argument("--cap", action="store_true")
     group.add_argument("--history", action="store_true")
     group.add_argument("--paired", action="store_true")
+    group.add_argument("--lookahead", action="store_true")
     args = parser.parse_args()
     method = "selected"
-    if args.paired:
+    if args.lookahead:
+        import palm_lookahead
+
+        output, config = palm_lookahead.OUTPUT, palm_lookahead.CONFIG
+        method = "lookahead"
+    elif args.paired:
         import train_wristpair
 
         output, config = train_wristpair.OUTPUT, train_wristpair.CONFIG
