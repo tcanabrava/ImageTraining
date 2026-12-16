@@ -1,0 +1,26 @@
+{
+  "profiles": [[0.46,0.64,0.42,0.53],[0.65,0.5,0.57,0.68],[0.39,0.45,0.68,0.47],[0.58,0.58,0.49,0.4]],
+  "views": {"front": [-0.14,-4.47,1.35],"reverse": [1.58,-4.22,1.43],"diagonal": [-1.34,-4.24,1.38]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 7,
+  "motions": {
+    "hesitate": [[8,-44,16,0.23,-19,20,-35,6,-14,19],[-51,49,23,-0.26,-31,-19,-44,-6,26,-18]],
+    "backstep": [[6,-45,19,0.27,-18,22,-36,8,-12,21],[-50,50,21,-0.24,-32,-20,-42,-5,22,-17]],
+    "ease": [[12,-51,17,-0.27,-16,24,-34,6,-13,19],[-51,50,22,0.26,-33,-18,-43,-7,26,-17]],
+    "return": [[-53,52,22,-0.28,-30,-16,-43,-7,23,-19],[7,-45,18,0.22,-16,22,-36,7,-17,18]],
+    "lift": [[10,-39,26,-0.27,-18,18,-39,6,-12,11],[-46,48,28,0.3,-29,-24,-42,-7,22,-15]],
+    "roll": [[-24,42,38,0.32,-22,-12,-32,7,9,14],[-36,39,50,-0.34,-21,-17,-43,6,12,-16]]
+  },
+  "controls": {
+    "lift": [-58,-16,53,0.15,-29,21,-35,7,-19,10],
+    "roll": [-59,-26,49,0.42,-27,23,-32,-6,-10,17]
+  },
+  "timing": {
+    "hesitate":[0,0.18,0.41,0.63,0.662,0.89,1],
+    "backstep":[0,0.22,0.44,0.68,0.635,0.33,0.12],
+    "ease":[0,0.24,0.47,0.65,0.7,0.73,0.78],
+    "return":[0,0.13,0.335,0.36,0.59,0.8,1],
+    "roll":[0,0.29,0.53,0.76,0.79,0.58,0.2]
+  },
+  "protocol": "New seven-frame timing study. Compare frozen direct, context, previous pause correction, forward-only and bidirectional estimates. Freeze before scoring. Include approaches from both ends, reversals, easing and a uniform curved control. Report zero and sub-10% overlaps, visible IoU, pose errors and paired changes."
+}

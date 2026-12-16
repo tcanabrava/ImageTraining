@@ -68,10 +68,23 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
             if stage == "replay":
                 delta[style].append(mean(legacy[key]))
             else:
-                if method in ("consensus", "joint", "routed", "residual", "context", "shared"):
+                if method in (
+                    "consensus",
+                    "joint",
+                    "routed",
+                    "residual",
+                    "context",
+                    "shared",
+                    "bidirectional",
+                    "bounded",
+                ):
                     if row["review"] != predictions[key]["review"]:
                         raise ValueError(f"Different review decision for {key}")
                     poses = predictions[key]["poses"]
+                    if method in ("bidirectional", "bounded") and (
+                        row["arc_applied"] or row["motion_repaired"] != (poses[method] != poses["direct"])
+                    ):
+                        raise ValueError(f"Different {method} decision for {key}")
                     if method == "routed" and row["arc_applied"] != (
                         poses["arc"] != poses["fallback_global"]
                     ):
@@ -109,9 +122,21 @@ if __name__ == "__main__":
     group.add_argument("--residual", action="store_true")
     group.add_argument("--context", action="store_true")
     group.add_argument("--shared", action="store_true")
+    group.add_argument("--bidirectional", action="store_true")
+    group.add_argument("--bounded", action="store_true")
     args = parser.parse_args()
     method = "selected"
-    if args.context or args.shared:
+    if args.bounded:
+        import measure_bounded
+
+        output, config = measure_bounded.OUTPUT, measure_bounded.CONFIG
+        method = "bounded"
+    elif args.bidirectional:
+        import bidirectional_palm
+
+        output, config = bidirectional_palm.OUTPUT, bidirectional_palm.CONFIG
+        method = "bidirectional"
+    elif args.context or args.shared:
         import palm_context
 
         output, config = palm_context.OUTPUT, palm_context.CONFIG

@@ -121,6 +121,21 @@ view of the forearm and a close crop rotated to the estimated direction.
 On flat sprites, `shared` learns one measure of similarity for all three
 corrections. The `context` option learns a separate measure for each.
 
+For an ordered flat clip, the optional [bidirectional pass](scripts/bidirectional_palm.py)
+starts with the learned `context` estimates before the short forecast.
+If the grip jumps while the outline barely moves, it fits a curve to
+the surrounding frames, leaving both ends of the jump out. It keeps
+the pose that agrees better with the curve and transfers the estimated
+movement and turn to the other frame. It needs at least five frames
+and leaves the first and last poses alone.
+
+The `bounded` option adds a [pace estimate](scripts/palm_pace.py) for
+several slow steps in a row. It measures the change in the silhouette
+relative to two faster steps, then scales grip movement and rotation
+together. It checks both playback directions. A [final check](scripts/measure_bounded.py)
+accepts this extra correction only if a nearby grip estimate reaches
+at least as far in the proposed direction.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

@@ -1,0 +1,19 @@
+{
+  "profiles": [[0.43,0.55,0.48,0.59],[0.61,0.43,0.57,0.52],[0.52,0.67,0.42,0.45],[0.38,0.51,0.53,0.64]],
+  "views": {"front": [-0.16,-4.43,1.42],"near": [0.26,-4.51,1.31],"diagonal": [-1.46,-4.24,1.36]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 7,
+  "motions": {
+    "ease": [[9,-45,16,-0.26,-18,20,-36,8,-14,22],[-52,49,22,0.23,-34,-19,-41,-5,24,-19]],
+    "resume": [[-53,51,23,-0.21,-31,-21,-44,-6,26,-17],[10,-46,17,0.28,-17,23,-36,7,-14,18]],
+    "restart": [[-50,48,21,0.28,-32,-18,-41,-7,22,-19],[7,-44,16,-0.25,-15,21,-33,6,-14,19]],
+    "reverse": [[8,-43,18,0.24,-20,22,-37,7,-12,20],[-52,51,21,-0.24,-33,-18,-45,-6,23,-17]]
+  },
+  "timing": {
+    "ease":[0,0.19,0.41,0.62,0.68,0.72,0.76],
+    "resume":[0.19,0.24,0.28,0.335,0.55,0.8,1],
+    "restart":[0.22,0.26,0.3,0.35,0.57,0.82,1],
+    "reverse":[0,0.23,0.44,0.66,0.62,0.32,0.1]
+  },
+  "protocol": "Test whether rejecting pace extrapolations outside the observed slow steps prevents propagated misses. Compare bounded, pace, bidirectional, direct, earlier pause and forward rules before scoring. Two restarts, one slowdown and a reversal per view. Report mean visible IoU, zero and sub-10% overlaps and paired changes."
+}

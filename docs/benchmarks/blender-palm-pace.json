@@ -1,0 +1,1066 @@
+{
+  "test": {
+    "prediction_sha256": "c03951e0c5dafe359b11a81d9e1907d6e73ddddad062aed0d6589890dcd82f5d",
+    "frames_sha256": "c0c99430373d4db42898a99b557e2cf45572a064b749824e02ac1b353ac59009",
+    "layers": 504,
+    "scores": {
+      "context": {
+        "visible": 0.49895918497743696,
+        "amodal": 0.5082573606083169,
+        "grip_px": 2.534842544624238,
+        "endpoint_px": 8.529243463526463,
+        "transverse_px": 2.2722309216078536,
+        "length_px": 2.182775661758774,
+        "degrees": 3.0739671216716387,
+        "zero": 3,
+        "below_10": 38
+      },
+      "pause": {
+        "visible": 0.5036326189451764,
+        "amodal": 0.5128830611230898,
+        "grip_px": 2.435273008578272,
+        "endpoint_px": 8.192101637375947,
+        "transverse_px": 2.146035813437892,
+        "length_px": 2.2381952368285143,
+        "degrees": 2.949219789233156,
+        "zero": 2,
+        "below_10": 36
+      },
+      "direct": {
+        "visible": 0.49895918497743696,
+        "amodal": 0.5082573606083169,
+        "grip_px": 2.534842544624238,
+        "endpoint_px": 8.529243463526463,
+        "transverse_px": 2.2722309216078536,
+        "length_px": 2.182775661758774,
+        "degrees": 3.0739671216716387,
+        "zero": 3,
+        "below_10": 38
+      },
+      "forward": {
+        "visible": 0.5019984663342028,
+        "amodal": 0.511383489502554,
+        "grip_px": 2.445967570209262,
+        "endpoint_px": 8.211450288673706,
+        "transverse_px": 2.150896473935576,
+        "length_px": 2.222999740208946,
+        "degrees": 2.9835867242693954,
+        "zero": 4,
+        "below_10": 34
+      },
+      "bidirectional": {
+        "visible": 0.4979386484801461,
+        "amodal": 0.5071898105533283,
+        "grip_px": 2.5261700412203343,
+        "endpoint_px": 8.563270072156651,
+        "transverse_px": 2.262310068984645,
+        "length_px": 2.176373781673749,
+        "degrees": 3.094816673227957,
+        "zero": 3,
+        "below_10": 38
+      },
+      "pace": {
+        "visible": 0.5089079776346355,
+        "amodal": 0.5184028477901379,
+        "grip_px": 2.312045353208344,
+        "endpoint_px": 8.305902414099169,
+        "transverse_px": 2.029178908311631,
+        "length_px": 2.357465819024187,
+        "degrees": 3.0059573844055856,
+        "zero": 6,
+        "below_10": 29
+      }
+    }
+  },
+  "policy": {
+    "config": {
+      "profiles": [
+        [
+          0.45,
+          0.6,
+          0.54,
+          0.47
+        ],
+        [
+          0.69,
+          0.51,
+          0.46,
+          0.59
+        ],
+        [
+          0.57,
+          0.39,
+          0.61,
+          0.5
+        ],
+        [
+          0.4,
+          0.53,
+          0.49,
+          0.63
+        ]
+      ],
+      "views": {
+        "front": [
+          -0.18,
+          -4.45,
+          1.39
+        ],
+        "reverse": [
+          1.73,
+          -4.19,
+          1.36
+        ],
+        "diagonal": [
+          -1.4,
+          -4.21,
+          1.41
+        ]
+      },
+      "designs": [
+        "tapered-longsword",
+        "double-crescent-axe"
+      ],
+      "phases": 7,
+      "motions": {
+        "ease": [
+          [
+            11,
+            -50,
+            17,
+            -0.23,
+            -15,
+            21,
+            -35,
+            7,
+            -13,
+            23
+          ],
+          [
+            -53,
+            51,
+            25,
+            0.27,
+            -35,
+            -18,
+            -41,
+            -6,
+            25,
+            -20
+          ]
+        ],
+        "resume": [
+          [
+            -51,
+            50,
+            24,
+            -0.24,
+            -33,
+            -18,
+            -42,
+            -6,
+            24,
+            -18
+          ],
+          [
+            8,
+            -43,
+            18,
+            0.25,
+            -17,
+            22,
+            -34,
+            5,
+            -12,
+            16
+          ]
+        ],
+        "reverse": [
+          [
+            7,
+            -41,
+            18,
+            0.21,
+            -19,
+            21,
+            -34,
+            8,
+            -14,
+            22
+          ],
+          [
+            -47,
+            52,
+            24,
+            -0.21,
+            -35,
+            -19,
+            -46,
+            -6,
+            26,
+            -18
+          ]
+        ]
+      },
+      "timing": {
+        "ease": [
+          0,
+          0.21,
+          0.43,
+          0.64,
+          0.69,
+          0.725,
+          0.75
+        ],
+        "resume": [
+          0.21,
+          0.25,
+          0.29,
+          0.34,
+          0.54,
+          0.81,
+          1
+        ],
+        "reverse": [
+          0,
+          0.2,
+          0.42,
+          0.69,
+          0.65,
+          0.34,
+          0.13
+        ]
+      },
+      "protocol": "Separate targeted replication after the bidirectional study. Compare the previous pause rule, direct estimate, bidirectional rule and local pace variant. Include consecutive slow steps, resumption and reversal. Freeze before scoring. Report visible IoU, zero and sub-10% overlaps and all changes."
+    },
+    "context": "32d621487e53a589d86575a6e40c72514b9e3b6bcfeb5231e6b5cb12b734f2d1",
+    "rule": "00a2e63f52171a722cc752d274c89f0a4c8cba287ce9c1126c269c10869869fc",
+    "pace": "373f787071b054997c437d904c04be00c0ea9e23b5104703fd28a1a4aca07089",
+    "comparison": "e636de0fe2f2b405c1a885ef8116d1dd6435a1c0d86d953319d733879229ebb8"
+  },
+  "review": {
+    "frames": 252,
+    "flagged": 75,
+    "misses": 3,
+    "flagged_misses": 3,
+    "low": 23,
+    "flagged_low": 15
+  },
+  "max_reversal_delta": 2.1600499167107046e-12,
+  "paired": {
+    "context": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 5,
+          "worse": 2,
+          "mean": 0.00994879265719853,
+          "worst": [
+            "fresh-3",
+            "front",
+            "resume"
+          ],
+          "change": -0.0383074565687301
+        },
+        "frames": {
+          "n": 252,
+          "better": 8,
+          "worse": 3,
+          "mean": 0.00994879265719853,
+          "worst": [
+            "fresh-0",
+            "diagonal",
+            "resume-3"
+          ],
+          "change": -0.30942274545965187
+        }
+      },
+      "rescued": 1,
+      "new_misses": 4,
+      "rescued_to_10": 1
+    },
+    "pause": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 5,
+          "worse": 6,
+          "mean": 0.005275358689459042,
+          "worst": [
+            "fresh-3",
+            "front",
+            "resume"
+          ],
+          "change": -0.0383074565687301
+        },
+        "frames": {
+          "n": 252,
+          "better": 7,
+          "worse": 7,
+          "mean": 0.005275358689459042,
+          "worst": [
+            "fresh-0",
+            "diagonal",
+            "resume-3"
+          ],
+          "change": -0.30942274545965187
+        }
+      },
+      "rescued": 0,
+      "new_misses": 4,
+      "rescued_to_10": 0
+    },
+    "direct": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 5,
+          "worse": 2,
+          "mean": 0.00994879265719853,
+          "worst": [
+            "fresh-3",
+            "front",
+            "resume"
+          ],
+          "change": -0.0383074565687301
+        },
+        "frames": {
+          "n": 252,
+          "better": 8,
+          "worse": 3,
+          "mean": 0.00994879265719853,
+          "worst": [
+            "fresh-0",
+            "diagonal",
+            "resume-3"
+          ],
+          "change": -0.30942274545965187
+        }
+      },
+      "rescued": 1,
+      "new_misses": 4,
+      "rescued_to_10": 1
+    },
+    "forward": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 5,
+          "worse": 4,
+          "mean": 0.006909511300432686,
+          "worst": [
+            "fresh-2",
+            "front",
+            "ease"
+          ],
+          "change": -0.06076483118458321
+        },
+        "frames": {
+          "n": 252,
+          "better": 9,
+          "worse": 5,
+          "mean": 0.006909511300432686,
+          "worst": [
+            "fresh-2",
+            "front",
+            "ease-5"
+          ],
+          "change": -0.42535381829208246
+        }
+      },
+      "rescued": 2,
+      "new_misses": 4,
+      "rescued_to_10": 2
+    },
+    "bidirectional": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 5,
+          "worse": 1,
+          "mean": 0.01096932915448941,
+          "worst": [
+            "fresh-3",
+            "front",
+            "resume"
+          ],
+          "change": -0.0383074565687301
+        },
+        "frames": {
+          "n": 252,
+          "better": 7,
+          "worse": 2,
+          "mean": 0.01096932915448941,
+          "worst": [
+            "fresh-3",
+            "front",
+            "resume-1"
+          ],
+          "change": -0.1406313603008606
+        }
+      },
+      "rescued": 1,
+      "new_misses": 4,
+      "rescued_to_10": 1
+    }
+  },
+  "motion": {
+    "ease": {
+      "context": {
+        "visible": 0.48000087602590363,
+        "zero": 1,
+        "below_10": 16
+      },
+      "pause": {
+        "visible": 0.4940211779291221,
+        "zero": 0,
+        "below_10": 14
+      },
+      "direct": {
+        "visible": 0.48000087602590363,
+        "zero": 1,
+        "below_10": 16
+      },
+      "forward": {
+        "visible": 0.4909751314620398,
+        "zero": 2,
+        "below_10": 11
+      },
+      "bidirectional": {
+        "visible": 0.48000087602590363,
+        "zero": 1,
+        "below_10": 16
+      },
+      "pace": {
+        "visible": 0.49708742278043866,
+        "zero": 0,
+        "below_10": 10
+      }
+    },
+    "resume": {
+      "context": {
+        "visible": 0.43117536247496324,
+        "zero": 2,
+        "below_10": 17
+      },
+      "pause": {
+        "visible": 0.43117536247496324,
+        "zero": 2,
+        "below_10": 17
+      },
+      "direct": {
+        "visible": 0.43117536247496324,
+        "zero": 2,
+        "below_10": 17
+      },
+      "forward": {
+        "visible": 0.43117536247496324,
+        "zero": 2,
+        "below_10": 17
+      },
+      "bidirectional": {
+        "visible": 0.4274917583623483,
+        "zero": 2,
+        "below_10": 17
+      },
+      "pace": {
+        "visible": 0.4433131990712815,
+        "zero": 6,
+        "below_10": 14
+      }
+    },
+    "reverse": {
+      "context": {
+        "visible": 0.585701316431444,
+        "zero": 0,
+        "below_10": 5
+      },
+      "pause": {
+        "visible": 0.585701316431444,
+        "zero": 0,
+        "below_10": 5
+      },
+      "direct": {
+        "visible": 0.585701316431444,
+        "zero": 0,
+        "below_10": 5
+      },
+      "forward": {
+        "visible": 0.5838449050656054,
+        "zero": 0,
+        "below_10": 6
+      },
+      "bidirectional": {
+        "visible": 0.5863233110521863,
+        "zero": 0,
+        "below_10": 5
+      },
+      "pace": {
+        "visible": 0.5863233110521863,
+        "zero": 0,
+        "below_10": 5
+      }
+    }
+  },
+  "view": {
+    "diagonal": {
+      "context": {
+        "visible": 0.49116787833708814,
+        "zero": 0,
+        "below_10": 2
+      },
+      "pause": {
+        "visible": 0.4970309209885477,
+        "zero": 0,
+        "below_10": 2
+      },
+      "direct": {
+        "visible": 0.49116787833708814,
+        "zero": 0,
+        "below_10": 2
+      },
+      "forward": {
+        "visible": 0.49116787833708814,
+        "zero": 0,
+        "below_10": 2
+      },
+      "bidirectional": {
+        "visible": 0.4874842742244732,
+        "zero": 0,
+        "below_10": 2
+      },
+      "pace": {
+        "visible": 0.4911344754333478,
+        "zero": 0,
+        "below_10": 2
+      }
+    },
+    "front": {
+      "context": {
+        "visible": 0.4661308899402392,
+        "zero": 3,
+        "below_10": 28
+      },
+      "pause": {
+        "visible": 0.47428814919199813,
+        "zero": 2,
+        "below_10": 26
+      },
+      "direct": {
+        "visible": 0.4661308899402392,
+        "zero": 3,
+        "below_10": 28
+      },
+      "forward": {
+        "visible": 0.47524873401053674,
+        "zero": 4,
+        "below_10": 24
+      },
+      "bidirectional": {
+        "visible": 0.46675288456098146,
+        "zero": 3,
+        "below_10": 28
+      },
+      "pace": {
+        "visible": 0.49601067081557515,
+        "zero": 6,
+        "below_10": 19
+      }
+    },
+    "reverse": {
+      "context": {
+        "visible": 0.5395787866549835,
+        "zero": 0,
+        "below_10": 8
+      },
+      "pause": {
+        "visible": 0.5395787866549835,
+        "zero": 0,
+        "below_10": 8
+      },
+      "direct": {
+        "visible": 0.5395787866549835,
+        "zero": 0,
+        "below_10": 8
+      },
+      "forward": {
+        "visible": 0.5395787866549835,
+        "zero": 0,
+        "below_10": 8
+      },
+      "bidirectional": {
+        "visible": 0.5395787866549835,
+        "zero": 0,
+        "below_10": 8
+      },
+      "pace": {
+        "visible": 0.5395787866549835,
+        "zero": 0,
+        "below_10": 8
+      }
+    }
+  },
+  "body": {
+    "fresh-0": {
+      "context": {
+        "visible": 0.505560194124305,
+        "zero": 0,
+        "below_10": 8
+      },
+      "pause": {
+        "visible": 0.5073213311182967,
+        "zero": 0,
+        "below_10": 8
+      },
+      "direct": {
+        "visible": 0.505560194124305,
+        "zero": 0,
+        "below_10": 8
+      },
+      "forward": {
+        "visible": 0.5129758741733068,
+        "zero": 0,
+        "below_10": 6
+      },
+      "bidirectional": {
+        "visible": 0.5006487219741518,
+        "zero": 0,
+        "below_10": 8
+      },
+      "pace": {
+        "visible": 0.5135192599991337,
+        "zero": 0,
+        "below_10": 4
+      }
+    },
+    "fresh-1": {
+      "context": {
+        "visible": 0.5121633798342341,
+        "zero": 0,
+        "below_10": 4
+      },
+      "pause": {
+        "visible": 0.5155706274336809,
+        "zero": 0,
+        "below_10": 4
+      },
+      "direct": {
+        "visible": 0.5121633798342341,
+        "zero": 0,
+        "below_10": 4
+      },
+      "forward": {
+        "visible": 0.5089499394576604,
+        "zero": 0,
+        "below_10": 6
+      },
+      "bidirectional": {
+        "visible": 0.5129927059952237,
+        "zero": 0,
+        "below_10": 4
+      },
+      "pace": {
+        "visible": 0.5129927059952237,
+        "zero": 0,
+        "below_10": 4
+      }
+    },
+    "fresh-2": {
+      "context": {
+        "visible": 0.48917789026666225,
+        "zero": 0,
+        "below_10": 15
+      },
+      "pause": {
+        "visible": 0.4914921482014801,
+        "zero": 0,
+        "below_10": 15
+      },
+      "direct": {
+        "visible": 0.48917789026666225,
+        "zero": 0,
+        "below_10": 15
+      },
+      "forward": {
+        "visible": 0.4959295381760604,
+        "zero": 0,
+        "below_10": 13
+      },
+      "bidirectional": {
+        "visible": 0.48917789026666225,
+        "zero": 0,
+        "below_10": 15
+      },
+      "pace": {
+        "visible": 0.5061330700307962,
+        "zero": 0,
+        "below_10": 12
+      }
+    },
+    "fresh-3": {
+      "context": {
+        "visible": 0.4889352756845465,
+        "zero": 3,
+        "below_10": 11
+      },
+      "pause": {
+        "visible": 0.5001463690272482,
+        "zero": 2,
+        "below_10": 9
+      },
+      "direct": {
+        "visible": 0.4889352756845465,
+        "zero": 3,
+        "below_10": 11
+      },
+      "forward": {
+        "visible": 0.4901385135297836,
+        "zero": 4,
+        "below_10": 9
+      },
+      "bidirectional": {
+        "visible": 0.4889352756845465,
+        "zero": 3,
+        "below_10": 11
+      },
+      "pace": {
+        "visible": 0.5029868745133883,
+        "zero": 6,
+        "below_10": 9
+      }
+    }
+  },
+  "category": {
+    "axe": {
+      "context": {
+        "visible": 0.5181987447343809,
+        "zero": 2,
+        "below_10": 17
+      },
+      "pause": {
+        "visible": 0.5225018903143482,
+        "zero": 1,
+        "below_10": 16
+      },
+      "direct": {
+        "visible": 0.5181987447343809,
+        "zero": 2,
+        "below_10": 17
+      },
+      "forward": {
+        "visible": 0.5217529394101802,
+        "zero": 2,
+        "below_10": 15
+      },
+      "bidirectional": {
+        "visible": 0.5173145160017857,
+        "zero": 2,
+        "below_10": 17
+      },
+      "pace": {
+        "visible": 0.526589574148278,
+        "zero": 3,
+        "below_10": 14
+      }
+    },
+    "sword": {
+      "context": {
+        "visible": 0.47971962522049305,
+        "zero": 1,
+        "below_10": 21
+      },
+      "pause": {
+        "visible": 0.48476334757600464,
+        "zero": 1,
+        "below_10": 20
+      },
+      "direct": {
+        "visible": 0.47971962522049305,
+        "zero": 1,
+        "below_10": 21
+      },
+      "forward": {
+        "visible": 0.4822439932582254,
+        "zero": 2,
+        "below_10": 19
+      },
+      "bidirectional": {
+        "visible": 0.47856278095850646,
+        "zero": 1,
+        "below_10": 21
+      },
+      "pace": {
+        "visible": 0.491226381120993,
+        "zero": 3,
+        "below_10": 15
+      }
+    }
+  },
+  "cases": [
+    {
+      "folder": "fresh-0/front/ease-5/tapered-longsword",
+      "changed": true,
+      "review": false,
+      "visible": {
+        "context": 0.025648672830301224,
+        "pause": 0.025648672830301224,
+        "direct": 0.025648672830301224,
+        "forward": 0.4242571846078909,
+        "bidirectional": 0.025648672830301224,
+        "pace": 0.2662302236770322
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-5/double-crescent-axe",
+      "changed": true,
+      "review": false,
+      "visible": {
+        "context": 0.05572394497551877,
+        "pause": 0.05572394497551877,
+        "direct": 0.05572394497551877,
+        "forward": 0.5914911193721603,
+        "bidirectional": 0.05572394497551877,
+        "pace": 0.37887640449438204
+      }
+    },
+    {
+      "folder": "fresh-0/front/resume-2/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.015494267121165169,
+        "pause": 0.015494267121165169,
+        "direct": 0.015494267121165169,
+        "forward": 0.015494267121165169,
+        "bidirectional": 0.015494267121165169,
+        "pace": 0.2458426966292135
+      }
+    },
+    {
+      "folder": "fresh-0/front/resume-2/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.08201655379984951,
+        "pause": 0.08201655379984951,
+        "direct": 0.08201655379984951,
+        "forward": 0.08201655379984951,
+        "bidirectional": 0.08201655379984951,
+        "pace": 0.2963881019830028
+      }
+    },
+    {
+      "folder": "fresh-0/diagonal/resume-1/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.12152687613606855,
+        "pause": 0.12152687613606855,
+        "direct": 0.12152687613606855,
+        "forward": 0.12152687613606855,
+        "bidirectional": 0.12152687613606855,
+        "pace": 0.4929078014184397
+      }
+    },
+    {
+      "folder": "fresh-0/diagonal/resume-1/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.16383838383838384,
+        "pause": 0.16383838383838384,
+        "direct": 0.16383838383838384,
+        "forward": 0.16383838383838384,
+        "bidirectional": 0.16383838383838384,
+        "pace": 0.4056912616469403
+      }
+    },
+    {
+      "folder": "fresh-2/front/resume-1/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.058358061325420374,
+        "pause": 0.058358061325420374,
+        "direct": 0.058358061325420374,
+        "forward": 0.058358061325420374,
+        "bidirectional": 0.058358061325420374,
+        "pace": 0.6795212765957447
+      }
+    },
+    {
+      "folder": "fresh-2/front/resume-1/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.24558303886925795,
+        "pause": 0.24558303886925795,
+        "direct": 0.24558303886925795,
+        "forward": 0.24558303886925795,
+        "bidirectional": 0.24558303886925795,
+        "pace": 0.52367941712204
+      }
+    },
+    {
+      "folder": "fresh-2/front/resume-2/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.002491435689816257,
+        "pause": 0.002491435689816257,
+        "direct": 0.002491435689816257,
+        "forward": 0.002491435689816257,
+        "bidirectional": 0.002491435689816257,
+        "pace": 0.6537433155080213
+      }
+    },
+    {
+      "folder": "fresh-2/front/resume-2/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.012198038746711314,
+        "pause": 0.012198038746711314,
+        "direct": 0.012198038746711314,
+        "forward": 0.012198038746711314,
+        "bidirectional": 0.012198038746711314,
+        "pace": 0.5980392156862745
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-4/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.000625,
+        "pause": 0.695906432748538,
+        "direct": 0.000625,
+        "forward": 0.10222432560340748,
+        "bidirectional": 0.000625,
+        "pace": 0.695906432748538
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-4/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.6751381215469613,
+        "direct": 0.0,
+        "forward": 0.1890937622597097,
+        "bidirectional": 0.0,
+        "pace": 0.6751381215469613
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-5/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.045173870653233666,
+        "pause": 0.045173870653233666,
+        "direct": 0.045173870653233666,
+        "forward": 0.0,
+        "bidirectional": 0.045173870653233666,
+        "pace": 0.5309508615188258
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-5/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.09391124871001032,
+        "pause": 0.09391124871001032,
+        "direct": 0.09391124871001032,
+        "forward": 0.0,
+        "bidirectional": 0.09391124871001032,
+        "pace": 0.5445205479452054
+      }
+    },
+    {
+      "folder": "fresh-3/front/resume-1/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.05509554140127389,
+        "pause": 0.05509554140127389,
+        "direct": 0.05509554140127389,
+        "forward": 0.05509554140127389,
+        "bidirectional": 0.05509554140127389,
+        "pace": 0.0
+      }
+    },
+    {
+      "folder": "fresh-3/front/resume-1/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.2261671792004473,
+        "pause": 0.2261671792004473,
+        "direct": 0.2261671792004473,
+        "forward": 0.2261671792004473,
+        "bidirectional": 0.2261671792004473,
+        "pace": 0.0
+      }
+    },
+    {
+      "folder": "fresh-3/front/resume-2/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.04946164199192463,
+        "pause": 0.04946164199192463,
+        "direct": 0.04946164199192463,
+        "forward": 0.04946164199192463,
+        "bidirectional": 0.04946164199192463,
+        "pace": 0.0
+      }
+    },
+    {
+      "folder": "fresh-3/front/resume-2/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.2055800293685756,
+        "pause": 0.2055800293685756,
+        "direct": 0.2055800293685756,
+        "forward": 0.2055800293685756,
+        "bidirectional": 0.2055800293685756,
+        "pace": 0.0
+      }
+    },
+    {
+      "folder": "fresh-3/front/resume-3/tapered-longsword",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.0
+      }
+    },
+    {
+      "folder": "fresh-3/front/resume-3/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.0
+      }
+    }
+  ],
+  "alpha": {
+    "training_unique": 3934,
+    "test_unique": 252,
+    "test_in_training": 0
+  }
+}

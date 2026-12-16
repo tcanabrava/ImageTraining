@@ -226,15 +226,12 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
     if method == "consensus":
         method = policy["selected"]
     applied = np.zeros(len(frames), dtype=bool)
-    if method in ("routed", "residual", "context", "shared"):
-        base = poses["fallback_global"]
-        arc = continue_arc(base, p, images[0].width, clips)
-        applied = np.any(arc != base, axis=1)
+    if method in ("routed", "residual", "context", "shared", "bidirectional", "bounded"):
         blended = predict(p, x, models)["joint"]
-        if method in ("residual", "context", "shared"):
+        if method != "routed":
             import palm_residual
 
-            if method in ("context", "shared"):
+            if method in ("context", "shared", "bidirectional", "bounded"):
                 import palm_context
 
                 model = palm_context.load(hashes)
@@ -245,7 +242,23 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
                 model = palm_residual.load(hashes)
                 changes = palm_residual.corrections(model, blended, images, grip, axis)
             blended = palm_residual.correct(blended, changes, images[0].width)
-        chosen = route_poses(base, arc, blended).tolist()
+        if method in ("bidirectional", "bounded"):
+            from bidirectional_palm import repair
+
+            repaired = repair(blended, images, clips)
+            if method == "bounded":
+                from measure_bounded import bounded
+                from palm_pace import adapt
+
+                proposed = adapt(blended, images, clips)
+                repaired = bounded(blended, repaired, proposed, clips)
+            applied = np.any(repaired != blended, axis=1)
+            chosen = repaired.tolist()
+        else:
+            base = poses["fallback_global"]
+            arc = continue_arc(base, p, images[0].width, clips)
+            applied = np.any(arc != base, axis=1)
+            chosen = route_poses(base, arc, blended).tolist()
     else:
         chosen = poses[method] if method in poses else predict(p, x, models)[method].tolist()
     return chosen, review_scores(x, reviewer), reviewer, method, applied

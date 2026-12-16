@@ -1,0 +1,1576 @@
+{
+  "test": {
+    "prediction_sha256": "5ba20ce4671292b08de3ed74f283b3963b61374ba2b74ccbb5dcecd34356613a",
+    "frames_sha256": "9fae102eeea959757928a94835684f302f125f825e7adc01f687a472f764bdc9",
+    "layers": 1008,
+    "scores": {
+      "context": {
+        "visible": 0.4800900422899873,
+        "amodal": 0.4895027365986487,
+        "grip_px": 2.874146001708724,
+        "endpoint_px": 8.500089445123821,
+        "transverse_px": 2.4022330873063504,
+        "length_px": 1.8592659824759699,
+        "degrees": 3.576679286939241,
+        "zero": 8,
+        "below_10": 47
+      },
+      "pause": {
+        "visible": 0.48081966858598096,
+        "amodal": 0.49029765424926197,
+        "grip_px": 2.7010313210059285,
+        "endpoint_px": 8.03142908095416,
+        "transverse_px": 2.2228177463786833,
+        "length_px": 1.8840780851651926,
+        "degrees": 3.443090567800876,
+        "zero": 0,
+        "below_10": 40
+      },
+      "direct": {
+        "visible": 0.48051855585980435,
+        "amodal": 0.49005890613994985,
+        "grip_px": 2.7777068051545415,
+        "endpoint_px": 8.502752980300242,
+        "transverse_px": 2.2939041422390587,
+        "length_px": 1.8742285855349814,
+        "degrees": 3.5268922237844236,
+        "zero": 8,
+        "below_10": 45
+      },
+      "forward": {
+        "visible": 0.48008622198961204,
+        "amodal": 0.48967062306387177,
+        "grip_px": 2.6594117331912197,
+        "endpoint_px": 8.212053564843698,
+        "transverse_px": 2.128329135392221,
+        "length_px": 1.8983206779935515,
+        "degrees": 3.46650059384197,
+        "zero": 2,
+        "below_10": 43
+      },
+      "bidirectional": {
+        "visible": 0.48408466229115665,
+        "amodal": 0.4939247482514184,
+        "grip_px": 2.537220539211537,
+        "endpoint_px": 8.081489494946025,
+        "transverse_px": 2.0359812004388926,
+        "length_px": 1.8947740009605945,
+        "degrees": 3.453406785923444,
+        "zero": 2,
+        "below_10": 36
+      }
+    }
+  },
+  "policy": {
+    "config": {
+      "profiles": [
+        [
+          0.46,
+          0.64,
+          0.42,
+          0.53
+        ],
+        [
+          0.65,
+          0.5,
+          0.57,
+          0.68
+        ],
+        [
+          0.39,
+          0.45,
+          0.68,
+          0.47
+        ],
+        [
+          0.58,
+          0.58,
+          0.49,
+          0.4
+        ]
+      ],
+      "views": {
+        "front": [
+          -0.14,
+          -4.47,
+          1.35
+        ],
+        "reverse": [
+          1.58,
+          -4.22,
+          1.43
+        ],
+        "diagonal": [
+          -1.34,
+          -4.24,
+          1.38
+        ]
+      },
+      "designs": [
+        "tapered-longsword",
+        "double-crescent-axe"
+      ],
+      "phases": 7,
+      "motions": {
+        "hesitate": [
+          [
+            8,
+            -44,
+            16,
+            0.23,
+            -19,
+            20,
+            -35,
+            6,
+            -14,
+            19
+          ],
+          [
+            -51,
+            49,
+            23,
+            -0.26,
+            -31,
+            -19,
+            -44,
+            -6,
+            26,
+            -18
+          ]
+        ],
+        "backstep": [
+          [
+            6,
+            -45,
+            19,
+            0.27,
+            -18,
+            22,
+            -36,
+            8,
+            -12,
+            21
+          ],
+          [
+            -50,
+            50,
+            21,
+            -0.24,
+            -32,
+            -20,
+            -42,
+            -5,
+            22,
+            -17
+          ]
+        ],
+        "ease": [
+          [
+            12,
+            -51,
+            17,
+            -0.27,
+            -16,
+            24,
+            -34,
+            6,
+            -13,
+            19
+          ],
+          [
+            -51,
+            50,
+            22,
+            0.26,
+            -33,
+            -18,
+            -43,
+            -7,
+            26,
+            -17
+          ]
+        ],
+        "return": [
+          [
+            -53,
+            52,
+            22,
+            -0.28,
+            -30,
+            -16,
+            -43,
+            -7,
+            23,
+            -19
+          ],
+          [
+            7,
+            -45,
+            18,
+            0.22,
+            -16,
+            22,
+            -36,
+            7,
+            -17,
+            18
+          ]
+        ],
+        "lift": [
+          [
+            10,
+            -39,
+            26,
+            -0.27,
+            -18,
+            18,
+            -39,
+            6,
+            -12,
+            11
+          ],
+          [
+            -46,
+            48,
+            28,
+            0.3,
+            -29,
+            -24,
+            -42,
+            -7,
+            22,
+            -15
+          ]
+        ],
+        "roll": [
+          [
+            -24,
+            42,
+            38,
+            0.32,
+            -22,
+            -12,
+            -32,
+            7,
+            9,
+            14
+          ],
+          [
+            -36,
+            39,
+            50,
+            -0.34,
+            -21,
+            -17,
+            -43,
+            6,
+            12,
+            -16
+          ]
+        ]
+      },
+      "controls": {
+        "lift": [
+          -58,
+          -16,
+          53,
+          0.15,
+          -29,
+          21,
+          -35,
+          7,
+          -19,
+          10
+        ],
+        "roll": [
+          -59,
+          -26,
+          49,
+          0.42,
+          -27,
+          23,
+          -32,
+          -6,
+          -10,
+          17
+        ]
+      },
+      "timing": {
+        "hesitate": [
+          0,
+          0.18,
+          0.41,
+          0.63,
+          0.662,
+          0.89,
+          1
+        ],
+        "backstep": [
+          0,
+          0.22,
+          0.44,
+          0.68,
+          0.635,
+          0.33,
+          0.12
+        ],
+        "ease": [
+          0,
+          0.24,
+          0.47,
+          0.65,
+          0.7,
+          0.73,
+          0.78
+        ],
+        "return": [
+          0,
+          0.13,
+          0.335,
+          0.36,
+          0.59,
+          0.8,
+          1
+        ],
+        "roll": [
+          0,
+          0.29,
+          0.53,
+          0.76,
+          0.79,
+          0.58,
+          0.2
+        ]
+      },
+      "protocol": "New seven-frame timing study. Compare frozen direct, context, previous pause correction, forward-only and bidirectional estimates. Freeze before scoring. Include approaches from both ends, reversals, easing and a uniform curved control. Report zero and sub-10% overlaps, visible IoU, pose errors and paired changes."
+    },
+    "context": "32d621487e53a589d86575a6e40c72514b9e3b6bcfeb5231e6b5cb12b734f2d1",
+    "rule": "00a2e63f52171a722cc752d274c89f0a4c8cba287ce9c1126c269c10869869fc",
+    "comparison": "59bbd95663cbfaec442c2bd845aba96df452f347e338a9d841c798947eee4535"
+  },
+  "review": {
+    "frames": 504,
+    "flagged": 121,
+    "misses": 1,
+    "flagged_misses": 1,
+    "low": 27,
+    "flagged_low": 20
+  },
+  "max_reversal_delta": 3.296918293926865e-12,
+  "paired": {
+    "context": {
+      "paired": {
+        "clips": {
+          "n": 72,
+          "better": 9,
+          "worse": 4,
+          "mean": 0.003994620001169364,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "backstep"
+          ],
+          "change": -0.03779449409383597
+        },
+        "frames": {
+          "n": 504,
+          "better": 11,
+          "worse": 5,
+          "mean": 0.003994620001169363,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "backstep-3"
+          ],
+          "change": -0.2645614586568518
+        }
+      },
+      "rescued": 6,
+      "new_misses": 0,
+      "rescued_to_10": 6
+    },
+    "pause": {
+      "paired": {
+        "clips": {
+          "n": 72,
+          "better": 14,
+          "worse": 8,
+          "mean": 0.0032649937051757176,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease"
+          ],
+          "change": -0.05365036350155732
+        },
+        "frames": {
+          "n": 504,
+          "better": 18,
+          "worse": 9,
+          "mean": 0.003264993705175718,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease-4"
+          ],
+          "change": -0.37555254451090125
+        }
+      },
+      "rescued": 0,
+      "new_misses": 2,
+      "rescued_to_10": 0
+    },
+    "direct": {
+      "paired": {
+        "clips": {
+          "n": 72,
+          "better": 6,
+          "worse": 2,
+          "mean": 0.003566106431352322,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "backstep"
+          ],
+          "change": -0.03779449409383597
+        },
+        "frames": {
+          "n": 504,
+          "better": 6,
+          "worse": 2,
+          "mean": 0.003566106431352322,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "backstep-3"
+          ],
+          "change": -0.2645614586568518
+        }
+      },
+      "rescued": 6,
+      "new_misses": 0,
+      "rescued_to_10": 6
+    },
+    "forward": {
+      "paired": {
+        "clips": {
+          "n": 72,
+          "better": 12,
+          "worse": 3,
+          "mean": 0.003998440301544661,
+          "worst": [
+            "fresh-2",
+            "front",
+            "ease"
+          ],
+          "change": -0.08659350532760178
+        },
+        "frames": {
+          "n": 504,
+          "better": 14,
+          "worse": 6,
+          "mean": 0.003998440301544661,
+          "worst": [
+            "fresh-3",
+            "front",
+            "ease-5"
+          ],
+          "change": -0.6238878705686126
+        }
+      },
+      "rescued": 2,
+      "new_misses": 2,
+      "rescued_to_10": 0
+    }
+  },
+  "motion": {
+    "backstep": {
+      "context": {
+        "visible": 0.6291451662944321,
+        "zero": 0,
+        "below_10": 4
+      },
+      "pause": {
+        "visible": 0.6291451662944321,
+        "zero": 0,
+        "below_10": 4
+      },
+      "direct": {
+        "visible": 0.6291451662944321,
+        "zero": 0,
+        "below_10": 4
+      },
+      "forward": {
+        "visible": 0.6144451554133058,
+        "zero": 0,
+        "below_10": 5
+      },
+      "bidirectional": {
+        "visible": 0.6261669839425521,
+        "zero": 0,
+        "below_10": 3
+      }
+    },
+    "ease": {
+      "context": {
+        "visible": 0.48820545823941025,
+        "zero": 2,
+        "below_10": 12
+      },
+      "pause": {
+        "visible": 0.491827528656709,
+        "zero": 0,
+        "below_10": 9
+      },
+      "direct": {
+        "visible": 0.48820545823941025,
+        "zero": 2,
+        "below_10": 12
+      },
+      "forward": {
+        "visible": 0.4968719102502299,
+        "zero": 2,
+        "below_10": 13
+      },
+      "bidirectional": {
+        "visible": 0.48820545823941025,
+        "zero": 2,
+        "below_10": 12
+      }
+    },
+    "hesitate": {
+      "context": {
+        "visible": 0.48573480406425806,
+        "zero": 6,
+        "below_10": 10
+      },
+      "pause": {
+        "visible": 0.4986231008890162,
+        "zero": 0,
+        "below_10": 4
+      },
+      "direct": {
+        "visible": 0.48573480406425806,
+        "zero": 6,
+        "below_10": 10
+      },
+      "forward": {
+        "visible": 0.4891743597134106,
+        "zero": 0,
+        "below_10": 6
+      },
+      "bidirectional": {
+        "visible": 0.5014120968634488,
+        "zero": 0,
+        "below_10": 4
+      }
+    },
+    "lift": {
+      "context": {
+        "visible": 0.5142955693285843,
+        "zero": 0,
+        "below_10": 5
+      },
+      "pause": {
+        "visible": 0.5142955693285843,
+        "zero": 0,
+        "below_10": 5
+      },
+      "direct": {
+        "visible": 0.5168666507474866,
+        "zero": 0,
+        "below_10": 3
+      },
+      "forward": {
+        "visible": 0.5168666507474866,
+        "zero": 0,
+        "below_10": 3
+      },
+      "bidirectional": {
+        "visible": 0.5168666507474866,
+        "zero": 0,
+        "below_10": 3
+      }
+    },
+    "return": {
+      "context": {
+        "visible": 0.4902338075511239,
+        "zero": 0,
+        "below_10": 4
+      },
+      "pause": {
+        "visible": 0.4781011980850289,
+        "zero": 0,
+        "below_10": 6
+      },
+      "direct": {
+        "visible": 0.4902338075511239,
+        "zero": 0,
+        "below_10": 4
+      },
+      "forward": {
+        "visible": 0.4902338075511239,
+        "zero": 0,
+        "below_10": 4
+      },
+      "bidirectional": {
+        "visible": 0.49893133569192716,
+        "zero": 0,
+        "below_10": 2
+      }
+    },
+    "roll": {
+      "context": {
+        "visible": 0.2729254482621152,
+        "zero": 0,
+        "below_10": 12
+      },
+      "pause": {
+        "visible": 0.2729254482621152,
+        "zero": 0,
+        "below_10": 12
+      },
+      "direct": {
+        "visible": 0.2729254482621152,
+        "zero": 0,
+        "below_10": 12
+      },
+      "forward": {
+        "visible": 0.2729254482621152,
+        "zero": 0,
+        "below_10": 12
+      },
+      "bidirectional": {
+        "visible": 0.2729254482621152,
+        "zero": 0,
+        "below_10": 12
+      }
+    }
+  },
+  "view": {
+    "diagonal": {
+      "context": {
+        "visible": 0.48032800038799833,
+        "zero": 0,
+        "below_10": 13
+      },
+      "pause": {
+        "visible": 0.47991075110178827,
+        "zero": 0,
+        "below_10": 12
+      },
+      "direct": {
+        "visible": 0.48032800038799833,
+        "zero": 0,
+        "below_10": 13
+      },
+      "forward": {
+        "visible": 0.48147149893000024,
+        "zero": 0,
+        "below_10": 13
+      },
+      "bidirectional": {
+        "visible": 0.47875322980075513,
+        "zero": 0,
+        "below_10": 13
+      }
+    },
+    "front": {
+      "context": {
+        "visible": 0.4797991683054336,
+        "zero": 8,
+        "below_10": 24
+      },
+      "pause": {
+        "visible": 0.48418721387741787,
+        "zero": 0,
+        "below_10": 16
+      },
+      "direct": {
+        "visible": 0.4801455313514848,
+        "zero": 8,
+        "below_10": 24
+      },
+      "forward": {
+        "visible": 0.47770503119890584,
+        "zero": 2,
+        "below_10": 22
+      },
+      "bidirectional": {
+        "visible": 0.4924186212327849,
+        "zero": 2,
+        "below_10": 15
+      }
+    },
+    "reverse": {
+      "context": {
+        "visible": 0.48014295817653,
+        "zero": 0,
+        "below_10": 10
+      },
+      "pause": {
+        "visible": 0.4783610407787367,
+        "zero": 0,
+        "below_10": 12
+      },
+      "direct": {
+        "visible": 0.48108213583993,
+        "zero": 0,
+        "below_10": 8
+      },
+      "forward": {
+        "visible": 0.48108213583993,
+        "zero": 0,
+        "below_10": 8
+      },
+      "bidirectional": {
+        "visible": 0.48108213583993,
+        "zero": 0,
+        "below_10": 8
+      }
+    }
+  },
+  "body": {
+    "fresh-0": {
+      "context": {
+        "visible": 0.4759508781953239,
+        "zero": 4,
+        "below_10": 16
+      },
+      "pause": {
+        "visible": 0.479560850149301,
+        "zero": 0,
+        "below_10": 13
+      },
+      "direct": {
+        "visible": 0.47717985502273663,
+        "zero": 4,
+        "below_10": 14
+      },
+      "forward": {
+        "visible": 0.4728420149318236,
+        "zero": 2,
+        "below_10": 13
+      },
+      "bidirectional": {
+        "visible": 0.48427037868651435,
+        "zero": 2,
+        "below_10": 10
+      }
+    },
+    "fresh-1": {
+      "context": {
+        "visible": 0.48785618216220417,
+        "zero": 0,
+        "below_10": 7
+      },
+      "pause": {
+        "visible": 0.4869752264908104,
+        "zero": 0,
+        "below_10": 8
+      },
+      "direct": {
+        "visible": 0.48785618216220417,
+        "zero": 0,
+        "below_10": 7
+      },
+      "forward": {
+        "visible": 0.48108523837639616,
+        "zero": 0,
+        "below_10": 10
+      },
+      "bidirectional": {
+        "visible": 0.4873233209498949,
+        "zero": 0,
+        "below_10": 7
+      }
+    },
+    "fresh-2": {
+      "context": {
+        "visible": 0.47522900452213357,
+        "zero": 2,
+        "below_10": 14
+      },
+      "pause": {
+        "visible": 0.47611007623556484,
+        "zero": 0,
+        "below_10": 12
+      },
+      "direct": {
+        "visible": 0.47408628110824214,
+        "zero": 2,
+        "below_10": 14
+      },
+      "forward": {
+        "visible": 0.48374198182219286,
+        "zero": 0,
+        "below_10": 11
+      },
+      "bidirectional": {
+        "visible": 0.47812900801213154,
+        "zero": 0,
+        "below_10": 12
+      }
+    },
+    "fresh-3": {
+      "context": {
+        "visible": 0.4813241042802876,
+        "zero": 2,
+        "below_10": 10
+      },
+      "pause": {
+        "visible": 0.4806325214682476,
+        "zero": 0,
+        "below_10": 7
+      },
+      "direct": {
+        "visible": 0.4829519051460345,
+        "zero": 2,
+        "below_10": 10
+      },
+      "forward": {
+        "visible": 0.4826756528280355,
+        "zero": 0,
+        "below_10": 9
+      },
+      "bidirectional": {
+        "visible": 0.48661594151608595,
+        "zero": 0,
+        "below_10": 7
+      }
+    }
+  },
+  "category": {
+    "axe": {
+      "context": {
+        "visible": 0.5028837199902015,
+        "zero": 4,
+        "below_10": 17
+      },
+      "pause": {
+        "visible": 0.5042739382682292,
+        "zero": 0,
+        "below_10": 12
+      },
+      "direct": {
+        "visible": 0.5031968130950636,
+        "zero": 4,
+        "below_10": 16
+      },
+      "forward": {
+        "visible": 0.503046107377849,
+        "zero": 1,
+        "below_10": 14
+      },
+      "bidirectional": {
+        "visible": 0.5069236650205058,
+        "zero": 1,
+        "below_10": 12
+      }
+    },
+    "sword": {
+      "context": {
+        "visible": 0.4572963645897731,
+        "zero": 4,
+        "below_10": 30
+      },
+      "pause": {
+        "visible": 0.45736539890373273,
+        "zero": 0,
+        "below_10": 28
+      },
+      "direct": {
+        "visible": 0.4578402986245451,
+        "zero": 4,
+        "below_10": 29
+      },
+      "forward": {
+        "visible": 0.4571263366013749,
+        "zero": 1,
+        "below_10": 29
+      },
+      "bidirectional": {
+        "visible": 0.4612456595618076,
+        "zero": 1,
+        "below_10": 24
+      }
+    }
+  },
+  "cases": [
+    {
+      "folder": "fresh-0/front/hesitate-4/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.33581718827620466,
+        "direct": 0.0,
+        "forward": 0.12861332216170926,
+        "bidirectional": 0.4740578918623703
+      }
+    },
+    {
+      "folder": "fresh-0/front/hesitate-4/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.42672064777327934,
+        "direct": 0.0,
+        "forward": 0.24787535410764872,
+        "bidirectional": 0.4580912863070539
+      }
+    },
+    {
+      "folder": "fresh-0/front/backstep-3/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.014313597918022121,
+        "pause": 0.014313597918022121,
+        "direct": 0.014313597918022121,
+        "forward": 0.014313597918022121,
+        "bidirectional": 0.08852802514405447
+      }
+    },
+    {
+      "folder": "fresh-0/front/backstep-3/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.05023183925811438,
+        "pause": 0.05023183925811438,
+        "direct": 0.05023183925811438,
+        "forward": 0.05023183925811438,
+        "bidirectional": 0.13908671973188103
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-4/tapered-longsword",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.3163841807909605,
+        "direct": 0.0,
+        "forward": 0.05289330922242315,
+        "bidirectional": 0.0
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-4/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.43472090823084203,
+        "direct": 0.0,
+        "forward": 0.07471671388101983,
+        "bidirectional": 0.0
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-5/tapered-longsword",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.04262601120099564,
+        "pause": 0.04262601120099564,
+        "direct": 0.04262601120099564,
+        "forward": 0.0,
+        "bidirectional": 0.04262601120099564
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-5/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.08940069341258049,
+        "pause": 0.08940069341258049,
+        "direct": 0.08940069341258049,
+        "forward": 0.0,
+        "bidirectional": 0.08940069341258049
+      }
+    },
+    {
+      "folder": "fresh-0/front/return-2/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.02519058667550547,
+        "pause": 0.02519058667550547,
+        "direct": 0.02519058667550547,
+        "forward": 0.02519058667550547,
+        "bidirectional": 0.38556701030927837
+      }
+    },
+    {
+      "folder": "fresh-0/front/return-2/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.12597330367074527,
+        "pause": 0.12597330367074527,
+        "direct": 0.12597330367074527,
+        "forward": 0.12597330367074527,
+        "bidirectional": 0.457190357439734
+      }
+    },
+    {
+      "folder": "fresh-1/front/backstep-3/tapered-longsword",
+      "changed": true,
+      "review": false,
+      "visible": {
+        "context": 0.0785173375846951,
+        "pause": 0.0785173375846951,
+        "direct": 0.0785173375846951,
+        "forward": 0.0785173375846951,
+        "bidirectional": 0.06335282651072124
+      }
+    },
+    {
+      "folder": "fresh-1/front/backstep-3/double-crescent-axe",
+      "changed": true,
+      "review": false,
+      "visible": {
+        "context": 0.22685025817555937,
+        "pause": 0.22685025817555937,
+        "direct": 0.22685025817555937,
+        "forward": 0.22685025817555937,
+        "bidirectional": 0.10773374374759523
+      }
+    },
+    {
+      "folder": "fresh-2/front/hesitate-4/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.38287989382879895,
+        "direct": 0.0,
+        "forward": 0.12358337830545062,
+        "bidirectional": 0.48502139800285304
+      }
+    },
+    {
+      "folder": "fresh-2/front/hesitate-4/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.5136186770428015,
+        "direct": 0.0,
+        "forward": 0.2046058458813109,
+        "bidirectional": 0.5337457817772778
+      }
+    },
+    {
+      "folder": "fresh-3/front/hesitate-4/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.1916083916083916,
+        "direct": 0.0,
+        "forward": 0.0834038950042337,
+        "bidirectional": 0.2699356116889549
+      }
+    },
+    {
+      "folder": "fresh-3/front/hesitate-4/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.31458906802988595,
+        "direct": 0.0,
+        "forward": 0.18513274336283186,
+        "bidirectional": 0.41293322062552834
+      }
+    },
+    {
+      "folder": "fresh-3/front/return-2/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.033607169529499624,
+        "pause": 0.033607169529499624,
+        "direct": 0.033607169529499624,
+        "forward": 0.033607169529499624,
+        "bidirectional": 0.4121287128712871
+      }
+    },
+    {
+      "folder": "fresh-3/front/return-2/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.1603321622484829,
+        "pause": 0.1603321622484829,
+        "direct": 0.1603321622484829,
+        "forward": 0.1603321622484829,
+        "bidirectional": 0.5514018691588785
+      }
+    },
+    {
+      "folder": "fresh-3/diagonal/backstep-3/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.4736459469283897,
+        "pause": 0.4736459469283897,
+        "direct": 0.4736459469283897,
+        "forward": 0.4736459469283897,
+        "bidirectional": 0.16298507462686568
+      }
+    },
+    {
+      "folder": "fresh-3/diagonal/backstep-3/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.5128498001142204,
+        "pause": 0.5128498001142204,
+        "direct": 0.5128498001142204,
+        "forward": 0.5128498001142204,
+        "bidirectional": 0.2943877551020408
+      }
+    }
+  ],
+  "development": {
+    "policy": {
+      "config": {
+        "profiles": [
+          [
+            0.46,
+            0.64,
+            0.42,
+            0.53
+          ],
+          [
+            0.65,
+            0.5,
+            0.57,
+            0.68
+          ],
+          [
+            0.39,
+            0.45,
+            0.68,
+            0.47
+          ],
+          [
+            0.58,
+            0.58,
+            0.49,
+            0.4
+          ]
+        ],
+        "views": {
+          "front": [
+            -0.14,
+            -4.47,
+            1.35
+          ],
+          "reverse": [
+            1.58,
+            -4.22,
+            1.43
+          ],
+          "diagonal": [
+            -1.34,
+            -4.24,
+            1.38
+          ]
+        },
+        "designs": [
+          "tapered-longsword",
+          "double-crescent-axe"
+        ],
+        "phases": 7,
+        "motions": {
+          "hesitate": [
+            [
+              8,
+              -44,
+              16,
+              0.23,
+              -19,
+              20,
+              -35,
+              6,
+              -14,
+              19
+            ],
+            [
+              -51,
+              49,
+              23,
+              -0.26,
+              -31,
+              -19,
+              -44,
+              -6,
+              26,
+              -18
+            ]
+          ],
+          "backstep": [
+            [
+              6,
+              -45,
+              19,
+              0.27,
+              -18,
+              22,
+              -36,
+              8,
+              -12,
+              21
+            ],
+            [
+              -50,
+              50,
+              21,
+              -0.24,
+              -32,
+              -20,
+              -42,
+              -5,
+              22,
+              -17
+            ]
+          ],
+          "ease": [
+            [
+              12,
+              -51,
+              17,
+              -0.27,
+              -16,
+              24,
+              -34,
+              6,
+              -13,
+              19
+            ],
+            [
+              -51,
+              50,
+              22,
+              0.26,
+              -33,
+              -18,
+              -43,
+              -7,
+              26,
+              -17
+            ]
+          ],
+          "return": [
+            [
+              -53,
+              52,
+              22,
+              -0.28,
+              -30,
+              -16,
+              -43,
+              -7,
+              23,
+              -19
+            ],
+            [
+              7,
+              -45,
+              18,
+              0.22,
+              -16,
+              22,
+              -36,
+              7,
+              -17,
+              18
+            ]
+          ],
+          "lift": [
+            [
+              10,
+              -39,
+              26,
+              -0.27,
+              -18,
+              18,
+              -39,
+              6,
+              -12,
+              11
+            ],
+            [
+              -46,
+              48,
+              28,
+              0.3,
+              -29,
+              -24,
+              -42,
+              -7,
+              22,
+              -15
+            ]
+          ],
+          "roll": [
+            [
+              -24,
+              42,
+              38,
+              0.32,
+              -22,
+              -12,
+              -32,
+              7,
+              9,
+              14
+            ],
+            [
+              -36,
+              39,
+              50,
+              -0.34,
+              -21,
+              -17,
+              -43,
+              6,
+              12,
+              -16
+            ]
+          ]
+        },
+        "controls": {
+          "lift": [
+            -58,
+            -16,
+            53,
+            0.15,
+            -29,
+            21,
+            -35,
+            7,
+            -19,
+            10
+          ],
+          "roll": [
+            -59,
+            -26,
+            49,
+            0.42,
+            -27,
+            23,
+            -32,
+            -6,
+            -10,
+            17
+          ]
+        },
+        "timing": {
+          "hesitate": [
+            0,
+            0.18,
+            0.41,
+            0.63,
+            0.662,
+            0.89,
+            1
+          ],
+          "backstep": [
+            0,
+            0.22,
+            0.44,
+            0.68,
+            0.635,
+            0.33,
+            0.12
+          ],
+          "ease": [
+            0,
+            0.24,
+            0.47,
+            0.65,
+            0.7,
+            0.73,
+            0.78
+          ],
+          "return": [
+            0,
+            0.13,
+            0.335,
+            0.36,
+            0.59,
+            0.8,
+            1
+          ],
+          "roll": [
+            0,
+            0.29,
+            0.53,
+            0.76,
+            0.79,
+            0.58,
+            0.2
+          ]
+        },
+        "protocol": "New seven-frame timing study. Compare frozen direct, context, previous pause correction, forward-only and bidirectional estimates. Freeze before scoring. Include approaches from both ends, reversals, easing and a uniform curved control. Report zero and sub-10% overlaps, visible IoU, pose errors and paired changes."
+      },
+      "context": "32d621487e53a589d86575a6e40c72514b9e3b6bcfeb5231e6b5cb12b734f2d1",
+      "rule": "00a2e63f52171a722cc752d274c89f0a4c8cba287ce9c1126c269c10869869fc",
+      "comparison": "59bbd95663cbfaec442c2bd845aba96df452f347e338a9d841c798947eee4535"
+    },
+    "context": {
+      "context": {
+        "visible": 0.4752363303338866,
+        "amodal": 0.4856601152580386,
+        "grip_px": 2.4025520634026756,
+        "endpoint_px": 7.863808520957063,
+        "transverse_px": 1.790655003056538,
+        "length_px": 2.4392433577718564,
+        "degrees": 3.3021371862537707,
+        "zero": 6,
+        "below_10": 47
+      },
+      "pause": {
+        "visible": 0.47738849900496455,
+        "amodal": 0.48801558381151194,
+        "grip_px": 2.2063888437108106,
+        "endpoint_px": 7.604095446547163,
+        "transverse_px": 1.607952823325052,
+        "length_px": 2.4505116921353327,
+        "degrees": 3.2612082689787014,
+        "zero": 0,
+        "below_10": 39
+      },
+      "direct": {
+        "visible": 0.48060335966828066,
+        "amodal": 0.49128763556513033,
+        "grip_px": 2.0771793424386003,
+        "endpoint_px": 7.618080768439992,
+        "transverse_px": 1.5535663943383229,
+        "length_px": 2.384596696435516,
+        "degrees": 3.109449168249713,
+        "zero": 4,
+        "below_10": 47
+      },
+      "forward": {
+        "visible": 0.4820718833627781,
+        "amodal": 0.49287152298792875,
+        "grip_px": 1.9412493073916186,
+        "endpoint_px": 7.351945837855504,
+        "transverse_px": 1.4008203206419758,
+        "length_px": 2.39730838658785,
+        "degrees": 3.0582777170676434,
+        "zero": 0,
+        "below_10": 41
+      },
+      "bidirectional": {
+        "visible": 0.48332477319164446,
+        "amodal": 0.49424720828099994,
+        "grip_px": 1.908053994806182,
+        "endpoint_px": 7.326120935285979,
+        "transverse_px": 1.3806491998172814,
+        "length_px": 2.39730838658785,
+        "degrees": 3.0532666171243985,
+        "zero": 0,
+        "below_10": 39
+      }
+    },
+    "pause": {
+      "context": {
+        "visible": 0.5257335483744207,
+        "amodal": 0.5359245246653718,
+        "grip_px": 2.8975392791407875,
+        "endpoint_px": 8.349307726521959,
+        "transverse_px": 2.3232531455887186,
+        "length_px": 1.7208183950584992,
+        "degrees": 3.076782387178749,
+        "zero": 8,
+        "below_10": 24
+      },
+      "pause": {
+        "visible": 0.5281706992664364,
+        "amodal": 0.5383253114205728,
+        "grip_px": 2.462385075569218,
+        "endpoint_px": 7.29587539845502,
+        "transverse_px": 2.0052354273373774,
+        "length_px": 1.7591312217351818,
+        "degrees": 2.8117999401137013,
+        "zero": 4,
+        "below_10": 19
+      },
+      "direct": {
+        "visible": 0.5261395458179627,
+        "amodal": 0.5364343593788943,
+        "grip_px": 2.686595922891319,
+        "endpoint_px": 7.991946336164492,
+        "transverse_px": 2.1442474475934947,
+        "length_px": 1.6849925792525955,
+        "degrees": 2.994980509740015,
+        "zero": 6,
+        "below_10": 24
+      },
+      "forward": {
+        "visible": 0.5205483687663115,
+        "amodal": 0.530691509383121,
+        "grip_px": 2.8744172335483196,
+        "endpoint_px": 8.443549416143204,
+        "transverse_px": 2.3201861235691554,
+        "length_px": 1.7203310618935808,
+        "degrees": 3.1521969537359342,
+        "zero": 8,
+        "below_10": 27
+      },
+      "bidirectional": {
+        "visible": 0.5325914213711,
+        "amodal": 0.5432001037021023,
+        "grip_px": 1.9282454698757905,
+        "endpoint_px": 6.381387896756084,
+        "transverse_px": 1.3902368745723743,
+        "length_px": 1.782168283967018,
+        "degrees": 2.5565084419086017,
+        "zero": 0,
+        "below_10": 15
+      }
+    },
+    "alpha": {
+      "training_unique": 3430,
+      "test_unique": 504,
+      "test_in_training": 0
+    }
+  },
+  "cli": {
+    "n": 252,
+    "visible": 0.484271025966559,
+    "zero": 2,
+    "max_transform_difference": 0.0017441985127248927,
+    "benchmark": 0.48427037868651435,
+    "within_transform_tolerance": false,
+    "different_pixels": {
+      "fresh-0/diagonal/hesitate-4/double-crescent-axe": 1,
+      "fresh-0/diagonal/lift-6/double-crescent-axe": 1,
+      "fresh-0/front/lift-4/double-crescent-axe": 1
+    }
+  },
+  "replay": {
+    "hard-edge": {
+      "n": 32,
+      "visible": 0.49689910160659206,
+      "zero": 2,
+      "legacy": 0.4586504224832896
+    },
+    "flat": {
+      "n": 32,
+      "visible": 0.43338965361999954,
+      "zero": 1,
+      "legacy": 0.34924947129003303
+    }
+  }
+}

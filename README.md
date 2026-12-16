@@ -33,6 +33,8 @@ The [silhouette correction study](docs/PALM_RESIDUAL.md) learns recurring errors
 
 The [pose similarity study](docs/PALM_CONTEXT.md) compares shared and separate corrections on new linear and curved motions. The shared model improved visible IoU from 45.47% to 47.74%. All six variants missed the same three frames. A separate slowdown test investigates those errors.
 
+The [palm timing study](docs/BIDIRECTIONAL_PALM.md) checks both sides of a grip jump and limits corrections during slowdowns. On 672 new synthetic layers emphasizing restarts, bounded pace raised visible IoU from 51.26% to 52.06% and reduced complete misses from 19 to 8 versus the earlier pause rule.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

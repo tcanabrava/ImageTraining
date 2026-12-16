@@ -1,0 +1,1464 @@
+{
+  "test": {
+    "prediction_sha256": "30e62b25a2f0538e21901e5d7d2afa8f027e1353e7a74f274000770f12b23ef0",
+    "frames_sha256": "122fa34dc5ab0a4e9cfe1219eaf075ace6a9db0dcf67e15512a860dabe558c8c",
+    "layers": 672,
+    "scores": {
+      "context": {
+        "visible": 0.5112426358127806,
+        "amodal": 0.5190807905605909,
+        "grip_px": 3.4804707186189803,
+        "endpoint_px": 9.139919903553883,
+        "transverse_px": 3.1205169988984642,
+        "length_px": 1.7149255996901767,
+        "degrees": 3.2049866910294607,
+        "zero": 21,
+        "below_10": 60
+      },
+      "pause": {
+        "visible": 0.5126210008964271,
+        "amodal": 0.5204386206740903,
+        "grip_px": 3.3427577519413925,
+        "endpoint_px": 8.721260014159114,
+        "transverse_px": 2.9591436749546083,
+        "length_px": 1.769603604296318,
+        "degrees": 3.038585637701801,
+        "zero": 19,
+        "below_10": 55
+      },
+      "direct": {
+        "visible": 0.5142620895966313,
+        "amodal": 0.522210168544682,
+        "grip_px": 3.2436271981474896,
+        "endpoint_px": 8.803141843245335,
+        "transverse_px": 2.9552576726566153,
+        "length_px": 1.7085493931399791,
+        "degrees": 3.1383347110646644,
+        "zero": 17,
+        "below_10": 55
+      },
+      "forward": {
+        "visible": 0.5132985793158726,
+        "amodal": 0.5213748921476773,
+        "grip_px": 3.0698631565419583,
+        "endpoint_px": 8.326962595585018,
+        "transverse_px": 2.7824340298656294,
+        "length_px": 1.7250834579147234,
+        "degrees": 2.978541094738787,
+        "zero": 12,
+        "below_10": 52
+      },
+      "bidirectional": {
+        "visible": 0.5152113756658596,
+        "amodal": 0.5231559363261211,
+        "grip_px": 3.194355643205923,
+        "endpoint_px": 8.712913222074373,
+        "transverse_px": 2.9043473083410505,
+        "length_px": 1.7102495255668804,
+        "degrees": 3.10381010730453,
+        "zero": 17,
+        "below_10": 54
+      },
+      "pace": {
+        "visible": 0.5198933538670535,
+        "amodal": 0.5281834626370427,
+        "grip_px": 2.639110885596047,
+        "endpoint_px": 7.750773347367874,
+        "transverse_px": 2.330743066288817,
+        "length_px": 1.907072693031821,
+        "degrees": 2.7748788668754982,
+        "zero": 8,
+        "below_10": 40
+      },
+      "bounded": {
+        "visible": 0.5205877468397537,
+        "amodal": 0.5288889224570514,
+        "grip_px": 2.607517305941172,
+        "endpoint_px": 7.659473283099193,
+        "transverse_px": 2.3011730803155177,
+        "length_px": 1.8925801292804065,
+        "degrees": 2.7452996241256544,
+        "zero": 8,
+        "below_10": 39
+      }
+    }
+  },
+  "policy": {
+    "config": {
+      "profiles": [
+        [
+          0.43,
+          0.55,
+          0.48,
+          0.59
+        ],
+        [
+          0.61,
+          0.43,
+          0.57,
+          0.52
+        ],
+        [
+          0.52,
+          0.67,
+          0.42,
+          0.45
+        ],
+        [
+          0.38,
+          0.51,
+          0.53,
+          0.64
+        ]
+      ],
+      "views": {
+        "front": [
+          -0.16,
+          -4.43,
+          1.42
+        ],
+        "near": [
+          0.26,
+          -4.51,
+          1.31
+        ],
+        "diagonal": [
+          -1.46,
+          -4.24,
+          1.36
+        ]
+      },
+      "designs": [
+        "tapered-longsword",
+        "double-crescent-axe"
+      ],
+      "phases": 7,
+      "motions": {
+        "ease": [
+          [
+            9,
+            -45,
+            16,
+            -0.26,
+            -18,
+            20,
+            -36,
+            8,
+            -14,
+            22
+          ],
+          [
+            -52,
+            49,
+            22,
+            0.23,
+            -34,
+            -19,
+            -41,
+            -5,
+            24,
+            -19
+          ]
+        ],
+        "resume": [
+          [
+            -53,
+            51,
+            23,
+            -0.21,
+            -31,
+            -21,
+            -44,
+            -6,
+            26,
+            -17
+          ],
+          [
+            10,
+            -46,
+            17,
+            0.28,
+            -17,
+            23,
+            -36,
+            7,
+            -14,
+            18
+          ]
+        ],
+        "restart": [
+          [
+            -50,
+            48,
+            21,
+            0.28,
+            -32,
+            -18,
+            -41,
+            -7,
+            22,
+            -19
+          ],
+          [
+            7,
+            -44,
+            16,
+            -0.25,
+            -15,
+            21,
+            -33,
+            6,
+            -14,
+            19
+          ]
+        ],
+        "reverse": [
+          [
+            8,
+            -43,
+            18,
+            0.24,
+            -20,
+            22,
+            -37,
+            7,
+            -12,
+            20
+          ],
+          [
+            -52,
+            51,
+            21,
+            -0.24,
+            -33,
+            -18,
+            -45,
+            -6,
+            23,
+            -17
+          ]
+        ]
+      },
+      "timing": {
+        "ease": [
+          0,
+          0.19,
+          0.41,
+          0.62,
+          0.68,
+          0.72,
+          0.76
+        ],
+        "resume": [
+          0.19,
+          0.24,
+          0.28,
+          0.335,
+          0.55,
+          0.8,
+          1
+        ],
+        "restart": [
+          0.22,
+          0.26,
+          0.3,
+          0.35,
+          0.57,
+          0.82,
+          1
+        ],
+        "reverse": [
+          0,
+          0.23,
+          0.44,
+          0.66,
+          0.62,
+          0.32,
+          0.1
+        ]
+      },
+      "protocol": "Test whether rejecting pace extrapolations outside the observed slow steps prevents propagated misses. Compare bounded, pace, bidirectional, direct, earlier pause and forward rules before scoring. Two restarts, one slowdown and a reversal per view. Report mean visible IoU, zero and sub-10% overlaps and paired changes."
+    },
+    "context": "32d621487e53a589d86575a6e40c72514b9e3b6bcfeb5231e6b5cb12b734f2d1",
+    "rule": "00a2e63f52171a722cc752d274c89f0a4c8cba287ce9c1126c269c10869869fc",
+    "pace": "373f787071b054997c437d904c04be00c0ea9e23b5104703fd28a1a4aca07089",
+    "comparison": "e636de0fe2f2b405c1a885ef8116d1dd6435a1c0d86d953319d733879229ebb8",
+    "guard": "525ad99ab4ffea968e7e52abcfa03951c82fd0f154a5091541258e5c376c51d6"
+  },
+  "review": {
+    "frames": 336,
+    "flagged": 106,
+    "misses": 6,
+    "flagged_misses": 5,
+    "low": 27,
+    "flagged_low": 23
+  },
+  "max_reversal_delta": 1.1368683772161603e-13,
+  "paired": {
+    "context": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 14,
+          "worse": 3,
+          "mean": 0.009345111026973165,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume"
+          ],
+          "change": -0.07731000230675023
+        },
+        "frames": {
+          "n": 336,
+          "better": 17,
+          "worse": 5,
+          "mean": 0.009345111026973165,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume-1"
+          ],
+          "change": -0.42709482931436005
+        }
+      },
+      "rescued": 13,
+      "new_misses": 0,
+      "rescued_to_10": 12
+    },
+    "pause": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 16,
+          "worse": 3,
+          "mean": 0.007966745943326612,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume"
+          ],
+          "change": -0.07731000230675023
+        },
+        "frames": {
+          "n": 336,
+          "better": 20,
+          "worse": 5,
+          "mean": 0.007966745943326612,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume-1"
+          ],
+          "change": -0.42709482931436005
+        }
+      },
+      "rescued": 11,
+      "new_misses": 0,
+      "rescued_to_10": 9
+    },
+    "direct": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 11,
+          "worse": 3,
+          "mean": 0.006325657243122454,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume"
+          ],
+          "change": -0.07731000230675023
+        },
+        "frames": {
+          "n": 336,
+          "better": 14,
+          "worse": 5,
+          "mean": 0.006325657243122454,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume-1"
+          ],
+          "change": -0.42709482931436005
+        }
+      },
+      "rescued": 9,
+      "new_misses": 0,
+      "rescued_to_10": 9
+    },
+    "forward": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 13,
+          "worse": 5,
+          "mean": 0.007289167523881076,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume"
+          ],
+          "change": -0.07731000230675023
+        },
+        "frames": {
+          "n": 336,
+          "better": 16,
+          "worse": 7,
+          "mean": 0.007289167523881076,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume-1"
+          ],
+          "change": -0.42709482931436005
+        }
+      },
+      "rescued": 6,
+      "new_misses": 2,
+      "rescued_to_10": 6
+    },
+    "bidirectional": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 9,
+          "worse": 2,
+          "mean": 0.005376371173894115,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume"
+          ],
+          "change": -0.10148242403089001
+        },
+        "frames": {
+          "n": 336,
+          "better": 11,
+          "worse": 4,
+          "mean": 0.005376371173894115,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "resume-1"
+          ],
+          "change": -0.42709482931436005
+        }
+      },
+      "rescued": 9,
+      "new_misses": 0,
+      "rescued_to_10": 9
+    },
+    "pace": {
+      "paired": {
+        "clips": {
+          "n": 48,
+          "better": 1,
+          "worse": 0,
+          "mean": 0.0006943929727002545,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease"
+          ],
+          "change": 0.0
+        },
+        "frames": {
+          "n": 336,
+          "better": 1,
+          "worse": 0,
+          "mean": 0.0006943929727002545,
+          "worst": [
+            "fresh-0",
+            "front",
+            "ease-0"
+          ],
+          "change": 0.0
+        }
+      },
+      "rescued": 0,
+      "new_misses": 0,
+      "rescued_to_10": 0
+    }
+  },
+  "motion": {
+    "ease": {
+      "context": {
+        "visible": 0.505948402560811,
+        "zero": 15,
+        "below_10": 27
+      },
+      "pause": {
+        "visible": 0.5114618628953972,
+        "zero": 13,
+        "below_10": 22
+      },
+      "direct": {
+        "visible": 0.5180262176962138,
+        "zero": 11,
+        "below_10": 22
+      },
+      "forward": {
+        "visible": 0.5141721765731793,
+        "zero": 6,
+        "below_10": 19
+      },
+      "bidirectional": {
+        "visible": 0.5180262176962138,
+        "zero": 11,
+        "below_10": 22
+      },
+      "pace": {
+        "visible": 0.5221447363253807,
+        "zero": 8,
+        "below_10": 19
+      },
+      "bounded": {
+        "visible": 0.5249223082161818,
+        "zero": 8,
+        "below_10": 18
+      }
+    },
+    "restart": {
+      "context": {
+        "visible": 0.4683115610321476,
+        "zero": 6,
+        "below_10": 22
+      },
+      "pause": {
+        "visible": 0.4683115610321476,
+        "zero": 6,
+        "below_10": 22
+      },
+      "direct": {
+        "visible": 0.4683115610321476,
+        "zero": 6,
+        "below_10": 22
+      },
+      "forward": {
+        "visible": 0.4683115610321476,
+        "zero": 6,
+        "below_10": 22
+      },
+      "bidirectional": {
+        "visible": 0.4683115610321476,
+        "zero": 6,
+        "below_10": 22
+      },
+      "pace": {
+        "visible": 0.48946478099901675,
+        "zero": 0,
+        "below_10": 10
+      },
+      "bounded": {
+        "visible": 0.48946478099901675,
+        "zero": 0,
+        "below_10": 10
+      }
+    },
+    "resume": {
+      "context": {
+        "visible": 0.43869893550574224,
+        "zero": 0,
+        "below_10": 11
+      },
+      "pause": {
+        "visible": 0.43869893550574224,
+        "zero": 0,
+        "below_10": 11
+      },
+      "direct": {
+        "visible": 0.43869893550574224,
+        "zero": 0,
+        "below_10": 11
+      },
+      "forward": {
+        "visible": 0.43869893550574224,
+        "zero": 0,
+        "below_10": 11
+      },
+      "bidirectional": {
+        "visible": 0.4424960797826556,
+        "zero": 0,
+        "below_10": 10
+      },
+      "pace": {
+        "visible": 0.4359522539913949,
+        "zero": 0,
+        "below_10": 11
+      },
+      "bounded": {
+        "visible": 0.4359522539913949,
+        "zero": 0,
+        "below_10": 11
+      }
+    },
+    "reverse": {
+      "context": {
+        "visible": 0.6320116441524216,
+        "zero": 0,
+        "below_10": 0
+      },
+      "pause": {
+        "visible": 0.6320116441524216,
+        "zero": 0,
+        "below_10": 0
+      },
+      "direct": {
+        "visible": 0.6320116441524216,
+        "zero": 0,
+        "below_10": 0
+      },
+      "forward": {
+        "visible": 0.6320116441524216,
+        "zero": 0,
+        "below_10": 0
+      },
+      "bidirectional": {
+        "visible": 0.6320116441524216,
+        "zero": 0,
+        "below_10": 0
+      },
+      "pace": {
+        "visible": 0.6320116441524216,
+        "zero": 0,
+        "below_10": 0
+      },
+      "bounded": {
+        "visible": 0.6320116441524216,
+        "zero": 0,
+        "below_10": 0
+      }
+    }
+  },
+  "view": {
+    "diagonal": {
+      "context": {
+        "visible": 0.5087330620193957,
+        "zero": 0,
+        "below_10": 3
+      },
+      "pause": {
+        "visible": 0.5111903801756588,
+        "zero": 0,
+        "below_10": 1
+      },
+      "direct": {
+        "visible": 0.513145727423174,
+        "zero": 0,
+        "below_10": 1
+      },
+      "forward": {
+        "visible": 0.5091915674940687,
+        "zero": 0,
+        "below_10": 3
+      },
+      "bidirectional": {
+        "visible": 0.515993585630859,
+        "zero": 0,
+        "below_10": 0
+      },
+      "pace": {
+        "visible": 0.5075677552108276,
+        "zero": 0,
+        "below_10": 5
+      },
+      "bounded": {
+        "visible": 0.5096509341289284,
+        "zero": 0,
+        "below_10": 4
+      }
+    },
+    "front": {
+      "context": {
+        "visible": 0.4904073543480494,
+        "zero": 13,
+        "below_10": 36
+      },
+      "pause": {
+        "visible": 0.48838374682296126,
+        "zero": 14,
+        "below_10": 37
+      },
+      "direct": {
+        "visible": 0.4950530502958233,
+        "zero": 9,
+        "below_10": 33
+      },
+      "forward": {
+        "visible": 0.4975145613457338,
+        "zero": 7,
+        "below_10": 31
+      },
+      "bidirectional": {
+        "visible": 0.4950530502958233,
+        "zero": 9,
+        "below_10": 33
+      },
+      "pace": {
+        "visible": 0.5118990318982374,
+        "zero": 5,
+        "below_10": 21
+      },
+      "bounded": {
+        "visible": 0.5118990318982374,
+        "zero": 5,
+        "below_10": 21
+      }
+    },
+    "near": {
+      "context": {
+        "visible": 0.5345874910708966,
+        "zero": 8,
+        "below_10": 21
+      },
+      "pause": {
+        "visible": 0.5382888756906614,
+        "zero": 5,
+        "below_10": 17
+      },
+      "direct": {
+        "visible": 0.5345874910708966,
+        "zero": 8,
+        "below_10": 21
+      },
+      "forward": {
+        "visible": 0.5331896091078155,
+        "zero": 5,
+        "below_10": 18
+      },
+      "bidirectional": {
+        "visible": 0.5345874910708966,
+        "zero": 8,
+        "below_10": 21
+      },
+      "pace": {
+        "visible": 0.5402132744920956,
+        "zero": 3,
+        "below_10": 14
+      },
+      "bounded": {
+        "visible": 0.5402132744920956,
+        "zero": 3,
+        "below_10": 14
+      }
+    }
+  },
+  "body": {
+    "fresh-0": {
+      "context": {
+        "visible": 0.503093680585197,
+        "zero": 9,
+        "below_10": 21
+      },
+      "pause": {
+        "visible": 0.5096938874641206,
+        "zero": 8,
+        "below_10": 17
+      },
+      "direct": {
+        "visible": 0.5089772344569014,
+        "zero": 9,
+        "below_10": 19
+      },
+      "forward": {
+        "visible": 0.5114578925327641,
+        "zero": 8,
+        "below_10": 17
+      },
+      "bidirectional": {
+        "visible": 0.512092063669455,
+        "zero": 9,
+        "below_10": 19
+      },
+      "pace": {
+        "visible": 0.5275547932957925,
+        "zero": 4,
+        "below_10": 10
+      },
+      "bounded": {
+        "visible": 0.5275547932957925,
+        "zero": 4,
+        "below_10": 10
+      }
+    },
+    "fresh-1": {
+      "context": {
+        "visible": 0.5484929146542963,
+        "zero": 0,
+        "below_10": 3
+      },
+      "pause": {
+        "visible": 0.5457966531657772,
+        "zero": 0,
+        "below_10": 4
+      },
+      "direct": {
+        "visible": 0.5484929146542963,
+        "zero": 0,
+        "below_10": 3
+      },
+      "forward": {
+        "visible": 0.5432207014154893,
+        "zero": 0,
+        "below_10": 5
+      },
+      "bidirectional": {
+        "visible": 0.5452771949863413,
+        "zero": 0,
+        "below_10": 3
+      },
+      "pace": {
+        "visible": 0.5450534219679256,
+        "zero": 0,
+        "below_10": 3
+      },
+      "bounded": {
+        "visible": 0.5478309938587266,
+        "zero": 0,
+        "below_10": 2
+      }
+    },
+    "fresh-2": {
+      "context": {
+        "visible": 0.492314037812116,
+        "zero": 5,
+        "below_10": 14
+      },
+      "pause": {
+        "visible": 0.492314037812116,
+        "zero": 5,
+        "below_10": 14
+      },
+      "direct": {
+        "visible": 0.49326511300248477,
+        "zero": 3,
+        "below_10": 13
+      },
+      "forward": {
+        "visible": 0.4868533265966191,
+        "zero": 2,
+        "below_10": 14
+      },
+      "bidirectional": {
+        "visible": 0.4951487792577877,
+        "zero": 3,
+        "below_10": 13
+      },
+      "pace": {
+        "visible": 0.49854029870056077,
+        "zero": 3,
+        "below_10": 10
+      },
+      "bounded": {
+        "visible": 0.49854029870056077,
+        "zero": 3,
+        "below_10": 10
+      }
+    },
+    "fresh-3": {
+      "context": {
+        "visible": 0.5010699101995131,
+        "zero": 7,
+        "below_10": 22
+      },
+      "pause": {
+        "visible": 0.5026794251436948,
+        "zero": 6,
+        "below_10": 20
+      },
+      "direct": {
+        "visible": 0.5063130962728428,
+        "zero": 5,
+        "below_10": 20
+      },
+      "forward": {
+        "visible": 0.5116623967186182,
+        "zero": 2,
+        "below_10": 16
+      },
+      "bidirectional": {
+        "visible": 0.5083274647498545,
+        "zero": 5,
+        "below_10": 19
+      },
+      "pace": {
+        "visible": 0.5084249015039352,
+        "zero": 1,
+        "below_10": 17
+      },
+      "bounded": {
+        "visible": 0.5084249015039352,
+        "zero": 1,
+        "below_10": 17
+      }
+    }
+  },
+  "category": {
+    "axe": {
+      "context": {
+        "visible": 0.53595702019398,
+        "zero": 14,
+        "below_10": 21
+      },
+      "pause": {
+        "visible": 0.5374533045865173,
+        "zero": 12,
+        "below_10": 18
+      },
+      "direct": {
+        "visible": 0.5392171685105109,
+        "zero": 12,
+        "below_10": 18
+      },
+      "forward": {
+        "visible": 0.5386522898500606,
+        "zero": 8,
+        "below_10": 16
+      },
+      "bidirectional": {
+        "visible": 0.540498028343535,
+        "zero": 12,
+        "below_10": 18
+      },
+      "pace": {
+        "visible": 0.54555753526889,
+        "zero": 6,
+        "below_10": 12
+      },
+      "bounded": {
+        "visible": 0.5464271718395411,
+        "zero": 6,
+        "below_10": 12
+      }
+    },
+    "sword": {
+      "context": {
+        "visible": 0.4865282514315812,
+        "zero": 7,
+        "below_10": 39
+      },
+      "pause": {
+        "visible": 0.487788697206337,
+        "zero": 7,
+        "below_10": 37
+      },
+      "direct": {
+        "visible": 0.4893070106827517,
+        "zero": 5,
+        "below_10": 37
+      },
+      "forward": {
+        "visible": 0.4879448687816847,
+        "zero": 4,
+        "below_10": 36
+      },
+      "bidirectional": {
+        "visible": 0.4899247229881843,
+        "zero": 5,
+        "below_10": 36
+      },
+      "pace": {
+        "visible": 0.4942291724652171,
+        "zero": 2,
+        "below_10": 28
+      },
+      "bounded": {
+        "visible": 0.4947483218399664,
+        "zero": 2,
+        "below_10": 27
+      }
+    }
+  },
+  "cases": [
+    {
+      "folder": "fresh-0/front/ease-4/tapered-longsword",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.0,
+        "bounded": 0.0
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-4/double-crescent-axe",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.0,
+        "bounded": 0.0
+      }
+    },
+    {
+      "folder": "fresh-0/front/ease-5/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.0,
+        "bounded": 0.0
+      }
+    },
+    {
+      "folder": "fresh-0/front/restart-2/tapered-longsword",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.3283485045513654,
+        "bounded": 0.3283485045513654
+      }
+    },
+    {
+      "folder": "fresh-0/front/restart-2/double-crescent-axe",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.47408619749045283,
+        "bounded": 0.47408619749045283
+      }
+    },
+    {
+      "folder": "fresh-0/near/ease-5/double-crescent-axe",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.29168559745570194,
+        "direct": 0.0,
+        "forward": 0.2623169107856192,
+        "bidirectional": 0.0,
+        "pace": 0.35910364145658263,
+        "bounded": 0.35910364145658263
+      }
+    },
+    {
+      "folder": "fresh-0/near/ease-6/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.0,
+        "bounded": 0.0
+      }
+    },
+    {
+      "folder": "fresh-0/near/restart-1/tapered-longsword",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.1783132530120482,
+        "bounded": 0.1783132530120482
+      }
+    },
+    {
+      "folder": "fresh-0/near/restart-1/double-crescent-axe",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.20548582054858205,
+        "bounded": 0.20548582054858205
+      }
+    },
+    {
+      "folder": "fresh-1/diagonal/ease-5/tapered-longsword",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.22980460775736367,
+        "pause": 0.22980460775736367,
+        "direct": 0.22980460775736367,
+        "forward": 0.22980460775736367,
+        "bidirectional": 0.22980460775736367,
+        "pace": 0.05537041784157908,
+        "bounded": 0.22980460775736367
+      }
+    },
+    {
+      "folder": "fresh-1/diagonal/ease-5/double-crescent-axe",
+      "changed": true,
+      "review": true,
+      "visible": {
+        "context": 0.39636455440545315,
+        "pause": 0.39636455440545315,
+        "direct": 0.39636455440545315,
+        "forward": 0.39636455440545315,
+        "bidirectional": 0.39636455440545315,
+        "pace": 0.10416666666666667,
+        "bounded": 0.39636455440545315
+      }
+    },
+    {
+      "folder": "fresh-2/front/ease-4/tapered-longsword",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.057066258138644195,
+        "forward": 0.057066258138644195,
+        "bidirectional": 0.057066258138644195,
+        "pace": 0.057066258138644195,
+        "bounded": 0.057066258138644195
+      }
+    },
+    {
+      "folder": "fresh-2/front/ease-4/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.1027143738433066,
+        "forward": 0.1027143738433066,
+        "bidirectional": 0.1027143738433066,
+        "pace": 0.1027143738433066,
+        "bounded": 0.1027143738433066
+      }
+    },
+    {
+      "folder": "fresh-2/front/ease-5/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.07161345987920621,
+        "bidirectional": 0.0,
+        "pace": 0.0,
+        "bounded": 0.0
+      }
+    },
+    {
+      "folder": "fresh-2/near/ease-6/tapered-longsword",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.0,
+        "bounded": 0.0
+      }
+    },
+    {
+      "folder": "fresh-2/near/ease-6/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.0,
+        "bounded": 0.0
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-4/tapered-longsword",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.3969046430354468,
+        "forward": 0.3969046430354468,
+        "bidirectional": 0.3969046430354468,
+        "pace": 0.3969046430354468,
+        "bounded": 0.3969046430354468
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-4/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.4839506172839506,
+        "forward": 0.4839506172839506,
+        "bidirectional": 0.4839506172839506,
+        "pace": 0.4839506172839506,
+        "bounded": 0.4839506172839506
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-5/tapered-longsword",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0003161555485298767,
+        "pause": 0.0,
+        "direct": 0.0003161555485298767,
+        "forward": 0.16965012205044752,
+        "bidirectional": 0.0003161555485298767,
+        "pace": 0.0003161555485298767,
+        "bounded": 0.0003161555485298767
+      }
+    },
+    {
+      "folder": "fresh-3/front/ease-5/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.2869832593098736,
+        "bidirectional": 0.0,
+        "pace": 0.0,
+        "bounded": 0.0
+      }
+    },
+    {
+      "folder": "fresh-3/front/restart-1/double-crescent-axe",
+      "changed": false,
+      "review": true,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.3492292870905588,
+        "bounded": 0.3492292870905588
+      }
+    },
+    {
+      "folder": "fresh-3/front/restart-2/double-crescent-axe",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.0,
+        "direct": 0.0,
+        "forward": 0.0,
+        "bidirectional": 0.0,
+        "pace": 0.3929679420889349,
+        "bounded": 0.3929679420889349
+      }
+    },
+    {
+      "folder": "fresh-3/near/ease-5/tapered-longsword",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.12325711098717233,
+        "direct": 0.0,
+        "forward": 0.17098445595854922,
+        "bidirectional": 0.0,
+        "pace": 0.22288755821689954,
+        "bounded": 0.22288755821689954
+      }
+    },
+    {
+      "folder": "fresh-3/near/ease-5/double-crescent-axe",
+      "changed": false,
+      "review": false,
+      "visible": {
+        "context": 0.0,
+        "pause": 0.238562091503268,
+        "direct": 0.0,
+        "forward": 0.2713807931199236,
+        "bidirectional": 0.0,
+        "pace": 0.3383167220376523,
+        "bounded": 0.3383167220376523
+      }
+    }
+  ],
+  "cli": {
+    "n": 168,
+    "visible": 0.5275514530773429,
+    "zero": 4,
+    "max_transform_difference": 0.0012814274453774033,
+    "benchmark": 0.5275547932957925,
+    "within_transform_tolerance": false,
+    "different_pixels": {
+      "fresh-0/diagonal/reverse-4/double-crescent-axe": 1,
+      "fresh-0/diagonal/restart-3/tapered-longsword": 1,
+      "fresh-0/near/restart-4/tapered-longsword": 1
+    }
+  },
+  "replay": {
+    "hard-edge": {
+      "n": 32,
+      "visible": 0.49689910160659206,
+      "zero": 2,
+      "legacy": 0.4586504224832896
+    },
+    "flat": {
+      "n": 32,
+      "visible": 0.43338965361999954,
+      "zero": 1,
+      "legacy": 0.34924947129003303
+    }
+  },
+  "retrospective": {
+    "rejected": [
+      "fresh-0/diagonal/resume-1/tapered-longsword",
+      "fresh-0/diagonal/resume-1/double-crescent-axe",
+      "fresh-3/front/resume-1/tapered-longsword",
+      "fresh-3/front/resume-1/double-crescent-axe",
+      "fresh-3/front/resume-2/tapered-longsword",
+      "fresh-3/front/resume-2/double-crescent-axe"
+    ],
+    "scores": {
+      "context": {
+        "visible": 0.49895918497743696,
+        "amodal": 0.5082573606083169,
+        "grip_px": 2.534842544624238,
+        "endpoint_px": 8.529243463526463,
+        "transverse_px": 2.2722309216078536,
+        "length_px": 2.182775661758774,
+        "degrees": 3.0739671216716387,
+        "zero": 3,
+        "below_10": 38
+      },
+      "pause": {
+        "visible": 0.5036326189451764,
+        "amodal": 0.5128830611230898,
+        "grip_px": 2.435273008578272,
+        "endpoint_px": 8.192101637375947,
+        "transverse_px": 2.146035813437892,
+        "length_px": 2.2381952368285143,
+        "degrees": 2.949219789233156,
+        "zero": 2,
+        "below_10": 36
+      },
+      "direct": {
+        "visible": 0.49895918497743696,
+        "amodal": 0.5082573606083169,
+        "grip_px": 2.534842544624238,
+        "endpoint_px": 8.529243463526463,
+        "transverse_px": 2.2722309216078536,
+        "length_px": 2.182775661758774,
+        "degrees": 3.0739671216716387,
+        "zero": 3,
+        "below_10": 38
+      },
+      "forward": {
+        "visible": 0.5019984663342028,
+        "amodal": 0.511383489502554,
+        "grip_px": 2.445967570209262,
+        "endpoint_px": 8.211450288673706,
+        "transverse_px": 2.150896473935576,
+        "length_px": 2.222999740208946,
+        "degrees": 2.9835867242693954,
+        "zero": 4,
+        "below_10": 34
+      },
+      "bidirectional": {
+        "visible": 0.4979386484801461,
+        "amodal": 0.5071898105533283,
+        "grip_px": 2.5261700412203343,
+        "endpoint_px": 8.563270072156651,
+        "transverse_px": 2.262310068984645,
+        "length_px": 2.176373781673749,
+        "degrees": 3.094816673227957,
+        "zero": 3,
+        "below_10": 38
+      },
+      "pace": {
+        "visible": 0.5089079776346355,
+        "amodal": 0.5184028477901379,
+        "grip_px": 2.312045353208344,
+        "endpoint_px": 8.305902414099169,
+        "transverse_px": 2.029178908311631,
+        "length_px": 2.357465819024187,
+        "degrees": 3.0059573844055856,
+        "zero": 6,
+        "below_10": 29
+      },
+      "bounded": {
+        "visible": 0.508755339914142,
+        "amodal": 0.5182039994420115,
+        "grip_px": 2.0956945025807703,
+        "endpoint_px": 7.8153873443353685,
+        "transverse_px": 1.8234475949362885,
+        "length_px": 2.3087069961421234,
+        "degrees": 2.881195355020852,
+        "zero": 2,
+        "below_10": 27
+      }
+    },
+    "paired": {
+      "paired": {
+        "clips": {
+          "n": 36,
+          "better": 1,
+          "worse": 1,
+          "mean": -0.00015263772049346468,
+          "worst": [
+            "fresh-0",
+            "diagonal",
+            "resume"
+          ],
+          "change": -0.04380241450649483
+        },
+        "frames": {
+          "n": 252,
+          "better": 2,
+          "worse": 1,
+          "mean": -0.0001526377204934647,
+          "worst": [
+            "fresh-0",
+            "diagonal",
+            "resume-1"
+          ],
+          "change": -0.30661690154546384
+        }
+      },
+      "rescued": 4,
+      "new_misses": 0,
+      "rescued_to_10": 2
+    }
+  },
+  "alpha": {
+    "training_unique": 4186,
+    "test_unique": 336,
+    "test_in_training": 0
+  }
+}

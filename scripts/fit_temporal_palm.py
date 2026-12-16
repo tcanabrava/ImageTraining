@@ -36,7 +36,16 @@ def fit(
     if method == "selected":
         method = policy["selected"]
     hashes = {str(banks.BASELINE): digest(banks.BASELINE)}
-    use_review = method in ("consensus", "joint", "routed", "residual", "context", "shared")
+    use_review = method in (
+        "consensus",
+        "joint",
+        "routed",
+        "residual",
+        "context",
+        "shared",
+        "bidirectional",
+        "bounded",
+    )
     if (method == "interior" or use_review) and style != "flat":
         raise ValueError(f"{method} is calibrated for flat inputs only")
     mode = {"flat": "silhouette", "studio": "large"}[style]
@@ -79,10 +88,12 @@ def fit(
         if use_review:
             row.update(
                 initial_seed_distance_px=gap,
-                arc_applied=bool(applied[i]),
+                arc_applied=method not in ("bidirectional", "bounded") and bool(applied[i]),
                 review_score=float(risk[i]),
                 review=bool(risk[i] >= reviewer["threshold"]),
             )
+            if method in ("bidirectional", "bounded"):
+                row["motion_repaired"] = bool(applied[i])
         else:
             row.update(seed_distance_px=gap, review=gap >= size * FRACTION / 2)
         if method == "interior":
@@ -123,6 +134,8 @@ if __name__ == "__main__":
             "residual",
             "context",
             "shared",
+            "bidirectional",
+            "bounded",
             "independent",
             "track",
             "adaptive",

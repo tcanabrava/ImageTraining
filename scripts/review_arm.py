@@ -45,9 +45,21 @@ def render(task):
     return frame, encode(alpha(body) >= 128), encode(alpha(target) >= 128)
 
 
-def review(consensus=False, routed=False, residual=False, context=False):
-    with_review = consensus or routed or residual or context
-    if context:
+def review(consensus=False, routed=False, residual=False, context=False, bidirectional=False, bounded=False):
+    with_review = consensus or routed or residual or context or bidirectional or bounded
+    if bounded:
+        import measure_bounded
+
+        config, output = measure_bounded.CONFIG, measure_bounded.OUTPUT
+        names = ("pause", "bounded")
+        labels = ("Previous slowdown rule", "Bounded pace correction")
+    elif bidirectional:
+        import bidirectional_palm
+
+        config, output = bidirectional_palm.CONFIG, bidirectional_palm.OUTPUT
+        names = ("pause", "bidirectional")
+        labels = ("Previous slowdown rule", "Bidirectional correction")
+    elif context:
         import palm_context
 
         config, output = palm_context.CONFIG, palm_context.OUTPUT
@@ -115,4 +127,6 @@ if __name__ == "__main__":
     group.add_argument("--routed", action="store_true")
     group.add_argument("--residual", action="store_true")
     group.add_argument("--context", action="store_true")
+    group.add_argument("--bidirectional", action="store_true")
+    group.add_argument("--bounded", action="store_true")
     review(**vars(parser.parse_args()))
