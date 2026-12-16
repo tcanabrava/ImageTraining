@@ -48,7 +48,7 @@ for(const k of keys)select(k,k[0].toUpperCase()+k.slice(1),[['All',''],...[...ne
 select('order','Order',[['Frame order','frame'],['Largest losses','loss'],['Largest gains','gain'],['Lowest new IoU','low']]);
 el('baseline').textContent=data.baseline;
 el('winner').textContent=data.method.replaceAll('_',' ');
-el('intro').textContent='Confirmation review · '+data.frames.length+' observations · '+size+' × '+size+' pixels';
+el('intro').textContent=(data.caption||'Confirmation review')+' · '+data.frames.length+' observations · '+size+' × '+size+' pixels';
 function filter(){
  rows=data.frames.filter(r=>keys.every(k=>!el(k).value||el(k).value===r[k]));
  const order=el('order').value;

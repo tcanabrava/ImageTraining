@@ -143,7 +143,7 @@ def batch_loss(model, data, ids, aligned, noise):
 
 def fit(source, aligned, seed):
     cfg = joint.read(CONFIG)
-    sources = ("base", "continuous") if source == "large" else ("base",)
+    sources = ("base", "continuous") if source in ("large", "silhouette") else ("base",)
     parts = []
     for s in sources:
         saved = torch.load(OUTPUT / f"{s}.pt", weights_only=True, map_location="cpu")
@@ -151,6 +151,10 @@ def fit(source, aligned, seed):
             raise ValueError("Stale crop cache")
         parts.append(saved["data"])
     data = {k: torch.cat([p[k] for p in parts]) for k in parts[0]}
+    if source == "silhouette":
+        # Match image_channels for a uniform neutral gray of 153 on the same alpha.
+        patches = data["patches"]
+        patches[:, 0] = (patches[:, 1].int() * 153 // 255).byte()
     torch.manual_seed(seed)
     model = LocalPalm()
     opt = torch.optim.AdamW(model.parameters(), lr=0.0015, weight_decay=0.001)
@@ -173,13 +177,15 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("base", "continuous", "screen", "large"))
+    parser.add_argument("stage", choices=("base", "continuous", "screen", "large", "silhouette"))
     parser.add_argument("--seed", type=int, choices=(42, 43))
     args = parser.parse_args()
     torch.set_num_threads(2)
     if args.seed is None:
+        if args.stage not in ("base", "continuous"):
+            parser.error("Training requires --seed")
         prepare(args.stage)
     else:
         if args.stage == "continuous":
             parser.error("Use large to include continuous training")
-        fit("large" if args.stage == "large" else "base", args.stage != "screen", args.seed)
+        fit("base" if args.stage == "screen" else args.stage, args.stage != "screen", args.seed)

@@ -15,6 +15,24 @@ from refine_palm import load_local, projected_guide, refine, two_mark_pose, two_
 import train_joint_grip as joint
 
 
+def export_layer(output, index, layer, source, img, category, frame, params, direction):
+    raw = banks.affine_fit(layer, source, projected_guide(params))
+    visible = banks.apply_visibility(
+        banks.visibility, img, raw, category, banks.CPU, banks.thresholds[category]["threshold"]
+    )
+    path = output / f"{index:05}.png"
+    visible.save(path)
+    return dict(
+        frame=str(frame),
+        layer=path.name,
+        grip=params[:2],
+        direction=direction.tolist(),
+        endpoint=np.add(params[:2], params[2:4]).tolist(),
+        length_px=float(np.linalg.norm(params[2:4])),
+        transform=params,
+    )
+
+
 @torch.inference_mode()
 def fit(reference, art, frames, grip, endpoint, category, seed, output):
     policy = joint.read(OUTPUT / "selection.json")
@@ -45,22 +63,8 @@ def fit(reference, art, frames, grip, endpoint, category, seed, output):
         local = refine(model, images, poses)
         for img, row, p, (g, u, a) in zip(images, batch, poses, zip(*local, strict=True), strict=True):
             params = two_mark_pose(p, g, u, a, base[0], axis, method == "relative")
-            raw = banks.affine_fit(layer, source, projected_guide(params))
-            visible = banks.apply_visibility(
-                banks.visibility, img, raw, category, banks.CPU, banks.thresholds[category]["threshold"]
-            )
-            path = output / f"{len(results):05}.png"
-            visible.save(path)
             results.append(
-                dict(
-                    frame=row["frame"],
-                    layer=path.name,
-                    grip=params[:2],
-                    direction=u.tolist(),
-                    endpoint=np.add(params[:2], params[2:4]).tolist(),
-                    length_px=float(np.linalg.norm(params[2:4])),
-                    transform=params,
-                )
+                export_layer(output, len(results), layer, source, img, category, row["frame"], params, u)
             )
     result = dict(
         reference=str(reference),
@@ -77,16 +81,21 @@ def fit(reference, art, frames, grip, endpoint, category, seed, output):
     return result
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def arguments(description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--reference", type=Path, required=True, help="Neutral clean RGBA body")
     parser.add_argument("--art", type=Path, required=True, help="Aligned neutral unoccluded RGBA layer")
     parser.add_argument("--grip", type=float, nargs=2, required=True, metavar=("X", "Y"))
     parser.add_argument("--endpoint", type=float, nargs=2, required=True, metavar=("X", "Y"))
     parser.add_argument("--category", choices=("sword", "axe"), required=True)
-    parser.add_argument("--seed", type=int, choices=(42, 43), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("frames", nargs="+", type=Path)
+    return parser
+
+
+if __name__ == "__main__":
+    parser = arguments(__doc__)
+    parser.add_argument("--seed", type=int, choices=(42, 43), required=True)
     args = parser.parse_args()
     torch.set_num_threads(3)
     fit(**vars(args))

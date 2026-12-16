@@ -98,7 +98,8 @@ def fresh(config=CONFIG, output=OUTPUT):
             poses = [("neutral", "reference", equipment.REFERENCES["neutral"])]
             for motion, (begin, end) in config["motions"].items():
                 for j in range(config["phases"]):
-                    t = j / (config["phases"] - 1)
+                    timing = config.get("timing", {}).get(motion)
+                    t = timing[j] if timing else j / (config["phases"] - 1)
                     poses.append(
                         (
                             f"{motion}-{j}",

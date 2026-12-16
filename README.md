@@ -23,6 +23,8 @@ The [spatial palm experiment](docs/SPATIAL_PALM.md) measures joint grip and dire
 
 The [local palm fitter](docs/PALM_PROJECTION.md) uses two marks on a neutral reference to fit aligned RGBA layers. It reached 59.41% visible IoU on new Blender clips.
 
+The [clip fitter](docs/TEMPORAL_PALM.md) tracks grips through ordered frames, supports flat silhouettes and accepts optional corrections for hidden wrist turns.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

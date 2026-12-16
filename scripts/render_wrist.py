@@ -90,8 +90,11 @@ if __name__ == "__main__":
         "--studio", action="store_true", help="Repeat the training sweeps in evaluation lighting and framing."
     )
     parser.add_argument("--expanded", action="store_true")
-    parser.add_argument("--projection", action="store_true", help="Sample independent continuous wrist angles.")
+    parser.add_argument(
+        "--projection", action="store_true", help="Sample independent continuous wrist angles."
+    )
     parser.add_argument("--projection-test", action="store_true")
+    parser.add_argument("--temporal", action="store_true")
     parser.add_argument("--confirm", action="store_true")
     parser.add_argument("profiles", type=int, nargs="*")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
@@ -100,6 +103,11 @@ if __name__ == "__main__":
         export(profile, args.studio, args.expanded, args.projection)
     if args.projection_test:
         fresh(PROJECTION, PROJECTION_ROOT)
+    if args.temporal:
+        fresh(
+            json.loads(Path("configs/blender-palm-temporal.json").read_text()),
+            Path("runs/blender-palm-temporal"),
+        )
     if args.confirm:
         fresh(DENSE, DENSE_ROOT)
     if args.fresh:

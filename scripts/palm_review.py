@@ -58,6 +58,10 @@ def build(source, folder, method, output, baseline="Original paired model"):
         )
     if len(data["frames"]) != report["observations"]:
         raise ValueError("Incomplete review")
+    write_review(data, output)
+
+
+def write_review(data, output):
     template = Path(__file__).with_suffix(".html").read_text()
     encoded = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     output.write_text(template.replace("/*DATA*/", encoded))

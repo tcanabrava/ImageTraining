@@ -1,0 +1,17 @@
+{
+  "seeds": [42,43],
+  "profiles": [[0.38,0.58,0.44,0.54],[0.68,0.42,0.58,0.41],[0.52,0.48,0.68,0.65]],
+  "views": {"front": [-0.12,-4.5,1.42],"quarter": [-2.56,-3.96,1.41],"reverse": [1.59,-4.22,1.33]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 7,
+  "motions": {
+    "low": [[15,-31,30,-0.47,-13,15,-40,6,-14,13],[15,-31,30,0.47,-13,15,-40,6,-14,13]],
+    "across": [[-31,39,49,0.45,-26,-10,-40,5,16,6],[-31,39,49,-0.45,-26,-10,-40,5,16,6]],
+    "recover": [[-19,50,54,0.40,-11,-19,-44,9,16,13],[19,32,28,0.15,-17,-15,-31,7,13,-15]],
+    "reach": [[11,-54,11,-0.18,-16,27,-33,10,-16,18],[-47,58,21,0.22,-37,-21,-48,-8,29,-17]],
+    "return": [[-58,25,55,0.31,-34,19,-34,-10,-26,20],[14,-22,21,-0.31,-17,-22,-37,11,14,-21]],
+    "snap": [[-44,-46,27,-0.43,-26,26,-18,-3,-19,15],[-21,37,52,0.4,-27,-13,-36,8,21,14]]
+  },
+  "timing": {"return":[0,0.16,0.57,1,0.6,0.17,0],"snap":[0,0,0.03,0.81,0.97,1,1]},
+  "protocol": "Compare the previous two-mark fitter, the chosen single-frame control and the chosen offline temporal filter on matched studio and constant-gray inputs. Select on previous projection clips using the equal mean visible IoU over styles and seeds. Freeze before scoring this set. Report reversals and abrupt motion separately."
+}
