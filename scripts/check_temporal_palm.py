@@ -20,7 +20,7 @@ import train_joint_grip as joint
 def check(dataset, stage, *, output=OUTPUT, method="selected"):
     root, _, _, pairs = dataset
     dest = output / stage
-    subdir = "cli-joint" if method == "joint" else "cli"
+    subdir = f"cli-{method}" if method in ("joint", "shared") else "cli"
     groups = defaultdict(list)
     if stage == "replay":
         saved = joint.read(previous.OUTPUT / "replay/validation/frames.json")
@@ -68,7 +68,7 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
             if stage == "replay":
                 delta[style].append(mean(legacy[key]))
             else:
-                if method in ("consensus", "joint", "routed", "residual"):
+                if method in ("consensus", "joint", "routed", "residual", "context", "shared"):
                     if row["review"] != predictions[key]["review"]:
                         raise ValueError(f"Different review decision for {key}")
                     poses = predictions[key]["poses"]
@@ -76,7 +76,9 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
                         poses["arc"] != poses["fallback_global"]
                     ):
                         raise ValueError(f"Different curve decision for {key}")
-                    if method == "residual" and row["arc_applied"] != predictions[key]["arc_applied"]:
+                    if method in ("residual", "context", "shared") and (
+                        row["arc_applied"] != predictions[key]["arc_applied"]
+                    ):
                         raise ValueError(f"Different curve decision for {key}")
                     expected = poses[result["rule"]]
                 elif method == "interior":
@@ -105,9 +107,16 @@ if __name__ == "__main__":
     group.add_argument("--routed", action="store_true")
     group.add_argument("--joint", action="store_true")
     group.add_argument("--residual", action="store_true")
+    group.add_argument("--context", action="store_true")
+    group.add_argument("--shared", action="store_true")
     args = parser.parse_args()
     method = "selected"
-    if args.residual:
+    if args.context or args.shared:
+        import palm_context
+
+        output, config = palm_context.OUTPUT, palm_context.CONFIG
+        method = "shared" if args.shared else "context"
+    elif args.residual:
         import palm_residual
 
         output, config = palm_residual.OUTPUT, palm_residual.CONFIG
@@ -132,7 +141,7 @@ if __name__ == "__main__":
     check(palm.cohort("validation"), "replay", output=output, method=method)
     check(
         fresh(joint.read(config), output),
-        "fresh-test" if args.consensus or args.routed or args.joint or args.residual else "confirmation",
+        "confirmation" if method in ("selected", "interior") else "fresh-test",
         output=output,
         method=method,
     )

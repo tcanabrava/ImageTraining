@@ -22,7 +22,7 @@ SOURCES = (
 METHODS = ("joint", "routed", "position", "turn", "residual")
 
 
-def samples(name, folder):
+def samples(name, folder, *, features=residual.features):
     config = joint.read(Path(f"configs/blender-palm-{name}.json"))
     root, size, _, pairs = fresh(config, Path(f"runs/blender-palm-{name}"))
     path = folder / "predictions.json"
@@ -37,7 +37,7 @@ def samples(name, folder):
         p = saved[row["folder"]]["poses"]["joint"]
         source = ref["parts"][0]
         body = joint.image(joint.base_path(root, row))
-        x.append(residual.features(p, source["origin"][:2], source["axes"][0][:2], body))
+        x.append(features(p, source["origin"][:2], source["axes"][0][:2], body))
         y.append(residual.error(p, row["parts"][0], size))
     print(name, len(x), flush=True)
     return np.stack(x), np.stack(y), dict(predictions=digest(path), manifest=digest(root / "frames.json"))
@@ -83,17 +83,31 @@ def develop():
 
 
 def confirm():
+    extra = {}
+    model = residual.load(extra)
+    if model["meta"]["config"] != joint.read(residual.CONFIG):
+        raise ValueError("Changed test protocol")
+
+    def variants(blended, images, grip, axis):
+        changes = residual.corrections(model, blended, images, grip, axis)
+        yield "routed", blended
+        for key in ("position", "turn", "residual"):
+            yield key, residual.correct(
+                blended, changes, images[0].width, turn=key != "position", stretch=key == "residual"
+            )
+
+    evaluate(residual.OUTPUT, residual.CONFIG, METHODS, model["meta"], extra, variants)
+
+
+def evaluate(output, config, methods, meta, extra, variants, *, temporal=None):
+    """Run the same frozen blend, forecast and layer renderer for each correction method."""
     import measure_consensus as study
     from arm_fit import proposals
 
     policy, reviewer, models = pc.load_policy()
     hashes = {str(study.banks.BASELINE): digest(study.banks.BASELINE)}
-    extra = {}
-    model = residual.load(extra)
-    if model["meta"]["config"] != joint.read(residual.CONFIG):
-        raise ValueError("Changed test protocol")
-    data = study.assemble(residual.OUTPUT, residual.CONFIG)
-    dest = residual.OUTPUT / "fresh-test"
+    data = study.assemble(output, config)
+    dest = output / "fresh-test"
     records = {}
     for reference, paths, grip, axis, slices, entries in clip_inputs(data, dest, "flat"):
         poses, _, _ = proposals(reference, paths, grip, axis, slices, policy["ratio"], hashes)
@@ -103,15 +117,16 @@ def confirm():
         base = poses[study.BASELINE]
         arc = pc.continue_arc(base, p, data[1], slices)
         blended = pc.predict(p, x, models)["joint"]
-        changes = residual.corrections(model, blended, images, grip, axis)
-        variants = dict(joint=blended, routed=pc.route_poses(base, arc, blended))
-        for key in ("position", "turn", "residual"):
-            adjusted = residual.correct(
-                blended, changes, data[1], turn=key != "position", stretch=key == "residual"
-            )
-            variants[key] = pc.route_poses(base, arc, adjusted)
+        estimates = {"joint": blended} if "joint" in methods else {}
+        direct = dict(variants(blended, images, grip, axis))
+        for key, adjusted in direct.items():
+            estimates[key] = pc.route_poses(base, arc, adjusted)
+        if temporal is not None:
+            estimates = temporal(estimates, direct, images, slices)
+        if tuple(estimates) != methods:
+            raise ValueError("Unexpected correction methods")
         for i, frame in enumerate(entries):
-            shared = {k: v[i].tolist() for k, v in variants.items()}
+            shared = {k: v[i].tolist() for k, v in estimates.items()}
             for folder, part in frame:
                 records[folder] = dict(
                     poses=scale_marks(part, axis, grip, shared),
@@ -122,7 +137,7 @@ def confirm():
         print(reference, len(records), flush=True)
     if hashes != policy["hashes"]:
         raise ValueError("Changed consensus checkpoints")
-    study.score(data, dest, dest, records, dict(**model["meta"], hashes=hashes | extra), methods=METHODS)
+    study.score(data, dest, dest, records, dict(**meta, hashes=hashes | extra), methods=methods)
 
 
 if __name__ == "__main__":

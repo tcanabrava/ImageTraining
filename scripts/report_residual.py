@@ -24,11 +24,11 @@ def silhouettes(root):
     ]
 
 
-def audit_inputs():
+def audit_inputs(sources=SOURCES, output=OUTPUT):
     training = set()
-    for name, _ in SOURCES:
+    for name, _ in sources:
         training.update(silhouettes(Path(f"runs/blender-palm-{name}/fresh")))
-    test = silhouettes(OUTPUT / "fresh")
+    test = silhouettes(output / "fresh")
     return dict(
         training_unique=len(training),
         test_unique=len(set(test)),

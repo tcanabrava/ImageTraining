@@ -226,16 +226,24 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
     if method == "consensus":
         method = policy["selected"]
     applied = np.zeros(len(frames), dtype=bool)
-    if method in ("routed", "residual"):
+    if method in ("routed", "residual", "context", "shared"):
         base = poses["fallback_global"]
         arc = continue_arc(base, p, images[0].width, clips)
         applied = np.any(arc != base, axis=1)
         blended = predict(p, x, models)["joint"]
-        if method == "residual":
+        if method in ("residual", "context", "shared"):
             import palm_residual
 
-            model = palm_residual.load(hashes)
-            changes = palm_residual.corrections(model, blended, images, grip, axis)
+            if method in ("context", "shared"):
+                import palm_context
+
+                model = palm_context.load(hashes)
+                if method == "shared":
+                    model = dict(examples=model["examples"], heads=model["shared"])
+                changes = palm_context.predict(model, palm_context.describe(blended, images, grip, axis))
+            else:
+                model = palm_residual.load(hashes)
+                changes = palm_residual.corrections(model, blended, images, grip, axis)
             blended = palm_residual.correct(blended, changes, images[0].width)
         chosen = route_poses(base, arc, blended).tolist()
     else:

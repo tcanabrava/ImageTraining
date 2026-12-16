@@ -1,0 +1,13 @@
+{
+  "profiles": [[0.38,0.65,0.53,0.48],[0.61,0.41,0.6,0.62],[0.51,0.56,0.47,0.58]],
+  "views": {"front": [-0.16,-4.48,1.37],"reverse": [1.64,-4.18,1.39],"diagonal": [-1.46,-4.18,1.42]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 6,
+  "motions": {
+    "hesitate": [[9,-46,17,0.26,-18,21,-34,5,-12,18],[-50,52,22,-0.23,-30,-18,-45,-5,24,-15]],
+    "ease": [[11,-49,19,-0.29,-15,22,-33,7,-13,20],[-52,48,20,0.24,-35,-19,-41,-6,25,-17]],
+    "backstep": [[5,-41,18,0.21,-17,20,-34,7,-13,19],[-49,51,24,-0.27,-32,-18,-44,-6,23,-19]]
+  },
+  "timing": {"hesitate":[0,0.19,0.42,0.64,0.665,1],"ease":[0,0.23,0.49,0.69,0.74,0.77],"backstep":[0,0.22,0.42,0.67,0.63,0.19]},
+  "protocol": "Targeted challenge on three new profiles. Compare frozen context, context without curve forecasts and a pause correction using silhouette changes. Include a short reversal that violates forward extrapolation. Examine visible overlap, zeros, sub-10% layers and affected frames. Treat as a separate stress test."
+}

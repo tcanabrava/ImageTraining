@@ -116,6 +116,11 @@ examples. It adjusts position, direction and projected length together.
 When the tracker uses a short motion forecast, that forecast takes
 precedence.
 
+The [learned corrections](scripts/palm_context.py) also compare a wider
+view of the forearm and a close crop rotated to the estimated direction.
+On flat sprites, `shared` learns one measure of similarity for all three
+corrections. The `context` option learns a separate measure for each.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

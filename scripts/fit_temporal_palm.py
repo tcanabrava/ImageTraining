@@ -36,7 +36,7 @@ def fit(
     if method == "selected":
         method = policy["selected"]
     hashes = {str(banks.BASELINE): digest(banks.BASELINE)}
-    use_review = method in ("consensus", "joint", "routed", "residual")
+    use_review = method in ("consensus", "joint", "routed", "residual", "context", "shared")
     if (method == "interior" or use_review) and style != "flat":
         raise ValueError(f"{method} is calibrated for flat inputs only")
     mode = {"flat": "silhouette", "studio": "large"}[style]
@@ -121,6 +121,8 @@ if __name__ == "__main__":
             "joint",
             "routed",
             "residual",
+            "context",
+            "shared",
             "independent",
             "track",
             "adaptive",

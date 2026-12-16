@@ -1,0 +1,534 @@
+{
+  "test": {
+    "prediction_sha256": "01838301eab1d24214d6952d5957f5bfbeb2582c3241e0209215a85ec906059f",
+    "frames_sha256": "fbeefa6374a0a41eb84ded65c2f6a45705d946a986a1e286b0fb2aba04532f2f",
+    "layers": 324,
+    "scores": {
+      "context": {
+        "visible": 0.5257335483744207,
+        "amodal": 0.5359245246653718,
+        "grip_px": 2.8975392791407875,
+        "endpoint_px": 8.349307726521959,
+        "transverse_px": 2.3232531455887186,
+        "length_px": 1.7208183950584992,
+        "degrees": 3.076782387178749,
+        "zero": 8,
+        "below_10": 24
+      },
+      "direct": {
+        "visible": 0.5261395458179627,
+        "amodal": 0.5364343593788943,
+        "grip_px": 2.686595922891319,
+        "endpoint_px": 7.991946336164492,
+        "transverse_px": 2.1442474475934947,
+        "length_px": 1.6849925792525955,
+        "degrees": 2.994980509740015,
+        "zero": 6,
+        "below_10": 24
+      },
+      "pause": {
+        "visible": 0.5281706992664364,
+        "amodal": 0.5383253114205728,
+        "grip_px": 2.462385075569218,
+        "endpoint_px": 7.29587539845502,
+        "transverse_px": 2.0052354273373774,
+        "length_px": 1.7591312217351818,
+        "degrees": 2.8117999401137013,
+        "zero": 4,
+        "below_10": 19
+      }
+    }
+  },
+  "policy": {
+    "config": {
+      "profiles": [
+        [
+          0.38,
+          0.65,
+          0.53,
+          0.48
+        ],
+        [
+          0.61,
+          0.41,
+          0.6,
+          0.62
+        ],
+        [
+          0.51,
+          0.56,
+          0.47,
+          0.58
+        ]
+      ],
+      "views": {
+        "front": [
+          -0.16,
+          -4.48,
+          1.37
+        ],
+        "reverse": [
+          1.64,
+          -4.18,
+          1.39
+        ],
+        "diagonal": [
+          -1.46,
+          -4.18,
+          1.42
+        ]
+      },
+      "designs": [
+        "tapered-longsword",
+        "double-crescent-axe"
+      ],
+      "phases": 6,
+      "motions": {
+        "hesitate": [
+          [
+            9,
+            -46,
+            17,
+            0.26,
+            -18,
+            21,
+            -34,
+            5,
+            -12,
+            18
+          ],
+          [
+            -50,
+            52,
+            22,
+            -0.23,
+            -30,
+            -18,
+            -45,
+            -5,
+            24,
+            -15
+          ]
+        ],
+        "ease": [
+          [
+            11,
+            -49,
+            19,
+            -0.29,
+            -15,
+            22,
+            -33,
+            7,
+            -13,
+            20
+          ],
+          [
+            -52,
+            48,
+            20,
+            0.24,
+            -35,
+            -19,
+            -41,
+            -6,
+            25,
+            -17
+          ]
+        ],
+        "backstep": [
+          [
+            5,
+            -41,
+            18,
+            0.21,
+            -17,
+            20,
+            -34,
+            7,
+            -13,
+            19
+          ],
+          [
+            -49,
+            51,
+            24,
+            -0.27,
+            -32,
+            -18,
+            -44,
+            -6,
+            23,
+            -19
+          ]
+        ]
+      },
+      "timing": {
+        "hesitate": [
+          0,
+          0.19,
+          0.42,
+          0.64,
+          0.665,
+          1
+        ],
+        "ease": [
+          0,
+          0.23,
+          0.49,
+          0.69,
+          0.74,
+          0.77
+        ],
+        "backstep": [
+          0,
+          0.22,
+          0.42,
+          0.67,
+          0.63,
+          0.19
+        ]
+      },
+      "protocol": "Targeted challenge on three new profiles. Compare frozen context, context without curve forecasts and a pause correction using silhouette changes. Include a short reversal that violates forward extrapolation. Examine visible overlap, zeros, sub-10% layers and affected frames. Treat as a separate stress test."
+    },
+    "context": "32d621487e53a589d86575a6e40c72514b9e3b6bcfeb5231e6b5cb12b734f2d1",
+    "rule": "a98416204096c2cc620aa829c5effcb99f56762c6c0d22fbcd1d245de8c2b3a4",
+    "hashes": {
+      "runs/mpfb-equipment-fitting-full/equipment-fit.pt": "0b6bd63a41f4c8ceb12e3f8848975d77b4c460bcd7222757bee1d1f7ad1605b8",
+      "runs/blender-palm-dense/42-spatial-expanded.pt": "c0c9d21d04c9842d3fa9893b066a7972b69993d44f7b3a5561cb6c0c8484c5b6",
+      "runs/blender-attachment-relative-axis/seed-42/attachment.pt": "f82d86aab361f9d670841d9b77d61d79d74b588fe134e14dd548bd46219ee820",
+      "runs/blender-palm-projection/silhouette-42.pt": "fa91c96619e7486bb04b0c7ddc3b079c490114a102fba57227c217fc739960db",
+      "runs/blender-palm-dense/43-spatial-expanded.pt": "04a5ee58cdd09634951e85e3f6fd5cc8b57c573e80d097d9af3f7a23b9d97f2d",
+      "runs/blender-attachment-relative-axis/seed-43/attachment.pt": "d08a0d7ae6585bc7875771588f982679843e34bb6f966d9f9547a8a02e668517",
+      "runs/blender-palm-projection/silhouette-43.pt": "c5b1e19d91c5de3b48425543c0ade1dc8ee313878c5a5b032965b78f77a136bc",
+      "runs/blender-palm-arm/arm-42.pt": "c0a9dccd0c333fd8b82fd576e53e20e7cc85720d5fb028a46911ad82b6b91fce",
+      "runs/blender-palm-arm/arm-43.pt": "9e0087da37019c6ffa28a621773a0ada630ebf4bb1f12e5d91ed0e78cda923aa",
+      "runs/blender-palm-arm/grip-42.pt": "490008be9130bf8828b9672e99e180cce754c70e9c94c8e716e2e96f41220062",
+      "runs/blender-palm-arm/grip-43.pt": "ad0544e94f37c99e73502df8f9e94f4a9fbf6297edc0ed5b8386246e1849eb74",
+      "runs/blender-palm-context/context.pt": "32d621487e53a589d86575a6e40c72514b9e3b6bcfeb5231e6b5cb12b734f2d1"
+    }
+  },
+  "affected": [
+    {
+      "folder": "fresh-0/front/hesitate-4/tapered-longsword",
+      "context": 0.00033909799932180403,
+      "direct": 0.00033909799932180403,
+      "pause": 0.08794197642792384
+    },
+    {
+      "folder": "fresh-0/front/hesitate-4/double-crescent-axe",
+      "context": 0.0005198856251624642,
+      "direct": 0.0005198856251624642,
+      "pause": 0.21241326137239785
+    },
+    {
+      "folder": "fresh-0/front/ease-5/tapered-longsword",
+      "context": 0.12576356449874238,
+      "direct": 0.12576356449874238,
+      "pause": 0.02399028241724871
+    },
+    {
+      "folder": "fresh-0/front/ease-5/double-crescent-axe",
+      "context": 0.21246376811594203,
+      "direct": 0.21246376811594203,
+      "pause": 0.055674518201284794
+    },
+    {
+      "folder": "fresh-0/reverse/ease-4/tapered-longsword",
+      "context": 0.10015060240963855,
+      "direct": 0.10015060240963855,
+      "pause": 0.15642994241842612
+    },
+    {
+      "folder": "fresh-0/reverse/ease-4/double-crescent-axe",
+      "context": 0.045627376425855515,
+      "direct": 0.045627376425855515,
+      "pause": 0.18571428571428572
+    },
+    {
+      "folder": "fresh-1/front/hesitate-4/tapered-longsword",
+      "context": 0.021722846441947566,
+      "direct": 0.021722846441947566,
+      "pause": 0.31901181525241673
+    },
+    {
+      "folder": "fresh-1/front/hesitate-4/double-crescent-axe",
+      "context": 0.054109994086339444,
+      "direct": 0.054109994086339444,
+      "pause": 0.4769585253456221
+    },
+    {
+      "folder": "fresh-1/reverse/ease-4/tapered-longsword",
+      "context": 0.0,
+      "direct": 0.08535739070090215,
+      "pause": 0.16295636687444345
+    },
+    {
+      "folder": "fresh-1/reverse/ease-4/double-crescent-axe",
+      "context": 0.0,
+      "direct": 0.04618578100674624,
+      "pause": 0.1538987688098495
+    },
+    {
+      "folder": "fresh-1/diagonal/ease-5/tapered-longsword",
+      "context": 0.20140388768898487,
+      "direct": 0.20140388768898487,
+      "pause": 0.39065420560747666
+    },
+    {
+      "folder": "fresh-1/diagonal/ease-5/double-crescent-axe",
+      "context": 0.2511182108626198,
+      "direct": 0.2511182108626198,
+      "pause": 0.4038830297219559
+    },
+    {
+      "folder": "fresh-2/front/hesitate-4/tapered-longsword",
+      "context": 0.0,
+      "direct": 0.0,
+      "pause": 0.09432234432234432
+    },
+    {
+      "folder": "fresh-2/front/hesitate-4/double-crescent-axe",
+      "context": 0.0,
+      "direct": 0.0,
+      "pause": 0.2481143310837634
+    },
+    {
+      "folder": "fresh-2/front/backstep-4/tapered-longsword",
+      "context": 0.5244565217391305,
+      "direct": 0.5244565217391305,
+      "pause": 0.01881377551020408
+    },
+    {
+      "folder": "fresh-2/front/backstep-4/double-crescent-axe",
+      "context": 0.640695067264574,
+      "direct": 0.640695067264574,
+      "pause": 0.10225165562913907
+    },
+    {
+      "folder": "fresh-2/reverse/ease-4/tapered-longsword",
+      "context": 0.12450436161776368,
+      "direct": 0.12450436161776368,
+      "pause": 0.1778846153846154
+    },
+    {
+      "folder": "fresh-2/reverse/ease-4/double-crescent-axe",
+      "context": 0.07180081065431385,
+      "direct": 0.07180081065431385,
+      "pause": 0.25156739811912227
+    },
+    {
+      "folder": "fresh-2/diagonal/ease-4/tapered-longsword",
+      "context": 0.44744645799011534,
+      "direct": 0.44744645799011534,
+      "pause": 0.2089765580331618
+    },
+    {
+      "folder": "fresh-2/diagonal/ease-4/double-crescent-axe",
+      "context": 0.47983560236321604,
+      "direct": 0.47983560236321604,
+      "pause": 0.3601372885511155
+    }
+  ],
+  "paired": {
+    "paired": {
+      "clips": {
+        "n": 27,
+        "better": 7,
+        "worse": 3,
+        "mean": 0.0024371508920158313,
+        "worst": [
+          "fresh-2",
+          "front",
+          "backstep"
+        ],
+        "change": -0.08700717982203011
+      },
+      "frames": {
+        "n": 162,
+        "better": 7,
+        "worse": 3,
+        "mean": 0.002437150892015832,
+        "worst": [
+          "fresh-2",
+          "front",
+          "backstep-4"
+        ],
+        "change": -0.5220430789321806
+      }
+    },
+    "rescued": 4,
+    "new_misses": 0,
+    "rescued_to_10": 3
+  },
+  "retrospective": {
+    "changed_layers": 12,
+    "scores": {
+      "context": {
+        "visible": 0.4752363303338866,
+        "amodal": 0.4856601152580386,
+        "grip_px": 2.4025520634026756,
+        "endpoint_px": 7.863808520957063,
+        "transverse_px": 1.790655003056538,
+        "length_px": 2.4392433577718564,
+        "degrees": 3.3021371862537707,
+        "zero": 6,
+        "below_10": 47
+      },
+      "pause": {
+        "visible": 0.47738849900496455,
+        "amodal": 0.48801558381151194,
+        "grip_px": 2.2063888437108106,
+        "endpoint_px": 7.604095446547163,
+        "transverse_px": 1.607952823325052,
+        "length_px": 2.4505116921353327,
+        "degrees": 3.2612082689787014,
+        "zero": 0,
+        "below_10": 39
+      }
+    },
+    "changes": {
+      "paired": {
+        "clips": {
+          "n": 96,
+          "better": 5,
+          "worse": 1,
+          "mean": 0.002152168671077979,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "stall"
+          ],
+          "change": -0.03905811886977674
+        },
+        "frames": {
+          "n": 576,
+          "better": 5,
+          "worse": 1,
+          "mean": 0.002152168671077979,
+          "worst": [
+            "fresh-3",
+            "diagonal",
+            "stall-4"
+          ],
+          "change": -0.23434871321866046
+        }
+      },
+      "rescued": 6,
+      "new_misses": 0,
+      "rescued_to_10": 6
+    }
+  },
+  "silhouettes": {
+    "training_unique": 2692,
+    "test_unique": 162,
+    "test_in_training": 0
+  },
+  "motion": {
+    "hesitate": {
+      "context": {
+        "visible": 0.5043054001565921,
+        "amodal": 0.515069750756541,
+        "grip_px": 3.3996295614844683,
+        "endpoint_px": 8.514661845250368,
+        "transverse_px": 2.662379520817092,
+        "length_px": 1.9992657714534188,
+        "degrees": 3.1257373075313866,
+        "zero": 2,
+        "below_10": 8
+      },
+      "direct": {
+        "visible": 0.5043054001565921,
+        "amodal": 0.515069750756541,
+        "grip_px": 3.3996295614844683,
+        "endpoint_px": 8.514661845250368,
+        "transverse_px": 2.662379520817092,
+        "length_px": 1.9992657714534188,
+        "degrees": 3.1257373075313866,
+        "zero": 2,
+        "below_10": 8
+      },
+      "pause": {
+        "visible": 0.5169171633941079,
+        "amodal": 0.5282268334757833,
+        "grip_px": 2.145413684293473,
+        "endpoint_px": 6.041817025307544,
+        "transverse_px": 1.421227591837422,
+        "length_px": 2.143293258690633,
+        "degrees": 2.4846941297036125,
+        "zero": 0,
+        "below_10": 4
+      }
+    },
+    "ease": {
+      "context": {
+        "visible": 0.46806620190038284,
+        "amodal": 0.47744140911087535,
+        "grip_px": 4.141266445915824,
+        "endpoint_px": 11.149371178045383,
+        "transverse_px": 3.2892704170547913,
+        "length_px": 1.3390803678948682,
+        "degrees": 3.9249754376903314,
+        "zero": 4,
+        "below_10": 14
+      },
+      "direct": {
+        "visible": 0.4692841942310092,
+        "amodal": 0.47897091325144286,
+        "grip_px": 3.508436377167418,
+        "endpoint_px": 10.077287006972984,
+        "transverse_px": 2.752253323069119,
+        "length_px": 1.231602920477157,
+        "degrees": 3.679569805374128,
+        "zero": 2,
+        "below_10": 14
+      },
+      "pause": {
+        "visible": 0.47243335576358464,
+        "amodal": 0.48124342764792466,
+        "grip_px": 3.676498552636611,
+        "endpoint_px": 9.943588423425734,
+        "transverse_px": 3.1819465858086127,
+        "length_px": 1.3203108855072445,
+        "degrees": 3.705892140035413,
+        "zero": 2,
+        "below_10": 12
+      }
+    },
+    "backstep": {
+      "context": {
+        "visible": 0.6048290430662869,
+        "amodal": 0.6152624141286989,
+        "grip_px": 1.1517218300220706,
+        "endpoint_px": 5.383890156270122,
+        "transverse_px": 1.0181094988942727,
+        "length_px": 1.8241090458272107,
+        "degrees": 2.17963441631453,
+        "zero": 2,
+        "below_10": 2
+      },
+      "direct": {
+        "visible": 0.6048290430662869,
+        "amodal": 0.6152624141286989,
+        "grip_px": 1.1517218300220706,
+        "endpoint_px": 5.383890156270122,
+        "transverse_px": 1.0181094988942727,
+        "length_px": 1.8241090458272107,
+        "degrees": 2.17963441631453,
+        "zero": 2,
+        "below_10": 2
+      },
+      "pause": {
+        "visible": 0.5951615786416169,
+        "amodal": 0.6055056731380107,
+        "grip_px": 1.5652429897775695,
+        "endpoint_px": 5.902220746631781,
+        "transverse_px": 1.4125321043660972,
+        "length_px": 1.8137895210076687,
+        "degrees": 2.2448135506020783,
+        "zero": 2,
+        "below_10": 3
+      }
+    }
+  }
+}

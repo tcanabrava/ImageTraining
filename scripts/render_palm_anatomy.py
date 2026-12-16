@@ -102,13 +102,14 @@ def fresh(config=CONFIG, output=OUTPUT, *, profile_index=None):
                 for j in range(config["phases"]):
                     timing = config.get("timing", {}).get(motion)
                     t = timing[j] if timing else j / (config["phases"] - 1)
-                    poses.append(
-                        (
-                            f"{motion}-{j}",
-                            motion,
-                            tuple(a + (b - a) * t for a, b in zip(begin, end, strict=True)),
+                    values = tuple(a + (b - a) * t for a, b in zip(begin, end, strict=True))
+                    control = config.get("controls", {}).get(motion)
+                    if control is not None:
+                        values = tuple(
+                            (1 - t) ** 2 * a + 2 * t * (1 - t) * c + t**2 * b
+                            for a, c, b in zip(begin, control, end, strict=True)
                         )
-                    )
+                    poses.append((f"{motion}-{j}", motion, values))
             for pose, motion, values in poses:
                 reference = motion == "reference"
                 folder = Path(profile) / view / pose

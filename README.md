@@ -31,6 +31,8 @@ The [joint blend and motion study](docs/PALM_CONSENSUS.md) tests when to trust f
 
 The [silhouette correction study](docs/PALM_RESIDUAL.md) learns recurring errors in the blended pose. On 1,152 new synthetic flat layers it raised visible IoU from 44.45% to 47.09% and reduced layers below 10% IoU from 40 to 17.
 
+The [pose similarity study](docs/PALM_CONTEXT.md) compares shared and separate corrections on new linear and curved motions. The shared model improved visible IoU from 45.47% to 47.74%. All six variants missed the same three frames. A separate slowdown test investigates those errors.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

@@ -97,6 +97,8 @@ if __name__ == "__main__":
     parser.add_argument("--consensus-profile", type=int, choices=range(4))
     parser.add_argument("--routing-profile", type=int, choices=range(4))
     parser.add_argument("--residual-profile", type=int, choices=range(4))
+    parser.add_argument("--context-profile", type=int, choices=range(4))
+    parser.add_argument("--pause-profile", type=int, choices=range(3))
     parser.add_argument("--arm", action="store_true")
     parser.add_argument("--temporal", action="store_true")
     parser.add_argument("--confirm", action="store_true")
@@ -107,6 +109,18 @@ if __name__ == "__main__":
         export(profile, args.studio, args.expanded, args.projection)
     if args.projection_test:
         fresh(PROJECTION, PROJECTION_ROOT)
+    if args.context_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-context.json").read_text()),
+            Path("runs/blender-palm-context"),
+            profile_index=args.context_profile,
+        )
+    if args.pause_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-pause.json").read_text()),
+            Path("runs/blender-palm-pause"),
+            profile_index=args.pause_profile,
+        )
     if args.residual_profile is not None:
         fresh(
             json.loads(Path("configs/blender-palm-residual.json").read_text()),

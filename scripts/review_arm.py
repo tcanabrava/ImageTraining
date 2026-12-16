@@ -45,49 +45,53 @@ def render(task):
     return frame, encode(alpha(body) >= 128), encode(alpha(target) >= 128)
 
 
-def review(consensus=False, routed=False, residual=False):
-    if residual:
+def review(consensus=False, routed=False, residual=False, context=False):
+    with_review = consensus or routed or residual or context
+    if context:
+        import palm_context
+
+        config, output = palm_context.CONFIG, palm_context.OUTPUT
+        names = ("residual", "context")
+        labels = ("Silhouette residual correction", "Separate pose corrections")
+    elif residual:
         import palm_residual
 
         config, output = palm_residual.CONFIG, palm_residual.OUTPUT
+        names = ("routed", "residual")
+        labels = ("Joint blend with curve correction", "Silhouette residual correction")
     elif routed:
         import palm_consensus
 
         config, output = palm_consensus.ROUTING_CONFIG, palm_consensus.ROUTING_OUTPUT
+        names = ("fallback_global", "routed")
+        labels = ("Interior fallback", "Joint blend with curve correction")
     elif consensus:
         import palm_consensus
 
         config, output = palm_consensus.CONFIG, palm_consensus.OUTPUT
+        names = ("fallback_global", "arc")
+        labels = ("Interior fallback", "Curve correction")
     else:
         config, output = CONFIG, OUTPUT
     root, size, _, pairs = fresh(joint.read(config), output)
-    dest = output / ("fresh-test" if consensus or routed or residual else "confirmation")
+    dest = output / ("fresh-test" if with_review else "confirmation")
     report = joint.read(dest / "comparison.json")
     path = dest / "predictions.json"
     if digest(path) != report["prediction_sha256"]:
         raise ValueError("Changed predictions")
     predictions = joint.read(path)["records"]
-    if residual:
-        names = ("routed", "residual")
-    elif routed:
-        names = ("fallback_global", "routed")
-    elif consensus:
-        names = ("fallback_global", "arc")
-    else:
+    if not with_review:
         names = ("track", report["policy"]["selected"])
+        labels = ("Previous tracker", names[1])
     scores = {r["folder"]: r for r in joint.read(dest / "frames.json")}
     data = dict(
         size=size,
-        baseline="Interior fallback" if consensus or routed else "Previous tracker",
-        method=(
-            "Joint blend with curve correction" if routed else "Curve correction" if consensus else names[1]
-        ),
+        baseline=labels[0],
+        method=labels[1],
         caption="Automatic fits on flat confirmation clips",
         frames=[],
         masks={},
     )
-    if residual:
-        data.update(baseline="Joint blend with curve correction", method="Silhouette residual correction")
     tasks = [
         (root, dest, r, ref, predictions[r["folder"]]["poses"], scores[r["folder"]], names)
         for r, ref in pairs
@@ -95,7 +99,7 @@ def review(consensus=False, routed=False, residual=False):
     with get_context("spawn").Pool(5, initializer=banks.initialize) as pool:
         for frame, body, target in pool.imap(render, tasks, chunksize=4):
             key = frame["key"]
-            if consensus or routed or residual:
+            if with_review:
                 item = predictions[key]
                 frame.update(review="Flagged" if item["review"] else "Unflagged", risk=item["review_score"])
             data["frames"].append(frame)
@@ -110,4 +114,5 @@ if __name__ == "__main__":
     group.add_argument("--consensus", action="store_true")
     group.add_argument("--routed", action="store_true")
     group.add_argument("--residual", action="store_true")
+    group.add_argument("--context", action="store_true")
     review(**vars(parser.parse_args()))
