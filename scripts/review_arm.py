@@ -60,6 +60,7 @@ def review(
     hidden=False,
     grip_residual=False,
     geometry=False,
+    radial=None,
 ):
     with_review = (
         consensus
@@ -76,8 +77,15 @@ def review(
         or hidden
         or grip_residual
         or geometry
+        or radial
     )
-    if grip_residual or geometry:
+    if radial:
+        import palm_radial
+
+        config, output = palm_radial.CONFIG, palm_radial.OUTPUT
+        names = ("geometry", radial)
+        labels = ("Geometry correction", radial.capitalize())
+    elif grip_residual or geometry:
         import palm_gripgate
 
         config, output = palm_gripgate.CONFIG, palm_gripgate.OUTPUT
@@ -198,9 +206,11 @@ def review(
             data["frames"].append(frame)
             data["masks"][key.rsplit("/", 1)[0]] = body
             data["masks"][key] = target
-    filename = "geometry.html" if geometry else ("hidden.html" if hidden else "review.html")
+    filename = "hidden.html" if hidden else "review.html"
+    if geometry or radial:
+        filename = f"{radial or 'geometry'}.html"
     write_review(data, output / filename)
-    if grip_residual or geometry:
+    if grip_residual or geometry or radial:
         from report_gripgate import paired_frames
 
         _, groups = paired_frames(fresh(cfg, output), cfg)
@@ -214,7 +224,7 @@ def review(
                 frames=frames,
                 masks={key: data["masks"][key] for key in sorted(masks)},
             ),
-            output / ("geometry-hidden.html" if geometry else "hidden.html"),
+            output / (f"{radial or 'geometry'}-hidden.html" if geometry or radial else "hidden.html"),
         )
 
 
@@ -235,4 +245,5 @@ if __name__ == "__main__":
     group.add_argument("--hidden", action="store_true")
     group.add_argument("--grip-residual", action="store_true")
     group.add_argument("--geometry", action="store_true")
+    group.add_argument("--radial", choices=("axis", "rays", "combined", "wide", "relative", "adaptive"))
     review(**vars(parser.parse_args()))

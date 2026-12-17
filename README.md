@@ -43,6 +43,8 @@ The [lookahead study](docs/PALM_LOOKAHEAD.md) tests whether seeing a wrist emerg
 
 The [grip correction study](docs/PALM_GRIP.md) keeps the lookahead direction fixed. On 128 new hidden layers, the optional geometry correction reduced grip error from 4.17 to 2.69 pixels and raised visible IoU from 39.16% to 43.07%. It increased error on both earlier tests that withheld an entire arm path.
 
+The [directional silhouette study](docs/PALM_RADIAL.md) tests local grip coordinates and wider outline samples. On two new arm paths, geometry missed 11 of 1,440 layers. All 11 came from two phases of one path. Both playback directions can agree on the wrong grip.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

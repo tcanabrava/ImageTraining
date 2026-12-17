@@ -1,0 +1,170 @@
+{
+  "policy": {
+    "source": "d0da2635f4836b6e8aa894018d89b4112e022eedd11ba975d0fdca96adc914e8",
+    "script": "135d6a11eaf4fe433e2b4496cea3f81a2d507a5537da5e4ebae713daab7c245a",
+    "diagnostic": true
+  },
+  "test": {
+    "prediction_sha256": "9935ce4ef2e017f774c556874a3c06e94fcee99cab69a3787595c933e0b3743c",
+    "frames_sha256": "e7ab0cde21ae9ecd2635001a563b8b945abca12f010a0d9f701ed0bb14937867",
+    "layers": 11,
+    "scores": {
+      "geometry": {
+        "visible": 0.0,
+        "amodal": 0.0,
+        "grip_px": 19.19694888559742,
+        "endpoint_px": 43.769384745873694,
+        "transverse_px": 18.554221076726797,
+        "length_px": 2.5302916984247745,
+        "degrees": 12.415420271334161,
+        "zero": 11,
+        "below_10": 11
+      },
+      "true_grip": {
+        "visible": 0.148704542189003,
+        "amodal": 0.16225849596834635,
+        "grip_px": 0.0,
+        "endpoint_px": 24.75595246651401,
+        "transverse_px": 0.0,
+        "length_px": 2.5302916984247745,
+        "degrees": 12.415420271334161,
+        "zero": 0,
+        "below_10": 2
+      },
+      "true_angle": {
+        "visible": 0.0429093840749469,
+        "amodal": 0.04209884229007339,
+        "grip_px": 19.19694888559742,
+        "endpoint_px": 20.107982182179825,
+        "transverse_px": 18.554221076726797,
+        "length_px": 2.5302916984247656,
+        "degrees": 1.873810832706661e-07,
+        "zero": 2,
+        "below_10": 9
+      },
+      "true_grip_angle": {
+        "visible": 0.6900550943088646,
+        "amodal": 0.7074539086836051,
+        "grip_px": 0.0,
+        "endpoint_px": 2.53029169842477,
+        "transverse_px": 0.0,
+        "length_px": 2.5302916984247656,
+        "degrees": 1.873810832706661e-07,
+        "zero": 0,
+        "below_10": 0
+      },
+      "true_grip_axis": {
+        "visible": 0.6954573168436428,
+        "amodal": 0.7151089568791396,
+        "grip_px": 0.0,
+        "endpoint_px": 0.0,
+        "transverse_px": 0.0,
+        "length_px": 0.0,
+        "degrees": 1.5523157204574434e-07,
+        "zero": 0,
+        "below_10": 0
+      },
+      "rig_basis": {
+        "visible": 0.7751147264392706,
+        "amodal": 0.7828962893034433,
+        "grip_px": 0.0,
+        "endpoint_px": 2.9465256499339694e-15,
+        "transverse_px": 0.0,
+        "length_px": 1.2918958832001822e-15,
+        "degrees": 7.761578602287217e-08,
+        "zero": 0,
+        "below_10": 0
+      }
+    }
+  },
+  "visible": {
+    "fresh-1/middle/hookreverse-11/tapered-longsword": {
+      "geometry": 0.0,
+      "true_grip": 0.16364551863041288,
+      "true_angle": 0.0030198446937014668,
+      "true_grip_angle": 0.7361637604245641,
+      "true_grip_axis": 0.7474747474747475,
+      "rig_basis": 0.8077617328519856
+    },
+    "fresh-1/middle/hookreverse-11/double-crescent-axe": {
+      "geometry": 0.0,
+      "true_grip": 0.13953488372093023,
+      "true_angle": 0.04936530324400564,
+      "true_grip_angle": 0.6804065499717674,
+      "true_grip_axis": 0.6957026713124274,
+      "rig_basis": 0.7918781725888325
+    },
+    "fresh-1/front/hookreverse-4/double-crescent-axe": {
+      "geometry": 0.0,
+      "true_grip": 0.13100252737994944,
+      "true_angle": 0.1065405183052242,
+      "true_grip_angle": 0.684940138626339,
+      "true_grip_axis": 0.6835443037974683,
+      "rig_basis": 0.7577592732778198
+    },
+    "fresh-1/front/hookcontinue-4/double-crescent-axe": {
+      "geometry": 0.0,
+      "true_grip": 0.13100252737994944,
+      "true_angle": 0.1049610496104961,
+      "true_grip_angle": 0.684940138626339,
+      "true_grip_axis": 0.6835443037974683,
+      "rig_basis": 0.7577592732778198
+    },
+    "fresh-3/middle/hookreverse-11/tapered-longsword": {
+      "geometry": 0.0,
+      "true_grip": 0.17283349561830574,
+      "true_angle": 0.0,
+      "true_grip_angle": 0.7004279600570613,
+      "true_grip_axis": 0.7069090909090909,
+      "rig_basis": 0.8048343777976723
+    },
+    "fresh-3/middle/hookreverse-11/double-crescent-axe": {
+      "geometry": 0.0,
+      "true_grip": 0.17343453510436432,
+      "true_angle": 0.031603459747172324,
+      "true_grip_angle": 0.6455561468866419,
+      "true_grip_axis": 0.6568144499178982,
+      "rig_basis": 0.8043478260869565
+    },
+    "fresh-3/middle/hookcontinue-11/tapered-longsword": {
+      "geometry": 0.0,
+      "true_grip": 0.31030701754385964,
+      "true_angle": 0.0,
+      "true_grip_angle": 0.6608996539792388,
+      "true_grip_axis": 0.6732673267326733,
+      "rig_basis": 0.7865685372585096
+    },
+    "fresh-3/front/hookreverse-4/tapered-longsword": {
+      "geometry": 0.0,
+      "true_grip": 0.11601642710472279,
+      "true_angle": 0.003153153153153153,
+      "true_grip_angle": 0.7575510204081632,
+      "true_grip_axis": 0.7538838920686836,
+      "rig_basis": 0.738562091503268
+    },
+    "fresh-3/front/hookreverse-4/double-crescent-axe": {
+      "geometry": 0.0,
+      "true_grip": 0.09097830224590787,
+      "true_angle": 0.08516275548826646,
+      "true_grip_angle": 0.6410848240046163,
+      "true_grip_axis": 0.6475029036004646,
+      "rig_basis": 0.7691143073429221
+    },
+    "fresh-3/front/hookcontinue-4/tapered-longsword": {
+      "geometry": 0.0,
+      "true_grip": 0.11601642710472279,
+      "true_angle": 0.0031631269769543608,
+      "true_grip_angle": 0.7575510204081632,
+      "true_grip_axis": 0.7538838920686836,
+      "rig_basis": 0.738562091503268
+    },
+    "fresh-3/front/hookcontinue-4/double-crescent-axe": {
+      "geometry": 0.0,
+      "true_grip": 0.09097830224590787,
+      "true_angle": 0.08503401360544217,
+      "true_grip_angle": 0.6410848240046163,
+      "true_grip_axis": 0.6475029036004646,
+      "rig_basis": 0.7691143073429221
+    }
+  }
+}

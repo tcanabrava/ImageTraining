@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the grip correction study.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the directional silhouette study.]
 ]
 
 = Summary
 
-*Latest result.* On 128 new hidden layers, correcting grip position
-after lookahead reduced grip error from 4.17 to 2.69 pixels and raised
-visible IoU from 39.16% to 43.07%. The same method hurt both earlier
-tests that withheld an entire arm path. See @gripgate.
+*Latest result.* Wider silhouette samples reduced grip error on a replay
+but lost accuracy on new arm paths. At one turn the two playback fits
+agreed within 0.23 pixels while missing by about 24.5 pixels. All 11
+complete geometry misses came from two phases of one path. See @radial.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -1790,6 +1790,63 @@ limitations and reproduction commands.
 
 #pagebreak(weak: true)
 
+== When both tracks lose the hand <radial>
+
+The grip correction in @gripgate averages 32 silhouette samples around
+each candidate at three radii. We preserved individual directions around
+the fused grip and separately learned displacement along and across the
+predicted equipment axis. We trained on the same 832 body frames and
+held direction and shape fixed. On the earlier 128 hidden layers, six
+rings reduced grip error from 2.69 to 2.46 pixels. Visible IoU changed
+from 43.07% to 43.02%.
+
+*New paths.* We tested two new arm curves with paired wrist exits on
+four body profiles and three views. Of 720 body frames, 68 had identical
+silhouettes through the current frame and differing directions. The
+middle camera contributed 52 and the front 16. The diagonal view
+exposed the exit earlier. Each frame has two equipment designs.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Correction], [Hidden error], [Hidden IoU], [All IoU], [Below 10%], [Misses],
+  [Lookahead], [10.01 px], [23.99%], [38.84%], [293], [11],
+  [Geometry], [9.78 px], [25.89%], [39.26%], [291], [11],
+  [Local output], [9.73 px], [25.91%], [39.26%], [291], [11],
+  [Three rings], [10.14 px], [25.16%], [39.07%], [297], [12],
+  [Both], [10.12 px], [25.18%], [39.04%], [300], [12],
+  [Six rings, local], [9.99 px], [25.33%], [39.13%], [293], [12],
+  [Relative motion], [9.83 px], [24.77%], [39.16%], [285], [10],
+  [Adaptive gain], [9.88 px], [24.51%], [39.09%], [291], [11],
+)
+
+The last two columns count all 1,440 layers. Relative motion reduced
+severe errors on hook but increased them on sweep. The new results
+do not justify replacing geometry.
+
+*Hook from the middle camera.* The elbow and wrist projected just
+1.96 pixels apart in frame four. Mean grip error rose from 0.55 pixels
+in frame three to 6.50 in frame four and 16.70 in frame five. At the
+turn in frame eight, even the best blend of the two grips using the
+true target missed by 24.48 pixels. Both passes share the initial track.
+
+*All 11 geometry misses* occurred on hook at frames five and twelve.
+Even the full equipment masks had zero overlap before visibility.
+We supplied rig measurements on these layers alone and rendered again.
+
+#tbl(
+  columns: (1fr, auto, auto),
+  [Supplied measurement], [Visible IoU], [Misses],
+  [Direction], [4.29%], [2],
+  [Grip], [14.87%], [0],
+  [Grip and direction], [69.01%], [0],
+  [Full projected geometry], [77.51%], [0],
+)
+
+These are diagnostic results on selected failures. See
+`docs/PALM_RADIAL.md` for the holdouts, limitations and reproduction.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -1975,9 +2032,9 @@ unreliable, so they must not enter any test set.
 #block(breakable: false)[
 = Open questions
 
-*Palm placement.* Can later frames recover the direction, width and
-shear identified in @gripgate while preserving the corrected grip?
-Reserve whole motion families and a second rig to test transfer.
+*Palm placement.* Can we keep multiple plausible grip and wrist poses
+through severe foreshortening and use later frames to select a track?
+Test the failure in @radial on additional paths and a second rig.
 
 *Data and representation*
 
