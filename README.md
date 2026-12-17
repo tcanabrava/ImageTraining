@@ -55,6 +55,8 @@ The [mesh proportion study](docs/PROPORTIONS.md) tests whether the fitter can co
 
 The [joint refit study](docs/JOINT_REFIT.md) revisits the same 1,440 rebuilt weapon layers. Refitting the skeleton raised visible IoU from 80.00% after gap correction to 87.43%. On the 72 original misses, overlap rose from 31.06% to 88.87%.
 
+The [adaptive wrist study](docs/ADAPTIVE_WRIST.md) found nine wrist angles with identical body silhouettes. On eight new clips, smoothing based on contour sensitivity improved slow turns but hurt quick flicks. A penalty on changes in acceleration gave the lowest mean direction error.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

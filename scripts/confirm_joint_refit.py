@@ -15,7 +15,7 @@ from probe_joint_refit import solve, read, digest
 CONFIG = Path("configs/blender-refit.json")
 
 
-def render(temp):
+def render(temp, config=CONFIG):
     profile = temp / "profile"
     extensions = profile / "extensions/user_default"
     extensions.mkdir(parents=True)
@@ -42,7 +42,7 @@ render.fresh(json.loads(Path(sys.argv[-2]).read_text()),Path(sys.argv[-1]))
             "--python-expr",
             code,
             "--",
-            str(CONFIG),
+            str(config),
             str(temp),
         ],
         env=dict(os.environ, BLENDER_USER_RESOURCES=str(profile), ALSOFT_DRIVERS="null", TMPDIR=str(temp)),
@@ -72,7 +72,38 @@ def trial(temp):
         clips = {n: j.result() for n, j in jobs.items()}
     prediction = sha256(json.dumps(clips, sort_keys=True, allow_nan=False).encode()).hexdigest()
     print("Frozen", prediction, flush=True)
-    from score_joint_refit import score, stats, paired, banks, depth
+    from score_joint_refit import stats, paired
+
+    rows = score_clips(temp, config, clips)
+    methods = list(next(iter(clips.values()))["guides"])
+    manifest_path = root / "frames.json"
+
+    report = stats(rows, methods)
+    report.update(
+        predictions=prediction,
+        config=digest(CONFIG),
+        source=digest(Path(__file__)),
+        solver=digest(Path("scripts/joint_refit.py")),
+        manifest=digest(manifest_path),
+        bridged={n: c["bridged"] for n, c in clips.items()},
+        paired={m: paired(rows, m) for m in methods if m != "joint"},
+        versus_bridge={m: paired(rows, "bridge", m) for m in methods if m != "bridge"},
+        clips={
+            n: stats([r for r in rows if r["folder"].rsplit("/", 1)[0].rsplit("-", 1)[0] == n], methods)
+            for n in names
+        },
+    )
+    print(report["scores"], flush=True)
+    Path("docs/benchmarks/blender-joint-confirm.json").write_text(
+        json.dumps(report, indent=2, allow_nan=False) + "\n"
+    )
+
+
+def score_clips(temp, config, clips):
+    """Load target layers only after all body tracks have been fitted."""
+    from score_joint_refit import score, banks, depth
+
+    root = temp / "fresh"
     from temporal_palm import flat
     import torch
 
@@ -107,26 +138,7 @@ def trial(temp):
             if len(frames) != config["phases"]:
                 raise ValueError("Incomplete clip")
             rows.extend(score((root, folder, r, mesh, c, frames)))
-    methods = list(c["guides"])
-    report = stats(rows, methods)
-    report.update(
-        predictions=prediction,
-        config=digest(CONFIG),
-        source=digest(Path(__file__)),
-        solver=digest(Path("scripts/joint_refit.py")),
-        manifest=digest(root / "frames.json"),
-        bridged={n: c["bridged"] for n, c in clips.items()},
-        paired={m: paired(rows, m) for m in methods if m != "joint"},
-        versus_bridge={m: paired(rows, "bridge", m) for m in methods if m != "bridge"},
-        clips={
-            n: stats([r for r in rows if r["folder"].rsplit("/", 1)[0].rsplit("-", 1)[0] == n], methods)
-            for n in names
-        },
-    )
-    print(report["scores"], flush=True)
-    Path("docs/benchmarks/blender-joint-confirm.json").write_text(
-        json.dumps(report, indent=2, allow_nan=False) + "\n"
-    )
+    return rows
 
 
 if __name__ == "__main__":

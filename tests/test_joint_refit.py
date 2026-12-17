@@ -108,7 +108,7 @@ def test_selecting_a_method_only_runs_its_own_solve(refit, monkeypatch):
             return q
 
     def restricted(rig, targets, seed, active, *, wrist):
-        calls.append((len(active), wrist))
+        calls.append((len(active), "adaptive" if np.ndim(wrist) == 2 else wrist))
         return seed
 
     def original(rig, targets, seed):
@@ -126,6 +126,8 @@ def test_selecting_a_method_only_runs_its_own_solve(refit, monkeypatch):
         flagged=[],
     )
     expected = dict(joint=(10, 0.2), uniform=(10, 1), steady=(10, 20), arm=(4, 0.2), smoother=(4, 1))
+    expected.update(adaptive=(10, "adaptive"), jerk=(10, "adaptive"))
+    monkeypatch.setattr(refit, "step", lambda *args: (np.eye(10), None, None))
     for name in refit.METHODS:
         calls.clear()
         result = refit.fit(None, clip, [None], method=name)
@@ -133,3 +135,71 @@ def test_selecting_a_method_only_runs_its_own_solve(refit, monkeypatch):
         assert "controls" not in result
     with pytest.raises(ValueError, match="method"):
         refit.fit(None, clip, [None], method="missing")
+
+
+def test_wrist_evidence_removes_other_joint_explanations(refit):
+    # The elbow can explain the entire first component of the wrist motion.
+    jac = np.zeros((3, 10))
+    jac[:, 2] = [2, 0, 0]
+    jac[:, 3] = [12, 3, 4]
+    assert refit.wrist_information(jac.T @ jac) == pytest.approx(25)
+    jac[:, 3] = [100, 0, 0]
+    assert refit.wrist_information(jac.T @ jac) == pytest.approx(0)
+    assert refit.wrist_information(np.zeros((10, 10))) == 0
+
+
+@pytest.mark.parametrize("method", ["adaptive", "pooled", "jerk"])
+@pytest.mark.parametrize("n", [1, 2, 3, 4, 10])
+def test_wrist_prior_is_symmetric_nonnegative_and_time_reversible(refit, method, n):
+    info = np.linspace(0, 2000, n)
+    h = refit.wrist_penalty(info, method)
+    assert h.shape == (n, n)
+    np.testing.assert_allclose(h, h.T, atol=1e-10)
+    np.testing.assert_allclose(h, refit.wrist_penalty(info[::-1], method)[::-1, ::-1], atol=1e-10)
+    assert np.linalg.eigvalsh(h).min() >= -1e-10
+    np.testing.assert_allclose(h @ (0.25 + 0.1 * np.arange(n)), 0, atol=1e-10)
+
+
+def test_pooled_control_preserves_total_weight_and_removes_location(refit):
+    info = [1000, 0, 100, 1000, 1000]
+    a = refit.wrist_penalty(info, "adaptive")
+    b = refit.wrist_penalty(info, "pooled")
+    assert a[0, 0] == 20
+    assert a[-1, -1] < 2
+    assert b[0, 0] == b[-1, -1]
+    assert np.trace(a) == pytest.approx(np.trace(b))
+
+
+def test_information_free_pass_matches_steady(refit, monkeypatch):
+    def quadratic(rig, target, q, scale):
+        return 30 * np.eye(10), 30 * (q - target), 0
+
+    monkeypatch.setattr(refit, "step", quadratic)
+    q = np.tile((refit.LOW + refit.HIGH) / 2, (6, 1))
+    targets = q.copy()
+    targets[3, 3] = 0.2
+    active = list(range(10))
+    prior = refit.wrist_penalty(np.zeros(len(q)), "adaptive")
+    adaptive = refit.limited(None, targets, q, active, wrist=prior)
+    fixed = refit.limited(None, targets, q, active, wrist=20)
+    np.testing.assert_allclose(adaptive, fixed, atol=1e-10)
+
+
+def test_jerk_does_not_penalize_constant_acceleration_beyond_unit_prior(refit):
+    q = np.arange(7, dtype=float) ** 2
+    delta = refit.wrist_penalty(np.zeros(len(q)), "jerk")
+    assert q @ delta @ q == pytest.approx(np.sum(np.diff(q, n=2) ** 2))
+
+
+def test_jerk_control_spreads_identical_weight_evenly(refit):
+    from probe_jerk_control import pooled_jerk
+
+    info = [1000, 0, 100, 1000, 1000, 1000]
+    local = refit.wrist_penalty(info, "jerk")
+    flat = pooled_jerk(info)
+    assert np.trace(local) == pytest.approx(np.trace(flat))
+    assert local[0, 0] > local[-1, -1]
+    assert flat[0, 0] == flat[-1, -1]
+    for length in (1, 2, 3, 5):
+        constant = [75] * length
+        np.testing.assert_allclose(pooled_jerk(constant), refit.wrist_penalty(constant, "jerk"))

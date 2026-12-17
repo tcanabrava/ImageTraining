@@ -4,7 +4,32 @@ import numpy as np
 from elbow_fit import outline_cost, polish
 from skeleton_fit import Rig, Target, trajectory, step, LOW, HIGH
 
-METHODS = ("joint", "uniform", "steady", "arm", "smoother")
+METHODS = ("joint", "uniform", "steady", "arm", "smoother", "adaptive", "jerk")
+
+
+def wrist_information(matrix):
+    """Residual squared contour sensitivity to wrist roll after fitting other angles."""
+    other = np.arange(len(matrix)) != 3
+    coupling = matrix[other, 3]
+    rest = matrix[np.ix_(other, other)]
+    # Schur complement. Some other bones can be entirely inside the silhouette.
+    fitted = np.linalg.lstsq(rest, coupling, rcond=None)[0]
+    return max(0.0, float(matrix[3, 3] - coupling @ fitted))
+
+
+def wrist_penalty(information, method):
+    """Penalize changes in angular velocity or acceleration around weak observations."""
+    info = np.asarray(information, dtype=float)
+    weak = 1 / (1 + (info / 100) ** 2)
+    d2 = np.diff(np.eye(len(info)), n=2, axis=0)
+    if method == "jerk":
+        d3 = np.diff(d2, axis=0)
+        weights = 5 * (weak[1:-2] + weak[2:-1]) / 2
+        return d2.T @ d2 + (d3.T * weights) @ d3
+    weights = 1 + 19 * weak[1:-1]
+    if method == "pooled" and weights.size:
+        weights.fill(weights.mean())
+    return (d2.T * weights) @ d2
 
 
 def intervals(flagged, changed):
@@ -30,7 +55,7 @@ def bridge(rig, targets, angles, bounds):
     return proposal if cost(proposal) < cost(angles) else angles
 
 
-def fit(surface, clip, frames, *, controls=False, steady=False, method=None):
+def fit(surface, clip, frames, *, controls=False, steady=False, method=None, compare=False):
     """Start from the shoulder track. Keep camera, proportions and bone lengths fixed."""
     if method is not None and (controls or steady or method not in METHODS):
         raise ValueError("Select one refit method or run the benchmark controls")
@@ -44,7 +69,13 @@ def fit(surface, clip, frames, *, controls=False, steady=False, method=None):
     bounds = list(intervals(clip["flagged"], track["changed"]))
     seed = bridge(rig, targets, start, bounds)
 
+    information = None
+    if compare or method in ("adaptive", "jerk"):
+        information = [wrist_information(step(rig, t, p, 1.2)[0]) for t, p in zip(targets, seed, strict=True)]
+
     def refine(name):
+        if name in ("adaptive", "pooled", "jerk"):
+            return limited(rig, targets, seed, list(range(10)), wrist=wrist_penalty(information, name))
         if name == "joint":
             return trajectory(rig, targets, seed)
         width = 4 if name in ("arm", "smoother") else 10
@@ -55,7 +86,11 @@ def fit(surface, clip, frames, *, controls=False, steady=False, method=None):
     result = dict(
         angles=joint.tolist(), guides=rig.guide(joint).tolist(), bridged=bounds if seed is not start else []
     )
-    if controls and steady:
+    if information is not None:
+        result["wrist_information"] = information
+    if compare:
+        result["controls"] = {k: rig.guide(refine(k)).tolist() for k in compare if k != method}
+    elif controls and steady:
         result["controls"] = dict(bridge=rig.guide(seed).tolist())
     elif controls:
         direct = trajectory(rig, targets, start) if seed is not start else joint
@@ -75,7 +110,12 @@ def limited(rig, targets, initial, active, *, wrist=0.2):
     q = initial.copy()
     n, width = len(q), len(active)
     d2 = np.diff(np.eye(n), n=2, axis=0)
-    prior = np.kron(d2.T @ d2, np.diag([wrist if j == 3 else 1.0 for j in active]))
+    if np.ndim(wrist) == 2:
+        prior = np.kron(d2.T @ d2, np.eye(width))
+        k = slice(active.index(3), None, width)
+        prior[k, k] = wrist
+    else:
+        prior = np.kron(d2.T @ d2, np.diag([wrist if j == 3 else 1.0 for j in active]))
     for i in range(24):
         h = prior * max(5, 1000 * 0.75**i)
         g = h @ q[:, active].ravel()
@@ -118,7 +158,7 @@ if __name__ == "__main__":
         "--method",
         choices=METHODS,
         default="joint",
-        help="Whole body (joint, uniform, steady) or arm only (arm, smoother)",
+        help="Whole body (joint, uniform, steady, adaptive, jerk) or arm only (arm, smoother)",
     )
     choice.add_argument(
         "--steady", action="store_const", const="steady", dest="method", help="Alias for --method steady"

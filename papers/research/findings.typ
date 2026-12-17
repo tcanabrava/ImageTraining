@@ -9,16 +9,17 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the joint refit study.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the adaptive wrist study.]
 ]
 
 = Summary
 
-*Latest result.* On the same 1,440 rebuilt weapon layers, the earlier
-gap correction eliminated 72 misses but averaged only 31.06% visible
-IoU on those layers. Refitting the skeleton raised their mean to 88.87%
-and the full set from 80.00% to 87.43%. See @joint-refit for the
-trade-off between wrist stability and genuine reversals.
+*Latest result.* Nine wrist rotations gave identical body silhouettes
+in a controlled Blender pose. On eight new clips, applying extra
+smoothing where the wrist was hard to see raised mean visible IoU
+from 75.86% to 77.04% but increased direction error. A constant
+weight chosen per clip reached 78.26%. See @adaptive-wrist for
+the difference between gradual turns and sharp reversals.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2153,6 +2154,55 @@ where direction error rose from 0.75° to 8.18°. The new clips used
 one synthetic body, two cameras and two weapons. None contained a
 qualifying gap. These results leave the gap rule exploratory.
 See `docs/JOINT_REFIT.md` for the matched controls and limitations.
+
+#pagebreak(weak: true)
+
+== Does the silhouette show the wrist turning? <adaptive-wrist>
+
+*Controlled rotation.* In the previous rising motion we held six
+poses fixed and rotated only the wrist. For frame 7, all nine rotations
+from −0.4 to +0.4 radians produced identical body alpha. At the two
+extremes the projected sword directions differed by 34.49° and the
+full sword masks overlapped at just 10.52% IoU.
+
+*Measuring ambiguity.* At each initial pose, estimate how much wrist
+rotation moves the outline. Discount movement that other joints could
+also explain. The table compares this remaining sensitivity with the
+number of pixels that changed between the two extreme rolls.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto, auto),
+  [Rising motion, frame], [5], [6], [7], [8], [9], [10],
+  [Changed alpha pixels], [92], [36], [0], [7], [60], [91],
+  [Estimated sensitivity], [588.7], [38.4], [0.0], [1.3], [32.2], [464.8],
+)
+
+Across 144 saved clips, 676 of the 2,160 frame positions had sensitivity
+below 100. Their mean direction error with the middle wrist penalty was
+2.24° versus 0.30° elsewhere. The threshold was chosen after inspecting
+the rising motion and depends on resolution and sampling.
+
+*New test.* Two new body profiles performed a gradual turn and a sharp
+wrist flick with otherwise identical joint motion. Two views, two designs
+and 15 frames per clip gave 240 layers. All methods kept the same
+body calibration, renderer and visibility model. None missed a layer.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Wrist constraint], [Glide], [Flick], [All], [Direction error],
+  [Fixed acceleration penalty], [80.47%], [71.25%], [75.86%], [1.98°],
+  [Increase where sensitivity is low], [83.72%], [70.36%], [77.04%], [2.11°],
+  [Same total spread evenly], [86.70%], [69.83%], [78.26%], [1.96°],
+  [Add local jerk penalty], [84.25%], [71.12%], [77.69%], [1.85°],
+)
+
+*Interpretation.* Low sensitivity warns of an unreliable angle.
+It cannot distinguish a hidden reversal from a steady turn. In the
+primary comparison four clip means improved and four worsened.
+A penalty on changes in acceleration preserved more of the flick
+and gave the lowest direction error. Differences here depend on
+only two motions with shared arm paths. The original default stays
+in place. See `docs/ADAPTIVE_WRIST.md` for the controls and replays.
 
 #pagebreak(weak: true)
 

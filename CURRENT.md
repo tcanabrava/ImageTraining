@@ -215,6 +215,14 @@ Use `scripts/joint_refit.py` with the original ordered body masks. Its
 wrist smoothing. Two alternatives, `arm` and `smoother`, hold the torso,
 other arm and stride fixed. Pass the same method to the projector.
 
+Two [adaptive wrist options](docs/ADAPTIVE_WRIST.md) first estimate how
+much the outline would change if the wrist turned. The solver discounts
+changes that other joints could also explain. Where little evidence
+remains, `adaptive` increases the penalty on changes in wrist velocity.
+`jerk` instead penalizes changes in acceleration there, leaving more
+room for the wrist to turn around. Both keep all ten angles free and
+save the per-frame sensitivity in the track.
+
 ### Optional solid sword and axe projection
 
 The [weapon projector](docs/DEPTH.md) uses the fitted palm to rotate a
