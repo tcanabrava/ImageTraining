@@ -1,0 +1,156 @@
+{
+  "script": "cbe3d7e2d632a113b7b41c9a381b8ab1272908a97d0dc4e7274ce53a510798a2",
+  "elbow": {
+    "predictions": "324e3aa3d06c022f43f16cb5be021e6e480e569ea0e67afe99580d1a40882f32",
+    "priors": "9ee5c416800828234046883d10ee6bb2b4b742702a80587805847a459282d90a",
+    "frames": "641df09e5bf05b9800dec516b5eca35ebbabba3cf6fa27d30769df35230ff153",
+    "scores": {
+      "affine": {
+        "visible": 0.6080287329616583,
+        "amodal": 0.619434669763648,
+        "zero": 14,
+        "below_10": 78
+      },
+      "prior": {
+        "visible": 0.6566407521207099,
+        "amodal": 0.6780834511718942,
+        "zero": 17,
+        "below_10": 80
+      },
+      "solid": {
+        "visible": 0.7337322764537494,
+        "amodal": 0.7518732657407646,
+        "zero": 19,
+        "below_10": 81
+      }
+    },
+    "paired": {
+      "clips": {
+        "n": 32,
+        "better": 32,
+        "worse": 0,
+        "mean": 0.07709152433303944,
+        "worst": [
+          "fresh-1",
+          "oblique",
+          "thrust"
+        ],
+        "change": 0.013260653349970055
+      },
+      "frames": {
+        "n": 480,
+        "better": 440,
+        "worse": 35,
+        "mean": 0.07709152433303944,
+        "worst": [
+          "fresh-0",
+          "oblique",
+          "parry-0"
+        ],
+        "change": -0.042689511346036324
+      }
+    }
+  },
+  "shoulder": {
+    "predictions": "afdaa9f55bdb041b1e00a9ce53636c6594688f4503c58e18976519e3bac53ae0",
+    "priors": "3917e213bd35719195bf9e97ee546c2fd3ad99fe604acb440e5f5984f6c76ee1",
+    "frames": "8638fff50651fd137e9eea4c5880e512bab15e83a0cfcda39a931674e2d305e0",
+    "scores": {
+      "affine": {
+        "visible": 0.6307411032452208,
+        "amodal": 0.6414484433639991,
+        "zero": 24,
+        "below_10": 25
+      },
+      "prior": {
+        "visible": 0.683180634390094,
+        "amodal": 0.7123436962009948,
+        "zero": 24,
+        "below_10": 25
+      },
+      "solid": {
+        "visible": 0.7612077936286012,
+        "amodal": 0.7872666679581908,
+        "zero": 24,
+        "below_10": 25
+      }
+    },
+    "paired": {
+      "clips": {
+        "n": 16,
+        "better": 16,
+        "worse": 0,
+        "mean": 0.07802715923850714,
+        "worst": [
+          "fresh-3",
+          "left",
+          "lunge"
+        ],
+        "change": 0.018512602289497367
+      },
+      "frames": {
+        "n": 240,
+        "better": 194,
+        "worse": 34,
+        "mean": 0.07802715923850714,
+        "worst": [
+          "fresh-2",
+          "left",
+          "lunge-12"
+        ],
+        "change": -0.029337967148451577
+      }
+    }
+  },
+  "designs": {
+    "predictions": "3913fc56fbc588c8b43231bb22c68e6aaf4dfa5517fefc98bd2e8c93ba8e39eb",
+    "priors": "b34687d432dcba63049511408b2e1af905ae4c4cad07fc591e2babdc8f91bbac",
+    "frames": "34e69f957c76d36b5fa6e7be573d09a680a9ddaf7e730198805960c04672500a",
+    "scores": {
+      "affine": {
+        "visible": 0.651482414157802,
+        "amodal": 0.6591227198407329,
+        "zero": 72,
+        "below_10": 72
+      },
+      "prior": {
+        "visible": 0.6970035395678938,
+        "amodal": 0.7264259455493278,
+        "zero": 72,
+        "below_10": 72
+      },
+      "solid": {
+        "visible": 0.7885428014340113,
+        "amodal": 0.8127905457110088,
+        "zero": 72,
+        "below_10": 72
+      }
+    },
+    "paired": {
+      "clips": {
+        "n": 16,
+        "better": 16,
+        "worse": 0,
+        "mean": 0.09153926186611754,
+        "worst": [
+          "fresh-3",
+          "left",
+          "lunge"
+        ],
+        "change": 0.022390925984019733
+      },
+      "frames": {
+        "n": 240,
+        "better": 194,
+        "worse": 34,
+        "mean": 0.09153926186611754,
+        "worst": [
+          "fresh-3",
+          "left",
+          "lunge-9"
+        ],
+        "change": -0.04535658594798544
+      }
+    }
+  }
+}

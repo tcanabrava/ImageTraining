@@ -49,6 +49,8 @@ The [MakeHuman reconstruction study](docs/SKELETON.md) fits a moving skeleton to
 
 The [elbow and shoulder study](docs/ELBOW.md) tries several arm poses when the hand disappears into the body outline. On a separate 480-layer test, retrying the shoulder raised visible IoU from 53.46% to 63.07% over the local elbow search and reduced misses from 82 to 24.
 
+The [solid weapon study](docs/DEPTH.md) fits a sword or axe to one neutral image and projects it with the moving palm. At identical estimated poses, mean visible IoU improved from 65.15% to 78.85% across six additional Blender designs. Both renderers missed the same 72 layers.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the elbow and shoulder experiments.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the solid weapon projection study.]
 ]
 
 = Summary
 
-*Latest result.* Searching multiple elbow bends reduced misses from
-63 to 13 on four new motions. On two additional motions, retrying the
-shoulder improved visible IoU from 53.46% to 63.07% and reduced
-misses from 82 to 24. See @elbow.
+*Latest result.* With the same estimated hand motion, fitting a solid
+weapon raised visible IoU from 65.15% to 78.85% across six additional
+Blender designs. Both projections missed the same 72 layers. See
+@elbow for pose estimation and @weapon-depth for projection.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -1977,6 +1977,61 @@ below 10%. See `docs/ELBOW.md` for the controls and limitations.
 
 #pagebreak(weak: true)
 
+== How much does thickness matter? <weapon-depth>
+
+The guard, grip and blade turn together but have different thicknesses.
+One affine warp applies the same width correction to all three. We froze
+the palm motion from @elbow and changed how the weapon is projected.
+The visibility model, thresholds and reference images stayed fixed.
+
+*Reconstruction.* Start with a grip and a length mark on one neutral
+weapon layer. Scale a sword or axe template from the fitted camera and
+a nominal 30 mm handle. Match the projected contours in both directions,
+adjusting the dimensions of each part. Rotate the fitted sections with
+the moving palm and draw the nearest visible triangle at each sample.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Estimated poses], [Layers], [Affine], [Start], [Fitted], [Misses],
+  [Elbow sequence], [960], [60.80%], [65.66%], [73.37%], [14 → 19],
+  [Shoulder retry], [480], [63.07%], [68.32%], [76.12%], [24 → 24],
+  [Six more designs], [1,440], [65.15%], [69.70%], [78.85%], [72 → 72],
+)
+
+Values are mean visible mask IoU. Start selects the better of two
+unoptimized solids by neutral silhouette overlap. Misses compare
+affine with fitted. The last two rows share 240 body frames. The six
+designs repeat the same 12 failed hand poses, accounting for 72 misses.
+
+*Where the gains come from.* On the six additional weapons, fitting
+dimensions added 9.15 points over template selection. Flattening the
+fitted solid at projection gave only 46.62%. Refitting with zero
+thickness gave 54.09%. On 312 nearly edge-on layers, the full solid
+improved visible IoU from 62.37% to 80.23% over affine. All six design
+averages and all 16 clip averages improved.
+
+*Failure cases.* The elbow sequence improved in all 32 clip averages.
+One miss recovered and six layers with less than 1.7% overlap went
+to zero. With the later shoulder retry on these same four motions,
+affine and solid reached 66.42% and 81.06% with zero misses. Layers
+below 10% rose from one to three. On the separate lunge and return
+motions, bridging the known shoulder gap gave 79.70% on the six designs
+with zero misses. That correction was chosen after seeing the gap.
+
+*Diagnostic.* Using Blender's true target grip and axes gave 93.32%
+with the fitted solid on the four earlier motions. The exact relative
+rig projection gave 72.95% with affine. Providing actual target artwork
+to the visibility model gave 95.69%. These checks isolate sources of
+error and require information unavailable during ordinary inference.
+
+*Limits.* The category priors reflect knowledge of the Blender generator.
+The fitter uses precise neutral marks, one image and a compatible rig.
+The scores cover silhouettes only. Unseen surface colors are estimated
+from nearby opaque pixels. See `docs/DEPTH.md` for the protocol and
+per-design results.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -2163,8 +2218,9 @@ unreliable, so they must not enter any test set.
 = Open questions
 
 *Palm placement.* Will the arm search in @elbow transfer to a second
-rig? Can multiple views of a design preserve details that disappear
-when the weapon turns edge-on? Measure placement and warping separately.
+rig? How robust is @weapon-depth to hand-marked references and unfamiliar
+shapes? Measure color fidelity on newly visible surfaces separately
+from silhouette overlap.
 
 *Data and representation*
 

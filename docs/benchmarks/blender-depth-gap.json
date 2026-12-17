@@ -1,0 +1,134 @@
+{
+  "guides": "cd8635343069a7d13fdff573d86357a6c51c345c903c1cafa6dbdb8de8528530",
+  "exploratory": true,
+  "script": "4af0dfe520a151a988c50deef507339f521c8c011373ca0c9f55c49d151c8ba6",
+  "gap": {
+    "trial": "746170f5fe2675b0d21f71638c9197a217e505e972766b581f21b933ed702be0",
+    "exploratory": true,
+    "source": "6bd41bb231916a0f55d3dfb349a698ab06619c9cececa14d93dc0c2da007c374"
+  },
+  "tracks": "ec19459f83b14bd0b93407d8b2b48d070a21980292ed15436363bf5a5041bcf3",
+  "replay": {
+    "layers": 120,
+    "changed": 0,
+    "visible_delta": 0.0
+  },
+  "shoulder": {
+    "frames": "e86431e1f1c426338a8adb21b74357b24d78b35ee28a599882761178856c3898",
+    "original": "afdaa9f55bdb041b1e00a9ce53636c6594688f4503c58e18976519e3bac53ae0",
+    "layers": 480,
+    "scores": {
+      "affine": {
+        "visible": 0.6364820605036318,
+        "amodal": 0.6490262243015604,
+        "zero": 0,
+        "below_10": 5
+      },
+      "planar": {
+        "visible": 0.5371171726489958,
+        "amodal": 0.5429217496811799,
+        "zero": 0,
+        "below_10": 28
+      },
+      "flattened": {
+        "visible": 0.4723688824624321,
+        "amodal": 0.4648499874411664,
+        "zero": 1,
+        "below_10": 53
+      },
+      "solid": {
+        "visible": 0.7657211188955362,
+        "amodal": 0.7941681298152242,
+        "zero": 0,
+        "below_10": 4
+      }
+    },
+    "paired": {
+      "clips": {
+        "n": 16,
+        "better": 16,
+        "worse": 0,
+        "mean": 0.1292390583919044,
+        "worst": [
+          "fresh-0",
+          "left",
+          "lunge"
+        ],
+        "change": 0.03836469045364984
+      },
+      "frames": {
+        "n": 240,
+        "better": 225,
+        "worse": 15,
+        "mean": 0.1292390583919044,
+        "worst": [
+          "fresh-1",
+          "left",
+          "lunge-5"
+        ],
+        "change": -0.02344676550467984
+      },
+      "rescued": 0,
+      "new_misses": 0
+    }
+  },
+  "designs": {
+    "frames": "bba3ce35b3eae5cad6155330d9ac5653135193c113c2b46c9dc0ade3bcd590c2",
+    "original": "3913fc56fbc588c8b43231bb22c68e6aaf4dfa5517fefc98bd2e8c93ba8e39eb",
+    "layers": 1440,
+    "scores": {
+      "affine": {
+        "visible": 0.660343999382744,
+        "amodal": 0.6694066538965787,
+        "zero": 0,
+        "below_10": 5
+      },
+      "planar": {
+        "visible": 0.5488508254369334,
+        "amodal": 0.5506442487646485,
+        "zero": 0,
+        "below_10": 85
+      },
+      "flattened": {
+        "visible": 0.4714652149469691,
+        "amodal": 0.45919936108125775,
+        "zero": 7,
+        "below_10": 144
+      },
+      "solid": {
+        "visible": 0.7970021288557368,
+        "amodal": 0.8229251469821548,
+        "zero": 0,
+        "below_10": 4
+      }
+    },
+    "paired": {
+      "clips": {
+        "n": 16,
+        "better": 16,
+        "worse": 0,
+        "mean": 0.1366581294729928,
+        "worst": [
+          "fresh-3",
+          "left",
+          "lunge"
+        ],
+        "change": 0.05494151085077406
+      },
+      "frames": {
+        "n": 240,
+        "better": 239,
+        "worse": 1,
+        "mean": 0.1366581294729928,
+        "worst": [
+          "fresh-0",
+          "right",
+          "lunge-1"
+        ],
+        "change": -5.791522943863573e-05
+      },
+      "rescued": 0,
+      "new_misses": 0
+    }
+  }
+}

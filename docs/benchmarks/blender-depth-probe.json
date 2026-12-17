@@ -1,0 +1,169 @@
+{
+  "script": "a073347fdae881cf07069969d2f7438c416c0836e0367094d10f05be36d1b0bd",
+  "hashes": {
+    "runs/blender-depth/elbow/predictions.json": "324e3aa3d06c022f43f16cb5be021e6e480e569ea0e67afe99580d1a40882f32",
+    "runs/blender-depth/elbow/frames.json": "670efb64746e3de7d4cd6c8b00364da1170ae22ea2f86da9d59bbfbb624163cd",
+    "runs/blender-elbow/reserved-shoulder.json": "bc133fed9575022fa6f785111f9dff97f61232e50840513498eb3ad464bc242f",
+    "runs/blender-elbow/reserved-shoulder/all.json": "94b1c18a8d20b770a7fbb55e65c04a2e61ef66b82ba4cd8fe915a2428272ea71",
+    "runs/blender-elbow/diagnostic.json": "770a4892f865f81aff10bca719d0655ee413ccc0bb7c11e00c63ac915766d512",
+    "/home/tcanabrava/Projects/ImageTraining/scripts/weapon_depth.py": "e80d0d83ea31e37ee9d23b16939c2a002b54c2a8f4be18835c2b69842698c85e",
+    "runs/mpfb-equipment-fitting-full/equipment-fit.pt": "0b6bd63a41f4c8ceb12e3f8848975d77b4c460bcd7222757bee1d1f7ad1605b8"
+  },
+  "frames": "e608f5711b63445d190ed0b5ac1308a8517c7b448d8c3f4b1a7fec9d647dc0a7",
+  "scores": {
+    "affine": {
+      "visible": 0.6080287329616583,
+      "amodal": 0.619434669763648,
+      "zero": 14,
+      "below_10": 78
+    },
+    "solid": {
+      "visible": 0.7337322764537494,
+      "amodal": 0.7518732657407646,
+      "zero": 19,
+      "below_10": 81
+    },
+    "retry_affine": {
+      "visible": 0.6642159650342601,
+      "amodal": 0.6773629615780029,
+      "zero": 0,
+      "below_10": 1
+    },
+    "retry_solid": {
+      "visible": 0.8106017119252197,
+      "amodal": 0.8301506234578846,
+      "zero": 0,
+      "below_10": 3
+    },
+    "true_affine": {
+      "visible": 0.729463966619829,
+      "amodal": 0.7420426792131206,
+      "zero": 0,
+      "below_10": 0
+    },
+    "true_solid": {
+      "visible": 0.9331809879865327,
+      "amodal": 0.9585932303251664,
+      "zero": 0,
+      "below_10": 0
+    }
+  },
+  "pairs": {
+    "affine": {
+      "clips": {
+        "n": 32,
+        "better": 32,
+        "worse": 0,
+        "mean": 0.1257035434920912,
+        "worst": [
+          "fresh-1",
+          "oblique",
+          "thrust"
+        ],
+        "change": 0.015730001932919905
+      },
+      "frames": {
+        "n": 480,
+        "better": 420,
+        "worse": 56,
+        "mean": 0.12570354349209117,
+        "worst": [
+          "fresh-1",
+          "oblique",
+          "feint-13"
+        ],
+        "change": -0.06992629931219445
+      }
+    },
+    "retry_affine": {
+      "clips": {
+        "n": 32,
+        "better": 32,
+        "worse": 0,
+        "mean": 0.1463857468909596,
+        "worst": [
+          "fresh-3",
+          "oblique",
+          "thrust"
+        ],
+        "change": 0.05672389790595431
+      },
+      "frames": {
+        "n": 480,
+        "better": 461,
+        "worse": 19,
+        "mean": 0.1463857468909596,
+        "worst": [
+          "fresh-1",
+          "oblique",
+          "thrust-7"
+        ],
+        "change": -0.03381383214238575
+      }
+    },
+    "true_affine": {
+      "clips": {
+        "n": 32,
+        "better": 32,
+        "worse": 0,
+        "mean": 0.20371702136670367,
+        "worst": [
+          "fresh-0",
+          "front",
+          "thrust"
+        ],
+        "change": 0.13367269813229676
+      },
+      "frames": {
+        "n": 480,
+        "better": 474,
+        "worse": 6,
+        "mean": 0.20371702136670367,
+        "worst": [
+          "fresh-1",
+          "front",
+          "parry-13"
+        ],
+        "change": -0.01282000734322325
+      }
+    }
+  },
+  "added_misses": [
+    {
+      "folder": "fresh-0/oblique/thrust-12/tapered-longsword",
+      "retry_grip_px": 0.09110835832217228,
+      "before": 0.01624049758120249,
+      "retry": 0.9432943294329433
+    },
+    {
+      "folder": "fresh-1/oblique/thrust-12/tapered-longsword",
+      "retry_grip_px": 0.15177121175200642,
+      "before": 0.005156411137848058,
+      "retry": 0.9105125977410947
+    },
+    {
+      "folder": "fresh-1/oblique/thrust-12/double-crescent-axe",
+      "retry_grip_px": 0.15177121175200642,
+      "before": 0.00026616981634282674,
+      "retry": 0.9232895646164478
+    },
+    {
+      "folder": "fresh-3/oblique/thrust-7/tapered-longsword",
+      "retry_grip_px": 6.6410736578441645,
+      "before": 0.015535097813578827,
+      "retry": 0.09553670232386573
+    },
+    {
+      "folder": "fresh-3/oblique/thrust-11/double-crescent-axe",
+      "retry_grip_px": 2.5107576646342875,
+      "before": 0.005413038361967522,
+      "retry": 0.7428851815505397
+    },
+    {
+      "folder": "fresh-3/oblique/parry-1/tapered-longsword",
+      "retry_grip_px": 0.3920891722567233,
+      "before": 0.004914004914004914,
+      "retry": 0.8711502199874293
+    }
+  ]
+}

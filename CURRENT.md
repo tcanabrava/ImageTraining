@@ -200,6 +200,22 @@ fits poorly compared with the rest of the clip. It retries the shoulder
 from several angles, keeps a clear improvement and refines the clip again.
 Use `scripts/fit_elbow.py` for a single compatible clip.
 
+### Optional solid sword and axe projection
+
+The [weapon projector](docs/DEPTH.md) uses the fitted palm to rotate a
+small 3D model. It starts with a handle and either a blade with a guard
+or an axe head with one or two cutting edges. The neutral grip and axis
+marks set position and scale. The solver adjusts the sections of the
+model until its projected outline matches the neutral equipment alpha.
+A prior on handle diameter helps estimate thickness where the outline
+alone is ambiguous.
+
+Each part keeps its own thickness as the wrist turns. A depth buffer
+selects the nearest surface where parts overlap. Colors come from the
+neutral image, extending the nearest opaque color onto unseen surfaces.
+The separate body visibility pass can then hide the handle under the
+hand. Use `scripts/project_weapon.py` with a saved clip fit.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

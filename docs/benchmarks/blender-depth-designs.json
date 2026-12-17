@@ -1,0 +1,651 @@
+{
+  "policy": {
+    "solver": "e80d0d83ea31e37ee9d23b16939c2a002b54c2a8f4be18835c2b69842698c85e",
+    "raster": "9d4e9041279fe2d08088600d0dba868553a71b664492c9e2f73969168d00bbc0",
+    "script": "17699f56ea7fe17e8f134275ba99e42c48abe2ea59ceb598d1d95aa7173d6607",
+    "visibility": "0b6bd63a41f4c8ceb12e3f8848975d77b4c460bcd7222757bee1d1f7ad1605b8",
+    "manifest": "897d642882405186219a96ff4ab65df6ba21fa47ab1b81d9b677749dfb68ac25",
+    "baseline": "6bd41bb231916a0f55d3dfb349a698ab06619c9cececa14d93dc0c2da007c374",
+    "pose": "shoulder",
+    "verified_body_masks": 248
+  },
+  "predictions": "3913fc56fbc588c8b43231bb22c68e6aaf4dfa5517fefc98bd2e8c93ba8e39eb",
+  "frames": "abd7bad67bb6dc96cf9e60b387aa995207d95b1dc0b519c202443f015e36872c",
+  "layers": 1440,
+  "scores": {
+    "affine": {
+      "visible": 0.651482414157802,
+      "amodal": 0.6591227198407329,
+      "zero": 72,
+      "below_10": 72
+    },
+    "planar": {
+      "visible": 0.5409120765851912,
+      "amodal": 0.541687431168718,
+      "zero": 72,
+      "below_10": 149
+    },
+    "flattened": {
+      "visible": 0.4661817784319001,
+      "amodal": 0.45335120094172604,
+      "zero": 76,
+      "below_10": 199
+    },
+    "solid": {
+      "visible": 0.7885428014340113,
+      "amodal": 0.8127905457110088,
+      "zero": 72,
+      "below_10": 72
+    }
+  },
+  "groups": {
+    "sword": {
+      "layers": 720,
+      "scores": {
+        "affine": {
+          "visible": 0.6776154299890184,
+          "amodal": 0.6822093230543543,
+          "zero": 36,
+          "below_10": 36
+        },
+        "planar": {
+          "visible": 0.5550515082411099,
+          "amodal": 0.5553646304681409,
+          "zero": 36,
+          "below_10": 69
+        },
+        "flattened": {
+          "visible": 0.509283785924683,
+          "amodal": 0.4956340788172672,
+          "zero": 39,
+          "below_10": 80
+        },
+        "solid": {
+          "visible": 0.7862467581424308,
+          "amodal": 0.8090639959485589,
+          "zero": 36,
+          "below_10": 36
+        }
+      }
+    },
+    "arming-sword": {
+      "layers": 240,
+      "scores": {
+        "affine": {
+          "visible": 0.6513803809078549,
+          "amodal": 0.656848242218282,
+          "zero": 12,
+          "below_10": 12
+        },
+        "planar": {
+          "visible": 0.532076003054036,
+          "amodal": 0.5331374902173474,
+          "zero": 12,
+          "below_10": 24
+        },
+        "flattened": {
+          "visible": 0.46821829108694524,
+          "amodal": 0.45425061961636515,
+          "zero": 13,
+          "below_10": 31
+        },
+        "solid": {
+          "visible": 0.7861793961003737,
+          "amodal": 0.8112486696780824,
+          "zero": 12,
+          "below_10": 12
+        }
+      }
+    },
+    "left": {
+      "layers": 720,
+      "scores": {
+        "affine": {
+          "visible": 0.5743626164021719,
+          "amodal": 0.5902872381952168,
+          "zero": 72,
+          "below_10": 72
+        },
+        "planar": {
+          "visible": 0.46154452977738386,
+          "amodal": 0.4682395657608769,
+          "zero": 72,
+          "below_10": 128
+        },
+        "flattened": {
+          "visible": 0.41941938492791603,
+          "amodal": 0.411371322435463,
+          "zero": 76,
+          "below_10": 153
+        },
+        "solid": {
+          "visible": 0.6996764045919482,
+          "amodal": 0.7222752086170776,
+          "zero": 72,
+          "below_10": 72
+        }
+      }
+    },
+    "lunge": {
+      "layers": 720,
+      "scores": {
+        "affine": {
+          "visible": 0.5945600210038329,
+          "amodal": 0.6012182633977403,
+          "zero": 72,
+          "below_10": 72
+        },
+        "planar": {
+          "visible": 0.48262687306913327,
+          "amodal": 0.4825726720225705,
+          "zero": 72,
+          "below_10": 118
+        },
+        "flattened": {
+          "visible": 0.39539176641390084,
+          "amodal": 0.38463088867200157,
+          "zero": 76,
+          "below_10": 145
+        },
+        "solid": {
+          "visible": 0.7078846087538705,
+          "amodal": 0.7337223335582292,
+          "zero": 72,
+          "below_10": 72
+        }
+      }
+    },
+    "fresh-0": {
+      "layers": 360,
+      "scores": {
+        "affine": {
+          "visible": 0.6585032142611944,
+          "amodal": 0.6656383912632676,
+          "zero": 18,
+          "below_10": 18
+        },
+        "planar": {
+          "visible": 0.5472202222058868,
+          "amodal": 0.5481741043893192,
+          "zero": 18,
+          "below_10": 38
+        },
+        "flattened": {
+          "visible": 0.4734028292836943,
+          "amodal": 0.4612000545243352,
+          "zero": 18,
+          "below_10": 51
+        },
+        "solid": {
+          "visible": 0.7990509323811512,
+          "amodal": 0.8238690317008319,
+          "zero": 18,
+          "below_10": 18
+        }
+      }
+    },
+    "other": {
+      "layers": 1128,
+      "scores": {
+        "affine": {
+          "visible": 0.6591755163101863,
+          "amodal": 0.6670575930318422,
+          "zero": 72,
+          "below_10": 72
+        },
+        "planar": {
+          "visible": 0.6171147482122719,
+          "amodal": 0.6196072031292936,
+          "zero": 72,
+          "below_10": 72
+        },
+        "flattened": {
+          "visible": 0.5476274275232795,
+          "amodal": 0.5332358444322515,
+          "zero": 72,
+          "below_10": 72
+        },
+        "solid": {
+          "visible": 0.7847426758445512,
+          "amodal": 0.8067603493796142,
+          "zero": 72,
+          "below_10": 72
+        }
+      }
+    },
+    "leaf-sword": {
+      "layers": 240,
+      "scores": {
+        "affine": {
+          "visible": 0.6976686610797518,
+          "amodal": 0.7021859331304918,
+          "zero": 12,
+          "below_10": 12
+        },
+        "planar": {
+          "visible": 0.5706771563268599,
+          "amodal": 0.5718975916468106,
+          "zero": 12,
+          "below_10": 22
+        },
+        "flattened": {
+          "visible": 0.5368932524155908,
+          "amodal": 0.5249856292114486,
+          "zero": 13,
+          "below_10": 23
+        },
+        "solid": {
+          "visible": 0.7849126736943389,
+          "amodal": 0.8064326958291816,
+          "zero": 12,
+          "below_10": 12
+        }
+      }
+    },
+    "curved-falchion": {
+      "layers": 240,
+      "scores": {
+        "affine": {
+          "visible": 0.6837972479794482,
+          "amodal": 0.6875937938142892,
+          "zero": 12,
+          "below_10": 12
+        },
+        "planar": {
+          "visible": 0.5624013653424339,
+          "amodal": 0.5610588095402647,
+          "zero": 12,
+          "below_10": 23
+        },
+        "flattened": {
+          "visible": 0.5227398142715131,
+          "amodal": 0.5076659876239877,
+          "zero": 13,
+          "below_10": 26
+        },
+        "solid": {
+          "visible": 0.7876482046325798,
+          "amodal": 0.8095106223384129,
+          "zero": 12,
+          "below_10": 12
+        }
+      }
+    },
+    "axe": {
+      "layers": 720,
+      "scores": {
+        "affine": {
+          "visible": 0.6253493983265856,
+          "amodal": 0.6360361166271116,
+          "zero": 36,
+          "below_10": 36
+        },
+        "planar": {
+          "visible": 0.5267726449292724,
+          "amodal": 0.528010231869295,
+          "zero": 36,
+          "below_10": 80
+        },
+        "flattened": {
+          "visible": 0.42307977093911714,
+          "amodal": 0.4110683230661849,
+          "zero": 37,
+          "below_10": 119
+        },
+        "solid": {
+          "visible": 0.7908388447255918,
+          "amodal": 0.8165170954734587,
+          "zero": 36,
+          "below_10": 36
+        }
+      }
+    },
+    "bearded-axe": {
+      "layers": 240,
+      "scores": {
+        "affine": {
+          "visible": 0.6268638326004465,
+          "amodal": 0.6357726404178764,
+          "zero": 12,
+          "below_10": 12
+        },
+        "planar": {
+          "visible": 0.5260935342467388,
+          "amodal": 0.5261606204693317,
+          "zero": 12,
+          "below_10": 27
+        },
+        "flattened": {
+          "visible": 0.4186976595481049,
+          "amodal": 0.40726516562211873,
+          "zero": 12,
+          "below_10": 40
+        },
+        "solid": {
+          "visible": 0.7905030793196844,
+          "amodal": 0.8134582873174053,
+          "zero": 12,
+          "below_10": 12
+        }
+      }
+    },
+    "broad-axe": {
+      "layers": 240,
+      "scores": {
+        "affine": {
+          "visible": 0.6343052705436992,
+          "amodal": 0.6415516655317086,
+          "zero": 12,
+          "below_10": 12
+        },
+        "planar": {
+          "visible": 0.5474434684291425,
+          "amodal": 0.5457611175014271,
+          "zero": 12,
+          "below_10": 24
+        },
+        "flattened": {
+          "visible": 0.4422931258956032,
+          "amodal": 0.42966555479156754,
+          "zero": 12,
+          "below_10": 39
+        },
+        "solid": {
+          "visible": 0.7867669178948279,
+          "amodal": 0.8060297064201998,
+          "zero": 12,
+          "below_10": 12
+        }
+      }
+    },
+    "small-hatchet": {
+      "layers": 240,
+      "scores": {
+        "affine": {
+          "visible": 0.614879091835611,
+          "amodal": 0.6307840439317496,
+          "zero": 12,
+          "below_10": 12
+        },
+        "planar": {
+          "visible": 0.5067809321119363,
+          "amodal": 0.5121089576371263,
+          "zero": 12,
+          "below_10": 29
+        },
+        "flattened": {
+          "visible": 0.4082485273736433,
+          "amodal": 0.3962742487848685,
+          "zero": 13,
+          "below_10": 40
+        },
+        "solid": {
+          "visible": 0.7952465369622633,
+          "amodal": 0.830063292682771,
+          "zero": 12,
+          "below_10": 12
+        }
+      }
+    },
+    "edge": {
+      "layers": 312,
+      "scores": {
+        "affine": {
+          "visible": 0.6236688909914893,
+          "amodal": 0.6304351013805686,
+          "zero": 0,
+          "below_10": 0
+        },
+        "planar": {
+          "visible": 0.2654101099334381,
+          "amodal": 0.259977486388175,
+          "zero": 0,
+          "below_10": 77
+        },
+        "flattened": {
+          "visible": 0.17172443171691287,
+          "amodal": 0.16453748986059555,
+          "zero": 4,
+          "below_10": 127
+        },
+        "solid": {
+          "visible": 0.8022817170266752,
+          "amodal": 0.8345920247552818,
+          "zero": 0,
+          "below_10": 0
+        }
+      }
+    },
+    "return": {
+      "layers": 720,
+      "scores": {
+        "affine": {
+          "visible": 0.708404807311771,
+          "amodal": 0.7170271762837256,
+          "zero": 0,
+          "below_10": 0
+        },
+        "planar": {
+          "visible": 0.5991972801012492,
+          "amodal": 0.6008021903148654,
+          "zero": 0,
+          "below_10": 31
+        },
+        "flattened": {
+          "visible": 0.5369717904498994,
+          "amodal": 0.5220715132114505,
+          "zero": 0,
+          "below_10": 54
+        },
+        "solid": {
+          "visible": 0.8692009941141521,
+          "amodal": 0.8918587578637884,
+          "zero": 0,
+          "below_10": 0
+        }
+      }
+    },
+    "right": {
+      "layers": 720,
+      "scores": {
+        "affine": {
+          "visible": 0.728602211913432,
+          "amodal": 0.7279582014862491,
+          "zero": 0,
+          "below_10": 0
+        },
+        "planar": {
+          "visible": 0.6202796233929986,
+          "amodal": 0.615135296576559,
+          "zero": 0,
+          "below_10": 21
+        },
+        "flattened": {
+          "visible": 0.5129441719358842,
+          "amodal": 0.4953310794479891,
+          "zero": 0,
+          "below_10": 46
+        },
+        "solid": {
+          "visible": 0.8774091982760744,
+          "amodal": 0.9033058828049401,
+          "zero": 0,
+          "below_10": 0
+        }
+      }
+    },
+    "fresh-1": {
+      "layers": 360,
+      "scores": {
+        "affine": {
+          "visible": 0.6521241997656431,
+          "amodal": 0.6622340227512523,
+          "zero": 18,
+          "below_10": 18
+        },
+        "planar": {
+          "visible": 0.5416149349445951,
+          "amodal": 0.5437221116753536,
+          "zero": 18,
+          "below_10": 35
+        },
+        "flattened": {
+          "visible": 0.4695610423349126,
+          "amodal": 0.4562701985893308,
+          "zero": 22,
+          "below_10": 47
+        },
+        "solid": {
+          "visible": 0.7894292047866243,
+          "amodal": 0.8166158134086734,
+          "zero": 18,
+          "below_10": 18
+        }
+      }
+    },
+    "fresh-2": {
+      "layers": 360,
+      "scores": {
+        "affine": {
+          "visible": 0.6514366425815284,
+          "amodal": 0.6567178059663744,
+          "zero": 18,
+          "below_10": 18
+        },
+        "planar": {
+          "visible": 0.5411579337141424,
+          "amodal": 0.5403242090520964,
+          "zero": 18,
+          "below_10": 37
+        },
+        "flattened": {
+          "visible": 0.4617331735697902,
+          "amodal": 0.4496542871297219,
+          "zero": 18,
+          "below_10": 50
+        },
+        "solid": {
+          "visible": 0.7836528208631607,
+          "amodal": 0.8038541564102217,
+          "zero": 18,
+          "below_10": 18
+        }
+      }
+    },
+    "fresh-3": {
+      "layers": 360,
+      "scores": {
+        "affine": {
+          "visible": 0.6438656000228419,
+          "amodal": 0.6519006593820375,
+          "zero": 18,
+          "below_10": 18
+        },
+        "planar": {
+          "visible": 0.5336552154761406,
+          "amodal": 0.5345292995581026,
+          "zero": 18,
+          "below_10": 39
+        },
+        "flattened": {
+          "visible": 0.46003006853920336,
+          "amodal": 0.4462802635235163,
+          "zero": 18,
+          "below_10": 51
+        },
+        "solid": {
+          "visible": 0.7820382477051092,
+          "amodal": 0.8068231813243083,
+          "zero": 18,
+          "below_10": 18
+        }
+      }
+    }
+  },
+  "paired": {
+    "affine": {
+      "clips": {
+        "n": 16,
+        "better": 16,
+        "worse": 0,
+        "mean": 0.13706038727620937,
+        "worst": [
+          "fresh-3",
+          "left",
+          "lunge"
+        ],
+        "change": 0.055895523666316005
+      },
+      "frames": {
+        "n": 240,
+        "better": 227,
+        "worse": 1,
+        "mean": 0.13706038727620937,
+        "worst": [
+          "fresh-0",
+          "right",
+          "lunge-1"
+        ],
+        "change": -5.791522943863573e-05
+      },
+      "rescued": 0,
+      "new_misses": 0
+    },
+    "planar": {
+      "clips": {
+        "n": 16,
+        "better": 16,
+        "worse": 0,
+        "mean": 0.2476307248488201,
+        "worst": [
+          "fresh-3",
+          "left",
+          "lunge"
+        ],
+        "change": 0.14667071330160328
+      },
+      "frames": {
+        "n": 240,
+        "better": 228,
+        "worse": 0,
+        "mean": 0.2476307248488201,
+        "worst": [
+          "fresh-0",
+          "left",
+          "lunge-6"
+        ],
+        "change": 0.0
+      },
+      "rescued": 0,
+      "new_misses": 0
+    },
+    "flattened": {
+      "clips": {
+        "n": 16,
+        "better": 16,
+        "worse": 0,
+        "mean": 0.3223610230021112,
+        "worst": [
+          "fresh-3",
+          "left",
+          "lunge"
+        ],
+        "change": 0.21104863109607097
+      },
+      "frames": {
+        "n": 240,
+        "better": 228,
+        "worse": 0,
+        "mean": 0.3223610230021112,
+        "worst": [
+          "fresh-0",
+          "left",
+          "lunge-6"
+        ],
+        "change": 0.0
+      },
+      "rescued": 4,
+      "new_misses": 0
+    }
+  }
+}

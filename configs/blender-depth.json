@@ -1,0 +1,5 @@
+{
+  "base": "configs/blender-shoulder.json",
+  "designs": ["arming-sword", "leaf-sword", "curved-falchion", "bearded-axe", "broad-axe", "small-hatchet"],
+  "protocol": "Evaluate all six additional weapons on the fixed shoulder confirmation clips. Reuse frozen shoulder poses, one neutral RGBA reference and its two marks per design and camera. Compare mean visible and amodal IoU, misses and below 10%, by design and view. No target artwork, rig labels or cross-view input for reconstruction."
+}
