@@ -45,6 +45,8 @@ The [grip correction study](docs/PALM_GRIP.md) keeps the lookahead direction fix
 
 The [directional silhouette study](docs/PALM_RADIAL.md) tests local grip coordinates and wider outline samples. On two new arm paths, geometry missed 11 of 1,440 layers. All 11 came from two phases of one path. Both playback directions can agree on the wrong grip.
 
+The [MakeHuman reconstruction study](docs/SKELETON.md) fits a moving skeleton to body silhouettes. On the same hook and sweep clips, visible equipment IoU rose from 39.26% to 60.19%. On three older motions, mean IoU improved but severe failures increased.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

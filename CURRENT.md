@@ -177,6 +177,18 @@ stay fixed. Use `--method grip_residual` with `--style flat`. The
 It uses the estimated pose, neutral marks, outline coverage and motion
 in both playback directions. Both options take a single complete clip.
 
+### Optional MakeHuman reconstruction
+
+The [research solver](docs/SKELETON.md) fits a known skeleton to a
+neutral body silhouette and one ordered clip. It estimates the body
+proportions and camera, then rotates the joints to match each outline.
+A second pass fits all frames together, penalizing sudden changes in
+angular velocity. A variant also favors a relaxed wrist when its outline
+is ambiguous. The moving palm carries the grip and three attachment
+axes. Projecting them into the image gives the direction, length, width
+and shear for the two-mark equipment fit. This runs as a separate
+experiment on compatible Blender characters.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

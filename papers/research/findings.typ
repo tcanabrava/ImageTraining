@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the directional silhouette study.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the MakeHuman reconstruction study.]
 ]
 
 = Summary
 
-*Latest result.* Wider silhouette samples reduced grip error on a replay
-but lost accuracy on new arm paths. At one turn the two playback fits
-agreed within 0.23 pixels while missing by about 24.5 pixels. All 11
-complete geometry misses came from two phases of one path. See @radial.
+*Latest result.* On the same hook and sweep clips, fitting a MakeHuman
+skeleton to body silhouettes raised visible equipment IoU from 39.26%
+to 60.19%. On three earlier motions, IoU improved but layers below 10%
+overlap increased from 6 to 26. See @skeleton.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -1847,6 +1847,64 @@ These are diagnostic results on selected failures. See
 
 #pagebreak(weak: true)
 
+== Can a fitted skeleton locate the grip? <skeleton>
+
+We revisited @radial using only a neutral body silhouette and the ordered
+body alpha images of each clip. The solver knows the MakeHuman rig,
+neutral stance, closed grasp, joint axes, stride coupling and orthographic
+camera model. It estimates the body proportions and camera from the
+reference, then rotates the joints to align the projected mesh with each
+outline. A sequence pass penalizes changes in angular velocity. We froze
+the tracks before using the two neutral artwork marks to attach each
+design. We kept the renderer, visibility model and targets fixed.
+
+*Hook and sweep.* The grip-only control gives geometry the sequence
+grip. After inspecting the first fits, we also tried restarting wrist roll
+at neutral, increasing the acceleration penalty and softly favoring a
+relaxed wrist. We call this combination regularized.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Method], [IoU], [Grip], [Direction], [Below 10%], [Misses],
+  [Geometry], [39.26%], [6.53 px], [3.60°], [291], [11],
+  [Independent], [49.46%], [1.89 px], [8.36°], [198], [1],
+  [Sequence], [54.27%], [1.14 px], [5.60°], [95], [0],
+  [Grip only], [48.86%], [1.14 px], [3.60°], [20], [4],
+  [Regularized], [60.19%], [0.77 px], [1.82°], [24], [4],
+)
+
+Regularization reduced the 95th percentile of direction error from
+25.14° to 6.85° but increased the median from 0.43° to 0.75°. Relative
+to geometry, the regularized fit improved all 48 clip averages and 644
+of 720 frame averages. The 136 layers with identical prefixes improved
+from 25.89% to 50.68% IoU. All 11 original misses rose above 10%.
+
+*Reanimating the body.* We regenerated the fitted bodies in Blender
+and aligned their neutral meshes to the interpolated templates. Across
+720 frames, sequence and regularized body IoU averaged 99.16% and
+99.18%. On the fourth frame of the diagonal reversing hook for body 2,
+98.79% body overlap hid a 25.49 pixel grip error. The recovered elbow
+bent 34.38° instead of 13.24°. Both weapons missed on both exits.
+
+*Reach, rise and dip.* We repeated the comparison on the 1,440 earlier
+layers from @gripgate. Regularized fits improved 43 of 48 clip averages.
+All 26 layers below 10% came from the front camera.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Method], [IoU], [Grip], [Direction], [Below 10%], [Misses],
+  [Geometry], [53.40%], [1.67 px], [2.16°], [6], [0],
+  [Independent], [50.89%], [1.43 px], [7.57°], [173], [1],
+  [Sequence], [55.22%], [0.79 px], [5.25°], [123], [0],
+  [Regularized], [59.46%], [0.52 px], [1.76°], [26], [1],
+)
+
+Both comparisons reuse known synthetic benchmarks. These results
+support constrained inverse kinematics within one rig family. Transfer
+to authored sprites remains open. See `docs/SKELETON.md`.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -2032,9 +2090,9 @@ unreliable, so they must not enter any test set.
 #block(breakable: false)[
 = Open questions
 
-*Palm placement.* Can we keep multiple plausible grip and wrist poses
-through severe foreshortening and use later frames to select a track?
-Test the failure in @radial on additional paths and a second rig.
+*Palm placement.* Can we keep competing elbow bends through
+foreshortening and use later frames to select a track? Test @skeleton
+on additional paths, larger wrist turns and a second rig.
 
 *Data and representation*
 

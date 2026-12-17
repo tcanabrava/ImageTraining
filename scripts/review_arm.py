@@ -61,6 +61,7 @@ def review(
     grip_residual=False,
     geometry=False,
     radial=None,
+    skeleton=None,
 ):
     with_review = (
         consensus
@@ -78,8 +79,16 @@ def review(
         or grip_residual
         or geometry
         or radial
+        or skeleton
     )
-    if radial:
+    if skeleton:
+        import palm_radial
+        from solve_skeleton import ROOT
+
+        config, output = palm_radial.CONFIG, palm_radial.OUTPUT
+        names = ("geometry", skeleton)
+        labels = ("Geometry correction", skeleton.replace("_", " ").capitalize())
+    elif radial:
         import palm_radial
 
         config, output = palm_radial.CONFIG, palm_radial.OUTPUT
@@ -168,6 +177,9 @@ def review(
         pairs = [(r, ref) for r, ref in pairs if int(r["pose"].split("-")[-1]) < cfg["prefix"]]
     dest = output / ("fresh-test" if with_review else "confirmation")
     results = output / "hidden" if hidden else dest
+    if skeleton:
+        output = ROOT
+        results = output / "fresh-test"
     report = joint.read(results / "comparison.json")
     path = results / "predictions.json"
     if digest(path) != report["prediction_sha256"]:
@@ -200,7 +212,7 @@ def review(
     with get_context("spawn").Pool(5, initializer=banks.initialize) as pool:
         for frame, body, target in pool.imap(render, tasks, chunksize=4):
             key = frame["key"]
-            if with_review and not hidden:
+            if with_review and not hidden and not skeleton:
                 item = predictions[key]
                 frame.update(review="Flagged" if item["review"] else "Unflagged", risk=item["review_score"])
             data["frames"].append(frame)
@@ -209,6 +221,9 @@ def review(
     filename = "hidden.html" if hidden else "review.html"
     if geometry or radial:
         filename = f"{radial or 'geometry'}.html"
+    if skeleton:
+        filename = f"equipment-{skeleton}.html"
+        data["caption"] = "Silhouette reconstruction on hook and sweep"
     write_review(data, output / filename)
     if grip_residual or geometry or radial:
         from report_gripgate import paired_frames
@@ -246,4 +261,5 @@ if __name__ == "__main__":
     group.add_argument("--grip-residual", action="store_true")
     group.add_argument("--geometry", action="store_true")
     group.add_argument("--radial", choices=("axis", "rays", "combined", "wide", "relative", "adaptive"))
+    group.add_argument("--skeleton", choices=("independent", "skeleton", "regularized", "grip_only"))
     review(**vars(parser.parse_args()))
