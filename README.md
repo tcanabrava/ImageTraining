@@ -51,6 +51,8 @@ The [elbow and shoulder study](docs/ELBOW.md) tries several arm poses when the h
 
 The [solid weapon study](docs/DEPTH.md) fits a sword or axe to one neutral image and projects it with the moving palm. At identical estimated poses, mean visible IoU improved from 65.15% to 78.85% across six additional Blender designs. Both renderers missed the same 72 layers.
 
+The [mesh proportion study](docs/PROPORTIONS.md) tests whether the fitter can correct distorted 3D assets. On 1,440 synthetic layers, correcting rebuilt Blender meshes raised visible IoU from 72.97% to 78.90%. The existing parametric fitter reached 78.38%.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

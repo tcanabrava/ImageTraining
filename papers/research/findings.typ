@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the solid weapon projection study.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the mesh proportion study.]
 ]
 
 = Summary
 
-*Latest result.* With the same estimated hand motion, fitting a solid
-weapon raised visible IoU from 65.15% to 78.85% across six additional
-Blender designs. Both projections missed the same 72 layers. See
-@elbow for pose estimation and @weapon-depth for projection.
+*Latest result.* Correcting the proportions of rebuilt Blender meshes
+raised visible IoU from 72.97% to 78.90% on 1,440 layers. The existing
+parametric fitter reached 78.38%. All three missed the same 72 layers.
+See @proportion-study for the controls and limitations.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2041,6 +2041,64 @@ The fitter uses precise neutral marks, one image and a compatible rig.
 The scores cover silhouettes only. Unseen surface colors are estimated
 from nearby opaque pixels. See `docs/DEPTH.md` for the protocol and
 per-design results.
+
+#pagebreak(weak: true)
+
+== Can one reference correct a distorted mesh? <proportion-study>
+
+A weapon compressed along the camera axis can still match the original
+image exactly. On the first six examples, reducing camera depth to 60%
+left neutral IoU at 98.29%. When the weapons turned, full mask IoU fell
+from 97.57% to 28.79% with the previous registration.
+
+*Geometric assumption.* The broad face of a blade and its sides often
+meet at right angles. Depth compression changes the angle between their
+normals. We estimated the depth scale that restores perpendicularity,
+aligned the dominant face to the palm plane and fitted length, width and
+thickness to the neutral silhouette. The approach requires evidence of
+a broad face and relies on a known attachment convention.
+
+*Controlled distortions.* Each row uses the same 2,880 synthetic layers
+with true palm motion. Scores measure full silhouettes before occlusion.
+The middle column of scores constrains the face orientation and fits
+dimensions. The last column also estimates hidden depth compression.
+
+#tbl(
+  columns: (1fr, auto, auto, auto),
+  [Change to original mesh], [Previous], [Face constraint], [Depth correction],
+  [None], [97.88%], [98.07%], [98.07%],
+  [Rotate 4°, −6°, 5°], [97.60%], [96.84%], [96.86%],
+  [Double thickness], [35.46%], [98.02%], [98.02%],
+  [Add 35% width], [38.72%], [98.07%], [98.07%],
+  [Camera depth at 60%], [28.35%], [76.03%], [98.07%],
+  [Bend tip sideways], [78.02%], [90.48%], [90.48%],
+)
+
+*Failure case.* Three rotations of the double crescent axe gave poor
+neutral fits. After inspecting those errors we retained the earlier fit
+whenever the correction lost more than two points on the neutral image.
+This raised the rotation score to 98.05%. A second rotation triggered
+no rejections. This exploratory rule cannot detect hidden depth errors.
+
+*Predicted motion and visibility.* We rebuilt all eight designs on an
+oblique voxel grid and smoothed their surfaces. We reused the same
+estimated shoulder tracks and visibility model for three bodies, two
+views and two motions. The table covers 1,440 layers and uses the
+correction without the rejection rule.
+
+#tbl(
+  columns: (1fr, auto, auto, auto),
+  [Method], [Visible IoU], [Below 10%], [Misses],
+  [Affine], [64.88%], [73], [72],
+  [Rebuilt mesh, previous registration], [72.97%], [73], [72],
+  [Existing parametric fit], [78.38%], [73], [72],
+  [Rebuilt mesh, corrected proportions], [78.90%], [73], [72],
+)
+
+Compared with the parametric fitter, 793 layers improved and 575 lost
+overlap. The original geometry guided the rebuilt meshes. Even with
+that advantage the gain was only 0.52 points. The existing fitter remains
+the default. No neural mesh was evaluated. See `docs/PROPORTIONS.md`.
 
 #pagebreak(weak: true)
 

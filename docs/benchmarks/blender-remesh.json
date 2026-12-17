@@ -1,0 +1,212 @@
+{
+  "layers": 480,
+  "references": 16,
+  "conditions": {
+    "rebuilt": {
+      "neutral": {
+        "aligned": 0.956889766596967,
+        "free": 0.9684759976270123,
+        "plane": 0.9704199348391682,
+        "parametric": 0.9565578901881041,
+        "metric": 0.9705951414010422
+      },
+      "poses": {
+        "aligned": 0.740960208533852,
+        "free": 0.734817388029445,
+        "plane": 0.8081091989059762,
+        "parametric": 0.8005231611697025,
+        "metric": 0.8071981946505846
+      },
+      "misses": {
+        "aligned": 24,
+        "free": 24,
+        "plane": 24,
+        "parametric": 24,
+        "metric": 24
+      },
+      "paired": {
+        "better": 362,
+        "worse": 94,
+        "worst": -0.21598380678906093
+      },
+      "designs": {
+        "arming-sword": {
+          "aligned": 0.7090319820566379,
+          "metric": 0.8091900434896555
+        },
+        "bearded-axe": {
+          "aligned": 0.7666817594671709,
+          "metric": 0.8174129986825434
+        },
+        "broad-axe": {
+          "aligned": 0.7780372132170085,
+          "metric": 0.8073752043402085
+        },
+        "curved-falchion": {
+          "aligned": 0.7302012876781753,
+          "metric": 0.8176538621150838
+        },
+        "double-crescent-axe": {
+          "aligned": 0.7920233747412742,
+          "metric": 0.7962009978601086
+        },
+        "leaf-sword": {
+          "aligned": 0.7402482970512018,
+          "metric": 0.8150646848396438
+        },
+        "small-hatchet": {
+          "aligned": 0.7996719132155977,
+          "metric": 0.8458812309599867
+        },
+        "tapered-longsword": {
+          "aligned": 0.6117858408437538,
+          "metric": 0.7488065349174498
+        }
+      }
+    },
+    "mixed": {
+      "neutral": {
+        "aligned": 0.8674793656179628,
+        "free": 0.9316161038926217,
+        "plane": 0.9696679711731391,
+        "parametric": 0.9565578901881041,
+        "metric": 0.9692082880491705
+      },
+      "poses": {
+        "aligned": 0.5103553401899011,
+        "free": 0.46551787861067834,
+        "plane": 0.807245932851358,
+        "parametric": 0.8005231611697025,
+        "metric": 0.8067727996904559
+      },
+      "misses": {
+        "aligned": 24,
+        "free": 22,
+        "plane": 24,
+        "parametric": 24,
+        "metric": 24
+      },
+      "paired": {
+        "better": 417,
+        "worse": 39,
+        "worst": -0.27853375657598717
+      },
+      "designs": {
+        "arming-sword": {
+          "aligned": 0.5048283516814653,
+          "metric": 0.806477537382069
+        },
+        "bearded-axe": {
+          "aligned": 0.5717369324783299,
+          "metric": 0.8150674349720421
+        },
+        "broad-axe": {
+          "aligned": 0.5546467648840192,
+          "metric": 0.810690482000371
+        },
+        "curved-falchion": {
+          "aligned": 0.5075061078787643,
+          "metric": 0.8178721165245215
+        },
+        "double-crescent-axe": {
+          "aligned": 0.3811486833353489,
+          "metric": 0.7963410023209999
+        },
+        "leaf-sword": {
+          "aligned": 0.46776295881505187,
+          "metric": 0.8154321702052479
+        },
+        "small-hatchet": {
+          "aligned": 0.6126540243441184,
+          "metric": 0.8446086394195764
+        },
+        "tapered-longsword": {
+          "aligned": 0.4825588981021088,
+          "metric": 0.7476930146988211
+        }
+      }
+    },
+    "expanded": {
+      "neutral": {
+        "aligned": 0.9567188024539618,
+        "free": 0.9616572052001715,
+        "plane": 0.8630531976549202,
+        "parametric": 0.9565578901881041,
+        "metric": 0.9441382276479837
+      },
+      "poses": {
+        "aligned": 0.26187891050378403,
+        "free": 0.25308375318082404,
+        "plane": 0.7077509531588917,
+        "parametric": 0.8005231611697025,
+        "metric": 0.7816859135364952
+      },
+      "misses": {
+        "aligned": 24,
+        "free": 24,
+        "plane": 24,
+        "parametric": 24,
+        "metric": 24
+      },
+      "paired": {
+        "better": 455,
+        "worse": 1,
+        "worst": -0.025643846780766144
+      },
+      "designs": {
+        "arming-sword": {
+          "aligned": 0.27876711734860216,
+          "metric": 0.8092728689375261
+        },
+        "bearded-axe": {
+          "aligned": 0.23966153561904763,
+          "metric": 0.8174916733843367
+        },
+        "broad-axe": {
+          "aligned": 0.22517526364162224,
+          "metric": 0.8088307721333703
+        },
+        "curved-falchion": {
+          "aligned": 0.2707023409008979,
+          "metric": 0.7800127890818804
+        },
+        "double-crescent-axe": {
+          "aligned": 0.23276525402754764,
+          "metric": 0.7423081554853028
+        },
+        "leaf-sword": {
+          "aligned": 0.27801856232295985,
+          "metric": 0.759922050868164
+        },
+        "small-hatchet": {
+          "aligned": 0.3224078788439547,
+          "metric": 0.8459829095848911
+        },
+        "tapered-longsword": {
+          "aligned": 0.24753333132563896,
+          "metric": 0.6896660888164861
+        }
+      }
+    }
+  },
+  "resolution": 112,
+  "triangles": {
+    "arming-sword": 9672,
+    "leaf-sword": 10956,
+    "curved-falchion": 10504,
+    "tapered-longsword": 6440,
+    "bearded-axe": 11280,
+    "double-crescent-axe": 12936,
+    "broad-axe": 11400,
+    "small-hatchet": 12572
+  },
+  "hashes": {
+    "fit_proportions.py": "766e8d6c886a867a7074763cb0d3ed28d1082cae71fc670212bf8cb9bc8a0d57",
+    "probe_proportions.py": "5c9e80a74a39355b47677726d3f214b027dc6afc3f8e57a0eb547af3ec1a5ef0",
+    "probe_remesh.py": "146350f50701a374d0764c2aa969aed2bf6ceac2246d4cda8a63aef5a67a8224",
+    "remesh_registration.py": "a3abd72b9eb0f66bb900699f40344cd580766f4661e650af7eba65b1438e79ca",
+    "mesh_registration.py": "1cc196a792372b03bde7e8e6e29ee442f7a230ccf6adc97b8d192688a7921b50",
+    "triposr_pilot.py": "61fddd173c2fb1ffad4ca22a806e157fad16e69cefc80613aa59f1ab1b56b16f",
+    "weapon_depth.py": "e80d0d83ea31e37ee9d23b16939c2a002b54c2a8f4be18835c2b69842698c85e"
+  }
+}

@@ -91,3 +91,80 @@ def test_invalid_inputs(depth):
         depth.texture(Image.new("RGBA", (32, 32)))
     with pytest.raises(ValueError, match="mesh"):
         depth.render(dict(vertices=[[1, 1, 1]], faces=[[0, 1, 2]]), None, GRIP, NEUTRAL, GRIP, TURN)
+
+
+@pytest.mark.parametrize("factor", [0.6, 1.0, 1.5])
+def test_hidden_depth_from_two_planes(depth, factor):
+    from scipy.spatial.transform import Rotation
+    import fit_proportions as fit
+
+    axes = Rotation.from_euler("x", 35, degrees=True).as_matrix()
+    # Orthographic projection has no evidence of this depth change in the alpha.
+    local = depth.loft([(-8, 0, 4, 2), (24, 0, 4, 2)])
+    faces = depth.triangles([local])
+    camera = local @ axes
+    changed = camera * [1, 1, factor]
+    np.testing.assert_array_equal(changed[:, :2], camera[:, :2])
+    normal, estimated = fit.frame(changed, faces, axes)
+    assert estimated == pytest.approx(factor)
+    restored = fit.orient(changed, axes, normal, estimated)
+    np.testing.assert_allclose(restored, local, atol=1e-8)
+
+
+def test_no_depth_inference_without_transverse_evidence(depth):
+    import fit_proportions as fit
+
+    assert fit.camera_scale(None, np.array([0, 0, 1])) == 1
+    assert fit.camera_scale(np.array([0, 1, 0]), np.array([0, 0, 1])) == 1
+    assert fit.camera_scale(np.array([0, 0.9, 0.1]), np.array([0, -0.9, 0.1])) == 1
+
+
+def test_dimension_fit_preserves_open_mesh_fallback(depth):
+    import fit_proportions as fit
+
+    initial = np.zeros((3, 3))
+    aligned = initial + 1
+    for v in fit.correct(initial, aligned, np.array([[0, 1, 2]]), {}, None).values():
+        np.testing.assert_array_equal(v, aligned)
+
+
+def test_correct_thickness_and_keep_grip(depth, monkeypatch, libraries):
+    from scipy.spatial.transform import Rotation
+    import fit_proportions as fit
+    import skeleton_fit
+
+    monkeypatch.setattr(skeleton_fit, "ROOT", libraries)
+    axes = Rotation.from_euler("xyz", [26, -32, 7], degrees=True).as_matrix()
+    neutral = np.vstack([np.zeros(3), axes])
+    origin = [48, 64]
+    rgb = np.zeros((128, 128, 3), np.uint8)
+    parts = [depth.loft([(-15, 0, 4, 3), (50, 0, 4, 3)]), depth.loft([(10, 0, 15, 4), (16, 0, 15, 4)])]
+    truth = np.vstack(parts)
+    faces = depth.triangles(parts)
+
+    def mask(vertices, pose):
+        return np.asarray(
+            depth.render(dict(vertices=vertices, faces=faces), rgb, origin, neutral, origin, pose).getchannel(
+                "A"
+            )
+        )
+
+    bad = truth * [1, 1, 1.7]
+    result = fit.correct(bad, bad, faces, dict(axes=axes, grip=origin), mask(truth, neutral))["metric"]
+    target = mask(truth, TURN) >= 128
+    estimate = mask(result, TURN) >= 128
+    assert (target & estimate).sum() / (target | estimate).sum() > 0.93
+
+
+def test_neutral_guard_rejects_bad_projection_but_cannot_detect_hidden_depth(depth):
+    from triposr_pilot import guard
+
+    box = depth.loft([(-4, 0, 3, 1), (10, 0, 3, 1)])
+    faces = depth.triangles([box])
+    rgb = np.zeros((32, 32, 3), np.uint8)
+    ref = dict(axes=np.eye(3), grip=GRIP)
+    image = depth.render(dict(vertices=box, faces=faces), rgb, GRIP, NEUTRAL, GRIP, NEUTRAL)
+    alpha = np.array(image.getchannel("A"))
+    assert guard(box, box + [0, 3, 0], faces, ref, alpha) is box
+    deeper = box * [1, 1, 1.8]
+    assert guard(box, deeper, faces, ref, alpha) is deeper

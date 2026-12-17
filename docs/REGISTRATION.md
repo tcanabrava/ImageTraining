@@ -91,5 +91,6 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B scripts/probe_registration.p
 ```
 
 The [Iris pilot](../hpc/README.md#triposr-geometry-pilot-on-iris) retains
-all four registration variants for the same generated mesh. The density
+all four registration variants for the same generated mesh and adds
+[proportion correction and a fallback](PROPORTIONS.md). The density
 control and known placement are available only in the Blender diagnostic.

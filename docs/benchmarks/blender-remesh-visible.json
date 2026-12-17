@@ -1,0 +1,566 @@
+{
+  "resolution": 112,
+  "hashes": {
+    "scripts/visible_remesh.py": "81df84b6b9ccb68ddf19b0b7a2c2f5a49412112a71eb1bde77218706d3a2fc98",
+    "scripts/fit_proportions.py": "766e8d6c886a867a7074763cb0d3ed28d1082cae71fc670212bf8cb9bc8a0d57",
+    "scripts/probe_remesh.py": "146350f50701a374d0764c2aa969aed2bf6ceac2246d4cda8a63aef5a67a8224",
+    "scripts/remesh_registration.py": "a3abd72b9eb0f66bb900699f40344cd580766f4661e650af7eba65b1438e79ca",
+    "scripts/mesh_registration.py": "1cc196a792372b03bde7e8e6e29ee442f7a230ccf6adc97b8d192688a7921b50",
+    "scripts/weapon_depth.py": "e80d0d83ea31e37ee9d23b16939c2a002b54c2a8f4be18835c2b69842698c85e",
+    "scripts/weapon_raster.cpp": "9d4e9041279fe2d08088600d0dba868553a71b664492c9e2f73969168d00bbc0",
+    "docs/benchmarks/blender-depth-designs.json": "8390a51dbe6ca2ca1d6f4000af36909238be72a4efc7d8a32837c28dad8fb30a",
+    "docs/benchmarks/blender-depth-shoulder.json": "f06bfbfcafd608b9429dac1a56fdb809023d5585ac4d8ada51f2585fcb6e4206"
+  },
+  "all": {
+    "n": 1440,
+    "visible": {
+      "affine": 0.6488014261503229,
+      "parametric": 0.7838056730167445,
+      "aligned": 0.7297215620842271,
+      "metric": 0.7890421891602412
+    },
+    "misses": {
+      "affine": 72,
+      "parametric": 72,
+      "aligned": 72,
+      "metric": 72
+    },
+    "below_10": {
+      "affine": 73,
+      "parametric": 73,
+      "aligned": 73,
+      "metric": 73
+    },
+    "paired": {
+      "parametric": {
+        "better": 793,
+        "worse": 575,
+        "worst": -0.13745118266892642,
+        "worst_layer": "fresh-0/right/return-6/double-crescent-axe",
+        "new_misses": 0,
+        "rescues": 0
+      },
+      "aligned": {
+        "better": 1002,
+        "worse": 366,
+        "worst": -0.38844685553546315,
+        "worst_layer": "fresh-1/right/lunge-7/tapered-longsword",
+        "new_misses": 0,
+        "rescues": 0
+      }
+    }
+  },
+  "design": {
+    "arming-sword": {
+      "n": 180,
+      "visible": {
+        "affine": 0.6546840478262672,
+        "parametric": 0.7887037055322951,
+        "aligned": 0.7016027765061571,
+        "metric": 0.7909471364215312
+      },
+      "misses": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "below_10": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "paired": {
+        "parametric": {
+          "better": 96,
+          "worse": 75,
+          "worst": -0.04896645496635166,
+          "worst_layer": "fresh-2/right/lunge-6/arming-sword",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 139,
+          "worse": 32,
+          "worst": -0.2331923174549454,
+          "worst_layer": "fresh-1/right/lunge-7/arming-sword",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "bearded-axe": {
+      "n": 180,
+      "visible": {
+        "affine": 0.6292004871796195,
+        "parametric": 0.7930635894726967,
+        "aligned": 0.7431764992868689,
+        "metric": 0.8016927746671964
+      },
+      "misses": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "below_10": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "paired": {
+        "parametric": {
+          "better": 96,
+          "worse": 75,
+          "worst": -0.05215811016702243,
+          "worst_layer": "fresh-0/right/return-6/bearded-axe",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 136,
+          "worse": 35,
+          "worst": -0.1515873294278599,
+          "worst_layer": "fresh-1/right/lunge-7/bearded-axe",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "broad-axe": {
+      "n": 180,
+      "visible": {
+        "affine": 0.6369826710315736,
+        "parametric": 0.7892336712994394,
+        "aligned": 0.7778864061942803,
+        "metric": 0.7981693182398895
+      },
+      "misses": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "below_10": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "paired": {
+        "parametric": {
+          "better": 101,
+          "worse": 70,
+          "worst": -0.08150202767087467,
+          "worst_layer": "fresh-0/right/return-6/broad-axe",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 114,
+          "worse": 57,
+          "worst": -0.15534534977566794,
+          "worst_layer": "fresh-0/right/lunge-3/broad-axe",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "curved-falchion": {
+      "n": 180,
+      "visible": {
+        "affine": 0.6859906441581323,
+        "parametric": 0.788951348700585,
+        "aligned": 0.7186713054085307,
+        "metric": 0.8017162090088219
+      },
+      "misses": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "below_10": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "paired": {
+        "parametric": {
+          "better": 123,
+          "worse": 48,
+          "worst": -0.03902308238050456,
+          "worst_layer": "fresh-0/right/lunge-6/curved-falchion",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 141,
+          "worse": 30,
+          "worst": -0.242809752326967,
+          "worst_layer": "fresh-1/right/lunge-7/curved-falchion",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "double-crescent-axe": {
+      "n": 180,
+      "visible": {
+        "affine": 0.6465384794474401,
+        "parametric": 0.7982723722802834,
+        "aligned": 0.792024653422488,
+        "metric": 0.7866649350295543
+      },
+      "misses": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "below_10": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "paired": {
+        "parametric": {
+          "better": 61,
+          "worse": 110,
+          "worst": -0.13745118266892642,
+          "worst_layer": "fresh-0/right/return-6/double-crescent-axe",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 86,
+          "worse": 85,
+          "worst": -0.16732998145691425,
+          "worst_layer": "fresh-0/right/return-6/double-crescent-axe",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "leaf-sword": {
+      "n": 180,
+      "visible": {
+        "affine": 0.7005529232377372,
+        "parametric": 0.7872181774117747,
+        "aligned": 0.7298482945889321,
+        "metric": 0.79951761474488
+      },
+      "misses": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "below_10": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "paired": {
+        "parametric": {
+          "better": 131,
+          "worse": 40,
+          "worst": -0.0357948490230906,
+          "worst_layer": "fresh-2/right/lunge-8/leaf-sword",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 131,
+          "worse": 40,
+          "worst": -0.18948796086643171,
+          "worst_layer": "fresh-1/right/lunge-7/leaf-sword",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "small-hatchet": {
+      "n": 180,
+      "visible": {
+        "affine": 0.6167173397834022,
+        "parametric": 0.7970954236450823,
+        "aligned": 0.7790199180148131,
+        "metric": 0.8158803641594119
+      },
+      "misses": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "below_10": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "paired": {
+        "parametric": {
+          "better": 137,
+          "worse": 34,
+          "worst": -0.04556939710894348,
+          "worst_layer": "fresh-2/left/return-10/small-hatchet",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 128,
+          "worse": 43,
+          "worst": -0.10931266000096607,
+          "worst_layer": "fresh-1/right/lunge-7/small-hatchet",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "tapered-longsword": {
+      "n": 180,
+      "visible": {
+        "affine": 0.6197448165384088,
+        "parametric": 0.7279070957917999,
+        "aligned": 0.5955426432517533,
+        "metric": 0.7177491610106432
+      },
+      "misses": {
+        "affine": 9,
+        "parametric": 9,
+        "aligned": 9,
+        "metric": 9
+      },
+      "below_10": {
+        "affine": 10,
+        "parametric": 10,
+        "aligned": 10,
+        "metric": 10
+      },
+      "paired": {
+        "parametric": {
+          "better": 48,
+          "worse": 123,
+          "worst": -0.08091168091168088,
+          "worst_layer": "fresh-0/right/return-6/tapered-longsword",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 127,
+          "worse": 44,
+          "worst": -0.38844685553546315,
+          "worst_layer": "fresh-1/right/lunge-7/tapered-longsword",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    }
+  },
+  "body": {
+    "fresh-0": {
+      "n": 480,
+      "visible": {
+        "affine": 0.6532605522356101,
+        "parametric": 0.7924840683177089,
+        "aligned": 0.7318885140714573,
+        "metric": 0.7987724787827517
+      },
+      "misses": {
+        "affine": 24,
+        "parametric": 24,
+        "aligned": 24,
+        "metric": 24
+      },
+      "below_10": {
+        "affine": 24,
+        "parametric": 24,
+        "aligned": 24,
+        "metric": 24
+      },
+      "paired": {
+        "parametric": {
+          "better": 271,
+          "worse": 185,
+          "worst": -0.13745118266892642,
+          "worst_layer": "fresh-0/right/return-6/double-crescent-axe",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 352,
+          "worse": 104,
+          "worst": -0.17515714419739192,
+          "worst_layer": "fresh-0/right/lunge-7/leaf-sword",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "fresh-1": {
+      "n": 480,
+      "visible": {
+        "affine": 0.6476152995325599,
+        "parametric": 0.783708860266183,
+        "aligned": 0.7347878253832287,
+        "metric": 0.7883477541048882
+      },
+      "misses": {
+        "affine": 24,
+        "parametric": 24,
+        "aligned": 24,
+        "metric": 24
+      },
+      "below_10": {
+        "affine": 25,
+        "parametric": 25,
+        "aligned": 25,
+        "metric": 25
+      },
+      "paired": {
+        "parametric": {
+          "better": 260,
+          "worse": 196,
+          "worst": -0.11388513875081074,
+          "worst_layer": "fresh-1/right/return-6/double-crescent-axe",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 332,
+          "worse": 124,
+          "worst": -0.38844685553546315,
+          "worst_layer": "fresh-1/right/lunge-7/tapered-longsword",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "fresh-2": {
+      "n": 480,
+      "visible": {
+        "affine": 0.6455284266827981,
+        "parametric": 0.7752240904663431,
+        "aligned": 0.7224883467979984,
+        "metric": 0.7800063345930839
+      },
+      "misses": {
+        "affine": 24,
+        "parametric": 24,
+        "aligned": 24,
+        "metric": 24
+      },
+      "below_10": {
+        "affine": 24,
+        "parametric": 24,
+        "aligned": 24,
+        "metric": 24
+      },
+      "paired": {
+        "parametric": {
+          "better": 262,
+          "worse": 194,
+          "worst": -0.09245590282963867,
+          "worst_layer": "fresh-2/right/return-6/double-crescent-axe",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 318,
+          "worse": 138,
+          "worst": -0.18998001072595194,
+          "worst_layer": "fresh-2/right/return-10/tapered-longsword",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    }
+  },
+  "view": {
+    "left": {
+      "n": 720,
+      "visible": {
+        "affine": 0.5692244188374113,
+        "parametric": 0.6942557903696684,
+        "aligned": 0.6839883530638486,
+        "metric": 0.7068199044883661
+      },
+      "misses": {
+        "affine": 72,
+        "parametric": 72,
+        "aligned": 72,
+        "metric": 72
+      },
+      "below_10": {
+        "affine": 73,
+        "parametric": 73,
+        "aligned": 73,
+        "metric": 73
+      },
+      "paired": {
+        "parametric": {
+          "better": 459,
+          "worse": 189,
+          "worst": -0.08009134754841474,
+          "worst_layer": "fresh-0/left/return-8/tapered-longsword",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 440,
+          "worse": 208,
+          "worst": -0.134056418684797,
+          "worst_layer": "fresh-2/left/return-5/tapered-longsword",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    },
+    "right": {
+      "n": 720,
+      "visible": {
+        "affine": 0.728378433463234,
+        "parametric": 0.8733555556638215,
+        "aligned": 0.7754547711046089,
+        "metric": 0.8712644738321158
+      },
+      "misses": {
+        "affine": 0,
+        "parametric": 0,
+        "aligned": 0,
+        "metric": 0
+      },
+      "below_10": {
+        "affine": 0,
+        "parametric": 0,
+        "aligned": 0,
+        "metric": 0
+      },
+      "paired": {
+        "parametric": {
+          "better": 334,
+          "worse": 386,
+          "worst": -0.13745118266892642,
+          "worst_layer": "fresh-0/right/return-6/double-crescent-axe",
+          "new_misses": 0,
+          "rescues": 0
+        },
+        "aligned": {
+          "better": 562,
+          "worse": 158,
+          "worst": -0.38844685553546315,
+          "worst_layer": "fresh-1/right/lunge-7/tapered-longsword",
+          "new_misses": 0,
+          "rescues": 0
+        }
+      }
+    }
+  }
+}

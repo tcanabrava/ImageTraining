@@ -15,6 +15,7 @@ FILES = (
     "scripts/triposr_pilot.py",
     "scripts/weapon_depth.py",
     "scripts/mesh_registration.py",
+    "scripts/fit_proportions.py",
     "scripts/skeleton_fit.py",
     "scripts/weapon_raster.cpp",
     "scripts/skeleton_edges.cpp",
@@ -103,9 +104,25 @@ def iou(prediction, truth):
     return float((a & b).sum() / (a | b).sum())
 
 
+def guard(aligned, metric, faces, ref, alpha):
+    """Reject a clear loss of neutral overlap. Ties retain the depth correction."""
+    import weapon_depth as depth
+
+    rgb = np.zeros((*alpha.shape, 3), np.uint8)
+
+    def score(v):
+        image = depth.render(
+            dict(vertices=v, faces=faces), rgb, ref["grip"], guide(ref), ref["grip"], guide(ref)
+        )
+        return iou(image, alpha >= 128)
+
+    return aligned if score(aligned) - score(metric) > 0.02 else metric
+
+
 def reconstruct(model, art, neutral, path):
     import torch
     import mesh_registration
+    from fit_proportions import correct
 
     box = art.getchannel("A").point(lambda x: 255 if x >= 128 else 0).getbbox()
     with torch.inference_mode():
@@ -119,9 +136,12 @@ def reconstruct(model, art, neutral, path):
     if not len(mesh.faces):
         return None
     vertices = register(mesh.vertices, neutral, box)
-    alternatives = mesh_registration.variants(
-        vertices, np.asarray(mesh.faces), neutral, np.array(art.getchannel("A"))
-    )
+    faces = np.asarray(mesh.faces)
+    alpha = np.array(art.getchannel("A"))
+    alternatives = mesh_registration.variants(vertices, faces, neutral, alpha)
+    aligned = alternatives["aligned"]
+    alternatives.update(correct(vertices, aligned, faces, neutral, alpha))
+    alternatives["guarded"] = guard(aligned, alternatives["metric"], faces, neutral, alpha)
     np.savez_compressed(path, vertices=vertices, faces=mesh.faces, **alternatives)
     return {
         name: dict(vertices=points, faces=mesh.faces)
@@ -150,7 +170,7 @@ def evaluate(model, data, output):
 
     rows = []
     missing = []
-    methods = ("triposr", "ray", "segment", "aligned")
+    methods = ("triposr", "ray", "segment", "aligned", "free", "plane", "metric", "guarded")
     for key, group in data["designs"].items():
         ref = group["neutral"]
         art = Image.open(f"inputs/{key}.png").convert("RGBA")

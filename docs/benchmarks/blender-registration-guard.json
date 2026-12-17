@@ -1,0 +1,32 @@
+{
+  "tilted": {
+    "layers": 2880,
+    "references": 80,
+    "rejected": [
+      "fresh-0/left/neutral/double-crescent-axe",
+      "fresh-3/left/neutral/double-crescent-axe",
+      "fresh-0/oblique/neutral/double-crescent-axe"
+    ],
+    "metric": 0.9686121278857461,
+    "guarded": 0.9805420158379847,
+    "better": 119,
+    "worse": 1,
+    "worst": -0.0014609778928674766
+  },
+  "other": {
+    "layers": 2880,
+    "references": 80,
+    "rejected": [],
+    "metric": 0.9806445785666266,
+    "guarded": 0.9806445785666266,
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0
+  },
+  "hashes": {
+    "probe_guard.py": "0d2773fd815161f7615698dcad5ee557f17fbe40287485a3d3f9311a29d8553e",
+    "fit_proportions.py": "766e8d6c886a867a7074763cb0d3ed28d1082cae71fc670212bf8cb9bc8a0d57",
+    "triposr_pilot.py": "fc34b35eeb718e70a3e02811a222132e6580307ad2efba2411d197c5bb7a8389",
+    "mesh_registration.py": "1cc196a792372b03bde7e8e6e29ee442f7a230ccf6adc97b8d192688a7921b50"
+  }
+}
