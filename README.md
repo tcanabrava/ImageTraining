@@ -41,6 +41,8 @@ The [motion history and wrist study](docs/PALM_HISTORY.md) tests opposite wrist 
 
 The [lookahead study](docs/PALM_LOOKAHEAD.md) tests whether seeing a wrist emerge helps fit earlier frames. On 128 layers with identical input prefixes, later images reduced direction error from 6.63° to 4.20° but increased grip error. Across 1,664 synthetic layers, learned fusion improved visible IoU from 52.29% to 56.31% over forward correction.
 
+The [grip correction study](docs/PALM_GRIP.md) keeps the lookahead direction fixed. On 128 new hidden layers, the optional geometry correction reduced grip error from 4.17 to 2.69 pixels and raised visible IoU from 39.16% to 43.07%. It increased error on both earlier tests that withheld an entire arm path.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

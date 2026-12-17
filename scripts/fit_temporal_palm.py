@@ -50,6 +50,8 @@ def fit(
         "history",
         "paired",
         "lookahead",
+        "grip_residual",
+        "geometry",
     )
     if (method == "interior" or use_review) and style != "flat":
         raise ValueError(f"{method} is calibrated for flat inputs only")
@@ -82,7 +84,17 @@ def fit(
         poses = fixed_position(poses, fixed_grip)
     banks.initialize()
     output.mkdir(parents=True, exist_ok=True)
-    uses_motion = method in ("bidirectional", "bounded", "coast", "cap", "history", "paired", "lookahead")
+    uses_motion = method in (
+        "bidirectional",
+        "bounded",
+        "coast",
+        "cap",
+        "history",
+        "paired",
+        "lookahead",
+        "grip_residual",
+        "geometry",
+    )
     results = []
     distinct = set()
     for i, (frame, p) in enumerate(zip(frames, poses, strict=True)):
@@ -147,6 +159,8 @@ if __name__ == "__main__":
             "history",
             "paired",
             "lookahead",
+            "grip_residual",
+            "geometry",
             "independent",
             "track",
             "adaptive",

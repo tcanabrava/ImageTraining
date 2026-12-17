@@ -237,9 +237,9 @@ def summarize(output, policy, methods):
     return result
 
 
-def export_outliers(dest, records, method):
+def export_outliers(dest, records, method, subdir="cli"):
     outliers = {}
-    for path in sorted((dest / "cli").rglob("placements.json")):
+    for path in sorted((dest / subdir).rglob("placements.json")):
         clip = read(path)
         if clip["method"] != method:
             raise ValueError("Unexpected export method")

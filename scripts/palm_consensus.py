@@ -228,7 +228,7 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
     risk = review_scores(x, reviewer)
     applied = np.zeros(len(frames), dtype=bool)
     with_history = method in ("history", "paired")
-    motion_method = "cap" if with_history or method == "lookahead" else method
+    motion_method = "cap" if with_history or method in ("lookahead", "grip_residual", "geometry") else method
     if motion_method in (
         "routed",
         "residual",
@@ -254,12 +254,22 @@ def consensus_fit(reference, frames, grip, axis, observations, hashes, *, method
                 model = palm_residual.load(hashes)
                 changes = palm_residual.corrections(model, blended, images, grip, axis)
             blended = palm_residual.correct(blended, changes, images[0].width)
-        if method == "lookahead":
+        if method in ("lookahead", "grip_residual", "geometry"):
             import palm_lookahead as look
             from train_wristpair import load_models
 
             f, b, features, applied = look.candidates(blended, images, risk, grip, axis, load_models(hashes))
             result, _ = look.predict(look.load(hashes), f, b, features)
+            if method in ("grip_residual", "geometry"):
+                import palm_gripgate
+
+                models = palm_gripgate.load(hashes)
+                if method == "grip_residual":
+                    result = palm_gripgate.refine(models[method], f, b, result, images, risk, grip, axis)
+                else:
+                    _, features, _, base = palm_gripgate.describe(f, b, result, images, risk, grip, axis)
+                    offsets = palm_residual.predict(models[method], palm_gripgate.motion(features))
+                    result = palm_gripgate.replace_grip(result, images[0].width * (base + offsets))
             return result.tolist(), risk, reviewer, method, applied
         if motion_method in ("bidirectional", "bounded", "coast", "cap"):
             from bidirectional_palm import repair

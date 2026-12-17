@@ -167,6 +167,16 @@ It weights grip position, direction and projected length separately.
 Angles follow the shorter turn between the two estimates. Run
 `--method lookahead` on one uninterrupted flat clip at a time.
 
+The optional [grip correction](scripts/palm_gripgate.py) starts from
+the lookahead result. It compares the body and hand outlines, the
+estimated pose and the disagreement between playback directions with
+earlier examples. It estimates the remaining horizontal and vertical
+errors and moves the grip. The angle, projected length, width and shear
+stay fixed. Use `--method grip_residual` with `--style flat`. The
+`--method geometry` variant skips the image crops in this last step.
+It uses the estimated pose, neutral marks, outline coverage and motion
+in both playback directions. Both options take a single complete clip.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which

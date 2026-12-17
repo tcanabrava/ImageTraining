@@ -89,20 +89,20 @@ def summarize(output, config, policy, methods, method):
     return result
 
 
-def check_exports(output, result, method):
+def check_exports(output, result, method, subdir="cli"):
     dest = output / "fresh-test"
     _, saved, rows = load(output)
     first = [r[method]["visible"] for r in rows if r["body"] == "fresh-0"]
-    cli = read(dest / "cli.json")["flat"]
+    cli = read(dest / f"{subdir}.json")["flat"]
     if cli["n"] != len(first) or abs(cli["visible"] - mean(first)) > 0.0001 or cli["zero"] != first.count(0):
         raise ValueError("Changed clip exports")
     result["cli"] = dict(
         **cli,
         benchmark=mean(first),
         within_transform_tolerance=cli["max_transform_difference"] <= 0.001,
-        different_pixels=export_differences(dest, saved["records"], method, "cli"),
+        different_pixels=export_differences(dest, saved["records"], method, subdir),
     )
-    result["replay"] = read(output / "replay/cli.json")
+    result["replay"] = read(output / "replay" / f"{subdir}.json")
 
 
 def primary():

@@ -58,6 +58,8 @@ def review(
     paired=False,
     lookahead=False,
     hidden=False,
+    grip_residual=False,
+    geometry=False,
 ):
     with_review = (
         consensus
@@ -72,8 +74,16 @@ def review(
         or paired
         or lookahead
         or hidden
+        or grip_residual
+        or geometry
     )
-    if lookahead or hidden:
+    if grip_residual or geometry:
+        import palm_gripgate
+
+        config, output = palm_gripgate.CONFIG, palm_gripgate.OUTPUT
+        names = ("lookahead", "geometry" if geometry else "grip_residual")
+        labels = ("Two-way correction", "Geometry correction" if geometry else "Grip correction")
+    elif lookahead or hidden:
         import palm_lookahead
 
         config, output = palm_lookahead.CONFIG, palm_lookahead.OUTPUT
@@ -188,7 +198,24 @@ def review(
             data["frames"].append(frame)
             data["masks"][key.rsplit("/", 1)[0]] = body
             data["masks"][key] = target
-    write_review(data, output / ("hidden.html" if hidden else "review.html"))
+    filename = "geometry.html" if geometry else ("hidden.html" if hidden else "review.html")
+    write_review(data, output / filename)
+    if grip_residual or geometry:
+        from report_gripgate import paired_frames
+
+        _, groups = paired_frames(fresh(cfg, output), cfg)
+        keys = groups["hidden"]
+        frames = [frame for frame in data["frames"] if frame["key"] in keys]
+        masks = keys | {key.rsplit("/", 1)[0] for key in keys}
+        write_review(
+            dict(
+                data,
+                caption="Grip correction before the wrist exits diverge",
+                frames=frames,
+                masks={key: data["masks"][key] for key in sorted(masks)},
+            ),
+            output / ("geometry-hidden.html" if geometry else "hidden.html"),
+        )
 
 
 if __name__ == "__main__":
@@ -206,4 +233,6 @@ if __name__ == "__main__":
     group.add_argument("--paired", action="store_true")
     group.add_argument("--lookahead", action="store_true")
     group.add_argument("--hidden", action="store_true")
+    group.add_argument("--grip-residual", action="store_true")
+    group.add_argument("--geometry", action="store_true")
     review(**vars(parser.parse_args()))

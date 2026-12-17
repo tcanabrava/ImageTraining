@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-16 with the lookahead study.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the grip correction study.]
 ]
 
 = Summary
 
-*Latest result.* On 1,664 synthetic layers, combining forward and
-backward corrections raised visible IoU from 52.29% to 56.31%. On
-128 layers with identical input prefixes, later frames reduced direction
-error from 6.63° to 4.20° but increased grip error. See @lookahead.
+*Latest result.* On 128 new hidden layers, correcting grip position
+after lookahead reduced grip error from 4.17 to 2.69 pixels and raised
+visible IoU from 39.16% to 43.07%. The same method hurt both earlier
+tests that withheld an entire arm path. See @gripgate.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -1730,6 +1730,66 @@ check and reproduction commands.
 
 #pagebreak(weak: true)
 
+== Can we correct the grip after lookahead? <gripgate>
+
+The forward and backward fits in @lookahead sometimes put the hand on
+the same side of its target. Weighting them differently can only move
+the grip along the line segment joining them. We trained a correction
+that can also move perpendicular to that line. It uses one clip and
+keeps direction, length, width and shear fixed.
+
+We trained on the previous 832 body frames. We then rendered 48 new
+clips with longer turns, four new body profiles, two cameras and three
+arm paths. Each of the 720 poses carries a sword and an axe in separate
+renders. After freezing the fits we found 32 pairs of frames whose
+silhouettes still matched despite different target directions. That
+gives 64 hidden poses and 128 equipment layers.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Grip method], [Hidden error], [Hidden IoU], [All IoU], [Below 10%],
+  [Lookahead], [4.17 px], [39.16%], [52.51%], [10],
+  [Forward grip], [3.89 px], [40.65%], [52.14%], [13],
+  [Learned blend], [3.58 px], [40.66%], [53.17%], [9],
+  [Current frame], [2.85 px], [42.26%], [53.08%], [9],
+  [Grip residual], [2.92 px], [42.13%], [53.06%], [9],
+  [Geometry], [2.69 px], [43.07%], [53.40%], [6],
+)
+
+The last column counts layers across all 1,440 renders. No method
+missed a layer completely. Even choosing the closest point on each
+segment with access to the true grip left 3.12 pixels of mean hidden
+error. Geometry beat that choice on 33 of 64 poses. It uses the fitted
+pose, reference marks, outline coverage and motion in both directions.
+It omits image crops in the final correction.
+
+*Where it helped.* On the rising path, hidden grip error fell from
+5.77 to 2.60 pixels. On the new lower path it fell from 4.61 to 4.23
+pixels, with only eight qualifying poses. When we trained on just one
+of the two older arm paths, geometry increased hidden error on the
+other in both trials. We kept it optional.
+
+*What still limits overlap?* We supplied projected rig measurements
+after prediction and rendered the same 128 hidden layers again.
+
+#tbl(
+  columns: (1fr, auto),
+  [Measurements supplied to the grip residual fit], [Visible IoU],
+  [None], [42.13%],
+  [Grip alone], [47.17%],
+  [Direction alone], [50.68%],
+  [Grip and direction], [56.85%],
+  [Grip, direction and length], [56.33%],
+  [Full relative projection including width and shear], [62.51%],
+)
+
+Direction gave the larger gain of the two single changes. Width and
+shear also matter even with both endpoints correct. The rig measurements
+are diagnostic only. See `docs/PALM_GRIP.md` for the export checks,
+limitations and reproduction commands.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -1915,11 +1975,9 @@ unreliable, so they must not enter any test set.
 #block(breakable: false)[
 = Open questions
 
-*Palm placement.* Can we keep a reliable grip when the wrist reappears
-and still use the later frames to update direction? Test that decision
-on single clips without access to the matching exit in @lookahead.
-Vary how long the wrist remains hidden and reserve a new motion family
-to test transfer.
+*Palm placement.* Can later frames recover the direction, width and
+shear identified in @gripgate while preserving the corrected grip?
+Reserve whole motion families and a second rig to test transfer.
 
 *Data and representation*
 

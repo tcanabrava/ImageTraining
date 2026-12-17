@@ -20,7 +20,7 @@ import train_joint_grip as joint
 def check(dataset, stage, *, output=OUTPUT, method="selected"):
     root, _, _, pairs = dataset
     dest = output / stage
-    subdir = f"cli-{method}" if method in ("joint", "shared") else "cli"
+    subdir = f"cli-{method}" if method in ("joint", "shared", "geometry") else "cli"
     groups = defaultdict(list)
     if stage == "replay":
         saved = joint.read(previous.OUTPUT / "replay/validation/frames.json")
@@ -82,6 +82,8 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
                     "history",
                     "paired",
                     "lookahead",
+                    "grip_residual",
+                    "geometry",
                 ):
                     if row["review"] != predictions[key]["review"]:
                         raise ValueError(f"Different review decision for {key}")
@@ -91,7 +93,10 @@ def check(dataset, stage, *, output=OUTPUT, method="selected"):
                         row["arc_applied"] or row["motion_repaired"] != (poses[method] != poses[direct])
                     ):
                         raise ValueError(f"Different {method} decision for {key}")
-                    if method in ("cap", "history", "paired", "lookahead") and row["arc_applied"]:
+                    if (
+                        method in ("cap", "history", "paired", "lookahead", "grip_residual", "geometry")
+                        and row["arc_applied"]
+                    ):
                         raise ValueError(f"Unexpected forecast for {key}")
                     if method == "routed" and row["arc_applied"] != (
                         poses["arc"] != poses["fallback_global"]
@@ -137,9 +142,16 @@ if __name__ == "__main__":
     group.add_argument("--history", action="store_true")
     group.add_argument("--paired", action="store_true")
     group.add_argument("--lookahead", action="store_true")
+    group.add_argument("--grip-residual", action="store_true")
+    group.add_argument("--geometry", action="store_true")
     args = parser.parse_args()
     method = "selected"
-    if args.lookahead:
+    if args.grip_residual or args.geometry:
+        import palm_gripgate
+
+        output, config = palm_gripgate.OUTPUT, palm_gripgate.CONFIG
+        method = "geometry" if args.geometry else "grip_residual"
+    elif args.lookahead:
         import palm_lookahead
 
         output, config = palm_lookahead.OUTPUT, palm_lookahead.CONFIG

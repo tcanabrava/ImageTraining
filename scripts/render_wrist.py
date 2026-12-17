@@ -107,6 +107,7 @@ if __name__ == "__main__":
     parser.add_argument("--bend-profile", type=int, choices=range(4))
     parser.add_argument("--counterturn-profile", type=int, choices=range(4))
     parser.add_argument("--wristpair-profile", type=int, choices=range(4))
+    parser.add_argument("--gripgate-profile", type=int, choices=range(4))
     parser.add_argument("--lookahead-profile", type=int, choices=range(4))
     parser.add_argument("--arm", action="store_true")
     parser.add_argument("--temporal", action="store_true")
@@ -171,6 +172,12 @@ if __name__ == "__main__":
             json.loads(Path("configs/blender-palm-counterturn.json").read_text()),
             Path("runs/blender-palm-counterturn"),
             profile_index=args.counterturn_profile,
+        )
+    if args.gripgate_profile is not None:
+        fresh(
+            json.loads(Path("configs/blender-palm-gripgate.json").read_text()),
+            Path("runs/blender-palm-gripgate"),
+            profile_index=args.gripgate_profile,
         )
     if args.lookahead_profile is not None:
         fresh(
