@@ -72,6 +72,7 @@ to image scale and contour sampling. It is not a calibrated probability.
 | `adaptive` | Acceleration weight 1 + 19 × weakness at the middle frame of each triple |
 | `pooled` | Same mean acceleration weight as adaptive, constant within the clip |
 | `jerk` | Acceleration weight 1 plus a third-difference penalty weighted by 5 × mean weakness of the two middle frames |
+| `pooled_jerk` | Same mean third-difference weight as jerk, constant within the clip |
 
 The first control for `adaptive` is `uniform`. The `pooled` control tests
 whether it matters *where* we apply extra smoothing. The third difference
@@ -190,9 +191,14 @@ marks. They do not establish an accuracy estimate for hand-drawn art.
 ## Running it
 
 In the [single-clip example](JOINT_REFIT.md#use-the-refit), use
-`--method adaptive` or `--method jerk` for both commands. The track
-includes `wrist_information` for each input frame. The comparison-only
-`pooled` control is internal to the experiment. No default changes.
+`--method jerk` for both commands. The other options are `adaptive`,
+`pooled` and `pooled_jerk`. All four save `wrist_information` for each
+input frame. The defaults are unchanged.
+
+The reports identify the source at `43fbf32`, before both pooled
+controls became selectable on the command line. The four methods
+reproduced that revision's guides and sensitivity values exactly on
+the 15-frame front thrust example.
 
 For reproduction, use the [joint refit inputs](JOINT_REFIT.md#reproduction).
 Blender, cached MPFB 2.0.18 and RAM-backed `/tmp` are needed for the

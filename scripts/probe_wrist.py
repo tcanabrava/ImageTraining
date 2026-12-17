@@ -12,14 +12,14 @@ from probe_joint_refit import STUDIES, alpha, digest, read, surface, tracks
 CONTROLS = ("uniform", "pooled", "jerk")
 
 
-def solve(name, clip, folder, controls=CONTROLS):
+def solve(name, clip, folder, controls=CONTROLS, *, method="adaptive"):
     frames = [alpha(folder / f"{name}-{i}/base.png") for i in range(len(clip["input_hashes"]) - 1)]
     if [sha256(a.tobytes()).hexdigest() for a in frames] != clip["input_hashes"][1:]:
         raise ValueError("Body silhouettes changed")
-    result = fit(surface(), clip, frames, method="adaptive", compare=controls)
+    result = fit(surface(), clip, frames, method=method, compare=controls)
     return dict(
         neutral=clip["neutral"],
-        guides=dict(adaptive=result["guides"], **result["controls"]),
+        guides={method: result["guides"], **result.get("controls", {})},
         bridged=result["bridged"],
         information=result["wrist_information"],
     )

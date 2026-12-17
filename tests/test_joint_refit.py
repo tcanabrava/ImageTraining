@@ -126,7 +126,7 @@ def test_selecting_a_method_only_runs_its_own_solve(refit, monkeypatch):
         flagged=[],
     )
     expected = dict(joint=(10, 0.2), uniform=(10, 1), steady=(10, 20), arm=(4, 0.2), smoother=(4, 1))
-    expected.update(adaptive=(10, "adaptive"), jerk=(10, "adaptive"))
+    expected.update({m: (10, "adaptive") for m in refit.EVIDENCE_METHODS})
     monkeypatch.setattr(refit, "step", lambda *args: (np.eye(10), None, None))
     for name in refit.METHODS:
         calls.clear()
@@ -148,7 +148,7 @@ def test_wrist_evidence_removes_other_joint_explanations(refit):
     assert refit.wrist_information(np.zeros((10, 10))) == 0
 
 
-@pytest.mark.parametrize("method", ["adaptive", "pooled", "jerk"])
+@pytest.mark.parametrize("method", ["adaptive", "pooled", "jerk", "pooled_jerk"])
 @pytest.mark.parametrize("n", [1, 2, 3, 4, 10])
 def test_wrist_prior_is_symmetric_nonnegative_and_time_reversible(refit, method, n):
     info = np.linspace(0, 2000, n)
@@ -192,14 +192,15 @@ def test_jerk_does_not_penalize_constant_acceleration_beyond_unit_prior(refit):
 
 
 def test_jerk_control_spreads_identical_weight_evenly(refit):
-    from probe_jerk_control import pooled_jerk
 
     info = [1000, 0, 100, 1000, 1000, 1000]
     local = refit.wrist_penalty(info, "jerk")
-    flat = pooled_jerk(info)
+    flat = refit.wrist_penalty(info, "pooled_jerk")
     assert np.trace(local) == pytest.approx(np.trace(flat))
     assert local[0, 0] > local[-1, -1]
     assert flat[0, 0] == flat[-1, -1]
     for length in (1, 2, 3, 5):
         constant = [75] * length
-        np.testing.assert_allclose(pooled_jerk(constant), refit.wrist_penalty(constant, "jerk"))
+        np.testing.assert_allclose(
+            refit.wrist_penalty(constant, "pooled_jerk"), refit.wrist_penalty(constant, "jerk")
+        )

@@ -4,7 +4,8 @@ import numpy as np
 from elbow_fit import outline_cost, polish
 from skeleton_fit import Rig, Target, trajectory, step, LOW, HIGH
 
-METHODS = ("joint", "uniform", "steady", "arm", "smoother", "adaptive", "jerk")
+EVIDENCE_METHODS = ("adaptive", "pooled", "jerk", "pooled_jerk")
+METHODS = ("joint", "uniform", "steady", "arm", "smoother", *EVIDENCE_METHODS)
 
 
 def wrist_information(matrix):
@@ -22,10 +23,16 @@ def wrist_penalty(information, method):
     info = np.asarray(information, dtype=float)
     weak = 1 / (1 + (info / 100) ** 2)
     d2 = np.diff(np.eye(len(info)), n=2, axis=0)
-    if method == "jerk":
+    if method in ("jerk", "pooled_jerk"):
         d3 = np.diff(d2, axis=0)
         weights = 5 * (weak[1:-2] + weak[2:-1]) / 2
-        return d2.T @ d2 + (d3.T * weights) @ d3
+        base = d2.T @ d2
+        local = base + (d3.T * weights) @ d3
+        if method == "jerk" or not len(d3):
+            return local
+        # Matching the trace preserves the total third-difference penalty.
+        mean = np.trace(local - base) / np.sum(d3**2)
+        return base + mean * (d3.T @ d3)
     weights = 1 + 19 * weak[1:-1]
     if method == "pooled" and weights.size:
         weights.fill(weights.mean())
@@ -55,10 +62,12 @@ def bridge(rig, targets, angles, bounds):
     return proposal if cost(proposal) < cost(angles) else angles
 
 
-def fit(surface, clip, frames, *, controls=False, steady=False, method=None, compare=False):
+def fit(surface, clip, frames, *, controls=False, steady=False, method=None, compare=()):
     """Start from the shoulder track. Keep camera, proportions and bone lengths fixed."""
     if method is not None and (controls or steady or method not in METHODS):
         raise ValueError("Select one refit method or run the benchmark controls")
+    if compare and (controls or steady or any(k not in METHODS for k in compare)):
+        raise ValueError("Invalid refit comparison")
     method = method or ("steady" if steady else "joint")
     track = clip["estimates"]["shoulder"]
     start = np.array(track["angles"], dtype=float)
@@ -70,11 +79,11 @@ def fit(surface, clip, frames, *, controls=False, steady=False, method=None, com
     seed = bridge(rig, targets, start, bounds)
 
     information = None
-    if compare or method in ("adaptive", "jerk"):
+    if any(k in EVIDENCE_METHODS for k in (method, *compare)):
         information = [wrist_information(step(rig, t, p, 1.2)[0]) for t, p in zip(targets, seed, strict=True)]
 
     def refine(name):
-        if name in ("adaptive", "pooled", "jerk"):
+        if name in EVIDENCE_METHODS:
             return limited(rig, targets, seed, list(range(10)), wrist=wrist_penalty(information, name))
         if name == "joint":
             return trajectory(rig, targets, seed)
@@ -158,7 +167,7 @@ if __name__ == "__main__":
         "--method",
         choices=METHODS,
         default="joint",
-        help="Whole body (joint, uniform, steady, adaptive, jerk) or arm only (arm, smoother)",
+        help="Use arm or smoother for arm-only fitting. All other methods refit the whole body.",
     )
     choice.add_argument(
         "--steady", action="store_const", const="steady", dest="method", help="Alias for --method steady"
