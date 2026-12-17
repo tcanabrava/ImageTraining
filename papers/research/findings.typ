@@ -9,15 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the MakeHuman reconstruction study.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the elbow and shoulder experiments.]
 ]
 
 = Summary
 
-*Latest result.* On the same hook and sweep clips, fitting a MakeHuman
-skeleton to body silhouettes raised visible equipment IoU from 39.26%
-to 60.19%. On three earlier motions, IoU improved but layers below 10%
-overlap increased from 6 to 26. See @skeleton.
+*Latest result.* Searching multiple elbow bends reduced misses from
+63 to 13 on four new motions. On two additional motions, retrying the
+shoulder improved visible IoU from 53.46% to 63.07% and reduced
+misses from 82 to 24. See @elbow.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -1905,6 +1905,78 @@ to authored sprites remains open. See `docs/SKELETON.md`.
 
 #pagebreak(weak: true)
 
+== Does searching more elbow bends help? <elbow>
+
+The hook and dip failures in @skeleton needed corrections in opposite
+directions. We kept each previous pose and restarted the arm from
+five elbow offsets of −24°, −11°, 0°, +11° and +24° with a relaxed
+wrist. We refitted the shoulder, elbow and wrist against the silhouette.
+
+*Local selection* chooses the lowest contour cost in each frame.
+*Sequence selection* adds speed and acceleration costs and finds the
+least expensive path by dynamic programming. Both start from a
+full-clip fit. Both finish with the same 16 iterations of joint motion
+refinement. A control applies those iterations to the previous solution.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Earlier clips], [Hook, sweep], [Below 10%], [Reach, rise, dip], [Below 10%],
+  [Previous skeleton], [60.19%], [24], [59.46%], [26],
+  [Refinement only], [59.84%], [19], [58.80%], [29],
+  [Local], [62.65%], [0], [62.41%], [0],
+  [Sequence], [62.50%], [0], [62.41%], [0],
+)
+
+Each set has 1,440 layers. Both searches corrected all five previous
+misses. On the reversing hook, sequence selection and refinement
+reduced grip error from 25.49 to 0.09 px. The elbow bent 13.53°
+against a 13.24° target. The same candidate also won on outline cost
+alone. Before final refinement, sequence selection beat local selection
+by 0.68 and 0.52 IoU points. Refinement closed that gap.
+
+*Reserved motions.* We froze the search before testing four new
+paths on four profiles and two cameras. Wrist roll reaches 23.5°.
+The 32 clips contain 480 body frames and 960 weapon layers.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Method], [IoU], [Grip], [Direction], [Below 10%], [Misses],
+  [Geometry], [33.42%], [5.31 px], [5.78°], [190], [17],
+  [Previous skeleton], [55.42%], [4.31 px], [4.48°], [117], [63],
+  [Refinement only], [56.69%], [3.78 px], [4.71°], [114], [52],
+  [Local], [61.82%], [2.41 px], [2.52°], [51], [13],
+  [Sequence], [60.80%], [2.54 px], [3.08°], [78], [14],
+)
+
+Sequence selection improved 24 of 32 clip averages over the previous
+skeleton. Local selection improved 26. The evidence favors generating
+several candidates. The extra path search can hold on to the wrong bend.
+
+*Diagnostic interventions.* Supplying the true grip and direction to
+the sequence result raised visible IoU to 71.32%. Even with the exact
+projected rig basis, warping the neutral artwork reached only 72.95%.
+Using the actual weapon rendering from each pose with the same
+visibility model reached 95.69%. The remaining gap includes projection
+and resampling errors in the single-image warp.
+
+*Shoulder retry.* All 13 local misses occurred on thrust. One grip
+missed by 59.6 px despite elbow and roll errors near one degree. After
+inspecting those failures we tried different shoulder angles on frames
+with unusually high contour cost. On this exploratory replay IoU rose
+to 66.42% with zero misses and one layer below 10%.
+
+*Independent shoulder check.* We kept the retry rule fixed and
+rendered lunge and return on four further bodies and two views.
+Across 480 layers, retries raised visible IoU from 53.46% to 63.07%,
+reduced grip error from 9.87 to 3.33 px and cut misses from 82 to 24.
+All remaining misses occurred on the same three frames of the left
+camera lunge. After inspecting this interval, we initialized its angles
+from the two neighboring successes. This exploratory replay recovered
+all 24 misses but raised IoU by just 0.57 points. Five layers remained
+below 10%. See `docs/ELBOW.md` for the controls and limitations.
+
+#pagebreak(weak: true)
+
 == Implications for the manuscript
 
 The evidence supports separate claims about representation, motion
@@ -2090,9 +2162,9 @@ unreliable, so they must not enter any test set.
 #block(breakable: false)[
 = Open questions
 
-*Palm placement.* Can we keep competing elbow bends through
-foreshortening and use later frames to select a track? Test @skeleton
-on additional paths, larger wrist turns and a second rig.
+*Palm placement.* Will the arm search in @elbow transfer to a second
+rig? Can multiple views of a design preserve details that disappear
+when the weapon turns edge-on? Measure placement and warping separately.
 
 *Data and representation*
 

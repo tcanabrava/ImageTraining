@@ -47,6 +47,8 @@ The [directional silhouette study](docs/PALM_RADIAL.md) tests local grip coordin
 
 The [MakeHuman reconstruction study](docs/SKELETON.md) fits a moving skeleton to body silhouettes. On the same hook and sweep clips, visible equipment IoU rose from 39.26% to 60.19%. On three older motions, mean IoU improved but severe failures increased.
 
+The [elbow and shoulder study](docs/ELBOW.md) tries several arm poses when the hand disappears into the body outline. On a separate 480-layer test, retrying the shoulder raised visible IoU from 53.46% to 63.07% over the local elbow search and reduced misses from 82 to 24.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

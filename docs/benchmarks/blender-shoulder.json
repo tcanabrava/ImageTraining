@@ -1,0 +1,385 @@
+{
+  "policy": {
+    "tracks": "ec19459f83b14bd0b93407d8b2b48d070a21980292ed15436363bf5a5041bcf3",
+    "manifest": "4ae06b5bc7a844f65e45ad7ee21308204482370a594df12c0244c79f84a85b33",
+    "skeleton": {
+      "scripts": {
+        "solve_skeleton.py": "3f08cdaf615859d8fd1e960ff1cf3b7f24a6072206246a07ddd74a9defd65950",
+        "skeleton_fit.py": "f4085666e53fbd733f08ca12af7bd3f5f43fec6ccbdf271d77e686b36dba411d",
+        "export_skeleton.py": "5ecd74bffdf9a063740a9f804ffac21ae52520bf6c93de1a8d3e0c84fb866e92",
+        "skeleton_edges.cpp": "44bd76c75cd4ea094940f896be06b5149514cb69c581d2b5526343de9904983a"
+      },
+      "templates": "474971a8cf8c9751728767081677cbe106483f3c5920f9fe72038722669f2477"
+    },
+    "config": "c2f1ce0a8d743b2ccd194eec35d8db55fa105036a03fe6ba26662ac485acf339",
+    "trial": "73af6058c83076a7058a4cfa0b9a0fef0a446e79c713654cce6d3887aebcff42",
+    "runner": "c1766c1966b48932574cb20270744ed9b7f93398f84a18e81b4bbb1866ae4693",
+    "elbow": "cdc53e28301f214f0c823f78816fcd21824baa6c33a5bf21d3d8c4df66ebbb7c",
+    "shoulder": "9cee77106ffbb92f09e2ee61104dc8cf1603a9c56539daacf7a6f2223c2411bc"
+  },
+  "test": {
+    "prediction_sha256": "6bd41bb231916a0f55d3dfb349a698ab06619c9cececa14d93dc0c2da007c374",
+    "frames_sha256": "4d82e0c3cc894780dba0570646cae8eb81d6a34b63aa3c167b9e416a334a6f0d",
+    "layers": 480,
+    "scores": {
+      "regularized": {
+        "visible": 0.5377345253263598,
+        "amodal": 0.5438937683063781,
+        "grip_px": 12.627240230924974,
+        "endpoint_px": 24.309963974990044,
+        "transverse_px": 8.134036381073654,
+        "length_px": 3.2781779100598785,
+        "degrees": 8.019234205267274,
+        "zero": 81,
+        "below_10": 95
+      },
+      "local": {
+        "visible": 0.5345675753673607,
+        "amodal": 0.5427762936158751,
+        "grip_px": 9.869059679209123,
+        "endpoint_px": 18.771361333528343,
+        "transverse_px": 5.923824822132068,
+        "length_px": 2.0510127519997217,
+        "degrees": 5.826942395093259,
+        "zero": 82,
+        "below_10": 83
+      },
+      "shoulder": {
+        "visible": 0.6307411032452208,
+        "amodal": 0.6414484433639991,
+        "grip_px": 3.3262938643007556,
+        "endpoint_px": 5.835755009231602,
+        "transverse_px": 1.2166132524906543,
+        "length_px": 1.0153189628796384,
+        "degrees": 1.9788294381789444,
+        "zero": 24,
+        "below_10": 25
+      }
+    }
+  },
+  "paired": {
+    "paired": {
+      "clips": {
+        "n": 16,
+        "better": 12,
+        "worse": 0,
+        "mean": 0.09617352787786018,
+        "worst": [
+          "fresh-0",
+          "right",
+          "return"
+        ],
+        "change": 0.0
+      },
+      "frames": {
+        "n": 240,
+        "better": 107,
+        "worse": 46,
+        "mean": 0.09617352787786018,
+        "worst": [
+          "fresh-2",
+          "right",
+          "lunge-10"
+        ],
+        "change": -0.03733763906879056
+      }
+    },
+    "rescued": 58,
+    "new_misses": 0,
+    "rescued_to_10": 57,
+    "reached_10": 58,
+    "fell_below_10": 0,
+    "disagreement": {
+      "frames": 240,
+      "grip_better": 133,
+      "grip_worse": 47,
+      "overlap_up_grip_worse": 12,
+      "overlap_up_grip_worse_by_2px": 0,
+      "overlap_down_grip_better": 20
+    }
+  },
+  "flagged": 52,
+  "restarted": 38,
+  "groups": {
+    "fresh-0": {
+      "regularized": {
+        "visible": 0.5242591282915386,
+        "amodal": 0.5287737142080872,
+        "grip_px": 12.689443286026851,
+        "endpoint_px": 25.795940614694608,
+        "transverse_px": 8.594789989472813,
+        "length_px": 3.83929181952168,
+        "degrees": 8.601147192095151,
+        "zero": 22,
+        "below_10": 27
+      },
+      "local": {
+        "visible": 0.5351130802488056,
+        "amodal": 0.5432210526602169,
+        "grip_px": 9.329789326677796,
+        "endpoint_px": 17.696185839347187,
+        "transverse_px": 5.650103152546444,
+        "length_px": 1.9972339695773582,
+        "degrees": 5.595377656582188,
+        "zero": 20,
+        "below_10": 20
+      },
+      "shoulder": {
+        "visible": 0.6375325661588587,
+        "amodal": 0.6485579152383918,
+        "grip_px": 2.9963592910380674,
+        "endpoint_px": 4.51411305370395,
+        "transverse_px": 0.9290095532335485,
+        "length_px": 1.1873875828055636,
+        "degrees": 1.4846238206266549,
+        "zero": 6,
+        "below_10": 6
+      }
+    },
+    "fresh-1": {
+      "regularized": {
+        "visible": 0.5409749436246538,
+        "amodal": 0.5478793274925632,
+        "grip_px": 14.32135448280973,
+        "endpoint_px": 26.35818414259338,
+        "transverse_px": 8.794312285059537,
+        "length_px": 3.3090526304414474,
+        "degrees": 8.554647651098785,
+        "zero": 20,
+        "below_10": 23
+      },
+      "local": {
+        "visible": 0.5371372867756591,
+        "amodal": 0.5464455943874067,
+        "grip_px": 11.178451630649036,
+        "endpoint_px": 20.700122648140226,
+        "transverse_px": 6.806554476180499,
+        "length_px": 2.2237762553471745,
+        "degrees": 6.096334723070105,
+        "zero": 20,
+        "below_10": 21
+      },
+      "shoulder": {
+        "visible": 0.6340885988333081,
+        "amodal": 0.6454459039536499,
+        "grip_px": 3.6876622356156723,
+        "endpoint_px": 6.672702482977681,
+        "transverse_px": 1.3972138261840907,
+        "length_px": 0.8281940574119775,
+        "degrees": 2.225910279387736,
+        "zero": 6,
+        "below_10": 7
+      }
+    },
+    "fresh-2": {
+      "regularized": {
+        "visible": 0.5467665828882757,
+        "amodal": 0.553258435971989,
+        "grip_px": 10.79567958911439,
+        "endpoint_px": 20.64814906270679,
+        "transverse_px": 6.944147697419486,
+        "length_px": 2.8093474316854925,
+        "degrees": 6.679645467002448,
+        "zero": 19,
+        "below_10": 21
+      },
+      "local": {
+        "visible": 0.5363801380230876,
+        "amodal": 0.5440911702844328,
+        "grip_px": 9.074228013400175,
+        "endpoint_px": 17.71606044286133,
+        "transverse_px": 5.258132634705129,
+        "length_px": 1.8313454086037337,
+        "degrees": 5.687373778011204,
+        "zero": 20,
+        "below_10": 20
+      },
+      "shoulder": {
+        "visible": 0.6278037789866062,
+        "amodal": 0.6379308322546554,
+        "grip_px": 3.0987725578416234,
+        "endpoint_px": 5.559923317195283,
+        "transverse_px": 1.0863072715599196,
+        "length_px": 1.1113733020003194,
+        "degrees": 1.9564578316882053,
+        "zero": 6,
+        "below_10": 6
+      }
+    },
+    "fresh-3": {
+      "regularized": {
+        "visible": 0.5389374465009711,
+        "amodal": 0.5456635955528732,
+        "grip_px": 12.702483565748924,
+        "endpoint_px": 24.4375820799654,
+        "transverse_px": 8.20289555234278,
+        "length_px": 3.1550197585908943,
+        "degrees": 8.241496510872711,
+        "zero": 20,
+        "below_10": 24
+      },
+      "local": {
+        "visible": 0.5296397964218903,
+        "amodal": 0.5373473571314439,
+        "grip_px": 9.893769746109486,
+        "endpoint_px": 18.97307640376463,
+        "transverse_px": 5.980509025096201,
+        "length_px": 2.151695374470621,
+        "degrees": 5.92868342270954,
+        "zero": 22,
+        "below_10": 22
+      },
+      "shoulder": {
+        "visible": 0.6235394690021102,
+        "amodal": 0.6338591220092991,
+        "grip_px": 3.5223813727076596,
+        "endpoint_px": 6.596281183049493,
+        "transverse_px": 1.4539223589850583,
+        "length_px": 0.9343209093006933,
+        "degrees": 2.248325821013182,
+        "zero": 6,
+        "below_10": 6
+      }
+    },
+    "left": {
+      "regularized": {
+        "visible": 0.4695012200166483,
+        "amodal": 0.4762896035646799,
+        "grip_px": 14.843712920281346,
+        "endpoint_px": 23.309041431328918,
+        "transverse_px": 7.729951605142034,
+        "length_px": 1.5305297297774114,
+        "degrees": 5.597669093531313,
+        "zero": 43,
+        "below_10": 57
+      },
+      "local": {
+        "visible": 0.4517245454424598,
+        "amodal": 0.4609956365449025,
+        "grip_px": 12.573977082375114,
+        "endpoint_px": 22.062421821069922,
+        "transverse_px": 5.166923098021294,
+        "length_px": 1.2624475288375039,
+        "degrees": 6.659456362794725,
+        "zero": 44,
+        "below_10": 45
+      },
+      "shoulder": {
+        "visible": 0.5386219378255672,
+        "amodal": 0.5555186514709242,
+        "grip_px": 6.535108515144186,
+        "endpoint_px": 10.81653997802775,
+        "transverse_px": 2.362244439211059,
+        "length_px": 1.8123991501116923,
+        "degrees": 3.5139063331800893,
+        "zero": 24,
+        "below_10": 25
+      }
+    },
+    "lunge": {
+      "regularized": {
+        "visible": 0.47538758503881207,
+        "amodal": 0.48043495484064624,
+        "grip_px": 21.714418642522904,
+        "endpoint_px": 41.51955519696562,
+        "transverse_px": 15.013842521766684,
+        "length_px": 5.843392548115973,
+        "degrees": 13.869662135175117,
+        "zero": 78,
+        "below_10": 78
+      },
+      "local": {
+        "visible": 0.428541111278737,
+        "amodal": 0.4349994510119663,
+        "grip_px": 16.913207341886938,
+        "endpoint_px": 32.679756916554595,
+        "transverse_px": 11.226665615406228,
+        "length_px": 3.680365811182821,
+        "degrees": 10.213570026959871,
+        "zero": 78,
+        "below_10": 78
+      },
+      "shoulder": {
+        "visible": 0.5702089652242991,
+        "amodal": 0.5800370442447645,
+        "grip_px": 6.466544773109606,
+        "endpoint_px": 10.722397789888717,
+        "transverse_px": 2.3411866540185735,
+        "length_px": 1.867021861991078,
+        "degrees": 3.4975852278811748,
+        "zero": 24,
+        "below_10": 25
+      }
+    },
+    "return": {
+      "regularized": {
+        "visible": 0.6000814656139075,
+        "amodal": 0.60735258177211,
+        "grip_px": 3.5400618193270423,
+        "endpoint_px": 7.100372753014464,
+        "transverse_px": 1.2542302403806238,
+        "length_px": 0.7129632720037847,
+        "degrees": 2.1688062753594295,
+        "zero": 3,
+        "below_10": 17
+      },
+      "local": {
+        "visible": 0.6405940394559843,
+        "amodal": 0.6505531362197838,
+        "grip_px": 2.824912016531308,
+        "endpoint_px": 4.8629657505020925,
+        "transverse_px": 0.6209840288579076,
+        "length_px": 0.4216596928166228,
+        "degrees": 1.4403147632266466,
+        "zero": 4,
+        "below_10": 5
+      },
+      "shoulder": {
+        "visible": 0.6912732412661425,
+        "amodal": 0.7028598424832335,
+        "grip_px": 0.18604295549190514,
+        "endpoint_px": 0.9491122285744857,
+        "transverse_px": 0.09203985096273494,
+        "length_px": 0.16361606376819904,
+        "degrees": 0.460073648476714,
+        "zero": 0,
+        "below_10": 0
+      }
+    },
+    "right": {
+      "regularized": {
+        "visible": 0.6059678306360713,
+        "amodal": 0.6114979330480763,
+        "grip_px": 10.410767541568601,
+        "endpoint_px": 25.310886518651166,
+        "transverse_px": 8.538121157005275,
+        "length_px": 5.0258260903423455,
+        "degrees": 10.440799317003234,
+        "zero": 38,
+        "below_10": 38
+      },
+      "local": {
+        "visible": 0.6174106052922614,
+        "amodal": 0.6245569506868476,
+        "grip_px": 7.1641422760431315,
+        "endpoint_px": 15.480300845986767,
+        "transverse_px": 6.680726546242842,
+        "length_px": 2.83957797516194,
+        "degrees": 4.994428427391792,
+        "zero": 38,
+        "below_10": 38
+      },
+      "shoulder": {
+        "visible": 0.7228602686648744,
+        "amodal": 0.7273782352570739,
+        "grip_px": 0.11747921345732554,
+        "endpoint_px": 0.8549700404354533,
+        "transverse_px": 0.07098206577024961,
+        "length_px": 0.2182387756475847,
+        "degrees": 0.44375254317779944,
+        "zero": 0,
+        "below_10": 0
+      }
+    }
+  }
+}

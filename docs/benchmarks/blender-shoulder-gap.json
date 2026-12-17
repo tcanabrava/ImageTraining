@@ -1,0 +1,98 @@
+{
+  "policy": {
+    "trial": "746170f5fe2675b0d21f71638c9197a217e505e972766b581f21b933ed702be0",
+    "exploratory": true,
+    "source": "6bd41bb231916a0f55d3dfb349a698ab06619c9cececa14d93dc0c2da007c374"
+  },
+  "accepted": {
+    "fresh-0/left/lunge": [
+      [
+        5,
+        9
+      ]
+    ],
+    "fresh-1/left/lunge": [
+      [
+        5,
+        9
+      ]
+    ],
+    "fresh-2/left/lunge": [
+      [
+        5,
+        9
+      ]
+    ],
+    "fresh-3/left/lunge": [
+      [
+        5,
+        9
+      ]
+    ]
+  },
+  "scores": {
+    "shoulder": {
+      "visible": 0.6307411032452208,
+      "amodal": 0.6414484433639991,
+      "grip_px": 3.3262938643007556,
+      "endpoint_px": 5.835755009231602,
+      "transverse_px": 1.2166132524906543,
+      "length_px": 1.0153189628796384,
+      "degrees": 1.9788294381789444,
+      "zero": 24,
+      "below_10": 25
+    },
+    "bridge": {
+      "visible": 0.6364820605036318,
+      "amodal": 0.6490262243015604,
+      "grip_px": 0.2801001392721909,
+      "endpoint_px": 2.7533766466359992,
+      "transverse_px": 0.12582859950279748,
+      "length_px": 0.9232397151666328,
+      "degrees": 1.4473789507460992,
+      "zero": 0,
+      "below_10": 5
+    }
+  },
+  "paired": {
+    "paired": {
+      "clips": {
+        "n": 16,
+        "better": 3,
+        "worse": 1,
+        "mean": 0.005740957258410942,
+        "worst": [
+          "fresh-3",
+          "left",
+          "lunge"
+        ],
+        "change": -0.010213984392284676
+      },
+      "frames": {
+        "n": 240,
+        "better": 30,
+        "worse": 29,
+        "mean": 0.005740957258410942,
+        "worst": [
+          "fresh-0",
+          "left",
+          "lunge-9"
+        ],
+        "change": -0.16464107686974913
+      }
+    },
+    "rescued": 24,
+    "new_misses": 0,
+    "rescued_to_10": 21,
+    "reached_10": 22,
+    "fell_below_10": 2,
+    "disagreement": {
+      "frames": 240,
+      "grip_better": 32,
+      "grip_worse": 28,
+      "overlap_up_grip_worse": 3,
+      "overlap_up_grip_worse_by_2px": 0,
+      "overlap_down_grip_better": 5
+    }
+  }
+}

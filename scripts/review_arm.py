@@ -62,6 +62,7 @@ def review(
     geometry=False,
     radial=None,
     skeleton=None,
+    shoulder=False,
 ):
     with_review = (
         consensus
@@ -80,8 +81,15 @@ def review(
         or geometry
         or radial
         or skeleton
+        or shoulder
     )
-    if skeleton:
+    if shoulder:
+        import confirm_shoulder
+
+        config, output = confirm_shoulder.CONFIG, confirm_shoulder.ROOT
+        names = ("local", "shoulder")
+        labels = ("Local elbow search", "Shoulder retry")
+    elif skeleton:
         import palm_radial
         from solve_skeleton import ROOT
 
@@ -212,7 +220,7 @@ def review(
     with get_context("spawn").Pool(5, initializer=banks.initialize) as pool:
         for frame, body, target in pool.imap(render, tasks, chunksize=4):
             key = frame["key"]
-            if with_review and not hidden and not skeleton:
+            if with_review and not hidden and not skeleton and not shoulder:
                 item = predictions[key]
                 frame.update(review="Flagged" if item["review"] else "Unflagged", risk=item["review_score"])
             data["frames"].append(frame)
@@ -224,6 +232,8 @@ def review(
     if skeleton:
         filename = f"equipment-{skeleton}.html"
         data["caption"] = "Silhouette reconstruction on hook and sweep"
+    if shoulder:
+        data["caption"] = "Shoulder confirmation on lunge and return"
     write_review(data, output / filename)
     if grip_residual or geometry or radial:
         from report_gripgate import paired_frames
@@ -262,4 +272,5 @@ if __name__ == "__main__":
     group.add_argument("--geometry", action="store_true")
     group.add_argument("--radial", choices=("axis", "rays", "combined", "wide", "relative", "adaptive"))
     group.add_argument("--skeleton", choices=("independent", "skeleton", "regularized", "grip_only"))
+    group.add_argument("--shoulder", action="store_true")
     review(**vars(parser.parse_args()))

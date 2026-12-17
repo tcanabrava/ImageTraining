@@ -189,6 +189,17 @@ axes. Projecting them into the image gives the direction, length, width
 and shear for the two-mark equipment fit. This runs as a separate
 experiment on compatible Blender characters.
 
+The optional [elbow search](docs/ELBOW.md) keeps the first solution and
+tries five more starting bends with a relaxed wrist. It refits the arm to
+the silhouette from each starting point. One selector takes the best
+outline match per frame. Another keeps the last two choices so it can
+compare changes in speed and direction across the whole clip. Both then
+refine the arm and wrist rotations together, keeping the rest of the
+body fixed. A further pass checks for frames where every elbow candidate
+fits poorly compared with the rest of the clip. It retries the shoulder
+from several angles, keeps a clear improvement and refines the clip again.
+Use `scripts/fit_elbow.py` for a single compatible clip.
+
 ## 3. Resolve visibility and export
 
 Placement determines where the artwork lands. Visibility determines which
