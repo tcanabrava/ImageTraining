@@ -210,9 +210,10 @@ With or without a gap, the refit then adjusts both arms, the wrist,
 torso and stride across the clip. The camera, proportions and bone
 lengths stay fixed. A penalty on changes in angular velocity starts
 strong and weakens as the projected outline approaches the body mask.
-The `--steady` variant keeps a stronger penalty on abrupt wrist motion.
-Use `scripts/joint_refit.py` with the original ordered body masks and
-select `joint` or `steady` when projecting equipment.
+Use `scripts/joint_refit.py` with the original ordered body masks. Its
+`--method` selects `joint`, `uniform` or `steady` in order of increasing
+wrist smoothing. Two alternatives, `arm` and `smoother`, hold the torso,
+other arm and stride fixed. Pass the same method to the projector.
 
 ### Optional solid sword and axe projection
 

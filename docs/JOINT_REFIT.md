@@ -167,15 +167,16 @@ meshes. The original projector default remains `shoulder`.
 Start with the track and body frames in the
 [projection example](DEPTH.md#project-a-clip). Use a new output file.
 The refit verifies the ordered alpha hashes before solving and keeps
-the previous estimates. Omit `--steady` and select `--method joint`
-for the lighter penalty.
+the previous estimates. Select the same method in both commands.
+The example uses `smoother`, the arm-only setting with wrist weight 1.
+Use `joint` for the light whole-body pass evaluated on the rebuilt meshes.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src
 base=runs/blender-elbow/fresh-test/flat/fresh-1/front
 python3 -B scripts/joint_refit.py --track runs/blender-depth/track.json \
-    --frames "$base"/thrust-{0..14}/base.png --steady --output /tmp/refit-track.json
-python3 -B scripts/project_weapon.py --track /tmp/refit-track.json --method steady \
+    --frames "$base"/thrust-{0..14}/base.png --method smoother --output /tmp/refit-track.json
+python3 -B scripts/project_weapon.py --track /tmp/refit-track.json --method smoother \
     --category axe --grip 169.88445854187012 279.58642959594727 \
     --axis-point 119.91068172454834 217.8383560180664 \
     --art runs/blender-elbow/fresh/fresh-1/front/neutral/double-crescent-axe/unoccluded.png \
@@ -191,6 +192,9 @@ with `/tmp` mounted as tmpfs. The temporary Blender profile and images
 are removed on exit. The replays reuse local inputs and keep new tracks
 and mesh candidates in memory. The benchmark scripts write JSON
 summaries with hashes under `docs/benchmarks`.
+The reports record the solver at `c4f5d1e`, before the single-clip
+command exposed the remaining controls. The five selectable methods
+reproduced that revision's guides exactly on the front thrust example.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src

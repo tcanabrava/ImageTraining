@@ -97,3 +97,39 @@ def test_invalid_track_rejected_before_projection(refit, angles):
     clip = {"estimates": {"shoulder": {"angles": angles}}}
     with pytest.raises(ValueError, match="ten angles"):
         refit.fit(None, clip, [np.zeros((4, 4))])
+
+
+def test_selecting_a_method_only_runs_its_own_solve(refit, monkeypatch):
+    calls = []
+
+    class Rig:
+        @staticmethod
+        def guide(q):
+            return q
+
+    def restricted(rig, targets, seed, active, *, wrist):
+        calls.append((len(active), wrist))
+        return seed
+
+    def original(rig, targets, seed):
+        calls.append((10, 0.2))
+        return seed
+
+    monkeypatch.setattr(refit, "limited", restricted)
+    monkeypatch.setattr(refit, "trajectory", original)
+    monkeypatch.setattr(refit, "Rig", lambda *args: Rig())
+    monkeypatch.setattr(refit, "Target", lambda frame: frame)
+    clip = dict(
+        estimates={"shoulder": dict(angles=[[0] * 10], changed=[])},
+        shape=[0.5] * 4,
+        camera=[],
+        flagged=[],
+    )
+    expected = dict(joint=(10, 0.2), uniform=(10, 1), steady=(10, 20), arm=(4, 0.2), smoother=(4, 1))
+    for name in refit.METHODS:
+        calls.clear()
+        result = refit.fit(None, clip, [None], method=name)
+        assert calls == [expected[name]]
+        assert "controls" not in result
+    with pytest.raises(ValueError, match="method"):
+        refit.fit(None, clip, [None], method="missing")
