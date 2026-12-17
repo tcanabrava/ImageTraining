@@ -295,8 +295,18 @@ The pilot compares six neutral images from `fresh-0/left` against 30
 lunge and return frames each. Only the neutral cutout goes to TripoSR.
 The first registration assumes the canonical +X camera, matches the
 longer bounding-box dimension, centers the projection and estimates
-grip depth from nearby vertices. A misaligned camera or incorrect grip
-depth will lower the score. Both the registered mesh and the parametric
+grip depth from nearby vertices. The pilot scores four registrations of
+each generated mesh alongside the parametric control.
+
+| Score key | How the candidate is attached |
+|---|---|
+| `triposr` | Original nearest-vertex estimate |
+| `ray` | Midpoint of the first and last triangle intersections through the grip |
+| `segment` | Midpoint of the thickest interval along the ray |
+| `aligned` | Fit the neutral outline, then select the thickest interval |
+
+The [known-mesh check](../docs/REGISTRATION.md) documents how we tested
+these choices before running a neural model. All variants and the parametric
 control use the same Blender grip, normalized axes and renderer. The
 metric is full silhouette IoU at alpha 128 before body occlusion. Empty
 meshes score zero on all 30 frames. Earlier visible IoUs with estimated

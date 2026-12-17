@@ -51,3 +51,40 @@ def test_remote_stages_refuse_local_directory(tmp_path, script):
     )
     assert result.returncode != 0
     assert list(tmp_path.iterdir()) == [tmp_path / "pilot.json"]
+
+
+@pytest.fixture
+def registration(pilot):
+    pytest.importorskip("scipy")
+    import mesh_registration
+
+    return mesh_registration
+
+
+def test_grip_ray_separates_guard_from_handle(registration):
+    # The ray hits the diagonal of each quad, so both adjacent triangles report it.
+    xy = [(-2, -2), (2, -2), (2, 2), (-2, 2)]
+    vertices = np.array([[x, y, z] for z in (-15, -13, -5, 5) for x, y in xy], dtype=float)
+    faces = np.array([[i, i + j, i + j + 1] for i in range(0, 16, 4) for j in (1, 2)])
+    assert registration.grip_depths(vertices, faces) == (-5, 0)
+    assert registration.grip_depths(vertices, faces[::-1, ::-1]) == (-5, 0)
+    assert registration.grip_depths(vertices + [10, 0, 0], faces) is None
+
+
+def test_ray_interpolates_sloping_faces(registration):
+    xy = [(-2, -1), (2, -1), (0, 3)]
+    vertices = np.array([[x, y, z + x + y] for z in (4.0, 7.0) for x, y in xy])
+    faces = np.array([[0, 1, 2], [3, 4, 5], [0, 0, 1]])
+    assert registration.grip_depths(vertices, faces) == (5.5, 5.5)
+
+
+def test_open_mesh_without_ray_keeps_original_fit(registration):
+    points = np.array([[5.0, 0, 0], [6, 0, 1], [6, 1, 2]])
+    ref = dict(axes=np.eye(3), grip=[7, 7])
+    mask = np.zeros((16, 16), dtype=np.uint8)
+    mask[6:9, 6:9] = 255
+    estimates = registration.variants(points, np.array([[0, 1, 2]]), ref, mask)
+    for result in estimates.values():
+        np.testing.assert_array_equal(result, points)
+    with pytest.raises(ValueError, match="triangles"):
+        registration.variants(points, np.array([[0, 1, 3]]), ref, mask)

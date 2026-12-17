@@ -2024,6 +2024,18 @@ rig projection gave 72.95% with affine. Providing actual target artwork
 to the visibility model gave 95.69%. These checks isolate sources of
 error and require information unavailable during ordinary inference.
 
+*Attaching a known mesh.* We removed placement and scale from the
+original Blender geometry and supplied the true palm motion. On six
+neutral images, four depth rules all gave 96.29% full mask IoU. Once
+the weapons rotated, nearby vertices gave 15.50%, dense surface samples
+77.01% and the thickest interval through the grip 95.92%. A ray can
+cross a sword guard before reaching the handle. Fitting the outline
+first raised IoU to 97.57%. Across 960 layers on four other motions,
+the revised registration reached 97.88% against 84.48% with dense
+samples. Both had zero misses. This diagnostic isolates attachment
+accuracy. The quality of neural meshes remains untested. See
+`docs/REGISTRATION.md`.
+
 *Limits.* The category priors reflect knowledge of the Blender generator.
 The fitter uses precise neutral marks, one image and a compatible rig.
 The scores cover silhouettes only. Unseen surface colors are estimated

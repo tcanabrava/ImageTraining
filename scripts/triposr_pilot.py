@@ -14,6 +14,7 @@ SOURCE = Path("runs/blender-depth/fresh")
 FILES = (
     "scripts/triposr_pilot.py",
     "scripts/weapon_depth.py",
+    "scripts/mesh_registration.py",
     "scripts/skeleton_fit.py",
     "scripts/weapon_raster.cpp",
     "scripts/skeleton_edges.cpp",
@@ -104,6 +105,7 @@ def iou(prediction, truth):
 
 def reconstruct(model, art, neutral, path):
     import torch
+    import mesh_registration
 
     box = art.getchannel("A").point(lambda x: 255 if x >= 128 else 0).getbbox()
     with torch.inference_mode():
@@ -117,8 +119,14 @@ def reconstruct(model, art, neutral, path):
     if not len(mesh.faces):
         return None
     vertices = register(mesh.vertices, neutral, box)
-    np.savez_compressed(path, vertices=vertices, faces=mesh.faces)
-    return dict(vertices=vertices, faces=mesh.faces)
+    alternatives = mesh_registration.variants(
+        vertices, np.asarray(mesh.faces), neutral, np.array(art.getchannel("A"))
+    )
+    np.savez_compressed(path, vertices=vertices, faces=mesh.faces, **alternatives)
+    return {
+        name: dict(vertices=points, faces=mesh.faces)
+        for name, points in dict(triposr=vertices, **alternatives).items()
+    }
 
 
 def load_model():
@@ -142,6 +150,7 @@ def evaluate(model, data, output):
 
     rows = []
     missing = []
+    methods = ("triposr", "ray", "segment", "aligned")
     for key, group in data["designs"].items():
         ref = group["neutral"]
         art = Image.open(f"inputs/{key}.png").convert("RGBA")
@@ -151,10 +160,11 @@ def evaluate(model, data, output):
         neural = reconstruct(model, art, ref, output / f"{key}.npz")
         if neural is None:
             missing.append(key)
+            neural = dict.fromkeys(methods)
         for record in group["targets"]:
             scores = {}
             with Image.open(record["file"]) as mask:
-                for method, mesh in [("parametric", solid), ("triposr", neural)]:
+                for method, mesh in dict(parametric=solid, **neural).items():
                     if mesh is None:
                         scores[method] = 0.0
                         continue
@@ -162,7 +172,7 @@ def evaluate(model, data, output):
                     scores[method] = iou(image, mask)
             rows.append(dict(design=key, pose=record["pose"], **scores))
         print("Scored", key, flush=True)
-    means = {k: float(np.mean([r[k] for r in rows])) for k in ("parametric", "triposr")}
+    means = {k: float(np.mean([r[k] for r in rows])) for k in ("parametric", *methods)}
     return dict(metric="full mask IoU at true rig poses", missing=missing, means=means, rows=rows)
 
 
