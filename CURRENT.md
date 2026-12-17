@@ -200,6 +200,20 @@ fits poorly compared with the rest of the clip. It retries the shoulder
 from several angles, keeps a clear improvement and refines the clip again.
 Use `scripts/fit_elbow.py` for a single compatible clip.
 
+The optional [joint refit](docs/JOINT_REFIT.md) checks for a run of
+poor fits between two successful shoulder retries. It interpolates the
+shoulder angles and elbow bend across that gap, keeps each frame's
+wrist twist, then refines the arm. It accepts the change only if the
+clip's outline cost improves.
+
+With or without a gap, the refit then adjusts both arms, the wrist,
+torso and stride across the clip. The camera, proportions and bone
+lengths stay fixed. A penalty on changes in angular velocity starts
+strong and weakens as the projected outline approaches the body mask.
+The `--steady` variant keeps a stronger penalty on abrupt wrist motion.
+Use `scripts/joint_refit.py` with the original ordered body masks and
+select `joint` or `steady` when projecting equipment.
+
 ### Optional solid sword and axe projection
 
 The [weapon projector](docs/DEPTH.md) uses the fitted palm to rotate a

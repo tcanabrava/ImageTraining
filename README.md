@@ -53,6 +53,8 @@ The [solid weapon study](docs/DEPTH.md) fits a sword or axe to one neutral image
 
 The [mesh proportion study](docs/PROPORTIONS.md) tests whether the fitter can correct distorted 3D assets. On 1,440 synthetic layers, correcting rebuilt Blender meshes raised visible IoU from 72.97% to 78.90%. The existing parametric fitter reached 78.38%.
 
+The [joint refit study](docs/JOINT_REFIT.md) revisits the same 1,440 rebuilt weapon layers. Refitting the skeleton raised visible IoU from 80.00% after gap correction to 87.43%. On the 72 original misses, overlap rose from 31.06% to 88.87%.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

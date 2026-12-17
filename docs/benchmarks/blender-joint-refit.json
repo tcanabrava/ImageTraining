@@ -1,0 +1,2471 @@
+{
+  "hashes": {
+    "runs/blender-shoulder/tracks.json": "ec19459f83b14bd0b93407d8b2b48d070a21980292ed15436363bf5a5041bcf3",
+    "runs/blender-elbow/base.json": "345634a8d703707f6bbbe0b667c5f6b00cbe34e048ace08d8da95627489d3f0a",
+    "runs/blender-elbow/reserved.json": "c77c62771f1bf1dcb9dd0e6cd5ffaa4b89d3c0ee429462b3b95449896febbff1",
+    "runs/blender-elbow/reserved-shoulder.json": "bc133fed9575022fa6f785111f9dff97f61232e50840513498eb3ad464bc242f",
+    "runs/blender-skeleton/tracks.json": "a8fbc4ff194309e4058f09d8a3eb08ff85444b88285f2dd9d6e33cca6d1d58bf",
+    "runs/blender-elbow/radial.json": "f4fd72ad9c8e31a567481ae05aac388b10c7a01a1754383b980d440d508b4335",
+    "runs/blender-elbow/radial-shoulder.json": "976443e845febe34c2e95baec574645843e410901802ef984864aa88661b242a",
+    "runs/blender-skeleton/replay-tracks.json": "dd07f71266ce4f09d855b427b43dc498f80a5d335e5b73038541ddeaed2c34c5",
+    "runs/blender-elbow/gripgate.json": "2ba453e44d467fa36a835c1835f79194284a0806e5ed37c4ed717876f3a4a3f6",
+    "runs/blender-elbow/gripgate-shoulder.json": "07337a1816a3b1725083b38e40b29c7d2ffc77c128c3a2092f11717b6442516d",
+    "scripts/score_joint_refit.py": "335ac624e1beba28b79a39d39606f24c30f71db50dc36e42c8acaad8bec8b303",
+    "runs/mpfb-equipment-fitting-full/equipment-fit.pt": "0b6bd63a41f4c8ceb12e3f8848975d77b4c460bcd7222757bee1d1f7ad1605b8",
+    "scripts/probe_joint_refit.py": "38f2e5a6c6cafb45ad5d128b1919ad3f16cbffedd52ee354aa0b9dedcd7df7fe",
+    "scripts/joint_refit.py": "c20a4ce8fe0fced16fe2969aeb0f0174072e4681cc02d639613998f894a7a84b",
+    "scripts/skeleton_fit.py": "f4085666e53fbd733f08ca12af7bd3f5f43fec6ccbdf271d77e686b36dba411d",
+    "scripts/elbow_fit.py": "cdc53e28301f214f0c823f78816fcd21824baa6c33a5bf21d3d8c4df66ebbb7c",
+    "scripts/weapon_depth.py": "e80d0d83ea31e37ee9d23b16939c2a002b54c2a8f4be18835c2b69842698c85e",
+    "runs/blender-depth/designs/predictions.json": "3913fc56fbc588c8b43231bb22c68e6aaf4dfa5517fefc98bd2e8c93ba8e39eb",
+    "runs/blender-depth/designs/frames.json": "abd7bad67bb6dc96cf9e60b387aa995207d95b1dc0b519c202443f015e36872c",
+    "runs/blender-depth/designs/gap.json": "bba3ce35b3eae5cad6155330d9ac5653135193c113c2b46c9dc0ade3bcd590c2",
+    "runs/blender-depth/fresh/frames.json": "897d642882405186219a96ff4ab65df6ba21fa47ab1b81d9b677749dfb68ac25",
+    "runs/blender-depth/shoulder/predictions.json": "afdaa9f55bdb041b1e00a9ce53636c6594688f4503c58e18976519e3bac53ae0",
+    "runs/blender-depth/shoulder/frames.json": "9c217a810ad03a7b5696077dff16244662084162c70eb65ebd693f9e2089b915",
+    "runs/blender-depth/shoulder/gap.json": "e86431e1f1c426338a8adb21b74357b24d78b35ee28a599882761178856c3898",
+    "runs/blender-shoulder/fresh/frames.json": "4ae06b5bc7a844f65e45ad7ee21308204482370a594df12c0244c79f84a85b33",
+    "runs/blender-depth/elbow/predictions.json": "324e3aa3d06c022f43f16cb5be021e6e480e569ea0e67afe99580d1a40882f32",
+    "runs/blender-depth/elbow/diagnostic.json": "e608f5711b63445d190ed0b5ac1308a8517c7b448d8c3f4b1a7fec9d647dc0a7",
+    "runs/blender-elbow/fresh/frames.json": "352b404a534477e53f869860aab7efea4e3d015ebbaca2b79a7781de1168f386",
+    "runs/blender-elbow/radial-shoulder/all.json": "ca57a790da41ad1b2e1b39ab0e468ef57918312a0d97543edf88d642322d97e1",
+    "runs/blender-palm-radial/fresh/frames.json": "8c1e89b1c5efb70128227c644f85a1362e0e9ebfc670886192660e5445061289",
+    "runs/blender-elbow/gripgate-shoulder/all.json": "ca1d6c181b73546ed65661652417aa402ed03a559c468a7f5716251635416e26",
+    "runs/blender-palm-gripgate/fresh/frames.json": "1103de26bab45a67ff6e839a9ca0f02f44a509d87d1d094b2b81224b9da99151"
+  },
+  "predictions": "c9b0196c0baaa042a981381465c5199f15b4c30c90969c575cf402e92facce0a",
+  "designs": {
+    "layers": 1440,
+    "scores": {
+      "shoulder": {
+        "visible": 0.7885428014340113,
+        "amodal": 0.8127905457110088,
+        "grip_px": 3.3262938643007556,
+        "degrees": 1.978829210230368,
+        "endpoint_px": 5.141746974952979,
+        "misses": 72,
+        "below_10": 72
+      },
+      "joint": {
+        "visible": 0.8742790291189577,
+        "amodal": 0.9017261553074075,
+        "grip_px": 0.12939013300668079,
+        "degrees": 0.4765694895438433,
+        "endpoint_px": 0.7283824275361052,
+        "misses": 0,
+        "below_10": 0
+      },
+      "bridge": {
+        "visible": 0.7970021288557368,
+        "amodal": 0.8229251469821548,
+        "grip_px": 0.2801001392721909,
+        "degrees": 1.447378722797517,
+        "endpoint_px": 2.119342712589637,
+        "misses": 0,
+        "below_10": 4
+      },
+      "arm": {
+        "visible": 0.8678017547218224,
+        "amodal": 0.895375926463457,
+        "grip_px": 0.13620895095710941,
+        "degrees": 0.5658141117339119,
+        "endpoint_px": 0.8915600922597153,
+        "misses": 0,
+        "below_10": 0
+      },
+      "smoother": {
+        "visible": 0.8853099215995661,
+        "amodal": 0.9132829181462947,
+        "grip_px": 0.10398470337748902,
+        "degrees": 0.3228054424127825,
+        "endpoint_px": 0.5229897558007959,
+        "misses": 0,
+        "below_10": 0
+      },
+      "uniform": {
+        "visible": 0.8861643583775471,
+        "amodal": 0.9138107157725938,
+        "grip_px": 0.10259910846340653,
+        "degrees": 0.28782810371164286,
+        "endpoint_px": 0.4408422258231504,
+        "misses": 0,
+        "below_10": 0
+      },
+      "direct": {
+        "visible": 0.8212634034830896,
+        "amodal": 0.8450984422971225,
+        "grip_px": 2.6155148435479387,
+        "degrees": 2.6092490492651716,
+        "endpoint_px": 5.329587687043647,
+        "misses": 72,
+        "below_10": 73
+      }
+    },
+    "shoulder_replay": {
+      "changed": 0,
+      "delta": 0.0
+    },
+    "bridge_replay": {
+      "changed": 0,
+      "delta": 0.0
+    },
+    "clips": 16,
+    "bridged": {
+      "fresh-0/left/lunge": [
+        [
+          5,
+          9
+        ]
+      ],
+      "fresh-1/left/lunge": [
+        [
+          5,
+          9
+        ]
+      ],
+      "fresh-2/left/lunge": [
+        [
+          5,
+          9
+        ]
+      ],
+      "fresh-3/left/lunge": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    "paired": {
+      "shoulder": {
+        "better": 1056,
+        "worse": 357,
+        "worst": -0.631386612021858,
+        "worst_case": "fresh-2/left/return-5/curved-falchion",
+        "new_misses": 0,
+        "rescued": 72
+      },
+      "bridge": {
+        "better": 1054,
+        "worse": 356,
+        "worst": -0.631386612021858,
+        "worst_case": "fresh-2/left/return-5/curved-falchion",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 596,
+        "worse": 448,
+        "worst": -0.0899025360272997,
+        "worst_case": "fresh-1/right/lunge-7/curved-falchion",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 627,
+        "worse": 550,
+        "worst": -0.6353785856130827,
+        "worst_case": "fresh-2/left/return-3/arming-sword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 421,
+        "worse": 456,
+        "worst": -0.6589118057749023,
+        "worst_case": "fresh-2/left/return-4/leaf-sword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 170,
+        "worse": 55,
+        "worst": -0.14329836258456707,
+        "worst_case": "fresh-1/left/lunge-3/curved-falchion",
+        "new_misses": 0,
+        "rescued": 72
+      }
+    },
+    "versus_bridge": {
+      "shoulder": {
+        "better": 162,
+        "worse": 182,
+        "worst": -0.6031941031941032,
+        "worst_case": "fresh-0/left/lunge-8/small-hatchet",
+        "new_misses": 72,
+        "rescued": 0
+      },
+      "joint": {
+        "better": 1054,
+        "worse": 356,
+        "worst": -0.631386612021858,
+        "worst_case": "fresh-2/left/return-5/curved-falchion",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 1051,
+        "worse": 358,
+        "worst": -0.6009562788406699,
+        "worst_case": "fresh-2/left/return-5/curved-falchion",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 1095,
+        "worse": 304,
+        "worst": -0.20443265245234366,
+        "worst_case": "fresh-1/right/return-0/arming-sword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 1098,
+        "worse": 302,
+        "worst": -0.2131459136390823,
+        "worst_case": "fresh-1/right/return-0/arming-sword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 966,
+        "worse": 444,
+        "worst": -0.631386612021858,
+        "worst_case": "fresh-2/left/return-5/curved-falchion",
+        "new_misses": 72,
+        "rescued": 0
+      }
+    },
+    "motions": {
+      "lunge": {
+        "layers": 720,
+        "scores": {
+          "shoulder": {
+            "visible": 0.7078846087538705,
+            "amodal": 0.7337223335582292,
+            "grip_px": 6.466544773109606,
+            "degrees": 3.497585987197269,
+            "endpoint_px": 9.531542285999652,
+            "misses": 72,
+            "below_10": 72
+          },
+          "joint": {
+            "visible": 0.8720050377227507,
+            "amodal": 0.9048378490173049,
+            "grip_px": 0.09810667826948369,
+            "degrees": 0.4066599695747979,
+            "endpoint_px": 0.6289521578994255,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.7248032635973215,
+            "amodal": 0.7539915361005213,
+            "grip_px": 0.3741573230524767,
+            "degrees": 2.434685012331567,
+            "endpoint_px": 3.4867337612729683,
+            "misses": 0,
+            "below_10": 4
+          },
+          "arm": {
+            "visible": 0.8601597495007286,
+            "amodal": 0.8933407581314388,
+            "grip_px": 0.10932176566066522,
+            "degrees": 0.5710377411882188,
+            "endpoint_px": 0.940287670698146,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.8794675273302456,
+            "amodal": 0.9131875560171133,
+            "grip_px": 0.09525001537563331,
+            "degrees": 0.35065916647596795,
+            "endpoint_px": 0.5976298367182286,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.8804539005984409,
+            "amodal": 0.9134337113936924,
+            "grip_px": 0.09358199100400191,
+            "degrees": 0.3021672216511592,
+            "endpoint_px": 0.4606597727696166,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.7659737864510145,
+            "amodal": 0.791582422996735,
+            "grip_px": 5.070356099352,
+            "degrees": 4.672019089017454,
+            "endpoint_px": 9.831362676914509,
+            "misses": 72,
+            "below_10": 73
+          }
+        }
+      },
+      "return": {
+        "layers": 720,
+        "scores": {
+          "shoulder": {
+            "visible": 0.8692009941141521,
+            "amodal": 0.8918587578637884,
+            "grip_px": 0.18604295549190514,
+            "degrees": 0.46007243326346686,
+            "endpoint_px": 0.7519516639063065,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.8765530205151646,
+            "amodal": 0.8986144615975101,
+            "grip_px": 0.16067358774387785,
+            "degrees": 0.5464790095128887,
+            "endpoint_px": 0.8278126971727847,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.8692009941141521,
+            "amodal": 0.8918587578637884,
+            "grip_px": 0.18604295549190514,
+            "degrees": 0.46007243326346686,
+            "endpoint_px": 0.7519516639063065,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.8754437599429163,
+            "amodal": 0.8974110947954753,
+            "grip_px": 0.16309613625355357,
+            "degrees": 0.5605904822796051,
+            "endpoint_px": 0.8428325138212847,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.8911523158688867,
+            "amodal": 0.913378280275476,
+            "grip_px": 0.11271939137934472,
+            "degrees": 0.29495171834959694,
+            "endpoint_px": 0.44834967488336314,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.8918748161566533,
+            "amodal": 0.9141877201514951,
+            "grip_px": 0.11161622592281113,
+            "degrees": 0.2734889857721265,
+            "endpoint_px": 0.4210246788766842,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.8765530205151646,
+            "amodal": 0.8986144615975101,
+            "grip_px": 0.16067358774387785,
+            "degrees": 0.5464790095128887,
+            "endpoint_px": 0.8278126971727847,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      }
+    },
+    "gap": {
+      "layers": 72,
+      "scores": {
+        "shoulder": {
+          "visible": 0.0,
+          "amodal": 0.0,
+          "grip_px": 61.96347240584656,
+          "degrees": 23.343714553190726,
+          "endpoint_px": 77.50416829232992,
+          "misses": 72,
+          "below_10": 72
+        },
+        "joint": {
+          "visible": 0.8744313711519924,
+          "amodal": 0.930879658616912,
+          "grip_px": 0.06927126764163061,
+          "degrees": 0.21725691244294337,
+          "endpoint_px": 0.3463040575403371,
+          "misses": 0,
+          "below_10": 0
+        },
+        "bridge": {
+          "visible": 0.2882692897331831,
+          "amodal": 0.32653548853291425,
+          "grip_px": 0.9791575979743304,
+          "degrees": 10.84164295854104,
+          "endpoint_px": 14.247024490636392,
+          "misses": 0,
+          "below_10": 4
+        },
+        "arm": {
+          "visible": 0.8506064357580648,
+          "amodal": 0.8999804253848905,
+          "grip_px": 0.04083582236914055,
+          "degrees": 0.7499939176795387,
+          "endpoint_px": 1.344258480849194,
+          "misses": 0,
+          "below_10": 0
+        },
+        "smoother": {
+          "visible": 0.8514580498858689,
+          "amodal": 0.9013508871040375,
+          "grip_px": 0.042356414840302156,
+          "degrees": 0.7351585415813836,
+          "endpoint_px": 1.3376063331809407,
+          "misses": 0,
+          "below_10": 0
+        },
+        "uniform": {
+          "visible": 0.8742519493915532,
+          "amodal": 0.9305915864768906,
+          "grip_px": 0.07046223357634297,
+          "degrees": 0.22285576808293547,
+          "endpoint_px": 0.3539204366578492,
+          "misses": 0,
+          "below_10": 0
+        },
+        "direct": {
+          "visible": 0.0,
+          "amodal": 0.0,
+          "grip_px": 49.43317510725954,
+          "degrees": 38.93158786388617,
+          "endpoint_px": 87.00821903791258,
+          "misses": 72,
+          "below_10": 72
+        }
+      }
+    },
+    "outside": {
+      "layers": 1368,
+      "scores": {
+        "shoulder": {
+          "visible": 0.8300450541410646,
+          "amodal": 0.8555689954852724,
+          "grip_px": 0.24012657264045026,
+          "degrees": 0.8543615606008754,
+          "endpoint_px": 1.3331984845647191,
+          "misses": 0,
+          "below_10": 0
+        },
+        "joint": {
+          "visible": 0.874271011117219,
+          "amodal": 0.9001917603963809,
+          "grip_px": 0.13255428381536763,
+          "degrees": 0.4902175199175749,
+          "endpoint_px": 0.7484918154306193,
+          "misses": 0,
+          "below_10": 0
+        },
+        "bridge": {
+          "visible": 0.8237775414411344,
+          "amodal": 0.8490509184794833,
+          "grip_px": 0.2433076414457625,
+          "degrees": 0.9529437630215419,
+          "endpoint_px": 1.481043671639808,
+          "misses": 0,
+          "below_10": 0
+        },
+        "arm": {
+          "visible": 0.8687067715093887,
+          "amodal": 0.8951335844149605,
+          "grip_px": 0.1412285893038446,
+          "degrees": 0.5561204377367737,
+          "endpoint_px": 0.8677338612813217,
+          "misses": 0,
+          "below_10": 0
+        },
+        "smoother": {
+          "visible": 0.8870915990581817,
+          "amodal": 0.9139109197800976,
+          "grip_px": 0.10722829751102517,
+          "degrees": 0.3011026477196982,
+          "endpoint_px": 0.4801151990965777,
+          "misses": 0,
+          "below_10": 0
+        },
+        "uniform": {
+          "visible": 0.8867913272715469,
+          "amodal": 0.912927512051315,
+          "grip_px": 0.10429052293114671,
+          "degrees": 0.2912477003236801,
+          "endpoint_px": 0.4454170568318505,
+          "misses": 0,
+          "below_10": 0
+        },
+        "direct": {
+          "visible": 0.8644877931400943,
+          "amodal": 0.8895773076811816,
+          "grip_px": 0.1514274612473286,
+          "degrees": 0.6975470063903819,
+          "endpoint_px": 1.0307123527873867,
+          "misses": 0,
+          "below_10": 1
+        }
+      }
+    }
+  },
+  "shoulder": {
+    "layers": 480,
+    "scores": {
+      "shoulder": {
+        "visible": 0.7612077936286012,
+        "amodal": 0.7872666679581908,
+        "grip_px": 3.3262938643007556,
+        "degrees": 1.9788294381789444,
+        "endpoint_px": 5.835755009231602,
+        "misses": 24,
+        "below_10": 25
+      },
+      "joint": {
+        "visible": 0.8696175137616182,
+        "amodal": 0.9014760945570537,
+        "grip_px": 0.12939013300668079,
+        "degrees": 0.4765694563908676,
+        "endpoint_px": 0.943536394600589,
+        "misses": 0,
+        "below_10": 0
+      },
+      "bridge": {
+        "visible": 0.7657211188955362,
+        "amodal": 0.7941681298152242,
+        "grip_px": 0.2801001392721909,
+        "degrees": 1.4473789507460992,
+        "endpoint_px": 2.7533766466359992,
+        "misses": 0,
+        "below_10": 4
+      },
+      "arm": {
+        "visible": 0.8605214037359835,
+        "amodal": 0.892301270524677,
+        "grip_px": 0.13620895095710941,
+        "degrees": 0.5658141314496113,
+        "endpoint_px": 1.1643339838764033,
+        "misses": 0,
+        "below_10": 0
+      },
+      "smoother": {
+        "visible": 0.8802310860275211,
+        "amodal": 0.9126432098606296,
+        "grip_px": 0.10398470337748902,
+        "degrees": 0.32280553297304826,
+        "endpoint_px": 0.6823790624827831,
+        "misses": 0,
+        "below_10": 0
+      },
+      "uniform": {
+        "visible": 0.8824162856904214,
+        "amodal": 0.9145564426548036,
+        "grip_px": 0.10259910846340653,
+        "degrees": 0.2878281866312726,
+        "endpoint_px": 0.5668158988990734,
+        "misses": 0,
+        "below_10": 0
+      },
+      "direct": {
+        "visible": 0.8169565649931008,
+        "amodal": 0.8433174872069038,
+        "grip_px": 2.6155148435479387,
+        "degrees": 2.609248871638457,
+        "endpoint_px": 6.295095459468393,
+        "misses": 24,
+        "below_10": 28
+      }
+    },
+    "shoulder_replay": {
+      "changed": 0,
+      "delta": 0.0
+    },
+    "bridge_replay": {
+      "changed": 0,
+      "delta": 0.0
+    },
+    "clips": 16,
+    "bridged": {
+      "fresh-0/left/lunge": [
+        [
+          5,
+          9
+        ]
+      ],
+      "fresh-1/left/lunge": [
+        [
+          5,
+          9
+        ]
+      ],
+      "fresh-2/left/lunge": [
+        [
+          5,
+          9
+        ]
+      ],
+      "fresh-3/left/lunge": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    "paired": {
+      "shoulder": {
+        "better": 374,
+        "worse": 101,
+        "worst": -0.58255777203904,
+        "worst_case": "fresh-2/left/return-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 24
+      },
+      "bridge": {
+        "better": 370,
+        "worse": 103,
+        "worst": -0.58255777203904,
+        "worst_case": "fresh-2/left/return-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 223,
+        "worse": 175,
+        "worst": -0.12822400713966975,
+        "worst_case": "fresh-1/right/lunge-7/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 222,
+        "worse": 199,
+        "worst": -0.6756835009432944,
+        "worst_case": "fresh-2/left/return-3/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 178,
+        "worse": 157,
+        "worst": -0.6688516641425649,
+        "worst_case": "fresh-2/left/return-3/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 56,
+        "worse": 24,
+        "worst": -0.13183060109289613,
+        "worst_case": "fresh-1/left/lunge-3/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 24
+      }
+    },
+    "versus_bridge": {
+      "shoulder": {
+        "better": 54,
+        "worse": 63,
+        "worst": -0.41012540640966094,
+        "worst_case": "fresh-0/left/lunge-8/double-crescent-axe",
+        "new_misses": 24,
+        "rescued": 0
+      },
+      "joint": {
+        "better": 370,
+        "worse": 103,
+        "worst": -0.58255777203904,
+        "worst_case": "fresh-2/left/return-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 371,
+        "worse": 106,
+        "worst": -0.567463976945245,
+        "worst_case": "fresh-2/left/return-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 386,
+        "worse": 89,
+        "worst": -0.24895466017505863,
+        "worst_case": "fresh-2/left/return-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 375,
+        "worse": 95,
+        "worst": -0.26604414830387413,
+        "worst_case": "fresh-2/left/return-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 341,
+        "worse": 132,
+        "worst": -0.58255777203904,
+        "worst_case": "fresh-2/left/return-5/tapered-longsword",
+        "new_misses": 24,
+        "rescued": 0
+      }
+    },
+    "motions": {
+      "lunge": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.6700721322404954,
+            "amodal": 0.6984053629285981,
+            "grip_px": 6.466544773109606,
+            "degrees": 3.4975852278811748,
+            "endpoint_px": 10.722397789888717,
+            "misses": 24,
+            "below_10": 25
+          },
+          "joint": {
+            "visible": 0.8613632135506849,
+            "amodal": 0.9026218226418894,
+            "grip_px": 0.09810667826948369,
+            "degrees": 0.406659831752142,
+            "endpoint_px": 0.8109084600869463,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.6790987827743653,
+            "amodal": 0.7122082866426649,
+            "grip_px": 0.3741573230524767,
+            "degrees": 2.4346842530154844,
+            "endpoint_px": 4.557641064697513,
+            "misses": 0,
+            "below_10": 4
+          },
+          "arm": {
+            "visible": 0.8451698707285669,
+            "amodal": 0.8869433028239808,
+            "grip_px": 0.10932176566066522,
+            "degrees": 0.5710373996942725,
+            "endpoint_px": 1.2289748382516403,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.8676252769770973,
+            "amodal": 0.910156310350711,
+            "grip_px": 0.09525001537563331,
+            "degrees": 0.35065881736206744,
+            "endpoint_px": 0.7837639515195566,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.8708153418421894,
+            "amodal": 0.9123068542653698,
+            "grip_px": 0.09358199100400191,
+            "degrees": 0.30216702776695886,
+            "endpoint_px": 0.5926343958068492,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.7560413160136501,
+            "amodal": 0.7863046079415899,
+            "grip_px": 5.070356099352,
+            "degrees": 4.6720186622473205,
+            "endpoint_px": 11.514026589822555,
+            "misses": 24,
+            "below_10": 28
+          }
+        }
+      },
+      "return": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.8523434550167069,
+            "amodal": 0.8761279729877836,
+            "grip_px": 0.18604295549190514,
+            "degrees": 0.460073648476714,
+            "endpoint_px": 0.9491122285744857,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.8778718139725515,
+            "amodal": 0.9003303664722179,
+            "grip_px": 0.16067358774387785,
+            "degrees": 0.5464790810295933,
+            "endpoint_px": 1.0761643291142318,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.8523434550167069,
+            "amodal": 0.8761279729877836,
+            "grip_px": 0.18604295549190514,
+            "degrees": 0.460073648476714,
+            "endpoint_px": 0.9491122285744857,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.8758729367434002,
+            "amodal": 0.8976592382253732,
+            "grip_px": 0.16309613625355357,
+            "degrees": 0.5605908632049501,
+            "endpoint_px": 1.0996931295011663,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.892836895077945,
+            "amodal": 0.9151301093705484,
+            "grip_px": 0.11271939137934472,
+            "degrees": 0.29495224858402913,
+            "endpoint_px": 0.5809941734460097,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.8940172295386533,
+            "amodal": 0.9168060310442373,
+            "grip_px": 0.11161622592281113,
+            "degrees": 0.27348934549558634,
+            "endpoint_px": 0.5409974019912975,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.8778718139725515,
+            "amodal": 0.9003303664722179,
+            "grip_px": 0.16067358774387785,
+            "degrees": 0.5464790810295933,
+            "endpoint_px": 1.0761643291142318,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      }
+    },
+    "gap": {
+      "layers": 24,
+      "scores": {
+        "shoulder": {
+          "visible": 0.0,
+          "amodal": 0.0,
+          "grip_px": 61.96347240584656,
+          "degrees": 23.343713781234463,
+          "endpoint_px": 84.10440403688447,
+          "misses": 24,
+          "below_10": 24
+        },
+        "joint": {
+          "visible": 0.8584688178925621,
+          "amodal": 0.9419956367599528,
+          "grip_px": 0.06927126764163061,
+          "degrees": 0.21725770258849306,
+          "endpoint_px": 0.4495223833942562,
+          "misses": 0,
+          "below_10": 0
+        },
+        "bridge": {
+          "visible": 0.20445326730773003,
+          "amodal": 0.26112226304848996,
+          "grip_px": 0.9791575979743304,
+          "degrees": 10.84164218658479,
+          "endpoint_px": 18.787828367095404,
+          "misses": 0,
+          "below_10": 2
+        },
+        "arm": {
+          "visible": 0.809074547149289,
+          "amodal": 0.8824740982906166,
+          "grip_px": 0.04083582236914055,
+          "degrees": 0.7499946896358485,
+          "endpoint_px": 1.755046239917694,
+          "misses": 0,
+          "below_10": 0
+        },
+        "smoother": {
+          "visible": 0.8103806275528689,
+          "amodal": 0.8841755265823854,
+          "grip_px": 0.042356414840302156,
+          "degrees": 0.7351593135377997,
+          "endpoint_px": 1.7470622016031487,
+          "misses": 0,
+          "below_10": 0
+        },
+        "uniform": {
+          "visible": 0.8579932258046418,
+          "amodal": 0.9412315809216446,
+          "grip_px": 0.07046223357634297,
+          "degrees": 0.2228565582293328,
+          "endpoint_px": 0.45956165870973253,
+          "misses": 0,
+          "below_10": 0
+        },
+        "direct": {
+          "visible": 0.0,
+          "amodal": 0.0,
+          "grip_px": 49.43317510725954,
+          "degrees": 38.93158709192991,
+          "endpoint_px": 100.37298758366836,
+          "misses": 24,
+          "below_10": 24
+        }
+      }
+    },
+    "outside": {
+      "layers": 456,
+      "scores": {
+        "shoulder": {
+          "visible": 0.801271361714317,
+          "amodal": 0.828701755745464,
+          "grip_px": 0.24012657264045026,
+          "degrees": 0.8543618411760224,
+          "endpoint_px": 1.7163524288288192,
+          "misses": 0,
+          "below_10": 1
+        },
+        "joint": {
+          "visible": 0.8702042872284106,
+          "amodal": 0.8993434870726905,
+          "grip_px": 0.13255428381536763,
+          "degrees": 0.49021744343309787,
+          "endpoint_px": 0.9695371320325014,
+          "misses": 0,
+          "below_10": 0
+        },
+        "bridge": {
+          "visible": 0.7952615321369997,
+          "amodal": 0.822223175434526,
+          "grip_px": 0.2433076414457625,
+          "degrees": 0.9529440435966945,
+          "endpoint_px": 1.9094581350328728,
+          "misses": 0,
+          "below_10": 2
+        },
+        "arm": {
+          "visible": 0.86322913303002,
+          "amodal": 0.8928184901159433,
+          "grip_px": 0.1412285893038446,
+          "degrees": 0.556120417860862,
+          "endpoint_px": 1.133243865137388,
+          "misses": 0,
+          "below_10": 0
+        },
+        "smoother": {
+          "visible": 0.8839074259472397,
+          "amodal": 0.9141415089805373,
+          "grip_px": 0.10722829751102517,
+          "degrees": 0.3011027024170087,
+          "endpoint_px": 0.6263431077922376,
+          "misses": 0,
+          "below_10": 0
+        },
+        "uniform": {
+          "visible": 0.8837017098949361,
+          "amodal": 0.9131524880091804,
+          "grip_px": 0.10429052293114671,
+          "degrees": 0.29124774602084835,
+          "endpoint_px": 0.5724608589090386,
+          "misses": 0,
+          "below_10": 0
+        },
+        "direct": {
+          "visible": 0.8599542789401061,
+          "amodal": 0.8877026181125304,
+          "grip_px": 0.1514274612473286,
+          "degrees": 0.6975468600441699,
+          "endpoint_px": 1.343627452931553,
+          "misses": 0,
+          "below_10": 4
+        }
+      }
+    }
+  },
+  "reserved": {
+    "layers": 960,
+    "scores": {
+      "shoulder": {
+        "visible": 0.8106017119252197,
+        "amodal": 0.8301506234578846,
+        "grip_px": 0.359287372505312,
+        "degrees": 1.1171006752353083,
+        "endpoint_px": 2.2954584680009202,
+        "misses": 0,
+        "below_10": 3
+      },
+      "joint": {
+        "visible": 0.8455598686723329,
+        "amodal": 0.8669256318451621,
+        "grip_px": 0.24665671405475864,
+        "degrees": 0.942867821391514,
+        "endpoint_px": 1.8717749669817147,
+        "misses": 0,
+        "below_10": 4
+      },
+      "bridge": {
+        "visible": 0.8106017119252197,
+        "amodal": 0.8301506234578846,
+        "grip_px": 0.359287372505312,
+        "degrees": 1.1171006752353083,
+        "endpoint_px": 2.2954584680009202,
+        "misses": 0,
+        "below_10": 3
+      },
+      "arm": {
+        "visible": 0.837404459729264,
+        "amodal": 0.8581698258628179,
+        "grip_px": 0.27938397036519647,
+        "degrees": 1.0932439998176207,
+        "endpoint_px": 2.2062424689410496,
+        "misses": 0,
+        "below_10": 5
+      },
+      "smoother": {
+        "visible": 0.842140065002128,
+        "amodal": 0.8627153460311151,
+        "grip_px": 0.29184859251806095,
+        "degrees": 0.9888282706732305,
+        "endpoint_px": 2.0176269071742734,
+        "misses": 0,
+        "below_10": 6
+      },
+      "uniform": {
+        "visible": 0.8480622936935597,
+        "amodal": 0.8692093656423675,
+        "grip_px": 0.27516973469526906,
+        "degrees": 0.921960960849402,
+        "endpoint_px": 1.8403856173328317,
+        "misses": 0,
+        "below_10": 6
+      },
+      "direct": {
+        "visible": 0.8455598686723329,
+        "amodal": 0.8669256318451621,
+        "grip_px": 0.24665671405475864,
+        "degrees": 0.942867821391514,
+        "endpoint_px": 1.8717749669817147,
+        "misses": 0,
+        "below_10": 4
+      }
+    },
+    "shoulder_replay": {
+      "changed": 0,
+      "delta": 0.0
+    },
+    "clips": 32,
+    "bridged": {},
+    "paired": {
+      "shoulder": {
+        "better": 625,
+        "worse": 331,
+        "worst": -0.542706251784185,
+        "worst_case": "fresh-1/oblique/feint-8/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "bridge": {
+        "better": 625,
+        "worse": 331,
+        "worst": -0.542706251784185,
+        "worst_case": "fresh-1/oblique/feint-8/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 404,
+        "worse": 315,
+        "worst": -0.18765786378149196,
+        "worst_case": "fresh-2/oblique/parry-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 418,
+        "worse": 423,
+        "worst": -0.34787370237577075,
+        "worst_case": "fresh-0/oblique/thrust-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 307,
+        "worse": 430,
+        "worst": -0.30186335403726705,
+        "worst_case": "fresh-1/oblique/fold-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "worst_case": "fresh-0/front/thrust-0/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      }
+    },
+    "versus_bridge": {
+      "shoulder": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "worst_case": "fresh-0/front/thrust-0/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "joint": {
+        "better": 625,
+        "worse": 331,
+        "worst": -0.542706251784185,
+        "worst_case": "fresh-1/oblique/feint-8/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 603,
+        "worse": 355,
+        "worst": -0.5528808681924889,
+        "worst_case": "fresh-1/oblique/thrust-5/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 613,
+        "worse": 342,
+        "worst": -0.41030111887061654,
+        "worst_case": "fresh-1/oblique/thrust-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 630,
+        "worse": 324,
+        "worst": -0.4149023887603463,
+        "worst_case": "fresh-2/front/fold-3/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 625,
+        "worse": 331,
+        "worst": -0.542706251784185,
+        "worst_case": "fresh-1/oblique/feint-8/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      }
+    },
+    "motions": {
+      "feint": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.7821237160590493,
+            "amodal": 0.8003128983562118,
+            "grip_px": 0.49712736705522786,
+            "degrees": 1.2583699445543264,
+            "endpoint_px": 2.825630669177336,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.8435628490912345,
+            "amodal": 0.8655250192594472,
+            "grip_px": 0.24423640938827923,
+            "degrees": 0.7197036215090589,
+            "endpoint_px": 1.4761561658926012,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.7821237160590493,
+            "amodal": 0.8003128983562118,
+            "grip_px": 0.49712736705522786,
+            "degrees": 1.2583699445543264,
+            "endpoint_px": 2.825630669177336,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.8337530933878614,
+            "amodal": 0.8538262800448829,
+            "grip_px": 0.30846517107519034,
+            "degrees": 0.8807160262147969,
+            "endpoint_px": 1.8353630105058685,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.8312191715780953,
+            "amodal": 0.8511748290761086,
+            "grip_px": 0.34995961164513834,
+            "degrees": 0.8154984388111317,
+            "endpoint_px": 1.7856021340390231,
+            "misses": 0,
+            "below_10": 1
+          },
+          "uniform": {
+            "visible": 0.8373658806981352,
+            "amodal": 0.8584630428835415,
+            "grip_px": 0.3333793533791093,
+            "degrees": 0.8025312904866693,
+            "endpoint_px": 1.6960546455598198,
+            "misses": 0,
+            "below_10": 1
+          },
+          "direct": {
+            "visible": 0.8435628490912345,
+            "amodal": 0.8655250192594472,
+            "grip_px": 0.24423640938827923,
+            "degrees": 0.7197036215090589,
+            "endpoint_px": 1.4761561658926012,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "fold": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.8735275690578872,
+            "amodal": 0.8843556774689398,
+            "grip_px": 0.1319828450720715,
+            "degrees": 0.5017414723128041,
+            "endpoint_px": 0.9978287071780225,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.8760954286628168,
+            "amodal": 0.889597686820086,
+            "grip_px": 0.16126605854777845,
+            "degrees": 0.487173797015757,
+            "endpoint_px": 0.9561729706411692,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.8735275690578872,
+            "amodal": 0.8843556774689398,
+            "grip_px": 0.1319828450720715,
+            "degrees": 0.5017414723128041,
+            "endpoint_px": 0.9978287071780225,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.8769138766938199,
+            "amodal": 0.890367758126111,
+            "grip_px": 0.15391192138751258,
+            "degrees": 0.48128142159676257,
+            "endpoint_px": 0.949542612971608,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.8832581303576036,
+            "amodal": 0.8959738814360144,
+            "grip_px": 0.16221641405344692,
+            "degrees": 0.44393974181349916,
+            "endpoint_px": 0.8692027259971347,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.8821306895782455,
+            "amodal": 0.8955028480148011,
+            "grip_px": 0.171680824322852,
+            "degrees": 0.4548240989741613,
+            "endpoint_px": 0.8800580463827872,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.8760954286628168,
+            "amodal": 0.889597686820086,
+            "grip_px": 0.16126605854777845,
+            "degrees": 0.487173797015757,
+            "endpoint_px": 0.9561729706411692,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "parry": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.7984086973573518,
+            "amodal": 0.8193430193007174,
+            "grip_px": 0.2515408010467136,
+            "degrees": 1.1163151837547396,
+            "endpoint_px": 2.194291284570078,
+            "misses": 0,
+            "below_10": 1
+          },
+          "joint": {
+            "visible": 0.852535272353892,
+            "amodal": 0.8730370979984226,
+            "grip_px": 0.19033916011840907,
+            "degrees": 0.8291440562108603,
+            "endpoint_px": 1.62303128218754,
+            "misses": 0,
+            "below_10": 2
+          },
+          "bridge": {
+            "visible": 0.7984086973573518,
+            "amodal": 0.8193430193007174,
+            "grip_px": 0.2515408010467136,
+            "degrees": 1.1163151837547396,
+            "endpoint_px": 2.194291284570078,
+            "misses": 0,
+            "below_10": 1
+          },
+          "arm": {
+            "visible": 0.8359227629848209,
+            "amodal": 0.8558616249964823,
+            "grip_px": 0.23708657113909018,
+            "degrees": 1.1542412462630753,
+            "endpoint_px": 2.3230307513100246,
+            "misses": 0,
+            "below_10": 2
+          },
+          "smoother": {
+            "visible": 0.8409315560230907,
+            "amodal": 0.8610317757816773,
+            "grip_px": 0.23801299964334188,
+            "degrees": 1.047421384047158,
+            "endpoint_px": 2.119190777876517,
+            "misses": 0,
+            "below_10": 2
+          },
+          "uniform": {
+            "visible": 0.8518292233271761,
+            "amodal": 0.8722470536293052,
+            "grip_px": 0.19033208868596727,
+            "degrees": 0.8336222144284366,
+            "endpoint_px": 1.6484423329398041,
+            "misses": 0,
+            "below_10": 2
+          },
+          "direct": {
+            "visible": 0.852535272353892,
+            "amodal": 0.8730370979984226,
+            "grip_px": 0.19033916011840907,
+            "degrees": 0.8291440562108603,
+            "endpoint_px": 1.62303128218754,
+            "misses": 0,
+            "below_10": 2
+          }
+        }
+      },
+      "thrust": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.7883468652265905,
+            "amodal": 0.8165908987056695,
+            "grip_px": 0.5564984768472351,
+            "degrees": 1.5919761003193633,
+            "endpoint_px": 3.164083211078245,
+            "misses": 0,
+            "below_10": 2
+          },
+          "joint": {
+            "visible": 0.8100459245813884,
+            "amodal": 0.8395427233026928,
+            "grip_px": 0.3907852281645678,
+            "degrees": 1.73544981083038,
+            "endpoint_px": 3.4317394492055486,
+            "misses": 0,
+            "below_10": 2
+          },
+          "bridge": {
+            "visible": 0.7883468652265905,
+            "amodal": 0.8165908987056695,
+            "grip_px": 0.5564984768472351,
+            "degrees": 1.5919761003193633,
+            "endpoint_px": 3.164083211078245,
+            "misses": 0,
+            "below_10": 2
+          },
+          "arm": {
+            "visible": 0.8030281058505537,
+            "amodal": 0.8326236402837952,
+            "grip_px": 0.4180722178589928,
+            "degrees": 1.8567373051958478,
+            "endpoint_px": 3.7170335009766964,
+            "misses": 0,
+            "below_10": 3
+          },
+          "smoother": {
+            "visible": 0.8131514020497224,
+            "amodal": 0.84268089783066,
+            "grip_px": 0.4172053447303166,
+            "degrees": 1.6484535180211335,
+            "endpoint_px": 3.2965119907844183,
+            "misses": 0,
+            "below_10": 3
+          },
+          "uniform": {
+            "visible": 0.8209233811706819,
+            "amodal": 0.8506245180418222,
+            "grip_px": 0.40528667239314764,
+            "degrees": 1.596866239508341,
+            "endpoint_px": 3.136987444448916,
+            "misses": 0,
+            "below_10": 3
+          },
+          "direct": {
+            "visible": 0.8100459245813884,
+            "amodal": 0.8395427233026928,
+            "grip_px": 0.3907852281645678,
+            "degrees": 1.73544981083038,
+            "endpoint_px": 3.4317394492055486,
+            "misses": 0,
+            "below_10": 2
+          }
+        }
+      }
+    }
+  },
+  "radial": {
+    "layers": 1440,
+    "scores": {
+      "shoulder": {
+        "visible": 0.6265005561015339,
+        "amodal": 0.639183185254056,
+        "grip_px": 0.4640306183924152,
+        "degrees": 1.2114074644088912,
+        "endpoint_px": 2.6393846500769467,
+        "misses": 0,
+        "below_10": 0
+      },
+      "joint": {
+        "visible": 0.6569613606891302,
+        "amodal": 0.6697435699628076,
+        "grip_px": 0.30978867110240926,
+        "degrees": 0.8957057600465835,
+        "endpoint_px": 1.9370140725019565,
+        "misses": 0,
+        "below_10": 0
+      },
+      "bridge": {
+        "visible": 0.6265005561015339,
+        "amodal": 0.639183185254056,
+        "grip_px": 0.4640306183924152,
+        "degrees": 1.2114074644088912,
+        "endpoint_px": 2.6393846500769467,
+        "misses": 0,
+        "below_10": 0
+      },
+      "arm": {
+        "visible": 0.6560156779379258,
+        "amodal": 0.668548104785084,
+        "grip_px": 0.32402326478649784,
+        "degrees": 0.9074745040971711,
+        "endpoint_px": 1.9323115381532494,
+        "misses": 0,
+        "below_10": 0
+      },
+      "smoother": {
+        "visible": 0.6540170375546799,
+        "amodal": 0.6668032004723847,
+        "grip_px": 0.3299029688169203,
+        "degrees": 0.9249297190046121,
+        "endpoint_px": 1.9863740237880614,
+        "misses": 0,
+        "below_10": 0
+      },
+      "uniform": {
+        "visible": 0.6541865107913791,
+        "amodal": 0.6669644192798418,
+        "grip_px": 0.3193879426351918,
+        "degrees": 0.9239628162636769,
+        "endpoint_px": 2.0183225049921405,
+        "misses": 0,
+        "below_10": 0
+      },
+      "direct": {
+        "visible": 0.6569613606891302,
+        "amodal": 0.6697435699628076,
+        "grip_px": 0.30978867110240926,
+        "degrees": 0.8957057600465835,
+        "endpoint_px": 1.9370140725019565,
+        "misses": 0,
+        "below_10": 0
+      }
+    },
+    "shoulder_replay": {
+      "changed": 0,
+      "delta": 0.0
+    },
+    "clips": 48,
+    "bridged": {},
+    "paired": {
+      "shoulder": {
+        "better": 881,
+        "worse": 542,
+        "worst": -0.3008507256969576,
+        "worst_case": "fresh-2/middle/hookreverse-8/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "bridge": {
+        "better": 881,
+        "worse": 542,
+        "worst": -0.3008507256969576,
+        "worst_case": "fresh-2/middle/hookreverse-8/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 644,
+        "worse": 579,
+        "worst": -0.2892559793184368,
+        "worst_case": "fresh-0/middle/hookcontinue-4/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 680,
+        "worse": 582,
+        "worst": -0.4054873944889671,
+        "worst_case": "fresh-1/front/hookcontinue-10/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 596,
+        "worse": 524,
+        "worst": -0.22565982573579524,
+        "worst_case": "fresh-0/front/sweepcontinue-7/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "worst_case": "fresh-0/diagonal/hookreverse-0/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      }
+    },
+    "versus_bridge": {
+      "shoulder": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "worst_case": "fresh-0/diagonal/hookreverse-0/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "joint": {
+        "better": 881,
+        "worse": 542,
+        "worst": -0.3008507256969576,
+        "worst_case": "fresh-2/middle/hookreverse-8/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 911,
+        "worse": 512,
+        "worst": -0.3401334054611986,
+        "worst_case": "fresh-1/middle/hookreverse-4/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 910,
+        "worse": 512,
+        "worst": -0.2934189088135811,
+        "worst_case": "fresh-1/front/sweepcontinue-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 868,
+        "worse": 552,
+        "worst": -0.3361958269027764,
+        "worst_case": "fresh-1/front/sweepcontinue-5/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 881,
+        "worse": 542,
+        "worst": -0.3008507256969576,
+        "worst_case": "fresh-2/middle/hookreverse-8/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      }
+    },
+    "motions": {
+      "hookcontinue": {
+        "layers": 360,
+        "scores": {
+          "shoulder": {
+            "visible": 0.647182668536988,
+            "amodal": 0.6582980854566742,
+            "grip_px": 0.2097613552870238,
+            "degrees": 0.9510024047521216,
+            "endpoint_px": 1.9188426195344936,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.6771975791122209,
+            "amodal": 0.6881331970038852,
+            "grip_px": 0.18916132895713605,
+            "degrees": 0.5532476750271217,
+            "endpoint_px": 1.1751744016278731,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.647182668536988,
+            "amodal": 0.6582980854566742,
+            "grip_px": 0.2097613552870238,
+            "degrees": 0.9510024047521216,
+            "endpoint_px": 1.9188426195344936,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6721147151581989,
+            "amodal": 0.6829483649780704,
+            "grip_px": 0.1975539942344979,
+            "degrees": 0.606331638296392,
+            "endpoint_px": 1.2845237805908554,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.6755063366915522,
+            "amodal": 0.6864084580961507,
+            "grip_px": 0.19690490938704,
+            "degrees": 0.5678203224992956,
+            "endpoint_px": 1.2074629048394359,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.6790886618975264,
+            "amodal": 0.69003966216569,
+            "grip_px": 0.18554878902385458,
+            "degrees": 0.5325291189816426,
+            "endpoint_px": 1.1363020910390977,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.6771975791122209,
+            "amodal": 0.6881331970038852,
+            "grip_px": 0.18916132895713605,
+            "degrees": 0.5532476750271217,
+            "endpoint_px": 1.1751744016278731,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "hookreverse": {
+        "layers": 360,
+        "scores": {
+          "shoulder": {
+            "visible": 0.6454985453595471,
+            "amodal": 0.6568781021640943,
+            "grip_px": 0.26481626065017366,
+            "degrees": 1.1428367275855476,
+            "endpoint_px": 2.258061911173942,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.6712413825574348,
+            "amodal": 0.6825859980015286,
+            "grip_px": 0.19658251848404243,
+            "degrees": 0.9187417820030188,
+            "endpoint_px": 1.8759001567514773,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.6454985453595471,
+            "amodal": 0.6568781021640943,
+            "grip_px": 0.26481626065017366,
+            "degrees": 1.1428367275855476,
+            "endpoint_px": 2.258061911173942,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6656219045408959,
+            "amodal": 0.6769194052552358,
+            "grip_px": 0.19589038894284427,
+            "degrees": 0.947932558092909,
+            "endpoint_px": 1.9451849923595637,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.6650418300972133,
+            "amodal": 0.676587831421231,
+            "grip_px": 0.2220822287439713,
+            "degrees": 0.9531630437703826,
+            "endpoint_px": 1.973992023604529,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.6695499364637018,
+            "amodal": 0.6808541993817829,
+            "grip_px": 0.2212291747979847,
+            "degrees": 0.9297678373615379,
+            "endpoint_px": 1.92644808084226,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.6712413825574348,
+            "amodal": 0.6825859980015286,
+            "grip_px": 0.19658251848404243,
+            "degrees": 0.9187417820030188,
+            "endpoint_px": 1.8759001567514773,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "sweepcontinue": {
+        "layers": 360,
+        "scores": {
+          "shoulder": {
+            "visible": 0.6291863114082432,
+            "amodal": 0.643306380037962,
+            "grip_px": 0.6640504695856795,
+            "degrees": 0.9808523797701104,
+            "endpoint_px": 2.457473798854267,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.671004756415907,
+            "amodal": 0.6851901396421692,
+            "grip_px": 0.41708126826068975,
+            "degrees": 0.6591411633020784,
+            "endpoint_px": 1.5319198355434083,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.6291863114082432,
+            "amodal": 0.643306380037962,
+            "grip_px": 0.6640504695856795,
+            "degrees": 0.9808523797701104,
+            "endpoint_px": 2.457473798854267,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6700253094658908,
+            "amodal": 0.6836999434713945,
+            "grip_px": 0.4514554783851729,
+            "degrees": 0.6655436226004248,
+            "endpoint_px": 1.5355431613357355,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.6720170222386513,
+            "amodal": 0.686679188793943,
+            "grip_px": 0.4432349288835097,
+            "degrees": 0.5686871033495017,
+            "endpoint_px": 1.3984945514667062,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.6681711070496014,
+            "amodal": 0.6827848208711872,
+            "grip_px": 0.4286019156702883,
+            "degrees": 0.644566175555486,
+            "endpoint_px": 1.5670956561081162,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.671004756415907,
+            "amodal": 0.6851901396421692,
+            "grip_px": 0.41708126826068975,
+            "degrees": 0.6591411633020784,
+            "endpoint_px": 1.5319198355434083,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "sweepreverse": {
+        "layers": 360,
+        "scores": {
+          "shoulder": {
+            "visible": 0.5841346991013572,
+            "amodal": 0.5982501733574938,
+            "grip_px": 0.717494388046784,
+            "degrees": 1.7709383455277858,
+            "endpoint_px": 3.923160270745083,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.6084017246709585,
+            "amodal": 0.6230649452036473,
+            "grip_px": 0.4363295687077689,
+            "degrees": 1.4516924198541152,
+            "endpoint_px": 3.165061896085067,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.5841346991013572,
+            "amodal": 0.5982501733574938,
+            "grip_px": 0.717494388046784,
+            "degrees": 1.7709383455277858,
+            "endpoint_px": 3.923160270745083,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6163007825867175,
+            "amodal": 0.6306247054356352,
+            "grip_px": 0.4511931975834762,
+            "degrees": 1.4100901973989588,
+            "endpoint_px": 2.9639942183268437,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.603502961191303,
+            "amodal": 0.6175373235782141,
+            "grip_px": 0.45738980825316006,
+            "degrees": 1.6100484063992682,
+            "endpoint_px": 3.3655466152415743,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.599936337754687,
+            "amodal": 0.6141789947007072,
+            "grip_px": 0.4421718910486396,
+            "degrees": 1.5889881331560414,
+            "endpoint_px": 3.4434441919790877,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.6084017246709585,
+            "amodal": 0.6230649452036473,
+            "grip_px": 0.4363295687077689,
+            "degrees": 1.4516924198541152,
+            "endpoint_px": 3.165061896085067,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      }
+    }
+  },
+  "gripgate": {
+    "layers": 1440,
+    "scores": {
+      "shoulder": {
+        "visible": 0.6241298847294611,
+        "amodal": 0.6343768697451623,
+        "grip_px": 0.23696315259359663,
+        "degrees": 1.2371980063376629,
+        "endpoint_px": 2.5604247510206997,
+        "misses": 0,
+        "below_10": 0
+      },
+      "joint": {
+        "visible": 0.6337750091694907,
+        "amodal": 0.6435892219472695,
+        "grip_px": 0.2748903460224493,
+        "degrees": 1.299780274491069,
+        "endpoint_px": 2.686258917496992,
+        "misses": 0,
+        "below_10": 11
+      },
+      "bridge": {
+        "visible": 0.6241298847294611,
+        "amodal": 0.6343768697451623,
+        "grip_px": 0.23696315259359663,
+        "degrees": 1.2371980063376629,
+        "endpoint_px": 2.5604247510206997,
+        "misses": 0,
+        "below_10": 0
+      },
+      "arm": {
+        "visible": 0.6324698326844886,
+        "amodal": 0.6425391986120336,
+        "grip_px": 0.27570227399357095,
+        "degrees": 1.2962716703330237,
+        "endpoint_px": 2.6854707493746357,
+        "misses": 0,
+        "below_10": 11
+      },
+      "smoother": {
+        "visible": 0.6423339887969933,
+        "amodal": 0.6526614598375938,
+        "grip_px": 0.26868273443671936,
+        "degrees": 1.0542383640277164,
+        "endpoint_px": 2.1913111906053047,
+        "misses": 0,
+        "below_10": 3
+      },
+      "uniform": {
+        "visible": 0.6418864436825595,
+        "amodal": 0.6519981557910921,
+        "grip_px": 0.262523907348465,
+        "degrees": 1.0930236790713799,
+        "endpoint_px": 2.258226516147514,
+        "misses": 0,
+        "below_10": 5
+      },
+      "direct": {
+        "visible": 0.6337750091694907,
+        "amodal": 0.6435892219472695,
+        "grip_px": 0.2748903460224493,
+        "degrees": 1.299780274491069,
+        "endpoint_px": 2.686258917496992,
+        "misses": 0,
+        "below_10": 11
+      }
+    },
+    "shoulder_replay": {
+      "changed": 0,
+      "delta": 0.0
+    },
+    "clips": 48,
+    "bridged": {},
+    "paired": {
+      "shoulder": {
+        "better": 855,
+        "worse": 570,
+        "worst": -0.8377764071637427,
+        "worst_case": "fresh-0/front/risecontinue-6/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "bridge": {
+        "better": 855,
+        "worse": 570,
+        "worst": -0.8377764071637427,
+        "worst_case": "fresh-0/front/risecontinue-6/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 607,
+        "worse": 520,
+        "worst": -0.25127522644207856,
+        "worst_case": "fresh-0/front/dipreverse-6/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 585,
+        "worse": 622,
+        "worst": -0.5411854103343464,
+        "worst_case": "fresh-0/front/risecontinue-9/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 483,
+        "worse": 582,
+        "worst": -0.5256648235175361,
+        "worst_case": "fresh-0/front/risecontinue-9/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "worst_case": "fresh-0/diagonal/reachreverse-0/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      }
+    },
+    "versus_bridge": {
+      "shoulder": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "worst_case": "fresh-0/diagonal/reachreverse-0/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "joint": {
+        "better": 855,
+        "worse": 570,
+        "worst": -0.8377764071637427,
+        "worst_case": "fresh-0/front/risecontinue-6/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "arm": {
+        "better": 858,
+        "worse": 568,
+        "worst": -0.8377925688538286,
+        "worst_case": "fresh-0/front/risecontinue-6/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "smoother": {
+        "better": 875,
+        "worse": 547,
+        "worst": -0.47764812225822667,
+        "worst_case": "fresh-3/front/dipcontinue-8/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "uniform": {
+        "better": 872,
+        "worse": 547,
+        "worst": -0.4806174325161667,
+        "worst_case": "fresh-3/front/dipcontinue-8/tapered-longsword",
+        "new_misses": 0,
+        "rescued": 0
+      },
+      "direct": {
+        "better": 855,
+        "worse": 570,
+        "worst": -0.8377764071637427,
+        "worst_case": "fresh-0/front/risecontinue-6/double-crescent-axe",
+        "new_misses": 0,
+        "rescued": 0
+      }
+    },
+    "motions": {
+      "dipcontinue": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.6602285145962272,
+            "amodal": 0.6669969263410757,
+            "grip_px": 0.22191194238828377,
+            "degrees": 0.6066545315255583,
+            "endpoint_px": 1.3234477367958593,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.6574115136047862,
+            "amodal": 0.6670809656731731,
+            "grip_px": 0.2171567362260477,
+            "degrees": 0.48541900107545655,
+            "endpoint_px": 1.0922825129417422,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.6602285145962272,
+            "amodal": 0.6669969263410757,
+            "grip_px": 0.22191194238828377,
+            "degrees": 0.6066545315255583,
+            "endpoint_px": 1.3234477367958593,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6493707655031643,
+            "amodal": 0.6586764987079512,
+            "grip_px": 0.21638961278366886,
+            "degrees": 0.5677381142367841,
+            "endpoint_px": 1.2588151622440265,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.6601073198530799,
+            "amodal": 0.6697792504774049,
+            "grip_px": 0.21330877581662064,
+            "degrees": 0.4230933024980327,
+            "endpoint_px": 0.9698734542232771,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.662762906522514,
+            "amodal": 0.6727497306265205,
+            "grip_px": 0.21875247705018053,
+            "degrees": 0.40023370307192535,
+            "endpoint_px": 0.9219530904660677,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.6574115136047862,
+            "amodal": 0.6670809656731731,
+            "grip_px": 0.2171567362260477,
+            "degrees": 0.48541900107545655,
+            "endpoint_px": 1.0922825129417422,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "dipreverse": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.5996945600549412,
+            "amodal": 0.607082505340274,
+            "grip_px": 0.22518897927849452,
+            "degrees": 1.5069727561156885,
+            "endpoint_px": 3.078970145816979,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.65211039496215,
+            "amodal": 0.6598191072936572,
+            "grip_px": 0.23609847822746727,
+            "degrees": 0.6842674950930007,
+            "endpoint_px": 1.3964473932711527,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.5996945600549412,
+            "amodal": 0.607082505340274,
+            "grip_px": 0.22518897927849452,
+            "degrees": 1.5069727561156885,
+            "endpoint_px": 3.078970145816979,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6551860086914938,
+            "amodal": 0.66342148991771,
+            "grip_px": 0.232205481463538,
+            "degrees": 0.6147714501287296,
+            "endpoint_px": 1.2898023499573492,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.6557535452350073,
+            "amodal": 0.6633679001559765,
+            "grip_px": 0.23407170128266272,
+            "degrees": 0.6286308152077219,
+            "endpoint_px": 1.3106828782266136,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.6518165359286568,
+            "amodal": 0.6594562788962713,
+            "grip_px": 0.2366711218494207,
+            "degrees": 0.6838395358529813,
+            "endpoint_px": 1.4004936946483943,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.65211039496215,
+            "amodal": 0.6598191072936572,
+            "grip_px": 0.23609847822746727,
+            "degrees": 0.6842674950930007,
+            "endpoint_px": 1.3964473932711527,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "reachcontinue": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.6611912572543387,
+            "amodal": 0.6731732360682259,
+            "grip_px": 0.26675390883974354,
+            "degrees": 0.9797914907925067,
+            "endpoint_px": 1.9179034657776999,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.6408278041619991,
+            "amodal": 0.6507883873582322,
+            "grip_px": 0.3679371130237317,
+            "degrees": 1.2266500911378964,
+            "endpoint_px": 2.5633938789702615,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.6611912572543387,
+            "amodal": 0.6731732360682259,
+            "grip_px": 0.26675390883974354,
+            "degrees": 0.9797914907925067,
+            "endpoint_px": 1.9179034657776999,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6367294100123131,
+            "amodal": 0.6475512273401657,
+            "grip_px": 0.37643556479325574,
+            "degrees": 1.2600523392515124,
+            "endpoint_px": 2.6075318701899266,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.6493253549946124,
+            "amodal": 0.6609102881223955,
+            "grip_px": 0.39028976598306386,
+            "degrees": 1.0429593535174781,
+            "endpoint_px": 2.139821868421924,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.6548772441942896,
+            "amodal": 0.66511626377716,
+            "grip_px": 0.36261896638275454,
+            "degrees": 0.9945017810154732,
+            "endpoint_px": 2.0405196720749292,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.6408278041619991,
+            "amodal": 0.6507883873582322,
+            "grip_px": 0.3679371130237317,
+            "degrees": 1.2266500911378964,
+            "endpoint_px": 2.5633938789702615,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "reachreverse": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.6263627945584203,
+            "amodal": 0.6372509865493955,
+            "grip_px": 0.211416761749201,
+            "degrees": 1.3457021630551211,
+            "endpoint_px": 2.744818656872223,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.6351607648159274,
+            "amodal": 0.6460584739923075,
+            "grip_px": 0.30059374099027986,
+            "degrees": 1.2355179987926987,
+            "endpoint_px": 2.7095896836030557,
+            "misses": 0,
+            "below_10": 0
+          },
+          "bridge": {
+            "visible": 0.6263627945584203,
+            "amodal": 0.6372509865493955,
+            "grip_px": 0.211416761749201,
+            "degrees": 1.3457021630551211,
+            "endpoint_px": 2.744818656872223,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6366240157715145,
+            "amodal": 0.647783367338729,
+            "grip_px": 0.3098903847148883,
+            "degrees": 1.2080332815351804,
+            "endpoint_px": 2.665367877783321,
+            "misses": 0,
+            "below_10": 0
+          },
+          "smoother": {
+            "visible": 0.6478912931120263,
+            "amodal": 0.6590578275042209,
+            "grip_px": 0.3042826684580014,
+            "degrees": 1.0438652120115381,
+            "endpoint_px": 2.2971518940757747,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.6467644266868843,
+            "amodal": 0.6576808118529008,
+            "grip_px": 0.27895237407220974,
+            "degrees": 1.0605984521638558,
+            "endpoint_px": 2.299502756371021,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.6351607648159274,
+            "amodal": 0.6460584739923075,
+            "grip_px": 0.30059374099027986,
+            "degrees": 1.2355179987926987,
+            "endpoint_px": 2.7095896836030557,
+            "misses": 0,
+            "below_10": 0
+          }
+        }
+      },
+      "risecontinue": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.6160266812461843,
+            "amodal": 0.6285053108824584,
+            "grip_px": 0.26470488977258616,
+            "degrees": 1.2454708592750168,
+            "endpoint_px": 2.667035137133362,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.6218439445084685,
+            "amodal": 0.6321917973593293,
+            "grip_px": 0.2432877346258145,
+            "degrees": 1.6206748182616633,
+            "endpoint_px": 3.2774419241836688,
+            "misses": 0,
+            "below_10": 3
+          },
+          "bridge": {
+            "visible": 0.6160266812461843,
+            "amodal": 0.6285053108824584,
+            "grip_px": 0.26470488977258616,
+            "degrees": 1.2454708592750168,
+            "endpoint_px": 2.667035137133362,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.6186940321185412,
+            "amodal": 0.6291935563784592,
+            "grip_px": 0.2441926065361039,
+            "degrees": 1.6344661604541548,
+            "endpoint_px": 3.3227182865397618,
+            "misses": 0,
+            "below_10": 3
+          },
+          "smoother": {
+            "visible": 0.6440370051450771,
+            "amodal": 0.6552509350563284,
+            "grip_px": 0.19371059610969593,
+            "degrees": 0.9731426183340786,
+            "endpoint_px": 2.0165128381978237,
+            "misses": 0,
+            "below_10": 0
+          },
+          "uniform": {
+            "visible": 0.6434424522076513,
+            "amodal": 0.654551618385379,
+            "grip_px": 0.19753068679680016,
+            "degrees": 1.0008364275208204,
+            "endpoint_px": 2.0535731395346923,
+            "misses": 0,
+            "below_10": 0
+          },
+          "direct": {
+            "visible": 0.6218439445084685,
+            "amodal": 0.6321917973593293,
+            "grip_px": 0.2432877346258145,
+            "degrees": 1.6206748182616633,
+            "endpoint_px": 3.2774419241836688,
+            "misses": 0,
+            "below_10": 3
+          }
+        }
+      },
+      "risereverse": {
+        "layers": 240,
+        "scores": {
+          "shoulder": {
+            "visible": 0.581275500666655,
+            "amodal": 0.5932522532895441,
+            "grip_px": 0.23180243353327082,
+            "degrees": 1.7385962372620865,
+            "endpoint_px": 3.630373363728075,
+            "misses": 0,
+            "below_10": 0
+          },
+          "joint": {
+            "visible": 0.5952956329636128,
+            "amodal": 0.605596600006918,
+            "grip_px": 0.2842682730413547,
+            "degrees": 2.5461522425856984,
+            "endpoint_px": 5.078398112012072,
+            "misses": 0,
+            "below_10": 8
+          },
+          "bridge": {
+            "visible": 0.581275500666655,
+            "amodal": 0.5932522532895441,
+            "grip_px": 0.23180243353327082,
+            "degrees": 1.7385962372620865,
+            "endpoint_px": 3.630373363728075,
+            "misses": 0,
+            "below_10": 0
+          },
+          "arm": {
+            "visible": 0.5982147640099047,
+            "amodal": 0.6086090519891862,
+            "grip_px": 0.2750999936699708,
+            "degrees": 2.492568676391781,
+            "endpoint_px": 4.968588949533428,
+            "misses": 0,
+            "below_10": 8
+          },
+          "smoother": {
+            "visible": 0.5968894144421567,
+            "amodal": 0.6076025577092367,
+            "grip_px": 0.2764328989702717,
+            "degrees": 2.2137388825974487,
+            "endpoint_px": 4.413824210486414,
+            "misses": 0,
+            "below_10": 3
+          },
+          "uniform": {
+            "visible": 0.5916550965553612,
+            "amodal": 0.6024342312083206,
+            "grip_px": 0.28061781793942436,
+            "degrees": 2.418132174803224,
+            "endpoint_px": 4.833316743789979,
+            "misses": 0,
+            "below_10": 5
+          },
+          "direct": {
+            "visible": 0.5952956329636128,
+            "amodal": 0.605596600006918,
+            "grip_px": 0.2842682730413547,
+            "degrees": 2.5461522425856984,
+            "endpoint_px": 5.078398112012072,
+            "misses": 0,
+            "below_10": 8
+          }
+        }
+      }
+    }
+  }
+}

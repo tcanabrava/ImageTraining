@@ -1,0 +1,99 @@
+from hashlib import sha256
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+
+@pytest.fixture
+def refit(monkeypatch):
+    pytest.importorskip("scipy")
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import joint_refit
+
+    return joint_refit
+
+
+def test_only_interpolate_between_accepted_retries(refit):
+    assert list(refit.intervals([0, 1, 2, 3, 4, 5, 6, 8, 9], [1, 3, 5, 6, 8])) == [(1, 3), (3, 5)]
+    assert not list(refit.intervals([0, 1, 2], [1]))
+
+
+@pytest.mark.parametrize("error", [0, 1, 2])
+def test_bridge_preserves_roll_and_requires_strict_improvement(refit, monkeypatch, error):
+    q = np.arange(60, dtype=float).reshape(6, 10)
+    q[2:4, :3] += 1
+    original = q.copy()
+
+    def polish(rig, targets, seed):
+        np.testing.assert_equal(seed, np.arange(60).reshape(6, 10))
+        seed[2:4, :3] += error
+        return seed
+
+    monkeypatch.setattr(refit, "polish", polish)
+    monkeypatch.setattr(refit, "outline_cost", lambda rig, target, p: p[0])
+    result = refit.bridge(None, range(6), q, [(1, 4)])
+    assert (result is q) == (error >= 1)
+    np.testing.assert_equal(q, original)
+    np.testing.assert_equal(result[:, 3:], original[:, 3:])
+
+
+def test_control_matches_trajectory_and_preserves_fixed_joints(refit, monkeypatch):
+    import skeleton_fit
+
+    def quadratic(rig, target, q, scale):
+        return 30 * np.eye(10), 30 * (q - target), 0
+
+    monkeypatch.setattr(skeleton_fit, "step", quadratic)
+    monkeypatch.setattr(refit, "step", quadratic)
+    rng = np.random.default_rng(591)
+    q = np.tile((refit.LOW + refit.HIGH) / 2, (7, 1))
+    original = q.copy()
+    targets = q + rng.normal(0, 0.05, q.shape)
+    all_joints = refit.limited(None, targets, q, list(range(10)))
+    expected = skeleton_fit.trajectory(None, targets, q)
+    np.testing.assert_allclose(all_joints, expected, atol=1e-10)
+    arm = refit.limited(None, targets, q, [0, 1, 2, 3])
+    np.testing.assert_allclose(arm[:, :4], expected[:, :4], atol=1e-10)
+    np.testing.assert_equal(arm[:, 4:], original[:, 4:])
+    np.testing.assert_equal(q, original)
+
+
+def test_refit_requires_original_frame_order_and_keeps_previous_estimates(refit, monkeypatch):
+    import skeleton_fit
+
+    frames = [np.full((8, 8), i, dtype=np.uint8) for i in [3, 12]]
+    hashes = [sha256(a.tobytes()).hexdigest() for a in frames]
+    clip = dict(input_hashes=["reference", *hashes], estimates={"shoulder": {}})
+    monkeypatch.setattr(skeleton_fit, "Surface", lambda: None)
+    monkeypatch.setattr(refit, "fit", lambda *args, **kwargs: {"guides": [1, 2]})
+    with pytest.raises(ValueError, match="order changed"):
+        refit.refit_track(clip, frames[::-1])
+    result = refit.refit_track(clip, frames)
+    assert result["estimates"] == {"shoulder": {}, "joint": {"guides": [1, 2]}}
+    assert clip["estimates"] == {"shoulder": {}}
+
+
+def test_steady_damps_abrupt_twist_without_relaxing_constant_roll(refit, monkeypatch):
+    def quadratic(rig, target, q, scale):
+        return 30 * np.eye(10), 30 * (q - target), 0
+
+    monkeypatch.setattr(refit, "step", quadratic)
+    q = np.tile((refit.LOW + refit.HIGH) / 2, (9, 1))
+    q[:, 3] = 0.3
+    active = list(range(10))
+    np.testing.assert_allclose(refit.limited(None, q, q, active, wrist=20), q, atol=1e-10)
+    targets = q.copy()
+    targets[4, 3] = -0.5
+    steady = refit.limited(None, targets, q, active, wrist=20)
+    standard = refit.limited(None, targets, q, active)
+    assert standard[4, 3] < steady[4, 3] < q[4, 3]
+    backward = refit.limited(None, targets[::-1], q[::-1], active, wrist=20)
+    np.testing.assert_allclose(steady, backward[::-1], atol=1e-10)
+
+
+@pytest.mark.parametrize("angles", [[], [[0] * 9], [[np.nan] * 10]])
+def test_invalid_track_rejected_before_projection(refit, angles):
+    clip = {"estimates": {"shoulder": {"angles": angles}}}
+    with pytest.raises(ValueError, match="ten angles"):
+        refit.fit(None, clip, [np.zeros((4, 4))])

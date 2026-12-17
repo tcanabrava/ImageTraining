@@ -9,15 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the mesh proportion study.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the joint refit study.]
 ]
 
 = Summary
 
-*Latest result.* Correcting the proportions of rebuilt Blender meshes
-raised visible IoU from 72.97% to 78.90% on 1,440 layers. The existing
-parametric fitter reached 78.38%. All three missed the same 72 layers.
-See @proportion-study for the controls and limitations.
+*Latest result.* On the same 1,440 rebuilt weapon layers, the earlier
+gap correction eliminated 72 misses but averaged only 31.06% visible
+IoU on those layers. Refitting the skeleton raised their mean to 88.87%
+and the full set from 80.00% to 87.43%. See @joint-refit for the
+trade-off between wrist stability and genuine reversals.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2099,6 +2100,59 @@ Compared with the parametric fitter, 793 layers improved and 575 lost
 overlap. The original geometry guided the rebuilt meshes. Even with
 that advantage the gain was only 0.52 points. The existing fitter remains
 the default. No neural mesh was evaluated. See `docs/PROPORTIONS.md`.
+
+#pagebreak(weak: true)
+
+== Recovering direction after a missed grip <joint-refit>
+
+The 72 misses in the mesh comparison came from just nine poses. Three
+bodies lost the left-view lunge for three frames. Each pose carried
+eight weapons. Switching mesh representations preserved the error.
+
+*Starting pose.* The shoulder search accepted retries at frames 5 and 9.
+Interpolate the shoulder and elbow angles between them, keep the wrist
+angle at each frame and refine the arm. Keep this proposal only when
+the clip's outline cost improves. Starting from this path, fit all ten
+joint parameters together across time with a decreasing acceleration
+penalty. The camera, proportions and bone lengths remain fixed.
+
+*Same equipment and visibility.* We replayed the previous 1,440
+layers. The last column isolates the 72 original misses on rebuilt
+meshes. The wrist multiplier sets the penalty for changes in wrist
+velocity relative to the other joints.
+
+#tbl(
+  columns: (1fr, auto, auto, auto),
+  [Pass], [Parametric], [Rebuilt], [On the 72],
+  [Shoulder retries], [78.38%], [78.90%], [0.00%],
+  [Gap correction], [79.48%], [80.00%], [31.06%],
+  [Whole body, wrist ×0.2], [86.92%], [87.43%], [88.87%],
+  [Whole body, wrist ×20], [87.57%], [88.24%], [87.82%],
+)
+
+*Why the two steps matter.* A separate replay of six designs on four
+bodies had 12 failed poses. With no interpolation, 24 additional steps
+of whole-body fitting missed all 72 of those layers. The gap correction
+alone recovered overlap, but the grip still missed by 0.98 px and the
+axis endpoint by 14.25 px on average. Subsequent refinement with wrist
+multiplier 0.2 reduced those errors to 0.07 px and 0.35 px.
+
+*Does the whole body have to move?* At wrist multiplier 1 the arm
+alone reached 88.53% across the six designs. The full refit reached
+88.62%. On two new motions with independent wrist timing, the arm
+alone reached 88.16% and the full refit reached 87.79%, up from
+73.93% before refinement. The large gains came from revisiting the
+arm trajectory. Allowing the other joints to move had a smaller,
+inconsistent effect.
+
+*Where the method fails.* On older dip, reach and rise clips, the
+light wrist penalty introduced 11 layers below 10% IoU. Raising the
+multiplier to 20 after inspecting one failure eliminated these cases.
+That setting also suppressed real motion on the new far-view circle,
+where direction error rose from 0.75° to 8.18°. The new clips used
+one synthetic body, two cameras and two weapons. None contained a
+qualifying gap. These results leave the gap rule exploratory.
+See `docs/JOINT_REFIT.md` for the matched controls and limitations.
 
 #pagebreak(weak: true)
 
