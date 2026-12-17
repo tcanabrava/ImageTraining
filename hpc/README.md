@@ -266,3 +266,50 @@ ssh -F hpc/ssh.config -O exit iris-cluster
 
 The profile requires an already trusted host key and an existing account/key
 configuration. It does not copy keys or store credentials in the repository.
+
+## TripoSR geometry pilot on Iris
+
+This optional pilot keeps the environment, model weights, caches and meshes
+in a private directory under Iris `$SCRATCH`. The workstation streams the
+existing inputs directly into SSH. It never writes a local archive. Run
+from the repository root after the [solid weapon study](../docs/DEPTH.md)
+has produced `runs/blender-depth/fresh`. Check the scratch quota and
+authenticate using the workspace SSH profile before submission.
+
+```sh
+ssh -F hpc/ssh.config iris-cluster 'df-ulhpc'
+bash hpc/submit-triposr.sh
+```
+
+Record the printed scratch directory and Slurm job ID. Each submission
+creates a fresh directory. The access host must have outbound HTTPS and
+Python 3 with pip. It fetches the pinned [TripoSR source](https://github.com/VAST-AI-Research/TripoSR/tree/107cefdc244c39106fa830359024f6a2f1c78871),
+[checkpoint and configuration](https://huggingface.co/stabilityai/TripoSR/tree/5b521936b01fbe1890f6f9baed0254ab6351c04a),
+DINO configuration and offline packages. The checkpoint alone is 1.68 GB.
+The job checks its SHA-256, uses the project's 2023b GPU environment and
+requests one GPU for up to 20 minutes. The compute step runs offline.
+The launcher uses alpha from the supplied image and CPU PyMCubes for
+surface extraction, avoiding a separate background model and CUDA build.
+
+The pilot compares six neutral images from `fresh-0/left` against 30
+lunge and return frames each. Only the neutral cutout goes to TripoSR.
+The first registration assumes the canonical +X camera, matches the
+longer bounding-box dimension, centers the projection and estimates
+grip depth from nearby vertices. A misaligned camera or incorrect grip
+depth will lower the score. Both the registered mesh and the parametric
+control use the same Blender grip, normalized axes and renderer. The
+metric is full silhouette IoU at alpha 128 before body occlusion. Empty
+meshes score zero on all 30 frames. Earlier visible IoUs with estimated
+poses measure a different task.
+
+Retrieve just the report after completion, substituting the recorded
+scratch directory for `PILOT_DIR`. The meshes remain on scratch.
+
+```sh
+mkdir -p runs/triposr
+scp -F hpc/ssh.config iris-cluster:PILOT_DIR/results/scores.json runs/triposr/
+```
+
+Local checks cover streaming, registration, scoring and the scratch
+directory guards. Live dependency installation, inference and cluster
+resource use still need verification.
