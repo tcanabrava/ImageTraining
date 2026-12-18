@@ -57,6 +57,8 @@ The [joint refit study](docs/JOINT_REFIT.md) revisits the same 1,440 rebuilt wea
 
 The [adaptive wrist study](docs/ADAPTIVE_WRIST.md) found nine wrist angles with identical body silhouettes. On eight new clips, smoothing based on contour sensitivity improved slow turns but hurt quick flicks. A penalty on changes in acceleration gave the lowest mean direction error.
 
+The [wrist path comparison](docs/WRIST_PATHS.md) tests whether later frames resolve a hidden wrist turn. On 264 ambiguous layers, blending two estimates raised visible IoU from 53.73% to 61.07%. The gain on six new clips was 1.51 points overall.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

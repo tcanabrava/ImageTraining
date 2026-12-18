@@ -9,17 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the adaptive wrist study.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the wrist path comparison.]
 ]
 
 = Summary
 
-*Latest result.* Nine wrist rotations gave identical body silhouettes
-in a controlled Blender pose. On eight new clips, applying extra
-smoothing where the wrist was hard to see raised mean visible IoU
-from 75.86% to 77.04% but increased direction error. A constant
-weight chosen per clip reached 78.26%. See @adaptive-wrist for
-the difference between gradual turns and sharp reversals.
+*Latest result.* On 264 weapon layers whose earlier frames allowed
+two different continuing motions, the wrist path blend raised visible
+IoU from 53.73% to 61.07%. On six new clips, overlap rose from
+78.29% to 79.81%, with a small loss on immediate reversals.
+See @wrist-paths for the controls and limitations.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2203,6 +2202,51 @@ A penalty on changes in acceleration preserved more of the flick
 and gave the lowest direction error. Differences here depend on
 only two motions with shared arm paths. The original default stays
 in place. See `docs/ADAPTIVE_WRIST.md` for the controls and replays.
+
+#pagebreak(weak: true)
+
+== Can later frames reveal a hidden wrist turn? <wrist-paths>
+
+*Identical inputs.* In 27 of 48 pairs of synthetic clips, the wrist
+started turning in different directions while the body alpha remained
+identical. We scored each frame from the first different wrist angle
+until the first different mask, excluding that mask. Both exits and two
+designs gave 264 layers. Any predictor with only the common reference
+and observed prefix must give the same answer for both exits.
+Its mean direction error is at least half the separation of the two
+true directions, averaging 4.08° across these pairs.
+
+*Delayed choice.* Find an arm reversal from fitted joint angles.
+Fit two simple wrist motions using frames with high sensitivity on
+both sides of the reversal. A sinusoid with a free offset models
+a smooth path. Reflecting time around the arm turn models retracing
+the incoming movement. Use the closer fit to fill weak frames between
+reliable observations. Decline the update if the fit is poor.
+
+#tbl(
+  columns: (1fr, auto, auto, auto),
+  [Hidden frames only], [Visible IoU], [Direction error], [Axis endpoint],
+  [Previous jerk fit], [53.73%], [2.39°], [5.06 px],
+  [Select one wrist path], [52.97%], [2.87°], [5.79 px],
+  [Halfway toward neutral roll], [54.90%], [2.18°], [4.57 px],
+  [Halfway toward selected path], [61.07%], [1.20°], [2.63 px],
+  [Blend with opposite future], [30.91%], [8.77°], [17.58 px],
+)
+
+The previous solver already beat the limit for a predictor that sees
+only the common prefix. Swapping the later frames made both estimates
+worse. We added the blend after investigating the errors of the
+selector on these clips. On all hook and sweep frames, mean IoU
+improved from 65.17% to 66.46%. On lunge and return with the first
+two designs, it fell from 88.24% to 87.71%.
+
+*New motion.* One new body performed the same arm turn with three
+different wrist paths. Two views, two weapons and 15 frames gave
+180 layers. The original selector improved overlap from 78.29% to
+79.00%. The blend reached 79.81%. Continuing wrist turns improved
+from 81.34% to 86.40% while immediate reversals fell from 77.18%
+to 76.67%. Both delayed turns kept their original estimates.
+The blend remains optional. See `docs/WRIST_PATHS.md`.
 
 #pagebreak(weak: true)
 

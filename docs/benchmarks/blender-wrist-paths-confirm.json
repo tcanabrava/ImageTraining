@@ -1,0 +1,378 @@
+{
+  "layers": 180,
+  "scores": {
+    "jerk": {
+      "visible": 0.7829461876927134,
+      "amodal": 0.7991951412080316,
+      "grip_px": 0.21182438716974283,
+      "degrees": 1.278665883729392,
+      "endpoint_px": 2.5650321515016734,
+      "misses": 0,
+      "below_10": 0
+    },
+    "paths": {
+      "visible": 0.7899963905540026,
+      "amodal": 0.8055978055037102,
+      "grip_px": 0.2116246182538493,
+      "degrees": 1.2500479752963138,
+      "endpoint_px": 2.4915046469725732,
+      "misses": 0,
+      "below_10": 0
+    },
+    "blend": {
+      "visible": 0.7980897481520512,
+      "amodal": 0.8140482514132366,
+      "grip_px": 0.20861489903765518,
+      "degrees": 1.1364319644247944,
+      "endpoint_px": 2.2922721776709527,
+      "misses": 0,
+      "below_10": 0
+    },
+    "smooth": {
+      "visible": 0.7721705778292254,
+      "amodal": 0.7873271081875464,
+      "grip_px": 0.2292473148047061,
+      "degrees": 1.5399178480730358,
+      "endpoint_px": 3.0706996741353474,
+      "misses": 0,
+      "below_10": 0
+    },
+    "bounce": {
+      "visible": 0.7625025956851885,
+      "amodal": 0.7775369851170543,
+      "grip_px": 0.25936639859089733,
+      "degrees": 2.1305261947665177,
+      "endpoint_px": 4.234248768968245,
+      "misses": 0,
+      "below_10": 0
+    },
+    "reverse_only": {
+      "visible": 0.7848194071757765,
+      "amodal": 0.801158093835298,
+      "grip_px": 0.20871921511171343,
+      "degrees": 1.2348647164921023,
+      "endpoint_px": 2.4766710309971964,
+      "misses": 0,
+      "below_10": 0
+    },
+    "relaxed": {
+      "visible": 0.7802090433334666,
+      "amodal": 0.7957820909939858,
+      "grip_px": 0.20354275547950862,
+      "degrees": 1.2592650318084626,
+      "endpoint_px": 2.546004046288038,
+      "misses": 0,
+      "below_10": 0
+    }
+  },
+  "predictions": "c444de4d58b73310815d9a8c43a9256f27b250501e87733a9d00a26158e59ee0",
+  "hashes": {
+    "configs/blender-wrist-paths.json": "b6527e858d6fa18ec6d90fb3b9dedf2bd4c0f3caca3987ade0dd6c36c230739a",
+    "scripts/confirm_wrist_paths.py": "ba2ba05a0addd58dd9817b55b98d99983cf55493a77451a95b4e300c27cdf5a5",
+    "scripts/wrist_paths.py": "4fcf41b4fcaf1bd5f61ed473a4496d8e019b12fa64056e244af750d8f8b18b08",
+    "scripts/probe_wrist_paths.py": "efe0666d1ff1af4a3b5ebd5f619a1ab6ff455ed061cbdf93ffde5cf603cb86ee",
+    "scripts/confirm_joint_refit.py": "130352e7aa08979fcb589197aef9a2a8fda968300ac64019de382d1bcd1c32e5",
+    "scripts/joint_refit.py": "5d22c8cb1f2eaef2b50bfa6be9ddfdac963489be916ed9becdcac54a3f1982ac",
+    "scripts/fit_elbow.py": "c1766c1966b48932574cb20270744ed9b7f93398f84a18e81b4bbb1866ae4693",
+    "scripts/skeleton_fit.py": "f4085666e53fbd733f08ca12af7bd3f5f43fec6ccbdf271d77e686b36dba411d",
+    "scripts/score_joint_refit.py": "335ac624e1beba28b79a39d39606f24c30f71db50dc36e42c8acaad8bec8b303",
+    "runs/mpfb-equipment-fitting-full/equipment-fit.pt": "0b6bd63a41f4c8ceb12e3f8848975d77b4c460bcd7222757bee1d1f7ad1605b8"
+  },
+  "manifest": "8edde7bea33eb249518479caef1dced78d28b99dd5ee0074b4e9b3405e193b28",
+  "decisions": {
+    "fresh-0/center/liftcontinue": {
+      "turn": 7,
+      "choice": 0,
+      "frames": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "rms_deg": [
+        1.3634504918282686,
+        8.985222404609965
+      ]
+    },
+    "fresh-0/center/liftreverse": {
+      "turn": 7,
+      "choice": 1,
+      "frames": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "rms_deg": [
+        1.3880508155337345,
+        1.2040312441060057
+      ]
+    },
+    "fresh-0/center/delayed": null,
+    "fresh-0/angle/liftcontinue": {
+      "turn": 7,
+      "choice": 0,
+      "frames": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rms_deg": [
+        1.247315045407775,
+        8.436175188946477
+      ]
+    },
+    "fresh-0/angle/liftreverse": {
+      "turn": 7,
+      "choice": 0,
+      "frames": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rms_deg": [
+        0.6265195464882422,
+        1.1809582869934894
+      ]
+    },
+    "fresh-0/angle/delayed": null
+  },
+  "versus_jerk": {
+    "paths": {
+      "better": 20,
+      "worse": 20,
+      "worst": -0.33534111418223855,
+      "worst_case": "fresh-0/center/liftreverse-9/tapered-longsword",
+      "new_misses": 0,
+      "rescued": 0
+    },
+    "blend": {
+      "better": 26,
+      "worse": 14,
+      "worst": -0.1816401362246619,
+      "worst_case": "fresh-0/center/liftreverse-9/tapered-longsword",
+      "new_misses": 0,
+      "rescued": 0
+    },
+    "reverse_only": {
+      "better": 6,
+      "worse": 2,
+      "worst": -0.1816401362246619,
+      "worst_case": "fresh-0/center/liftreverse-9/tapered-longsword",
+      "new_misses": 0,
+      "rescued": 0
+    }
+  },
+  "motions": {
+    "liftcontinue": {
+      "layers": 60,
+      "scores": {
+        "jerk": {
+          "visible": 0.8134484879069284,
+          "amodal": 0.8295411724236175,
+          "grip_px": 0.1856425342341092,
+          "degrees": 0.9009825854606465,
+          "endpoint_px": 1.8235468916272346,
+          "misses": 0,
+          "below_10": 0
+        },
+        "paths": {
+          "visible": 0.835195390613654,
+          "amodal": 0.8499888604307904,
+          "grip_px": 0.18414565215825945,
+          "degrees": 0.7341745676140671,
+          "endpoint_px": 1.4491289168197832,
+          "misses": 0,
+          "below_10": 0
+        },
+        "blend": {
+          "visible": 0.8639711519703932,
+          "amodal": 0.8792248777617072,
+          "grip_px": 0.17655684363831892,
+          "degrees": 0.43600967580989014,
+          "endpoint_px": 0.9337274033682648,
+          "misses": 0,
+          "below_10": 0
+        },
+        "smooth": {
+          "visible": 0.835195390613654,
+          "amodal": 0.8499888604307904,
+          "grip_px": 0.18414565215825945,
+          "degrees": 0.7341745676140671,
+          "endpoint_px": 1.4491289168197832,
+          "misses": 0,
+          "below_10": 0
+        },
+        "bounce": {
+          "visible": 0.6765003057232765,
+          "amodal": 0.6902765541703794,
+          "grip_px": 0.3836082003213443,
+          "degrees": 4.361410076168756,
+          "endpoint_px": 8.63519442959689,
+          "misses": 0,
+          "below_10": 0
+        },
+        "reverse_only": {
+          "visible": 0.8134484879069284,
+          "amodal": 0.8295411724236175,
+          "grip_px": 0.1856425342341092,
+          "degrees": 0.9009825854606465,
+          "endpoint_px": 1.8235468916272346,
+          "misses": 0,
+          "below_10": 0
+        },
+        "relaxed": {
+          "visible": 0.7752838091900556,
+          "amodal": 0.7905077288999308,
+          "grip_px": 0.19125970456494237,
+          "degrees": 1.3609633491797808,
+          "endpoint_px": 2.7739461916803245,
+          "misses": 0,
+          "below_10": 0
+        }
+      }
+    },
+    "liftreverse": {
+      "layers": 60,
+      "scores": {
+        "jerk": {
+          "visible": 0.771801317246735,
+          "amodal": 0.7886022209928361,
+          "grip_px": 0.22929345425321207,
+          "degrees": 1.4955691601058736,
+          "endpoint_px": 2.9845720316901883,
+          "misses": 0,
+          "below_10": 0
+        },
+        "paths": {
+          "visible": 0.7712050231238772,
+          "amodal": 0.7873625258726987,
+          "grip_px": 0.23019102958138116,
+          "degrees": 1.576523452653218,
+          "endpoint_px": 3.13840749291034,
+          "misses": 0,
+          "below_10": 0
+        },
+        "blend": {
+          "visible": 0.7667093345612837,
+          "amodal": 0.7834778462703611,
+          "grip_px": 0.22875068045273939,
+          "degrees": 1.5338403118428368,
+          "endpoint_px": 3.056111598456997,
+          "misses": 0,
+          "below_10": 0
+        },
+        "smooth": {
+          "visible": 0.7177275849495455,
+          "amodal": 0.7325504339242076,
+          "grip_px": 0.2830591192339516,
+          "degrees": 2.446133070983384,
+          "endpoint_px": 4.875992574398662,
+          "misses": 0,
+          "below_10": 0
+        },
+        "bounce": {
+          "visible": 0.8474187234078124,
+          "amodal": 0.8628923709731422,
+          "grip_px": 0.17395382242944044,
+          "degrees": 0.5907226025091408,
+          "endpoint_px": 1.180574346120249,
+          "misses": 0,
+          "below_10": 0
+        },
+        "reverse_only": {
+          "visible": 0.7774209756959242,
+          "amodal": 0.7944910788746351,
+          "grip_px": 0.21997793807912386,
+          "degrees": 1.3641656583940038,
+          "endpoint_px": 2.7194886701767573,
+          "misses": 0,
+          "below_10": 0
+        },
+        "relaxed": {
+          "visible": 0.8017545628858675,
+          "amodal": 0.8173965138743853,
+          "grip_px": 0.19883138885167626,
+          "degrees": 0.9773858406239513,
+          "endpoint_px": 1.9770884159961917,
+          "misses": 0,
+          "below_10": 0
+        }
+      }
+    },
+    "delayed": {
+      "layers": 60,
+      "scores": {
+        "jerk": {
+          "visible": 0.7635887579244768,
+          "amodal": 0.7794420302076414,
+          "grip_px": 0.22053717302190723,
+          "degrees": 1.4394459056216562,
+          "endpoint_px": 2.886977531187597,
+          "misses": 0,
+          "below_10": 0
+        },
+        "paths": {
+          "visible": 0.7635887579244768,
+          "amodal": 0.7794420302076414,
+          "grip_px": 0.22053717302190723,
+          "degrees": 1.4394459056216562,
+          "endpoint_px": 2.886977531187597,
+          "misses": 0,
+          "below_10": 0
+        },
+        "blend": {
+          "visible": 0.7635887579244768,
+          "amodal": 0.7794420302076414,
+          "grip_px": 0.22053717302190723,
+          "degrees": 1.4394459056216562,
+          "endpoint_px": 2.886977531187597,
+          "misses": 0,
+          "below_10": 0
+        },
+        "smooth": {
+          "visible": 0.7635887579244768,
+          "amodal": 0.7794420302076414,
+          "grip_px": 0.22053717302190723,
+          "degrees": 1.4394459056216562,
+          "endpoint_px": 2.886977531187597,
+          "misses": 0,
+          "below_10": 0
+        },
+        "bounce": {
+          "visible": 0.7635887579244768,
+          "amodal": 0.7794420302076414,
+          "grip_px": 0.22053717302190723,
+          "degrees": 1.4394459056216562,
+          "endpoint_px": 2.886977531187597,
+          "misses": 0,
+          "below_10": 0
+        },
+        "reverse_only": {
+          "visible": 0.7635887579244768,
+          "amodal": 0.7794420302076414,
+          "grip_px": 0.22053717302190723,
+          "degrees": 1.4394459056216562,
+          "endpoint_px": 2.886977531187597,
+          "misses": 0,
+          "below_10": 0
+        },
+        "relaxed": {
+          "visible": 0.7635887579244768,
+          "amodal": 0.7794420302076414,
+          "grip_px": 0.22053717302190723,
+          "degrees": 1.4394459056216562,
+          "endpoint_px": 2.886977531187597,
+          "misses": 0,
+          "below_10": 0
+        }
+      }
+    }
+  }
+}

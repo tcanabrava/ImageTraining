@@ -224,6 +224,15 @@ room for the wrist to turn around. The `pooled` and `pooled_jerk`
 variants spread the respective weights evenly over the clip. All
 four keep all ten angles free and save the per-frame sensitivity.
 
+The optional [wrist path comparison](docs/WRIST_PATHS.md) starts from
+a `jerk` track. When the arm reverses, it tests a smooth wrist path
+and a path that retraces the incoming movement. Frames with strong
+outline evidence before and after the turn determine which fits better.
+The `blend` option moves the wrist halfway toward the selected path
+on weak frames between reliable observations. It leaves the original
+angles intact when neither path fits well. Use `scripts/refine_wrist_paths.py`
+before projection.
+
 ### Optional solid sword and axe projection
 
 The [weapon projector](docs/DEPTH.md) uses the fitted palm to rotate a
