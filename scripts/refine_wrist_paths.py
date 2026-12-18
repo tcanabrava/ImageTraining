@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from skeleton_fit import Rig, Surface
+from wrist_consensus import variants
 from wrist_paths import blend, propose
 
 
@@ -35,7 +36,9 @@ def refine(clip, surface):
         if decision["choice"]:
             reverse = mixed
     estimates = clip["estimates"].copy()
-    for name, value in (("paths", selected), ("blend", mixed), ("reverse_only", reverse)):
+    paths = dict(paths=selected, blend=mixed, reverse_only=reverse)
+    paths.update(variants(q, info, choices))
+    for name, value in paths.items():
         estimates[name] = dict(angles=value.tolist(), guides=rig.guide(value).tolist(), decision=decision)
     return clip | {"estimates": estimates}
 

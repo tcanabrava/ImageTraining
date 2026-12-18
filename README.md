@@ -59,6 +59,8 @@ The [adaptive wrist study](docs/ADAPTIVE_WRIST.md) found nine wrist angles with 
 
 The [wrist path comparison](docs/WRIST_PATHS.md) tests whether later frames resolve a hidden wrist turn. On 264 ambiguous layers, blending two estimates raised visible IoU from 53.73% to 61.07%. The gain on six new clips was 1.51 points overall.
 
+The [regularized wrist fit](docs/WRIST_CONSENSUS.md) raised mean visible IoU from 84.57% to 85.94% on eight new synthetic clips. One oblique reversal accounted for 90% of that gain. On the earlier 264 ambiguous layers it fell from 61.07% to 60.86%.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

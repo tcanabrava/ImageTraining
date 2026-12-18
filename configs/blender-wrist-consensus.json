@@ -1,0 +1,23 @@
+{
+  "profiles": [[0.45,0.58,0.56,0.51],[0.59,0.47,0.61,0.44]],
+  "views": {"center": [-0.28,-4.46,1.43], "angle": [-1.32,-4.29,1.39]},
+  "designs": ["tapered-longsword","double-crescent-axe"],
+  "phases": 17,
+  "motions": {
+    "arccontinue": [[6,-44,27,0,-18,14,-37,6,-14,18],[-54,51,26,0,-29,-17,-43,-5,25,-18]],
+    "arcreverse": [[6,-44,27,0,-18,14,-37,6,-14,18],[-54,51,26,0,-29,-17,-43,-5,25,-18]]
+  },
+  "controls": {
+    "arccontinue": [-48,-18,42,0,-25,19,-34,6,-14,9],
+    "arcreverse": [-48,-18,42,0,-25,19,-34,6,-14,9]
+  },
+  "timing": {
+    "arccontinue": [0.02,0.15,0.29,0.44,0.56,0.64,0.70,0.75,0.80,0.77,0.73,0.66,0.55,0.41,0.26,0.1,0],
+    "arcreverse": [0.02,0.15,0.29,0.44,0.56,0.64,0.70,0.75,0.80,0.77,0.73,0.66,0.55,0.41,0.26,0.1,0]
+  },
+  "wrist": {
+    "arccontinue": [0.24,0.16,0.04,-0.09,-0.17,-0.21,-0.18,-0.1,-0.02,0.08,0.17,0.2,0.17,0.09,-0.03,-0.13,-0.19],
+    "arcreverse": [0.24,0.16,0.04,-0.09,-0.17,-0.21,-0.18,-0.1,-0.02,-0.09,-0.16,-0.2,-0.18,-0.10,0.01,0.13,0.23]
+  },
+  "protocol": "Compare guarded and previous blend by visible IoU on all 272 layers and per exit. Also measure jerk, cautious alone and ridge alone, direction, grip, misses, below 10%, and worst loss. Fixed parameters before scoring. Two profiles, two cameras, two exits after frame 8 and two designs."
+}

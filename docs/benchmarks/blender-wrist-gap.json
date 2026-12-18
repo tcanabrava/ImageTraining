@@ -1,0 +1,297 @@
+{
+  "case": "fresh-0/middle/hookreverse-5/tapered-longsword",
+  "decision": {
+    "turn": 7,
+    "choice": 0,
+    "frames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "rms_deg": [
+      0.815800912319849,
+      1.1571045302008038
+    ]
+  },
+  "fits": {
+    "smooth": {
+      "family": "smooth",
+      "cycles": 0.5,
+      "amplitude_deg": 30.44207992291662,
+      "offset_deg": -14.195489120632246,
+      "rms_deg": 0.8158009123198491
+    },
+    "ridge": {
+      "family": "smooth",
+      "cycles": 1.875,
+      "amplitude_deg": 9.748560873909858,
+      "offset_deg": -4.943441797117181,
+      "rms_deg": 0.9259171307329842
+    }
+  },
+  "frames": [
+    {
+      "frame": 4,
+      "sensitivity": 12.11513033487445,
+      "roll_deg": {
+        "target": 6.875493541569878,
+        "jerk": 5.198203475482454,
+        "smooth": 9.006024874595646,
+        "reflected": 7.946682105022038,
+        "penalized": 3.7093670135427055,
+        "half_smooth": 7.10211417503905,
+        "anchored_smooth": 3.952791107105513,
+        "half_reflected": 6.572442790252246,
+        "anchored_reflected": 6.228194008198418
+      },
+      "visible": {
+        "jerk": 0.5411411411411411,
+        "blend": 0.8084210526315789,
+        "ridge": 0.46394094264622376,
+        "cautious": 0.6681730148482892,
+        "guarded": 0.5038123167155425,
+        "half_smooth": 0.8084210526315789,
+        "anchored_smooth": 0.42076200993926005,
+        "half_reflected": 0.7261189044756179,
+        "anchored_reflected": 0.680365296803653
+      },
+      "direction_deg": {
+        "jerk": 1.4100033301773007,
+        "blend": 0.17989715904231746,
+        "ridge": 2.0316334885961913,
+        "cautious": 0.6150869474400689,
+        "guarded": 1.720813456423472,
+        "half_smooth": 0.17989715904231746,
+        "anchored_smooth": 2.450023286188556,
+        "half_reflected": 0.2624489596703938,
+        "anchored_reflected": 0.5499231163665387
+      }
+    },
+    {
+      "frame": 5,
+      "sensitivity": 0.0,
+      "roll_deg": {
+        "target": 8.021409131831525,
+        "jerk": 3.9868609994849438,
+        "smooth": 12.809783659205891,
+        "reflected": 9.436099693099239,
+        "penalized": -2.5258744952422774,
+        "half_smooth": 8.398322329345417,
+        "anchored_smooth": 4.556266415361593,
+        "half_reflected": 6.711480346292091,
+        "anchored_reflected": 5.692499510053034
+      },
+      "visible": {
+        "jerk": 0.3826247689463956,
+        "blend": 0.760958503798948,
+        "ridge": 0.27292202227934875,
+        "cautious": 0.5361507128309573,
+        "guarded": 0.3167701863354037,
+        "half_smooth": 0.760958503798948,
+        "anchored_smooth": 0.41395568128241395,
+        "half_reflected": 0.588204318062138,
+        "anchored_reflected": 0.48637939574046557
+      },
+      "direction_deg": {
+        "jerk": 3.123793188429583,
+        "blend": 0.21246329884523568,
+        "ridge": 5.605524128830888,
+        "cautious": 1.4525490650583914,
+        "guarded": 4.362286255184279,
+        "half_smooth": 0.21246329884523568,
+        "anchored_smooth": 2.6916864266551035,
+        "half_reflected": 1.0603562294043856,
+        "anchored_reflected": 1.8308612600452399
+      }
+    },
+    {
+      "frame": 6,
+      "sensitivity": 0.0,
+      "roll_deg": {
+        "target": 4.297183463481174,
+        "jerk": 1.5291907173539447,
+        "smooth": 15.259385302436314,
+        "reflected": 8.830827112976989,
+        "penalized": -10.374375210631063,
+        "half_smooth": 8.39428800989513,
+        "anchored_smooth": 4.122191944803186,
+        "half_reflected": 5.180008915165467,
+        "anchored_reflected": 3.1891091854341145
+      },
+      "visible": {
+        "jerk": 0.4888268156424581,
+        "blend": 0.45214669051878353,
+        "ridge": 0.2609912070343725,
+        "cautious": 0.7053524112347642,
+        "guarded": 0.3374000841396719,
+        "half_smooth": 0.45214669051878353,
+        "anchored_smooth": 0.6919032597266036,
+        "half_reflected": 0.7008501594048884,
+        "anchored_reflected": 0.6123680241327301
+      },
+      "direction_deg": {
+        "jerk": 2.0360515543674342,
+        "blend": 2.61206426200296,
+        "ridge": 6.202318795129402,
+        "cautious": 0.3063175806088163,
+        "guarded": 4.101185673680873,
+        "half_smooth": 2.61206426200296,
+        "anchored_smooth": 0.26296704711638963,
+        "half_reflected": 0.4539602269037668,
+        "anchored_reflected": 0.8983590132706337
+      }
+    },
+    {
+      "frame": 7,
+      "sensitivity": 58.20555226913484,
+      "roll_deg": {
+        "target": 0.0,
+        "jerk": -0.02484241070830704,
+        "smooth": 16.23199654924967,
+        "reflected": 6.178175711424039,
+        "penalized": -14.598776889352427,
+        "half_smooth": 8.103577069270683,
+        "anchored_smooth": 3.6856975568806347,
+        "half_reflected": 3.076666650357866,
+        "anchored_reflected": -0.023751657551512696
+      },
+      "visible": {
+        "jerk": 0.7071464267866067,
+        "blend": 0.31597357170617957,
+        "ridge": 0.3220338983050847,
+        "cautious": 0.4923547400611621,
+        "guarded": 0.47789934354485775,
+        "half_smooth": 0.31597357170617957,
+        "anchored_smooth": 0.511504424778761,
+        "half_reflected": 0.5493855257168867,
+        "anchored_reflected": 0.7078539269634817
+      },
+      "direction_deg": {
+        "jerk": 0.034729226526632705,
+        "blend": 5.034141781760693,
+        "ridge": 4.746675404238967,
+        "cautious": 2.5731583261372384,
+        "guarded": 2.316147552697321,
+        "half_smooth": 5.034141781760693,
+        "anchored_smooth": 2.3555040620532264,
+        "half_reflected": 1.979299853286921,
+        "anchored_reflected": 0.035421903651772814
+      }
+    },
+    {
+      "frame": 8,
+      "sensitivity": 0.0,
+      "roll_deg": {
+        "target": 4.870141258611998,
+        "jerk": 0.8362899818367139,
+        "smooth": 15.678846610459864,
+        "reflected": 8.830827112976989,
+        "penalized": -12.380107378985002,
+        "half_smooth": 8.257568296148289,
+        "anchored_smooth": 3.985472231056343,
+        "half_reflected": 4.833558547406851,
+        "anchored_reflected": 2.842658817675499
+      },
+      "visible": {
+        "jerk": 0.41047659939888365,
+        "blend": 0.5068555758683729,
+        "ridge": 0.2340264650283554,
+        "cautious": 0.6768041237113402,
+        "guarded": 0.2930214115781126,
+        "half_smooth": 0.5068555758683729,
+        "anchored_smooth": 0.6244455396747166,
+        "half_reflected": 0.6839959225280327,
+        "anchored_reflected": 0.536136041568257
+      },
+      "direction_deg": {
+        "jerk": 2.798910723732484,
+        "blend": 2.0565631754839497,
+        "ridge": 7.318298788370224,
+        "cautious": 0.34579372235732975,
+        "guarded": 5.032519725632966,
+        "half_smooth": 2.0565631754839497,
+        "anchored_smooth": 0.7135149097445662,
+        "half_reflected": 0.15851836172600334,
+        "anchored_reflected": 1.4656987676673547
+      }
+    },
+    {
+      "frame": 9,
+      "sensitivity": 0.0,
+      "roll_deg": {
+        "target": 8.88084582452776,
+        "jerk": 3.281443482885416,
+        "smooth": 13.627672733750805,
+        "reflected": 9.436099693099239,
+        "penalized": -5.198900028584078,
+        "half_smooth": 8.45455810831811,
+        "anchored_smooth": 4.612502194334283,
+        "half_reflected": 6.358771587992328,
+        "anchored_reflected": 5.33979075175327
+      },
+      "visible": {
+        "jerk": 0.3560411311053985,
+        "blend": 0.7013598326359832,
+        "ridge": 0.25725806451612904,
+        "cautious": 0.48298068077276907,
+        "guarded": 0.2939719240297275,
+        "half_smooth": 0.7013598326359832,
+        "anchored_smooth": 0.41155555555555556,
+        "half_reflected": 0.5160377358490567,
+        "anchored_reflected": 0.45043005885015847
+      },
+      "direction_deg": {
+        "jerk": 3.980361007897744,
+        "blend": 0.34749829384213893,
+        "ridge": 7.012468206306379,
+        "cautious": 2.155923005245125,
+        "guarded": 5.489500981061739,
+        "half_smooth": 0.34749829384213893,
+        "anchored_smooth": 3.0393341694330127,
+        "half_reflected": 1.8116425246611465,
+        "anchored_reflected": 2.5271124207732387
+      }
+    },
+    {
+      "frame": 10,
+      "sensitivity": 0.0,
+      "roll_deg": {
+        "target": 9.453803619658583,
+        "jerk": 5.545860110932014,
+        "smooth": 10.181329342256888,
+        "reflected": 7.946682105022038,
+        "penalized": 2.1527763480553674,
+        "half_smooth": 7.863594726594451,
+        "anchored_smooth": 4.714271658660908,
+        "half_reflected": 6.746271107977027,
+        "anchored_reflected": 6.402022325923198
+      },
+      "visible": {
+        "jerk": 0.3926553672316384,
+        "blend": 0.5595553202752779,
+        "ridge": 0.3262443438914027,
+        "cautious": 0.4674615002483855,
+        "guarded": 0.34389348025711663,
+        "half_smooth": 0.5595553202752779,
+        "anchored_smooth": 0.344811753902663,
+        "half_reflected": 0.4695912263210369,
+        "anchored_reflected": 0.4446620959843291
+      },
+      "direction_deg": {
+        "jerk": 3.042068794475222,
+        "blend": 1.2609248641361828,
+        "ridge": 4.349604201862189,
+        "cautious": 2.15083888908235,
+        "guarded": 3.6953881649956126,
+        "half_smooth": 1.2609248641361828,
+        "anchored_smooth": 3.68253130066789,
+        "half_reflected": 2.118915294427315,
+        "anchored_reflected": 2.38349953614361
+      }
+    }
+  ]
+}

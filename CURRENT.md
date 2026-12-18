@@ -233,6 +233,16 @@ on weak frames between reliable observations. It leaves the original
 angles intact when neither path fits well. Use `scripts/refine_wrist_paths.py`
 before projection.
 
+The [regularized wrist fit](docs/WRIST_CONSENSUS.md) adds three optional
+estimates to the same track. `ridge` penalizes large offsets and swings
+when fitting both families, then mixes the winning roll equally with
+`jerk`. `cautious` keeps the original path choice but skips gaps shorter
+than three frames. It moves a quarter of the way toward smooth paths
+and halfway toward reflected ones. `guarded` uses that same gap rule
+and weight with the regularized path. The original, unpenalized choice
+sets the weight even if regularization changes the winning family.
+Each option changes only wrist roll and recomputes the palm guides.
+
 ### Optional solid sword and axe projection
 
 The [weapon projector](docs/DEPTH.md) uses the fitted palm to rotate a

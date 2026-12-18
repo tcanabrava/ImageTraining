@@ -47,6 +47,39 @@ def test_no_turn_or_unobserved_exit_keeps_baseline(paths):
     assert paths.propose(q[:5], np.zeros(5)) is None
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+def test_guarded_roll_only_changes_long_interior_gaps(paths, reverse):
+    from wrist_consensus import variants, regularized_path
+
+    t = np.arange(-8, 9)
+    q = np.zeros((17, 10))
+    q[:, 0] = 0.1 * np.abs(t)
+    q[:, 3] = 0.1 + 0.21 * np.sin(2 * np.pi * (np.abs(t) if reverse else t) / 16)
+    info = np.full(17, 100)
+    info[[0, 3, 4, 7, 8, 9, 12, 16]] = 0
+    q[info == 0, 3] = -0.15
+    original = q.copy()
+    choices = paths.propose(q, info)
+    poses, decision = choices
+    assert decision["choice"] == int(reverse)
+    result = variants(q, info, choices)
+    fitted = regularized_path(q, info, decision["turn"])
+    assert np.all((paths.LOW[3] <= fitted) & (fitted <= paths.HIGH[3]))
+    # Weak values may affect the final mix but never the wave fit.
+    changed = q.copy()
+    changed[info == 0, 3] = 0.3
+    np.testing.assert_array_equal(regularized_path(changed, info, decision["turn"]), fitted)
+    for method, wave in (("guarded", fitted), ("cautious", poses[int(reverse)][:, 3])):
+        expected = q.copy()
+        weight = 0.5 if reverse else 0.25
+        expected[7:10, 3] += weight * (wave[7:10] - q[7:10, 3])
+        np.testing.assert_allclose(result[method], expected)
+    assert result["ridge"][3, 3] != q[3, 3]
+    np.testing.assert_array_equal(q, original)
+    for unchanged in variants(q, info, None).values():
+        np.testing.assert_array_equal(unchanged, original)
+
+
 def test_reject_weak_prefix_and_suffix_even_with_good_middle_fit(paths):
     t = np.arange(-7, 8)
     q = np.zeros((15, 10))
@@ -59,6 +92,44 @@ def test_reject_weak_prefix_and_suffix_even_with_good_middle_fit(paths):
     assert d["frames"] == [7]
     for pose in options:
         np.testing.assert_equal(pose[[0, 1, 14]], q[[0, 1, 14]])
+
+
+def test_regularized_waves_match_augmented_least_squares(paths):
+    from wrist_consensus import regularized_path
+
+    q = np.zeros((15, 10))
+    t = np.arange(len(q)) - 6
+    strong = abs(t) > 2
+    q[:, 3] = 0.07 + 0.12 * np.sin(abs(t) * 0.52) + 0.005 * t
+    y = np.r_[q[strong, 3], np.zeros(3)]
+    best_cost = np.inf
+    for timeline in (t, abs(t)):
+        for cycles in np.linspace(0.5, 2, 61):
+            phase = timeline * 2 * np.pi * cycles / 14
+            x = np.column_stack((np.ones(len(t)), np.sin(phase), np.cos(phase)))
+            augmented = np.vstack((x[strong], np.diag([1.5 / 12, 1.5 / 20, 1.5 / 20])))
+            coef = np.linalg.lstsq(augmented, y, rcond=None)[0]
+            cost = np.sum((augmented @ coef - y) ** 2)
+            path = x @ coef
+            if cost < best_cost and np.all((path >= paths.LOW[3]) & (path <= paths.HIGH[3])):
+                best_cost, expected = cost, path
+    np.testing.assert_allclose(regularized_path(q, 100 * strong, 6), expected, atol=1e-10)
+
+
+def test_illegal_penalized_wave_keeps_original_path(paths, monkeypatch):
+    import wrist_consensus as consensus
+
+    q = np.zeros((15, 10))
+    t = np.arange(len(q)) - 7
+    q[:, 0] = 0.1 * abs(t)
+    info = 100 * (abs(t) > 2)
+    q[:, 3] = np.where(info, 0.1, 0.0)
+    choices = paths.propose(q, info)
+    monkeypatch.setattr(consensus, "HIGH", np.zeros(10))
+    assert consensus.regularized_path(q, info, 7) is None
+    outputs = consensus.variants(q, info, choices)
+    np.testing.assert_allclose(outputs["ridge"], paths.blend(q, *choices))
+    np.testing.assert_equal(outputs["guarded"], outputs["cautious"])
 
 
 def test_saved_refit_preserves_original_estimates_and_checks_guides(paths, monkeypatch):
@@ -80,6 +151,9 @@ def test_saved_refit_preserves_original_estimates_and_checks_guides(paths, monke
     out = command.refine(clip, None)["estimates"]
     assert out["blend"] == out["reverse_only"]
     assert out["blend"]["angles"][7][3] == pytest.approx(0.065)
+    assert out["guarded"] == out["ridge"]
+    assert out["guarded"]["angles"][7][3] == pytest.approx(0.065, abs=0.005)
+    assert out["guarded"]["guides"] == out["guarded"]["angles"]
     assert clip["estimates"] == {"jerk": base}
     base["guides"][7][3] = 0.51
     with pytest.raises(ValueError, match="Inconsistent"):

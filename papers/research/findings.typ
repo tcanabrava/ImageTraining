@@ -9,16 +9,17 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-17 with the wrist path comparison.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-18 with the regularized wrist fit.]
 ]
 
 = Summary
 
-*Latest result.* On 264 weapon layers whose earlier frames allowed
-two different continuing motions, the wrist path blend raised visible
-IoU from 53.73% to 61.07%. On six new clips, overlap rose from
-78.29% to 79.81%, with a small loss on immediate reversals.
-See @wrist-paths for the controls and limitations.
+*Latest result.* Penalizing large wrist swings raised visible IoU
+from 84.57% to 85.94% on eight new synthetic clips. One oblique
+reversal accounted for 90% of the gain. On 264 earlier
+ambiguous layers it fell from 61.07% to 60.86%. Two curves with almost
+equal errors on visible frames predicted opposite wrist rotations
+inside one gap. See @wrist-consensus for the failure analysis.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2247,6 +2248,64 @@ different wrist paths. Two views, two weapons and 15 frames gave
 from 81.34% to 86.40% while immediate reversals fell from 77.18%
 to 76.67%. Both delayed turns kept their original estimates.
 The blend remains optional. See `docs/WRIST_PATHS.md`.
+
+#pagebreak(weak: true)
+
+== Does a smaller swing make a better wrist path? <wrist-consensus>
+
+*Hypothesis.* A wave can fit the visible wrist well and still make
+an exaggerated excursion during occlusion. We compared two changes
+to the blend in @wrist-paths. Ridge regression penalizes large offsets
+and amplitudes when fitting the smooth and reflected waves. The
+cautious rule skips gaps shorter than three frames and halves the
+update for smooth choices. The guarded rule combines both changes.
+The original path choice controls the weight. All variants start from
+the same jerk fit and change only wrist roll.
+
+*New motion.* We chose the rules after exploring older clips, then
+fixed them before scoring a new 17-frame arc with two wrist exits.
+Two bodies, two cameras and two designs gave 272 layers. We measured
+mean visible IoU and projected direction error. The planned comparison
+was guarded against blend. The two intermediate rows isolate the changes.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Estimate], [Continues], [Reverses], [All layers], [Direction],
+  [Jerk], [86.12%], [77.68%], [81.90%], [0.984°],
+  [Blend], [88.97%], [80.17%], [84.57%], [0.701°],
+  [Ridge], [88.96%], [82.92%], [85.94%], [0.497°],
+  [Cautious], [87.72%], [80.99%], [84.36%], [0.659°],
+  [Guarded], [87.71%], [82.34%], [85.02%], [0.556°],
+)
+
+Guarded improved 58 layers and lost 29. Ridge alone had the best mean,
+with endpoint error falling from 1.455 to 1.058 px. Every method had
+zero misses and zero layers below 10%. On the second body's oblique
+reversal, ridge improved IoU from 72.60% to 82.49%. On the remaining
+seven clips, blend scored 86.28%, ridge 86.43% and guarded 85.72%.
+Repeating both renders reproduced the scores. The shared arm motion
+limits what we can infer about independent animations.
+
+*Replay.* Over 5,760 earlier layers, mean IoU rose from 76.98% for
+blend to 77.06% for ridge and 77.25% for guarded. On the 264 ambiguous
+layers those means were 61.07%, 60.86% and 60.80%. On the six clips
+previously used to confirm the blend, guarded improved immediate
+reversals from 76.67% to 77.33% but continuing turns fell from 86.40%
+to 84.55%. The new options remain experimental.
+
+*Failure analysis.* On one hook reversal the smooth wave made half
+a cycle with 30.44° amplitude. Penalizing the amplitude selected a
+9.75° wave making 1.875 cycles. Strong-frame residuals were 0.816°
+and 0.926°, but the two paths predicted +16.23° and −14.60° at a
+turn where the true roll was zero. Two frames earlier, longsword
+overlap fell from 76.10% for blend to 27.29% for ridge.
+
+The original skeleton fit was within 0.025° at the turn. Its partial
+outline fell below the sensitivity cutoff. Including that fitted
+observation in a reflected wave improved overlap at the turn from
+54.94% to 70.79%, yet the mean over the seven weak frames fell from
+60.49% to 55.97%. This is a diagnostic on a selected failure.
+See `docs/WRIST_CONSENSUS.md` for the individual controls.
 
 #pagebreak(weak: true)
 
