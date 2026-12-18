@@ -69,6 +69,13 @@ three ways to handle footwear, depending on the reference.
   For a matching pair of boots, `--overlap` lets both legs use a pixel
   when the corresponding spot on the other boot is visible. Near a
   side view, it rotates the shin and foot separately around the ankle.
+  The [moving fitter](docs/MOVING_LEGS.md) also takes the neutral bare
+  body. It follows the waist with a vertical cue from the crown, aligns
+  each target to the neutral hips and searches sideways thigh rotations
+  as well as forward bends. It refines the joint angles, then moves
+  the fitted legs back into the target frame. For turns, an optional
+  selector compares the aligned upper-body outline to several neutral
+  views and uses the closest one with its own landmarks and artwork.
 - **A centered reference** uses a [footwear checkpoint](src/equipment_fitter/canonical.py).
   We center the visible artwork on the training-sized canvas. With the
   `feet` setting, the model can place pixels only in the lower third of

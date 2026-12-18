@@ -67,6 +67,8 @@ The [boot study](docs/BOOT_FIT.md) corrects ankle positions and moves each boot 
 
 The [3D leg fitter](docs/LEG_TRACK.md) follows the feet through crossings and reuses overlapping reference pixels. On a new 240-layer lifting test, visible IoU rose from 71.49% with the old blend to 79.45%. On a separate walk, looking ahead reduced mean ankle error from 1.41 to 0.35 pixels. The fitter assumes stationary hips and a fixed camera.
 
+The [moving leg fitter](docs/MOVING_LEGS.md) follows the pelvis and allows sideways steps. On 180 synthetic layers, IoU rose from 40.72% with stationary hips to 75.49%, and complete misses fell from 38 to zero. Supplying two more neutral views raised IoU from 63.99% to 76.02% on a separate turning clip.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

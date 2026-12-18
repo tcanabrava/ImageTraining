@@ -14,11 +14,11 @@
 
 = Summary
 
-*Latest result.* Fitting articulated 3D legs and reusing overlapping
-boot pixels raised visible IoU from 71.49% to 79.45% on a new
-240-layer lifting test. On a separate walk, looking ahead reduced mean
-ankle error from 1.41 to 0.35 pixels. See @leg-track for comparisons
-with independent fits and @boot-fit for the earlier 2D results.
+*Latest result.* Following the pelvis and allowing lateral steps
+raised visible boot IoU from 40.72% to 75.49% on 180 synthetic
+layers. Complete misses fell from 38 to zero. See @moving-legs for
+turns with multiple references, @leg-track for the stationary
+comparison and @boot-fit for the earlier 2D results.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2457,6 +2457,54 @@ transfer without tracking scored 79.47%. These clips have stationary
 hips, fixed cameras and forward and backward bending. They test
 synthetic pose transfer with similar left and right boots. See
 `docs/LEG_TRACK.md` for the motion measures and limitations.
+
+#pagebreak(weak: true)
+
+== What if the hips move or the character turns? <moving-legs>
+
+The previous leg model could bend the knees and lift a foot but could
+barely move it sideways in a front view. We added an aligned neutral
+body image. A patch around the waist estimates translation with a
+vertical constraint from the crown. After aligning the target to the
+neutral hips, we allow the thigh to swing sideways. The temporal
+solver chooses a path and a final local search refines the angles.
+Every column uses the same overlapping boot transfer.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Visible IoU], [Fixed hips], [Translated], [Lateral], [Refined], [True joints],
+  [Development, 72 layers], [51.99%], [58.95%], [76.10%], [79.40%], [86.72%],
+  [Diagonal travel, 180], [40.72%], [50.51%], [73.97%], [75.49%], [81.45%],
+  [Stationary replay, 288], [71.71%], [71.76%], [71.93%], [73.22%], [75.14%],
+  [No turn, 48], [68.64%], [73.67%], [76.88%], [77.17%], [78.71%],
+  [Same steps with turn, 48], [62.18%], [65.58%], [67.52%], [69.21%], [72.57%],
+)
+
+*Diagonal travel.* The new sequence uses two bodies, ten poses and
+three views. In the front view the fixed model scored just 6.53%.
+Following the hips gave 16.69%. Changing the ranking of individual
+leg poses gave 18.04%. Adding lateral motion reached 73.34%, then
+refinement reached 75.73%. At 80° the gain from the fixed to the
+final version was smaller, from 67.57% to 75.13%.
+
+Across all 180 layers, 171 improved and nine declined. The worst loss
+was 12.66 points. Complete misses fell from 38 to zero and layers
+below 10% from 45 to zero. Boundary F1 rose from 31.84% to 64.33%.
+Mean ankle error fell from 8.635 to 0.727 pixels. On the stationary
+replay, ankle error rose slightly from 0.352 to 0.374 pixels.
+
+*Turning.* Adding up to 34° of body rotation to the same steps reduced
+IoU by 7.96 points even after refinement. We supplied two additional
+neutral views, each with a bare body, landmarks and equipment art.
+The best match to the aligned upper body gave 74.69%. The control
+without rotation kept its original view throughout.
+
+We tested the same selection rule on a new body turning the opposite
+way. Visible IoU rose from 63.99% to 76.02% across 54 layers.
+There were 43 gains, two losses and nine ties. These are 18 body
+frames from nine poses. All tests use a fixed camera, synthetic
+bodies and three familiar boot designs. The effect of changing
+reference on flicker remains unmeasured. See `docs/MOVING_LEGS.md`.
 
 #pagebreak(weak: true)
 

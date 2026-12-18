@@ -4,6 +4,9 @@ The [earlier camera test](BOOT_FIT.md) left two separate questions.
 Can we follow the same ankle after it passes the other one? If we can,
 do we have enough artwork to draw both boots?
 
+For moving hips, lateral steps and changing character orientation,
+see the [moving leg study](MOVING_LEGS.md).
+
 ## How to reproduce a fit
 
 From the repository root, use Blender with the cached MPFB 2.0.18

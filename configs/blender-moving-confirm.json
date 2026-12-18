@@ -1,0 +1,20 @@
+{
+  "bodies": {
+    "runner":{"height":0.55,"weight":0.40,"muscle":0.62,"gender":0.55},
+    "stout":{"height":0.45,"weight":0.68,"muscle":0.44,"gender":0.4}
+  },
+  "views":{"front":[0,-4,1.24],"left-38":[-2.46,-3.15,1.24],"right-80":[3.94,-0.69,1.24]},
+  "poses":{
+    "move-00":[-10,2,1, -8,12,-14,-9,-5,4, 1,3, 5,-12],
+    "move-01":[-8,3,0, -4,9,-21,-14,-6,5, -4,6, 8,-9],
+    "move-02":[-5,4,-2, 9,5,-27,-12,-2,3, -11,9, 9,-4],
+    "move-03":[-1,4,-3, 19,1,-24,-8,5,1, -14,13, 6,4],
+    "move-04":[3,2,-1, 21,-7,-13,-5,7,-4, -10,15, 2,10],
+    "move-05":[7,0,1, 10,-12,-7,-13,4,-9, -5,10, -5,15],
+    "move-06":[10,-2,2, 5,-6,-5,-26,2,-10, 0,7, -7,11],
+    "move-07":[12,-4,1, -3,7,-9,-35,0,-6, 3,1, -2,5],
+    "move-08":[14,-6,-1, -8,16,-14,-26,-4,3, 6,-3, 3,-4],
+    "move-09":[16,-6,0, -10,23,-12,-14,-5,6, 4,-6, 7,-9]
+  },
+  "protocol":"Freeze estimator before scoring. Two new bodies travel diagonally across ten frames, both legs bend laterally. All 180 layers count. Compare against fixed hips and translation alone. Report the forward view, 38 and 80 degrees separately. No reference pose among the targets."
+}

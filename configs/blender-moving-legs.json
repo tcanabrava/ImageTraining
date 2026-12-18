@@ -1,0 +1,15 @@
+{
+  "bodies": {"medium": {"height":0.51,"weight":0.45,"muscle":0.56,"gender":0.51}},
+  "views": {"front":[0,-4,1.24],"right-45":[2.83,-2.83,1.24],"left-75":[-3.86,-1.04,1.24]},
+  "poses": {
+    "side-0":[0,0,0, 0,0,0,0,0,0, 0,0, 0,0],
+    "side-1":[2,0,-2, 8,5,-18,-9,6,2, -8,4, 3,5],
+    "side-2":[5,1,-3, 15,8,-32,-14,9,5, -17,7, 6,10],
+    "side-3":[9,3,-2, 11,3,-20,-9,4,2, -13,14, 4,12],
+    "side-4":[12,5,0, 5,-3,-9,-5,1,1, -6,17, -2,5],
+    "side-5":[14,6,2, -4,9,-8,-24,0,-3, -2,12, -6,-7],
+    "side-6":[15,5,1, -6,13,-5,-28,3,-5, 2,3, -4,-11],
+    "side-7":[16,4,0, 3,7,-4,-15,2,-1, 0,0, 1,-4]
+  },
+  "protocol":"Development sequence. Columns are root XYZ translation in cm, thigh, lower leg and foot bend in degrees (L,R), sideways thigh angles (L,R), spine inclination and arm swing. Compare fixed hips, translated hips, and translated plus lateral fits."
+}

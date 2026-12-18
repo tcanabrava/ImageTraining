@@ -1,0 +1,9 @@
+{
+  "bodies":{"dancer":{"height":0.48,"weight":0.54,"muscle":0.42,"gender":0.62}},
+  "views":{"left-30":[-2,-3.46,1.24],"right-68":[3.71,-1.50,1.24]},
+  "poses":{
+    "plus15":[0,0,0,0,0,0,0,0,0,0,0,0,0,15],
+    "plus30":[0,0,0,0,0,0,0,0,0,0,0,0,0,30]
+  },
+  "protocol":"Two supplemental neutral references for the matched turning and control clips. All artwork and all landmarks are supplied at these facings. Compare choosing from the bare body to always using the initial facing and to selection using true root yaw."
+}

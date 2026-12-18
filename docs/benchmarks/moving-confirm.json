@@ -1,0 +1,1771 @@
+{
+  "layers": 180,
+  "scores": {
+    "fixed": {
+      "iou": 0.40715733412486493,
+      "misses": 38,
+      "below10": 45
+    },
+    "lateral": {
+      "iou": 0.7396547919744766,
+      "misses": 0,
+      "below10": 0
+    },
+    "lateral_single": {
+      "iou": 0.7353341764155326,
+      "misses": 0,
+      "below10": 0
+    },
+    "refined": {
+      "iou": 0.7548576922986359,
+      "misses": 0,
+      "below10": 0
+    },
+    "rescore": {
+      "iou": 0.5096653882500914,
+      "misses": 21,
+      "below10": 30
+    },
+    "translated": {
+      "iou": 0.5051482080420036,
+      "misses": 21,
+      "below10": 33
+    },
+    "true_joints": {
+      "iou": 0.8144977045085225,
+      "misses": 0,
+      "below10": 0
+    }
+  },
+  "vs_fixed": {
+    "better": 171,
+    "worse": 9,
+    "worst": -0.126601112692457,
+    "case": "runner/right-80/move-02/boots-ankle"
+  },
+  "vs_translated": {
+    "better": 158,
+    "worse": 22,
+    "worst": -0.07623254488458253,
+    "case": "runner/right-80/move-08/boots-mid"
+  },
+  "vs_rescore": {
+    "better": 158,
+    "worse": 22,
+    "worst": -0.07623254488458253,
+    "case": "runner/right-80/move-08/boots-mid"
+  },
+  "vs_lateral": {
+    "better": 112,
+    "worse": 62,
+    "worst": -0.08142201834862384,
+    "case": "stout/front/move-08/boots-ankle"
+  },
+  "vs_lateral_single": {
+    "better": 114,
+    "worse": 57,
+    "worst": -0.07224770642201839,
+    "case": "stout/front/move-08/boots-ankle"
+  },
+  "appearance": {
+    "fixed": {
+      "boundary_f1": 0.3183562129588779,
+      "premult_mae": 0.44533007458110957
+    },
+    "refined": {
+      "boundary_f1": 0.6433308415002856,
+      "premult_mae": 0.18068237270413887
+    }
+  },
+  "frames": 60,
+  "predictions": "b7e46222e180be30de82507fcbe5e60bcda01b1c1367d1d5ce7c0de7cb93aa40",
+  "joints": {
+    "lateral_single": {
+      "true_crossings": 8,
+      "order_errors": 1,
+      "position": {
+        "hip": 0.42226751086438863,
+        "knee": 0.7905776419101699,
+        "ankle": 1.1388678546649156,
+        "toe": 0.9725245276293328
+      },
+      "velocity": {
+        "hip": 0.523480946881057,
+        "knee": 1.0321465153514682,
+        "ankle": 1.4961759425092824,
+        "toe": 1.256825393702809
+      },
+      "acceleration": {
+        "hip": 0.7297642234858689,
+        "knee": 1.6064407309311044,
+        "ankle": 2.3490802558479285,
+        "toe": 1.8914853806354543
+      }
+    },
+    "lateral": {
+      "true_crossings": 8,
+      "order_errors": 0,
+      "position": {
+        "hip": 0.42226751086438863,
+        "knee": 0.6554775253826529,
+        "ankle": 0.8009580548402321,
+        "toe": 0.6675534588381954
+      },
+      "velocity": {
+        "hip": 0.523480946881057,
+        "knee": 0.867956774588462,
+        "ankle": 1.0723726038258479,
+        "toe": 0.8144579532298827
+      },
+      "acceleration": {
+        "hip": 0.7297642234858689,
+        "knee": 1.3880991654101393,
+        "ankle": 1.799916646012286,
+        "toe": 1.3508633212314027
+      }
+    },
+    "refined": {
+      "true_crossings": 8,
+      "order_errors": 0,
+      "position": {
+        "hip": 0.42226751086438863,
+        "knee": 0.5965049531477395,
+        "ankle": 0.7271200288051011,
+        "toe": 0.5496012978357372
+      },
+      "velocity": {
+        "hip": 0.523480946881057,
+        "knee": 0.7630116141329308,
+        "ankle": 0.9769613911628355,
+        "toe": 0.6502985671439345
+      },
+      "acceleration": {
+        "hip": 0.7297642234858689,
+        "knee": 1.2189699742199445,
+        "ankle": 1.6303529989846348,
+        "toe": 1.0332934470125121
+      }
+    },
+    "translated": {
+      "true_crossings": 8,
+      "order_errors": 0,
+      "position": {
+        "hip": 0.42226751086438863,
+        "knee": 1.5660060620930778,
+        "ankle": 4.766072202998695,
+        "toe": 6.275976237191464
+      },
+      "velocity": {
+        "hip": 0.523480946881057,
+        "knee": 1.2180891508867029,
+        "ankle": 2.75403598283273,
+        "toe": 3.3480681797924152
+      },
+      "acceleration": {
+        "hip": 0.7297642234858689,
+        "knee": 1.5406160675463312,
+        "ankle": 3.3163254013802885,
+        "toe": 3.877178890395131
+      }
+    },
+    "rescore": {
+      "true_crossings": 8,
+      "order_errors": 0,
+      "position": {
+        "hip": 0.42226751086438863,
+        "knee": 1.5589562056004203,
+        "ankle": 4.632565360574608,
+        "toe": 6.100321209911367
+      },
+      "velocity": {
+        "hip": 0.523480946881057,
+        "knee": 1.2171581836907364,
+        "ankle": 2.8507833918382954,
+        "toe": 3.4779522187074994
+      },
+      "acceleration": {
+        "hip": 0.7297642234858689,
+        "knee": 1.5276673127082125,
+        "ankle": 3.4449904813071606,
+        "toe": 4.233431917558543
+      }
+    },
+    "fixed": {
+      "true_crossings": 8,
+      "order_errors": 5,
+      "position": {
+        "hip": 3.280512434922409,
+        "knee": 3.1398783229274527,
+        "ankle": 8.634553173162157,
+        "toe": 10.930809865065312
+      },
+      "velocity": {
+        "hip": 1.353186978558722,
+        "knee": 1.5372649755540322,
+        "ankle": 3.551567768455914,
+        "toe": 4.132432913055106
+      },
+      "acceleration": {
+        "hip": 0.8184303327836643,
+        "knee": 1.983233728849588,
+        "ankle": 4.920871342396294,
+        "toe": 5.57089047851715
+      }
+    }
+  },
+  "view": {
+    "front": {
+      "layers": 60,
+      "scores": {
+        "fixed": {
+          "iou": 0.06531500807336656,
+          "misses": 38,
+          "below10": 45
+        },
+        "lateral": {
+          "iou": 0.7334148423905207,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.734552838450955,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7573171195594534,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.18042044815018776,
+          "misses": 21,
+          "below10": 30
+        },
+        "translated": {
+          "iou": 0.16686890752592393,
+          "misses": 21,
+          "below10": 33
+        },
+        "true_joints": {
+          "iou": 0.8608648549577284,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 60,
+        "worse": 0,
+        "worst": 0.5143834196891192,
+        "case": "runner/front/move-01/boots-mid"
+      },
+      "vs_translated": {
+        "better": 60,
+        "worse": 0,
+        "worst": 0.1563969145100187,
+        "case": "runner/front/move-07/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 60,
+        "worse": 0,
+        "worst": 0.13798307042984126,
+        "case": "runner/front/move-07/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 42,
+        "worse": 18,
+        "worst": -0.08142201834862384,
+        "case": "stout/front/move-08/boots-ankle"
+      },
+      "vs_lateral_single": {
+        "better": 42,
+        "worse": 16,
+        "worst": -0.07224770642201839,
+        "case": "stout/front/move-08/boots-ankle"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.0454231594214026,
+          "premult_mae": 0.7206600390424466
+        },
+        "refined": {
+          "boundary_f1": 0.6063490790560767,
+          "premult_mae": 0.20203669561067555
+        }
+      },
+      "joints": {
+        "lateral_single": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.20357111477842596,
+            "knee": 0.8391963780489118,
+            "ankle": 1.4120860894669356,
+            "toe": 1.0719694474237076
+          },
+          "velocity": {
+            "hip": 0.16754033661405474,
+            "knee": 1.0543818341595426,
+            "ankle": 1.9808307373192824,
+            "toe": 1.5776863838131385
+          },
+          "acceleration": {
+            "hip": 0.17528790941244862,
+            "knee": 1.8553072750807604,
+            "ankle": 3.5536172496520373,
+            "toe": 2.6549855290205437
+          }
+        },
+        "lateral": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.20357111477842596,
+            "knee": 0.7809594126388089,
+            "ankle": 1.2689185913466758,
+            "toe": 1.0432941346004807
+          },
+          "velocity": {
+            "hip": 0.16754033661405474,
+            "knee": 0.9986669826650925,
+            "ankle": 1.7007722381648092,
+            "toe": 1.2189395262114144
+          },
+          "acceleration": {
+            "hip": 0.17528790941244862,
+            "knee": 1.7447167743512069,
+            "ankle": 3.071268917495429,
+            "toe": 1.9702575825608033
+          }
+        },
+        "refined": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.20357111477842596,
+            "knee": 0.7110091755794852,
+            "ankle": 1.1959427693488713,
+            "toe": 0.8944285281366564
+          },
+          "velocity": {
+            "hip": 0.16754033661405474,
+            "knee": 0.8446992187064813,
+            "ankle": 1.628489840534464,
+            "toe": 0.9959839117068439
+          },
+          "acceleration": {
+            "hip": 0.17528790941244862,
+            "knee": 1.445886812352017,
+            "ankle": 2.883382070276113,
+            "toe": 1.5745476331365453
+          }
+        },
+        "translated": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.20357111477842596,
+            "knee": 2.8881639116638875,
+            "ankle": 11.86221457599782,
+            "toe": 16.986426642883313
+          },
+          "velocity": {
+            "hip": 0.16754033661405474,
+            "knee": 1.685076860841157,
+            "ankle": 5.779736685056014,
+            "toe": 7.91080997963803
+          },
+          "acceleration": {
+            "hip": 0.17528790941244862,
+            "knee": 1.7886293064827812,
+            "ankle": 6.376433818940325,
+            "toe": 8.269985560547411
+          }
+        },
+        "rescore": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.20357111477842596,
+            "knee": 2.867014342185918,
+            "ankle": 11.461694048725558,
+            "toe": 16.45946156104302
+          },
+          "velocity": {
+            "hip": 0.16754033661405474,
+            "knee": 1.682283959253259,
+            "ankle": 6.069978912072708,
+            "toe": 8.300462096383283
+          },
+          "acceleration": {
+            "hip": 0.17528790941244862,
+            "knee": 1.7497830419684264,
+            "ankle": 6.762429058720937,
+            "toe": 9.338744642037646
+          }
+        },
+        "fixed": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 4.292585614850121,
+            "knee": 5.461191398165438,
+            "ankle": 17.91783992780924,
+            "toe": 24.539625791505816
+          },
+          "velocity": {
+            "hip": 1.5759665579268747,
+            "knee": 2.115844828337565,
+            "ankle": 5.713029878626165,
+            "toe": 7.126085336591312
+          },
+          "acceleration": {
+            "hip": 0.8092321701524825,
+            "knee": 2.2745216891016513,
+            "ankle": 7.2541250564615805,
+            "toe": 8.537026532300347
+          }
+        }
+      }
+    },
+    "left-38": {
+      "layers": 60,
+      "scores": {
+        "fixed": {
+          "iou": 0.48042229394674574,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral": {
+          "iou": 0.745904820581808,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7467392281298756,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7559435396020917,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.7000779054408642,
+          "misses": 0,
+          "below10": 0
+        },
+        "translated": {
+          "iou": 0.7000779054408642,
+          "misses": 0,
+          "below10": 0
+        },
+        "true_joints": {
+          "iou": 0.7701410875378729,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 60,
+        "worse": 0,
+        "worst": 0.08384279475982537,
+        "case": "stout/left-38/move-03/boots-mid"
+      },
+      "vs_translated": {
+        "better": 47,
+        "worse": 13,
+        "worst": -0.03308774022276517,
+        "case": "runner/left-38/move-08/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 47,
+        "worse": 13,
+        "worst": -0.03308774022276517,
+        "case": "runner/left-38/move-08/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 37,
+        "worse": 20,
+        "worst": -0.03834470546931046,
+        "case": "runner/left-38/move-00/boots-tall"
+      },
+      "vs_lateral_single": {
+        "better": 31,
+        "worse": 25,
+        "worst": -0.055905511811023656,
+        "case": "stout/left-38/move-07/boots-ankle"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.3647189424073067,
+          "premult_mae": 0.39871862547189524
+        },
+        "refined": {
+          "boundary_f1": 0.6726478766500928,
+          "premult_mae": 0.15684456374971217
+        }
+      },
+      "joints": {
+        "lateral_single": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.3473290776648056,
+            "knee": 0.45772922286415857,
+            "ankle": 0.4661622614496729,
+            "toe": 0.4202147124372737
+          },
+          "velocity": {
+            "hip": 0.3768846485256349,
+            "knee": 0.6427018302192811,
+            "ankle": 0.6526075676606913,
+            "toe": 0.5553083954644944
+          },
+          "acceleration": {
+            "hip": 0.49977320245314244,
+            "knee": 1.086175468397529,
+            "ankle": 1.0881082847341288,
+            "toe": 0.8887762163346158
+          }
+        },
+        "lateral": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.3473290776648056,
+            "knee": 0.5028492396957684,
+            "ankle": 0.49139587875663737,
+            "toe": 0.4470356711186982
+          },
+          "velocity": {
+            "hip": 0.3768846485256349,
+            "knee": 0.6236187972140503,
+            "ankle": 0.633650641852075,
+            "toe": 0.578603064104699
+          },
+          "acceleration": {
+            "hip": 0.49977320245314244,
+            "knee": 0.9546828345032592,
+            "ankle": 1.004491135337265,
+            "toe": 0.9981119126772025
+          }
+        },
+        "refined": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.3473290776648056,
+            "knee": 0.43151536828004045,
+            "ankle": 0.3955866923528749,
+            "toe": 0.30734763536714427
+          },
+          "velocity": {
+            "hip": 0.3768846485256349,
+            "knee": 0.54973618989496,
+            "ankle": 0.5329307279018588,
+            "toe": 0.3780872096502898
+          },
+          "acceleration": {
+            "hip": 0.49977320245314244,
+            "knee": 0.8863182148088388,
+            "ankle": 0.8874543928505778,
+            "toe": 0.6167444569802347
+          }
+        },
+        "translated": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.3473290776648056,
+            "knee": 0.7358640180170848,
+            "ankle": 0.9718132572656305,
+            "toe": 0.7696493316123526
+          },
+          "velocity": {
+            "hip": 0.3768846485256349,
+            "knee": 0.790949926156862,
+            "ankle": 1.0168352125074795,
+            "toe": 0.8848439612274804
+          },
+          "acceleration": {
+            "hip": 0.49977320245314244,
+            "knee": 1.0801320920621054,
+            "ankle": 1.4544484609367196,
+            "toe": 1.3809345907821968
+          }
+        },
+        "rescore": {
+          "true_crossings": 0,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.3473290776648056,
+            "knee": 0.7358640180170852,
+            "ankle": 0.9718132572656322,
+            "toe": 0.769649331612353
+          },
+          "velocity": {
+            "hip": 0.3768846485256349,
+            "knee": 0.7909499261568622,
+            "ankle": 1.0168352125074833,
+            "toe": 0.8848439612274814
+          },
+          "acceleration": {
+            "hip": 0.49977320245314244,
+            "knee": 1.0801320920621054,
+            "ankle": 1.4544484609367254,
+            "toe": 1.3809345907821966
+          }
+        },
+        "fixed": {
+          "true_crossings": 0,
+          "order_errors": 5,
+          "position": {
+            "hip": 4.253357989631394,
+            "knee": 3.089832164048036,
+            "ankle": 6.760514524466245,
+            "toe": 7.362612375991676
+          },
+          "velocity": {
+            "hip": 1.5495235021692908,
+            "knee": 1.6812646861134963,
+            "ankle": 3.8793419070219324,
+            "toe": 4.252231028062028
+          },
+          "acceleration": {
+            "hip": 0.8424829546400702,
+            "knee": 2.596393817332487,
+            "ankle": 5.976267615170027,
+            "toe": 6.50405666250812
+          }
+        }
+      }
+    },
+    "right-80": {
+      "layers": 60,
+      "scores": {
+        "fixed": {
+          "iou": 0.6757347003544825,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral": {
+          "iou": 0.739644712951101,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.724710462665767,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7513124177343624,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.6484978111592224,
+          "misses": 0,
+          "below10": 0
+        },
+        "translated": {
+          "iou": 0.6484978111592224,
+          "misses": 0,
+          "below10": 0
+        },
+        "true_joints": {
+          "iou": 0.8124871710299665,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 51,
+        "worse": 9,
+        "worst": -0.126601112692457,
+        "case": "runner/right-80/move-02/boots-ankle"
+      },
+      "vs_translated": {
+        "better": 51,
+        "worse": 9,
+        "worst": -0.07623254488458253,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 51,
+        "worse": 9,
+        "worst": -0.07623254488458253,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 33,
+        "worse": 24,
+        "worst": -0.031119764979162468,
+        "case": "stout/right-80/move-04/boots-mid"
+      },
+      "vs_lateral_single": {
+        "better": 41,
+        "worse": 16,
+        "worst": -0.031119764979162468,
+        "case": "stout/right-80/move-04/boots-mid"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.5449265370479246,
+          "premult_mae": 0.21661155922898667
+        },
+        "refined": {
+          "boundary_f1": 0.6509955687946868,
+          "premult_mae": 0.18316585875202887
+        }
+      },
+      "joints": {
+        "lateral_single": {
+          "true_crossings": 8,
+          "order_errors": 1,
+          "position": {
+            "hip": 0.7159023401499341,
+            "knee": 1.0748073248174397,
+            "ankle": 1.538355213078138,
+            "toe": 1.425389423027017
+          },
+          "velocity": {
+            "hip": 1.0260178555034816,
+            "knee": 1.3993558816755807,
+            "ankle": 1.8550895225478743,
+            "toe": 1.6374814018307948
+          },
+          "acceleration": {
+            "hip": 1.5142315585920159,
+            "knee": 1.8778394493150237,
+            "ankle": 2.4055152331576197,
+            "toe": 2.130694396551204
+          }
+        },
+        "lateral": {
+          "true_crossings": 8,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.7159023401499341,
+            "knee": 0.6826239238133809,
+            "ankle": 0.6425596944173834,
+            "toe": 0.5123305707954071
+          },
+          "velocity": {
+            "hip": 1.0260178555034816,
+            "knee": 0.9815845438862438,
+            "ankle": 0.8826949314606599,
+            "toe": 0.6458312693735349
+          },
+          "acceleration": {
+            "hip": 1.5142315585920159,
+            "knee": 1.4648978873759517,
+            "ankle": 1.3239898852041638,
+            "toe": 1.0842204684562022
+          }
+        },
+        "refined": {
+          "true_crossings": 8,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.7159023401499341,
+            "knee": 0.6469903155836929,
+            "ankle": 0.5898306247135567,
+            "toe": 0.4470277300034106
+          },
+          "velocity": {
+            "hip": 1.0260178555034816,
+            "knee": 0.8945994337973511,
+            "ankle": 0.7694636050521837,
+            "toe": 0.5768245800746699
+          },
+          "acceleration": {
+            "hip": 1.5142315585920159,
+            "knee": 1.324704895498978,
+            "ankle": 1.1202225338272132,
+            "toe": 0.9085882509207561
+          }
+        },
+        "translated": {
+          "true_crossings": 8,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.7159023401499341,
+            "knee": 1.0739902565982606,
+            "ankle": 1.4641887757326326,
+            "toe": 1.071852737078726
+          },
+          "velocity": {
+            "hip": 1.0260178555034816,
+            "knee": 1.178240665662089,
+            "ankle": 1.465536050934696,
+            "toe": 1.2485505985117344
+          },
+          "acceleration": {
+            "hip": 1.5142315585920159,
+            "knee": 1.7530868040941074,
+            "ankle": 2.1180939242638224,
+            "toe": 1.980616519855786
+          }
+        },
+        "rescore": {
+          "true_crossings": 8,
+          "order_errors": 0,
+          "position": {
+            "hip": 0.7159023401499341,
+            "knee": 1.073990256598258,
+            "ankle": 1.4641887757326337,
+            "toe": 1.071852737078726
+          },
+          "velocity": {
+            "hip": 1.0260178555034816,
+            "knee": 1.1782406656620876,
+            "ankle": 1.4655360509346953,
+            "toe": 1.248550598511734
+          },
+          "acceleration": {
+            "hip": 1.5142315585920159,
+            "knee": 1.7530868040941066,
+            "ankle": 2.1180939242638197,
+            "toe": 1.980616519855784
+          }
+        },
+        "fixed": {
+          "true_crossings": 8,
+          "order_errors": 0,
+          "position": {
+            "hip": 1.2955937002857127,
+            "knee": 0.8686114065688855,
+            "ankle": 1.2253050672109869,
+            "toe": 0.8901914276984428
+          },
+          "velocity": {
+            "hip": 0.9340708755800003,
+            "knee": 0.8146854122110354,
+            "ankle": 1.0623315197196457,
+            "toe": 1.0189823745119775
+          },
+          "acceleration": {
+            "hip": 0.8035758735584402,
+            "knee": 1.0787856801146258,
+            "ankle": 1.5322213555572755,
+            "toe": 1.671588240742982
+          }
+        }
+      }
+    }
+  },
+  "body": {
+    "runner": {
+      "layers": 90,
+      "scores": {
+        "fixed": {
+          "iou": 0.4072613047654601,
+          "misses": 19,
+          "below10": 23
+        },
+        "lateral": {
+          "iou": 0.728290519159329,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7318268989981077,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7478025660830965,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.5015123243774251,
+          "misses": 11,
+          "below10": 15
+        },
+        "translated": {
+          "iou": 0.4963218390243833,
+          "misses": 11,
+          "below10": 17
+        },
+        "true_joints": {
+          "iou": 0.811706072451094,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 85,
+        "worse": 5,
+        "worst": -0.126601112692457,
+        "case": "runner/right-80/move-02/boots-ankle"
+      },
+      "vs_translated": {
+        "better": 79,
+        "worse": 11,
+        "worst": -0.07623254488458253,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 79,
+        "worse": 11,
+        "worst": -0.07623254488458253,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 59,
+        "worse": 25,
+        "worst": -0.05326540064844831,
+        "case": "runner/front/move-08/boots-ankle"
+      },
+      "vs_lateral_single": {
+        "better": 57,
+        "worse": 26,
+        "worst": -0.05098548329989383,
+        "case": "runner/front/move-00/boots-tall"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.32473654671153224,
+          "premult_mae": 0.447690356327002
+        },
+        "refined": {
+          "boundary_f1": 0.6374852806192122,
+          "premult_mae": 0.18567398378784575
+        }
+      }
+    },
+    "stout": {
+      "layers": 90,
+      "scores": {
+        "fixed": {
+          "iou": 0.4070533634842698,
+          "misses": 19,
+          "below10": 22
+        },
+        "lateral": {
+          "iou": 0.7510190647896242,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7388414538329574,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7619128185141752,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.5178184521227579,
+          "misses": 10,
+          "below10": 15
+        },
+        "translated": {
+          "iou": 0.5139745770596238,
+          "misses": 10,
+          "below10": 16
+        },
+        "true_joints": {
+          "iou": 0.817289336565951,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 86,
+        "worse": 4,
+        "worst": -0.08700564971751412,
+        "case": "stout/right-80/move-02/boots-ankle"
+      },
+      "vs_translated": {
+        "better": 79,
+        "worse": 11,
+        "worst": -0.03228346456692921,
+        "case": "stout/left-38/move-07/boots-ankle"
+      },
+      "vs_rescore": {
+        "better": 79,
+        "worse": 11,
+        "worst": -0.03228346456692921,
+        "case": "stout/left-38/move-07/boots-ankle"
+      },
+      "vs_lateral": {
+        "better": 53,
+        "worse": 37,
+        "worst": -0.08142201834862384,
+        "case": "stout/front/move-08/boots-ankle"
+      },
+      "vs_lateral_single": {
+        "better": 57,
+        "worse": 31,
+        "worst": -0.07224770642201839,
+        "case": "stout/front/move-08/boots-ankle"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.31197587920622366,
+          "premult_mae": 0.44296979283521704
+        },
+        "refined": {
+          "boundary_f1": 0.649176402381359,
+          "premult_mae": 0.17569076162043196
+        }
+      }
+    }
+  },
+  "style": {
+    "boots-ankle": {
+      "layers": 60,
+      "scores": {
+        "fixed": {
+          "iou": 0.36326455584422535,
+          "misses": 14,
+          "below10": 16
+        },
+        "lateral": {
+          "iou": 0.6978257102341481,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.6906631724678373,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7175875496469999,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.4585247184516408,
+          "misses": 9,
+          "below10": 12
+        },
+        "translated": {
+          "iou": 0.45335365881246725,
+          "misses": 9,
+          "below10": 14
+        },
+        "true_joints": {
+          "iou": 0.7825733441496157,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 56,
+        "worse": 4,
+        "worst": -0.126601112692457,
+        "case": "runner/right-80/move-02/boots-ankle"
+      },
+      "vs_translated": {
+        "better": 54,
+        "worse": 6,
+        "worst": -0.07414634146341459,
+        "case": "runner/right-80/move-09/boots-ankle"
+      },
+      "vs_rescore": {
+        "better": 54,
+        "worse": 6,
+        "worst": -0.07414634146341459,
+        "case": "runner/right-80/move-09/boots-ankle"
+      },
+      "vs_lateral": {
+        "better": 40,
+        "worse": 18,
+        "worst": -0.08142201834862384,
+        "case": "stout/front/move-08/boots-ankle"
+      },
+      "vs_lateral_single": {
+        "better": 39,
+        "worse": 17,
+        "worst": -0.07224770642201839,
+        "case": "stout/front/move-08/boots-ankle"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.3064574704222292,
+          "premult_mae": 0.48260342694531677
+        },
+        "refined": {
+          "boundary_f1": 0.6323827187042619,
+          "premult_mae": 0.20179026189693056
+        }
+      }
+    },
+    "boots-mid": {
+      "layers": 60,
+      "scores": {
+        "fixed": {
+          "iou": 0.4327174384153511,
+          "misses": 12,
+          "below10": 15
+        },
+        "lateral": {
+          "iou": 0.770255418446458,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7686340508668477,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7807335014263366,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.5347389640386243,
+          "misses": 6,
+          "below10": 10
+        },
+        "translated": {
+          "iou": 0.5302544835022611,
+          "misses": 6,
+          "below10": 11
+        },
+        "true_joints": {
+          "iou": 0.8395560370881634,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 57,
+        "worse": 3,
+        "worst": -0.07008055884175535,
+        "case": "runner/right-80/move-02/boots-mid"
+      },
+      "vs_translated": {
+        "better": 51,
+        "worse": 9,
+        "worst": -0.07623254488458253,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 51,
+        "worse": 9,
+        "worst": -0.07623254488458253,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 33,
+        "worse": 25,
+        "worst": -0.04214133555617294,
+        "case": "stout/front/move-02/boots-mid"
+      },
+      "vs_lateral_single": {
+        "better": 35,
+        "worse": 22,
+        "worst": -0.0406605003414241,
+        "case": "stout/front/move-09/boots-mid"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.30918542168106544,
+          "premult_mae": 0.426647333211471
+        },
+        "refined": {
+          "boundary_f1": 0.6399245116031707,
+          "premult_mae": 0.16598756810847956
+        }
+      }
+    },
+    "boots-tall": {
+      "layers": 60,
+      "scores": {
+        "fixed": {
+          "iou": 0.4254900081150184,
+          "misses": 12,
+          "below10": 14
+        },
+        "lateral": {
+          "iou": 0.7508832472428236,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7467053059119128,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7662520258225711,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.5357324822600095,
+          "misses": 6,
+          "below10": 8
+        },
+        "translated": {
+          "iou": 0.5318364818112822,
+          "misses": 6,
+          "below10": 8
+        },
+        "true_joints": {
+          "iou": 0.8213637322877887,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 58,
+        "worse": 2,
+        "worst": -0.10569612364452197,
+        "case": "runner/right-80/move-02/boots-tall"
+      },
+      "vs_translated": {
+        "better": 53,
+        "worse": 7,
+        "worst": -0.050041838708349884,
+        "case": "runner/right-80/move-08/boots-tall"
+      },
+      "vs_rescore": {
+        "better": 53,
+        "worse": 7,
+        "worst": -0.050041838708349884,
+        "case": "runner/right-80/move-08/boots-tall"
+      },
+      "vs_lateral": {
+        "better": 39,
+        "worse": 19,
+        "worst": -0.042865255448724215,
+        "case": "runner/front/move-00/boots-tall"
+      },
+      "vs_lateral_single": {
+        "better": 40,
+        "worse": 18,
+        "worst": -0.05098548329989383,
+        "case": "runner/front/move-00/boots-tall"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.3394257467733392,
+          "premult_mae": 0.4267394635865409
+        },
+        "refined": {
+          "boundary_f1": 0.6576852941934243,
+          "premult_mae": 0.17426928810700654
+        }
+      }
+    }
+  },
+  "clip": {
+    "runner/front": {
+      "layers": 30,
+      "scores": {
+        "fixed": {
+          "iou": 0.06493162709451818,
+          "misses": 19,
+          "below10": 23
+        },
+        "lateral": {
+          "iou": 0.7178071777778977,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7295860508214623,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7471022952766562,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.17896109540609184,
+          "misses": 11,
+          "below10": 15
+        },
+        "translated": {
+          "iou": 0.16338963934696654,
+          "misses": 11,
+          "below10": 17
+        },
+        "true_joints": {
+          "iou": 0.8557089207545292,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 30,
+        "worse": 0,
+        "worst": 0.5143834196891192,
+        "case": "runner/front/move-01/boots-mid"
+      },
+      "vs_translated": {
+        "better": 30,
+        "worse": 0,
+        "worst": 0.1563969145100187,
+        "case": "runner/front/move-07/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 30,
+        "worse": 0,
+        "worst": 0.13798307042984126,
+        "case": "runner/front/move-07/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 23,
+        "worse": 7,
+        "worst": -0.05326540064844831,
+        "case": "runner/front/move-08/boots-ankle"
+      },
+      "vs_lateral_single": {
+        "better": 21,
+        "worse": 8,
+        "worst": -0.05098548329989383,
+        "case": "runner/front/move-00/boots-tall"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.047590510497352995,
+          "premult_mae": 0.7386433872530251
+        },
+        "refined": {
+          "boundary_f1": 0.591533968806955,
+          "premult_mae": 0.21122506206669478
+        }
+      }
+    },
+    "runner/left-38": {
+      "layers": 30,
+      "scores": {
+        "fixed": {
+          "iou": 0.4907596840395475,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral": {
+          "iou": 0.7429201625831432,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7461483957659033,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7562424321672606,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.6929588015273753,
+          "misses": 0,
+          "below10": 0
+        },
+        "translated": {
+          "iou": 0.6929588015273753,
+          "misses": 0,
+          "below10": 0
+        },
+        "true_joints": {
+          "iou": 0.7720172098458683,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 30,
+        "worse": 0,
+        "worst": 0.09692751134551703,
+        "case": "runner/left-38/move-04/boots-tall"
+      },
+      "vs_translated": {
+        "better": 25,
+        "worse": 5,
+        "worst": -0.03308774022276517,
+        "case": "runner/left-38/move-08/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 25,
+        "worse": 5,
+        "worst": -0.03308774022276517,
+        "case": "runner/left-38/move-08/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 19,
+        "worse": 8,
+        "worst": -0.03834470546931046,
+        "case": "runner/left-38/move-00/boots-tall"
+      },
+      "vs_lateral_single": {
+        "better": 16,
+        "worse": 11,
+        "worst": -0.045138211382113824,
+        "case": "runner/left-38/move-02/boots-ankle"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.37729555516576607,
+          "premult_mae": 0.38468103406445053
+        },
+        "refined": {
+          "boundary_f1": 0.6783857230675813,
+          "premult_mae": 0.15732946262534217
+        }
+      }
+    },
+    "runner/right-80": {
+      "layers": 30,
+      "scores": {
+        "fixed": {
+          "iou": 0.6660926031623146,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral": {
+          "iou": 0.7241442171169459,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7197462504069575,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7400629708053726,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.6326170761988081,
+          "misses": 0,
+          "below10": 0
+        },
+        "translated": {
+          "iou": 0.6326170761988081,
+          "misses": 0,
+          "below10": 0
+        },
+        "true_joints": {
+          "iou": 0.8073920867528848,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 25,
+        "worse": 5,
+        "worst": -0.126601112692457,
+        "case": "runner/right-80/move-02/boots-ankle"
+      },
+      "vs_translated": {
+        "better": 24,
+        "worse": 6,
+        "worst": -0.07623254488458253,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 24,
+        "worse": 6,
+        "worst": -0.07623254488458253,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 17,
+        "worse": 10,
+        "worst": -0.03007164404223228,
+        "case": "runner/right-80/move-01/boots-mid"
+      },
+      "vs_lateral_single": {
+        "better": 20,
+        "worse": 7,
+        "worst": -0.027149639528749825,
+        "case": "runner/right-80/move-08/boots-mid"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.5493235744714776,
+          "premult_mae": 0.21974664766353022
+        },
+        "refined": {
+          "boundary_f1": 0.6425361499831003,
+          "premult_mae": 0.18846742667150032
+        }
+      }
+    },
+    "stout/front": {
+      "layers": 30,
+      "scores": {
+        "fixed": {
+          "iou": 0.06569838905221492,
+          "misses": 19,
+          "below10": 22
+        },
+        "lateral": {
+          "iou": 0.7490225070031438,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7395196260804477,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7675319438422507,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.18187980089428368,
+          "misses": 10,
+          "below10": 15
+        },
+        "translated": {
+          "iou": 0.1703481757048813,
+          "misses": 10,
+          "below10": 16
+        },
+        "true_joints": {
+          "iou": 0.8660207891609275,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 30,
+        "worse": 0,
+        "worst": 0.550222469410456,
+        "case": "stout/front/move-06/boots-ankle"
+      },
+      "vs_translated": {
+        "better": 30,
+        "worse": 0,
+        "worst": 0.16116352201257866,
+        "case": "stout/front/move-07/boots-mid"
+      },
+      "vs_rescore": {
+        "better": 30,
+        "worse": 0,
+        "worst": 0.166869918699187,
+        "case": "stout/front/move-07/boots-mid"
+      },
+      "vs_lateral": {
+        "better": 19,
+        "worse": 11,
+        "worst": -0.08142201834862384,
+        "case": "stout/front/move-08/boots-ankle"
+      },
+      "vs_lateral_single": {
+        "better": 21,
+        "worse": 8,
+        "worst": -0.07224770642201839,
+        "case": "stout/front/move-08/boots-ankle"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.04325580834545218,
+          "premult_mae": 0.7026766908318681
+        },
+        "refined": {
+          "boundary_f1": 0.6211641893051988,
+          "premult_mae": 0.19284832915465636
+        }
+      }
+    },
+    "stout/left-38": {
+      "layers": 30,
+      "scores": {
+        "fixed": {
+          "iou": 0.470084903853944,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral": {
+          "iou": 0.7488894785804726,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7473300604938479,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7556446470369228,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.7071970093543533,
+          "misses": 0,
+          "below10": 0
+        },
+        "translated": {
+          "iou": 0.7071970093543533,
+          "misses": 0,
+          "below10": 0
+        },
+        "true_joints": {
+          "iou": 0.7682649652298775,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 30,
+        "worse": 0,
+        "worst": 0.08384279475982537,
+        "case": "stout/left-38/move-03/boots-mid"
+      },
+      "vs_translated": {
+        "better": 22,
+        "worse": 8,
+        "worst": -0.03228346456692921,
+        "case": "stout/left-38/move-07/boots-ankle"
+      },
+      "vs_rescore": {
+        "better": 22,
+        "worse": 8,
+        "worst": -0.03228346456692921,
+        "case": "stout/left-38/move-07/boots-ankle"
+      },
+      "vs_lateral": {
+        "better": 18,
+        "worse": 12,
+        "worst": -0.037557805274340716,
+        "case": "stout/left-38/move-00/boots-ankle"
+      },
+      "vs_lateral_single": {
+        "better": 15,
+        "worse": 14,
+        "worst": -0.055905511811023656,
+        "case": "stout/left-38/move-07/boots-ankle"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.35214232964884734,
+          "premult_mae": 0.4127562168793398
+        },
+        "refined": {
+          "boundary_f1": 0.6669100302326046,
+          "premult_mae": 0.15635966487408215
+        }
+      }
+    },
+    "stout/right-80": {
+      "layers": 30,
+      "scores": {
+        "fixed": {
+          "iou": 0.6853767975466504,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral": {
+          "iou": 0.7551452087852562,
+          "misses": 0,
+          "below10": 0
+        },
+        "lateral_single": {
+          "iou": 0.7296746749245765,
+          "misses": 0,
+          "below10": 0
+        },
+        "refined": {
+          "iou": 0.7625618646633523,
+          "misses": 0,
+          "below10": 0
+        },
+        "rescore": {
+          "iou": 0.6643785461196368,
+          "misses": 0,
+          "below10": 0
+        },
+        "translated": {
+          "iou": 0.6643785461196368,
+          "misses": 0,
+          "below10": 0
+        },
+        "true_joints": {
+          "iou": 0.8175822553070481,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_fixed": {
+        "better": 26,
+        "worse": 4,
+        "worst": -0.08700564971751412,
+        "case": "stout/right-80/move-02/boots-ankle"
+      },
+      "vs_translated": {
+        "better": 27,
+        "worse": 3,
+        "worst": -0.017522553782095773,
+        "case": "stout/right-80/move-01/boots-ankle"
+      },
+      "vs_rescore": {
+        "better": 27,
+        "worse": 3,
+        "worst": -0.017522553782095773,
+        "case": "stout/right-80/move-01/boots-ankle"
+      },
+      "vs_lateral": {
+        "better": 16,
+        "worse": 14,
+        "worst": -0.031119764979162468,
+        "case": "stout/right-80/move-04/boots-mid"
+      },
+      "vs_lateral_single": {
+        "better": 21,
+        "worse": 9,
+        "worst": -0.031119764979162468,
+        "case": "stout/right-80/move-04/boots-mid"
+      },
+      "appearance": {
+        "fixed": {
+          "boundary_f1": 0.5405294996243716,
+          "premult_mae": 0.21347647079444318
+        },
+        "refined": {
+          "boundary_f1": 0.6594549876062736,
+          "premult_mae": 0.17786429083255748
+        }
+      }
+    }
+  },
+  "hashes": {
+    "configs/blender-moving-confirm.json": "7bdcc1cababe35f2df698e883f4d15fd6f69424e22ce06185c9148160119eb71",
+    "runs/mpfb-clothes-expanded/poses.json": "b9113a0c8d604cd2165597fe713e33f21e84e159481e9f38f6e070a614dcbb86",
+    "runs/mpfb-clothes-expanded/makeclothes/boots-ankle.mhclo": "51cefd2bc41c2901cb2e440b52184c992938909f68523f780a3bc3fc6dc8554e",
+    "runs/mpfb-clothes-expanded/makeclothes/boots-ankle.obj": "bad1061c7396129f1ea459a8581cd4fda6ce9674aabdb1487840c70dd5cb73d5",
+    "runs/mpfb-clothes-expanded/makeclothes/boots-mid.mhclo": "6630563e5baec0ef88dda1ad00f194ec67492e38db1b4b8ee5cbd76d6e365793",
+    "runs/mpfb-clothes-expanded/makeclothes/boots-mid.obj": "f9b9b5ba9520be92687a190e59d25af41fb8b27313296b53a8467b9f586dda48",
+    "runs/mpfb-clothes-expanded/makeclothes/boots-tall.mhclo": "f6fa1cc6bdf2c06ae63652634497beb92527bf16f6b33fb9ab3cfc72f6155ed8",
+    "runs/mpfb-clothes-expanded/makeclothes/boots-tall.obj": "84a63341ed21a49d6b830771dd215dcc7e24cf949048ef6dadf9f3d6cde4aec7",
+    "scripts/moving_legs.py": "6744a41c8fca54b4465104fbe48367a416e1aee3ee5b667794fb5fa8fd44698f",
+    "scripts/project_moving_boots.py": "2839c831f104ce6a56dfddf131cbad694a93b66109825b73dc0715ecfd71da3e",
+    "scripts/render_moving_legs.py": "c7a86bca95f8b515862a04d27a7445f779343fc33d0f4faea5e5dff561cb5a0e",
+    "scripts/score_moving_legs.py": "89895f1e41780fc808381b14db3988f6b4d7b159c413efe793a531b81d829c92",
+    "scripts/render_mpfb_clothes_expanded.py": "c690e41d7295f4f946efe8004c4abc519254c50df27f885a23e52e15b5b70bd0",
+    "scripts/render_mpfb_clothes.py": "545f8e0727c86a6eb313e8def86c02be53bbecef033e8667115f341b19248f81",
+    "scripts/leg_track.py": "5676a2b416754ca6d2123473b4249bf75f8c117b08eefa0e89bcc2ee4c5c302e",
+    "scripts/export_leg_template.py": "e8412fc05b55398b6b34b11c4ca4cef3e3fdcf18fffeca88d98a4117c8e6d425",
+    "scripts/project_boot_clip.py": "c4895b077c7ff0c9bef6fa565f60812dcad5373db3205a069fcebaaa8331c1f9",
+    "scripts/leg_raster.cpp": "da5cea81f175facb433fbdc000da79b960e2cccbe9a8dfaacf5361d0eb1a1d70",
+    "scripts/boot_overlap.py": "b56ca28f7446a3084d45ad00becd02adc73fb03c161aeb60919b86d4a17ed26f",
+    "scripts/garment_skeleton.py": "6825471128e21ac49ad1967a6dc8849ddd93612a0bef0c766e081aca33ef4324",
+    "scripts/project_garment.py": "a5a06c85f51f7ca5cc032e3d6ef7751750f69486eebe969826b7cc999ad88dfa",
+    "scripts/score_garment_skeleton.py": "a000cfc9ec6273e8b1529f993f49683b85e05eac7809a924be57d9e9121ea0e3",
+    "scripts/confirm_boot_fit.py": "29633c4833f81e8b18014af3597d15dca40cc2e8ba34486e16f173c8c73e1c91"
+  }
+}

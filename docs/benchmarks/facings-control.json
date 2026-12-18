@@ -1,0 +1,234 @@
+{
+  "layers": 48,
+  "scores": {
+    "best_of_three": {
+      "iou": 0.7723768459557866,
+      "misses": 0,
+      "below10": 0
+    },
+    "initial": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    },
+    "nearest_yaw": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    },
+    "selected": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    }
+  },
+  "vs_initial": {
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0,
+    "case": "left-30/pivot-00/boots-ankle"
+  },
+  "style": {
+    "boots-ankle": {
+      "layers": 16,
+      "scores": {
+        "best_of_three": {
+          "iou": 0.7391006885239767,
+          "misses": 0,
+          "below10": 0
+        },
+        "initial": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        },
+        "nearest_yaw": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        },
+        "selected": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_initial": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "left-30/pivot-00/boots-ankle"
+      }
+    },
+    "boots-mid": {
+      "layers": 16,
+      "scores": {
+        "best_of_three": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        },
+        "initial": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        },
+        "nearest_yaw": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        },
+        "selected": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_initial": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "left-30/pivot-00/boots-mid"
+      }
+    },
+    "boots-tall": {
+      "layers": 16,
+      "scores": {
+        "best_of_three": {
+          "iou": 0.7829425851889341,
+          "misses": 0,
+          "below10": 0
+        },
+        "initial": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        },
+        "nearest_yaw": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        },
+        "selected": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_initial": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "left-30/pivot-00/boots-tall"
+      }
+    }
+  },
+  "view": {
+    "left-30": {
+      "layers": 24,
+      "scores": {
+        "best_of_three": {
+          "iou": 0.7743435624688345,
+          "misses": 0,
+          "below10": 0
+        },
+        "initial": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "nearest_yaw": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "selected": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_initial": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "left-30/pivot-00/boots-ankle"
+      }
+    },
+    "right-68": {
+      "layers": 24,
+      "scores": {
+        "best_of_three": {
+          "iou": 0.7704101294427386,
+          "misses": 0,
+          "below10": 0
+        },
+        "initial": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "nearest_yaw": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "selected": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_initial": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "right-68/pivot-00/boots-ankle"
+      }
+    }
+  },
+  "frames": 16,
+  "predictions": "dcd2d7daf64356c6e74b0dbec03d4d3c90eb409428a03156136407fd63b9ba9e",
+  "selected": {
+    "left-30": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "right-68": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "nearest_yaw": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "hashes": {
+    "configs/blender-moving-control.json": "38020087a35b119efd796869d6b821069fd773ae7c271bea980c2433281738b5",
+    "scripts/score_boot_facings.py": "7656aed9aef1993a2887c9901191a0f5dee767dac4c3806ef23815c80a6c258d",
+    "scripts/project_boot_facings.py": "d7414c7b6e242286d0362fd0bff2d2a023d5d083e405fc5363870de87db6385a",
+    "scripts/moving_legs.py": "6744a41c8fca54b4465104fbe48367a416e1aee3ee5b667794fb5fa8fd44698f",
+    "scripts/project_moving_boots.py": "2839c831f104ce6a56dfddf131cbad694a93b66109825b73dc0715ecfd71da3e",
+    "scripts/score_moving_legs.py": "89895f1e41780fc808381b14db3988f6b4d7b159c413efe793a531b81d829c92",
+    "scripts/render_moving_legs.py": "c7a86bca95f8b515862a04d27a7445f779343fc33d0f4faea5e5dff561cb5a0e",
+    "configs/blender-moving-facing.json": "9550322b3aeffbf94e31144bc30e04bc13fc1f857d61e4da0de5753463bf09e5"
+  }
+}

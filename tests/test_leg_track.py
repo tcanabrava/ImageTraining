@@ -83,3 +83,60 @@ def test_overlapping_boot_parts_conserve_visible_color(tracker):
         placed = transfer(parts, q, p, rotate)
         assert placed[..., 3].sum() > art[..., 3].sum()
         assert (placed[..., 0] <= placed[..., 3]).all()
+
+
+def test_side_bend_preserves_forward_fit_and_hip(tracker):
+    from moving_legs import SideLeg
+
+    leg = np.array([[0.1, 0, 0.9], [0.13, 0, 0.5], [0.17, 0, 0.1], [0.14, -0.12, 0.06]])
+    joints = np.array([leg, leg * [-1, 1, 1]])
+    template = dict(joints=joints, xyz=leg, weights=np.eye(3)[[0, 1, 2, 2]], faces=[[0, 1, 2]])
+    projection = 47 * tracker.camera(0.3, 0.1)
+    q = np.zeros((18, 2))
+    q[8:16] = (joints.transpose(1, 0, 2).reshape(-1, 3) @ projection.T) + [48, 88]
+    angles = np.array([[0, 0, 0], [12, -34, 5], [-10, -2, 7]])
+    for side in range(2):
+        model = SideLeg(template, None, q, side)
+        previous = tracker.Leg(template, None, q, side)
+        straight = np.column_stack([angles, np.zeros(len(angles))])
+        for before, after in zip(previous.project(angles), model.project(straight)):
+            np.testing.assert_allclose(before, after, atol=1e-8)
+        xy, pose = model.project(np.array([[0, 0, 0, 14], [0, 0, 0, -14]]))
+        np.testing.assert_allclose(xy, pose, atol=1e-7)
+        np.testing.assert_array_equal(pose[0, 0], pose[1, 0])
+        assert pose[0, 2, 0] < model.q[2, 0] < pose[1, 2, 0]
+
+
+def test_waist_translation_and_missing_target(tracker):
+    from moving_legs import estimate, translation
+
+    q = np.zeros((18, 2))
+    q[8:10] = [[43, 47], [53, 47]]
+    source = np.zeros((96, 96))
+    source[5:20, 42:54] = 1
+    source[20:53, 40:56] = 1
+    source[35:42, 39:57] = 1
+    source[53:86, 40:46] = 1
+    source[53:86, 50:56] = 1
+    for dx, dy in [(0, 0), (-8, 3), (10, -4)]:
+        target = np.roll(source, (dy, dx), axis=(0, 1))
+        np.testing.assert_allclose(translation(source, target, q), [dx, dy], atol=1e-4)
+    with pytest.raises(ValueError, match="nonempty"):
+        estimate(None, None, q, source, np.zeros((2, 96, 96)))
+
+
+def test_facing_uses_torso_after_waist_alignment(tracker):
+    from project_boot_facings import choose
+
+    q = np.zeros((18, 2))
+    q[8:10] = [[43, 47], [53, 47]]
+    source = np.zeros((96, 96))
+    source[5:20, 42:54] = 1
+    source[20:53, 40:56] = 1
+    source[35:42, 39:57] = 1
+    first, second = source.copy(), source.copy()
+    first[20:31, 32:40] = 1
+    second[20:31, 56:64] = 1
+    poses = np.stack([np.roll(second, (1, -5), axis=(0, 1)), np.roll(first, (-2, 4), axis=(0, 1))])
+    poses[:, 60:, 30:64] = 1
+    np.testing.assert_array_equal(choose([(q, first), (q, second)], poses), [1, 0])
