@@ -283,7 +283,9 @@ bash hpc/submit-triposr.sh
 
 Record the printed scratch directory and Slurm job ID. Each submission
 creates a fresh directory. The access host must have outbound HTTPS and
-Python 3 with pip. It fetches the pinned [TripoSR source](https://github.com/VAST-AI-Research/TripoSR/tree/107cefdc244c39106fa830359024f6a2f1c78871),
+Python 3 and curl. The login step downloads CPython 3.11 wheels from
+PyPI release metadata and checks each release file's SHA-256 before
+staging it. It fetches the pinned [TripoSR source](https://github.com/VAST-AI-Research/TripoSR/tree/107cefdc244c39106fa830359024f6a2f1c78871),
 [checkpoint and configuration](https://huggingface.co/stabilityai/TripoSR/tree/5b521936b01fbe1890f6f9baed0254ab6351c04a),
 DINO configuration and offline packages. The checkpoint alone is 1.68 GB.
 The job checks its SHA-256, uses the project's 2023b GPU environment and
@@ -327,6 +329,27 @@ mkdir -p runs/triposr
 scp -F hpc/ssh.config iris-cluster:PILOT_DIR/results/scores.json runs/triposr/
 ```
 
+### CPU fallback and mesh audit
+
+When GPU scheduling stalls, use the same staged directory on Iris.
+The CPU job shares the verified weights, wheels and inputs. It creates
+a separate working directory and environment. It uses the same PyTorch
+module with CPU inference and requests 16 cores. The [completed pilot](../docs/EQUIPMENT_FOLLOWUP.md#triposr-on-iris)
+used this route. Avoid a duplicate run if the GPU job has started.
+
+```sh
+# On Iris, from the staged pilot directory
+sbatch hpc/triposr-cpu.sbatch
+# After completion, replace JOBID with the CPU job number
+cd cpu-JOBID
+sbatch ../hpc/triposr-audit.sbatch
+```
+
+Read `results-cpu/scores.json` and `results-cpu/audit.json` in that
+directory. The audit requires all six saved meshes. It tests axis
+conventions and thickness changes, and checks the moving scores of
+three controls against the original run.
+
 Local checks cover streaming, registration, scoring and the scratch
-directory guards. Live dependency installation, inference and cluster
-resource use still need verification.
+directory guards. Live staging and CPU inference succeeded on Iris.
+The GPU launcher still needs a completed run.

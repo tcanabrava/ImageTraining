@@ -41,7 +41,9 @@ def test_condition_and_alpha_threshold(pilot):
     assert crop.getpixel((0, 0)) == (128, 128, 128)
 
 
-@pytest.mark.parametrize("script", ["prepare-triposr.sh", "triposr.sbatch"])
+@pytest.mark.parametrize(
+    "script", ["prepare-triposr.sh", "triposr.sbatch", "triposr-cpu.sbatch", "triposr-audit.sbatch"]
+)
 def test_remote_stages_refuse_local_directory(tmp_path, script):
     (tmp_path / "pilot.json").write_text("{}")
     result = subprocess.run(
@@ -88,3 +90,18 @@ def test_open_mesh_without_ray_keeps_original_fit(registration):
         np.testing.assert_array_equal(result, points)
     with pytest.raises(ValueError, match="triangles"):
         registration.variants(points, np.array([[0, 1, 3]]), ref, mask)
+
+
+def test_axis_search_and_depth_preserve_source_projection(pilot):
+    pytest.importorskip("scipy")
+    from audit_triposr import orientations, flatten
+
+    axes = list(orientations())
+    assert len({a.tobytes() for a in axes}) == 24
+    assert all(np.linalg.det(a) == pytest.approx(1) for a in axes)
+    a = np.array([[0.8, 0, 0.6], [0, 1, 0], [-0.6, 0, 0.8]])
+    v = np.random.default_rng(42).normal(size=(30, 3))
+    for s in (0, 0.1, 1):
+        changed = flatten(v, dict(axes=a), s)
+        np.testing.assert_allclose((changed @ a)[:, :2], (v @ a)[:, :2], atol=1e-12)
+        np.testing.assert_allclose(changed[:, 2], s * v[:, 2])

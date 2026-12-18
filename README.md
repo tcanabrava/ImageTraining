@@ -61,6 +61,8 @@ The [wrist path comparison](docs/WRIST_PATHS.md) tests whether later frames reso
 
 The [regularized wrist fit](docs/WRIST_CONSENSUS.md) raised mean visible IoU from 84.57% to 85.94% on eight new synthetic clips. One oblique reversal accounted for 90% of that gain. On the earlier 264 ambiguous layers it fell from 61.07% to 60.86%.
 
+The [garment, mesh and wrist experiments](docs/EQUIPMENT_FOLLOWUP.md) combine a projected skeleton with the garment model, raising visible IoU from 79.17% to 80.57% on 288 layers. The report also tests rigid helmet motion in two sprite sets, audits six TripoSR meshes on Iris and compares wrist acceleration penalties.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

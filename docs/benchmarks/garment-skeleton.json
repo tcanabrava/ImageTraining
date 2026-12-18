@@ -1,0 +1,686 @@
+{
+  "joints_sha256": "90e8523008d8a8498cca6b522dafb198daaa508a2fdfd5929b61bd8cc11262fc",
+  "frames": 24,
+  "joint_error_px": [
+    3.922242009860652,
+    1.6219920527798413
+  ],
+  "all": {
+    "layers": 288,
+    "scores": {
+      "copy": {
+        "iou": 0.6257212847326798,
+        "misses": 0,
+        "below10": 6
+      },
+      "mixed": {
+        "iou": 0.8056747292491744,
+        "misses": 0,
+        "below10": 0
+      },
+      "oracle_skin": {
+        "iou": 0.7797053420144264,
+        "misses": 0,
+        "below10": 0
+      },
+      "skin": {
+        "iou": 0.7742666972661263,
+        "misses": 0,
+        "below10": 0
+      },
+      "static_mix": {
+        "iou": 0.6724774475468933,
+        "misses": 0,
+        "below10": 5
+      },
+      "unet": {
+        "iou": 0.7916509409902514,
+        "misses": 0,
+        "below10": 0
+      }
+    },
+    "versus_unet": {
+      "better": 199,
+      "worse": 89,
+      "worst": -0.3500952051237667
+    },
+    "appearance": {
+      "unet": {
+        "premult_mae": 0.2294534697019392,
+        "boundary_f1": 0.559452686718982
+      },
+      "mixed": {
+        "premult_mae": 0.21246698441336123,
+        "boundary_f1": 0.5993455230869564
+      }
+    },
+    "categories": {
+      "boots": {
+        "layers": 72,
+        "scores": {
+          "copy": {
+            "iou": 0.5299771932257665,
+            "misses": 0,
+            "below10": 6
+          },
+          "mixed": {
+            "iou": 0.7586879019281734,
+            "misses": 0,
+            "below10": 0
+          },
+          "oracle_skin": {
+            "iou": 0.780761546418453,
+            "misses": 0,
+            "below10": 0
+          },
+          "skin": {
+            "iou": 0.6976847122376431,
+            "misses": 0,
+            "below10": 0
+          },
+          "static_mix": {
+            "iou": 0.584586084700577,
+            "misses": 0,
+            "below10": 5
+          },
+          "unet": {
+            "iou": 0.7362851595845785,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "hat": {
+        "layers": 72,
+        "scores": {
+          "copy": {
+            "iou": 0.4925513953376004,
+            "misses": 0,
+            "below10": 0
+          },
+          "mixed": {
+            "iou": 0.7503389242588321,
+            "misses": 0,
+            "below10": 0
+          },
+          "oracle_skin": {
+            "iou": 0.6800106659606985,
+            "misses": 0,
+            "below10": 0
+          },
+          "patch": {
+            "iou": 0.6928712380393934,
+            "misses": 0,
+            "below10": 0
+          },
+          "skin": {
+            "iou": 0.7435222985384718,
+            "misses": 0,
+            "below10": 0
+          },
+          "static_mix": {
+            "iou": 0.5559897640197783,
+            "misses": 0,
+            "below10": 0
+          },
+          "unet": {
+            "iou": 0.7313084363769999,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "jacket": {
+        "layers": 72,
+        "scores": {
+          "copy": {
+            "iou": 0.6858568790576297,
+            "misses": 0,
+            "below10": 0
+          },
+          "mixed": {
+            "iou": 0.8244427908383226,
+            "misses": 0,
+            "below10": 0
+          },
+          "oracle_skin": {
+            "iou": 0.7646103922806814,
+            "misses": 0,
+            "below10": 0
+          },
+          "skin": {
+            "iou": 0.7795607151694977,
+            "misses": 0,
+            "below10": 0
+          },
+          "static_mix": {
+            "iou": 0.7347126480530873,
+            "misses": 0,
+            "below10": 0
+          },
+          "unet": {
+            "iou": 0.8194925383263472,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "pants": {
+        "layers": 72,
+        "scores": {
+          "copy": {
+            "iou": 0.7944996713097229,
+            "misses": 0,
+            "below10": 0
+          },
+          "mixed": {
+            "iou": 0.8892292999713692,
+            "misses": 0,
+            "below10": 0
+          },
+          "oracle_skin": {
+            "iou": 0.893438763397873,
+            "misses": 0,
+            "below10": 0
+          },
+          "skin": {
+            "iou": 0.8762990631188927,
+            "misses": 0,
+            "below10": 0
+          },
+          "static_mix": {
+            "iou": 0.8146212934141306,
+            "misses": 0,
+            "below10": 0
+          },
+          "unet": {
+            "iou": 0.8795176296730799,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      }
+    }
+  },
+  "novel": {
+    "layers": 48,
+    "scores": {
+      "copy": {
+        "iou": 0.6387848308537131,
+        "misses": 0,
+        "below10": 1
+      },
+      "mixed": {
+        "iou": 0.7945433497265721,
+        "misses": 0,
+        "below10": 0
+      },
+      "oracle_skin": {
+        "iou": 0.7779435852944049,
+        "misses": 0,
+        "below10": 0
+      },
+      "skin": {
+        "iou": 0.7708009914851888,
+        "misses": 0,
+        "below10": 0
+      },
+      "static_mix": {
+        "iou": 0.6755379359871281,
+        "misses": 0,
+        "below10": 1
+      },
+      "unet": {
+        "iou": 0.7804586989088026,
+        "misses": 0,
+        "below10": 0
+      }
+    },
+    "versus_unet": {
+      "better": 34,
+      "worse": 14,
+      "worst": -0.1366459627329193
+    },
+    "appearance": {
+      "unet": {
+        "premult_mae": 0.22120960706676795,
+        "boundary_f1": 0.49809579308254337
+      },
+      "mixed": {
+        "premult_mae": 0.2039306360526852,
+        "boundary_f1": 0.5551530175541778
+      }
+    },
+    "categories": {
+      "boots": {
+        "layers": 12,
+        "scores": {
+          "copy": {
+            "iou": 0.5295994123683628,
+            "misses": 0,
+            "below10": 1
+          },
+          "mixed": {
+            "iou": 0.7552834271440164,
+            "misses": 0,
+            "below10": 0
+          },
+          "oracle_skin": {
+            "iou": 0.7736933435912483,
+            "misses": 0,
+            "below10": 0
+          },
+          "skin": {
+            "iou": 0.689538737319418,
+            "misses": 0,
+            "below10": 0
+          },
+          "static_mix": {
+            "iou": 0.581468435122521,
+            "misses": 0,
+            "below10": 1
+          },
+          "unet": {
+            "iou": 0.7320808733430967,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "hat": {
+        "layers": 12,
+        "scores": {
+          "copy": {
+            "iou": 0.5506752248014792,
+            "misses": 0,
+            "below10": 0
+          },
+          "mixed": {
+            "iou": 0.7235694427803662,
+            "misses": 0,
+            "below10": 0
+          },
+          "oracle_skin": {
+            "iou": 0.6806006867471069,
+            "misses": 0,
+            "below10": 0
+          },
+          "patch": {
+            "iou": 0.7062970664384017,
+            "misses": 0,
+            "below10": 0
+          },
+          "skin": {
+            "iou": 0.7418487702254463,
+            "misses": 0,
+            "below10": 0
+          },
+          "static_mix": {
+            "iou": 0.6027427416689765,
+            "misses": 0,
+            "below10": 0
+          },
+          "unet": {
+            "iou": 0.706559015069848,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "jacket": {
+        "layers": 12,
+        "scores": {
+          "copy": {
+            "iou": 0.6924271774311266,
+            "misses": 0,
+            "below10": 0
+          },
+          "mixed": {
+            "iou": 0.8189855066831424,
+            "misses": 0,
+            "below10": 0
+          },
+          "oracle_skin": {
+            "iou": 0.7648185399476443,
+            "misses": 0,
+            "below10": 0
+          },
+          "skin": {
+            "iou": 0.780109184184988,
+            "misses": 0,
+            "below10": 0
+          },
+          "static_mix": {
+            "iou": 0.7330727567199453,
+            "misses": 0,
+            "below10": 0
+          },
+          "unet": {
+            "iou": 0.8093200860840877,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "pants": {
+        "layers": 12,
+        "scores": {
+          "copy": {
+            "iou": 0.7824375088138836,
+            "misses": 0,
+            "below10": 0
+          },
+          "mixed": {
+            "iou": 0.8803350222987635,
+            "misses": 0,
+            "below10": 0
+          },
+          "oracle_skin": {
+            "iou": 0.89266177089162,
+            "misses": 0,
+            "below10": 0
+          },
+          "skin": {
+            "iou": 0.8717072742109029,
+            "misses": 0,
+            "below10": 0
+          },
+          "static_mix": {
+            "iou": 0.7848678104370697,
+            "misses": 0,
+            "below10": 0
+          },
+          "unet": {
+            "iou": 0.8738748211381779,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      }
+    }
+  },
+  "views": {
+    "front": {
+      "layers": 144,
+      "scores": {
+        "copy": {
+          "iou": 0.6924137545176551,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.8234673053163631,
+          "misses": 0,
+          "below10": 0
+        },
+        "oracle_skin": {
+          "iou": 0.8275817377968525,
+          "misses": 0,
+          "below10": 0
+        },
+        "skin": {
+          "iou": 0.7960232366666992,
+          "misses": 0,
+          "below10": 0
+        },
+        "static_mix": {
+          "iou": 0.73486445029649,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.8124690522857578,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "three-quarter": {
+      "layers": 144,
+      "scores": {
+        "copy": {
+          "iou": 0.5590288149477047,
+          "misses": 0,
+          "below10": 6
+        },
+        "mixed": {
+          "iou": 0.7878821531819855,
+          "misses": 0,
+          "below10": 0
+        },
+        "oracle_skin": {
+          "iou": 0.7318289462320005,
+          "misses": 0,
+          "below10": 0
+        },
+        "skin": {
+          "iou": 0.7525101578655534,
+          "misses": 0,
+          "below10": 0
+        },
+        "static_mix": {
+          "iou": 0.6100904447972966,
+          "misses": 0,
+          "below10": 5
+        },
+        "unet": {
+          "iou": 0.7708328296947449,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    }
+  },
+  "poses": {
+    "holdout-00": {
+      "layers": 48,
+      "scores": {
+        "copy": {
+          "iou": 0.5952981264136223,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.7769348639711972,
+          "misses": 0,
+          "below10": 0
+        },
+        "oracle_skin": {
+          "iou": 0.7593115789339304,
+          "misses": 0,
+          "below10": 0
+        },
+        "skin": {
+          "iou": 0.7398023326342603,
+          "misses": 0,
+          "below10": 0
+        },
+        "static_mix": {
+          "iou": 0.6566188814429799,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.7540468066036697,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "holdout-01": {
+      "layers": 48,
+      "scores": {
+        "copy": {
+          "iou": 0.6080189878188008,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.7932906405524768,
+          "misses": 0,
+          "below10": 0
+        },
+        "oracle_skin": {
+          "iou": 0.7655165659150522,
+          "misses": 0,
+          "below10": 0
+        },
+        "skin": {
+          "iou": 0.7499873213035868,
+          "misses": 0,
+          "below10": 0
+        },
+        "static_mix": {
+          "iou": 0.6706839599610759,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.8170339874411772,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "holdout-02": {
+      "layers": 48,
+      "scores": {
+        "copy": {
+          "iou": 0.5196012981109196,
+          "misses": 0,
+          "below10": 6
+        },
+        "mixed": {
+          "iou": 0.7688041630480563,
+          "misses": 0,
+          "below10": 0
+        },
+        "oracle_skin": {
+          "iou": 0.7366589140868005,
+          "misses": 0,
+          "below10": 0
+        },
+        "skin": {
+          "iou": 0.7199861460503059,
+          "misses": 0,
+          "below10": 0
+        },
+        "static_mix": {
+          "iou": 0.5762184631463867,
+          "misses": 0,
+          "below10": 5
+        },
+        "unet": {
+          "iou": 0.7716618152249194,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "holdout-03": {
+      "layers": 48,
+      "scores": {
+        "copy": {
+          "iou": 0.7182676676767712,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.8350670497256072,
+          "misses": 0,
+          "below10": 0
+        },
+        "oracle_skin": {
+          "iou": 0.8005599280613146,
+          "misses": 0,
+          "below10": 0
+        },
+        "skin": {
+          "iou": 0.7962344533656962,
+          "misses": 0,
+          "below10": 0
+        },
+        "static_mix": {
+          "iou": 0.7640847319432442,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.8100303862937744,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "reach": {
+      "layers": 48,
+      "scores": {
+        "copy": {
+          "iou": 0.7593162416724762,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.878466443911897,
+          "misses": 0,
+          "below10": 0
+        },
+        "oracle_skin": {
+          "iou": 0.8383066006992077,
+          "misses": 0,
+          "below10": 0
+        },
+        "skin": {
+          "iou": 0.8917273701308301,
+          "misses": 0,
+          "below10": 0
+        },
+        "static_mix": {
+          "iou": 0.7587097246429632,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.8183802664939986,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "crouch": {
+      "layers": 48,
+      "scores": {
+        "copy": {
+          "iou": 0.553825386703489,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.7814852142858116,
+          "misses": 0,
+          "below10": 0
+        },
+        "oracle_skin": {
+          "iou": 0.7778784643902533,
+          "misses": 0,
+          "below10": 0
+        },
+        "skin": {
+          "iou": 0.7478625601120786,
+          "misses": 0,
+          "below10": 0
+        },
+        "static_mix": {
+          "iou": 0.60854892414471,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.7787523838839688,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    }
+  }
+}

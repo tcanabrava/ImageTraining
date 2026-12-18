@@ -39,6 +39,12 @@ Additional marks constrain the search. The editor interpolates marked
 rotations around the attachment point. Once reviewed, the track works
 for other hats on the same animation and facing.
 
+The optional [pixel-art helmet tracker](scripts/project_garment.py)
+uses an aligned standing helmet as its reference. It searches for the
+top band of the body in the target frame, matching color and opacity
+and favoring small displacements. It translates the original drawing
+by whole pixels.
+
 ### Boots and shoes
 
 During a walk, one foot can lift while the other stays planted. We have
@@ -73,6 +79,15 @@ The direct model predicts color and opacity together. The reference
 transfer model predicts opacity and learns which visible reference pixels
 should contribute color to each output pixel. The centered footwear model
 uses this same color transfer technique.
+
+The optional [projected skeleton](docs/EQUIPMENT_FOLLOWUP.md) takes
+16 normalized joint positions on the neutral body. It fits their
+movement against the target outline in both directions. Each clothing
+pixel follows nearby bones, with boots tied to shins and feet, pants
+to hips and legs, jackets to the torso and arms, and hats to the head.
+The projector samples the reference garment at the corresponding
+source coordinates. With `--learned` it averages that layer with
+the aligned model prediction in premultiplied RGBA.
 
 ### Shields and multi-part armor
 
@@ -242,6 +257,11 @@ and halfway toward reflected ones. `guarded` uses that same gap rule
 and weight with the regularized path. The original, unpenalized choice
 sets the weight even if regularization changes the winning family.
 Each option changes only wrist roll and recomputes the palm guides.
+
+`acceleration` adds a cost on changes in wrist velocity over the
+fitted wave. `selective` keeps the jerk fit when all gaps are short.
+Otherwise it tries the acceleration fit only when both candidate
+families fit within 2° and uses the original blend elsewhere.
 
 ### Optional solid sword and axe projection
 

@@ -21,6 +21,7 @@ FILES = (
     "scripts/skeleton_edges.cpp",
     "hpc/environment.sh",
     "hpc/triposr.sbatch",
+    "hpc/triposr-cpu.sbatch",
     "hpc/prepare-triposr.sh",
 )
 
@@ -126,7 +127,7 @@ def reconstruct(model, art, neutral, path):
 
     box = art.getchannel("A").point(lambda x: 255 if x >= 128 else 0).getbbox()
     with torch.inference_mode():
-        codes = model([condition(art, box)], device="cuda")
+        codes = model([condition(art, box)], device=str(next(model.parameters()).device))
         try:
             mesh = model.extract_mesh(codes, has_vertex_color=False, resolution=256)[0]
         except ValueError as exc:
@@ -149,19 +150,19 @@ def reconstruct(model, art, neutral, path):
     }
 
 
-def load_model():
+def load_model(device):
     import torch
     from omegaconf import OmegaConf
     from tsr.system import TSR
 
-    if not torch.cuda.is_available():
+    if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("Run on an allocated Iris GPU")
     cfg = OmegaConf.load("model/config.yaml")
     OmegaConf.resolve(cfg)
     model = TSR(cfg)
     model.load_state_dict(torch.load("model/model.ckpt", map_location="cpu", weights_only=True))
     model.renderer.set_chunk_size(8192)
-    model.eval().to("cuda")
+    model.eval().to(device)
     return model
 
 
@@ -196,15 +197,17 @@ def evaluate(model, data, output):
     return dict(metric="full mask IoU at true rig poses", missing=missing, means=means, rows=rows)
 
 
-def run():
+def run(device):
     import torch
 
-    output = Path("results")
+    output = Path("results" if device == "cuda" else "results-cpu")
     data = json.loads(Path("pilot.json").read_text())
-    model = load_model()
+    model = load_model(device)
     output.mkdir()
     report = evaluate(model, data, output)
-    report.update(gpu=torch.cuda.get_device_name(), peak_bytes=torch.cuda.max_memory_allocated())
+    report["device"] = device
+    if device == "cuda":
+        report.update(gpu=torch.cuda.get_device_name(), peak_bytes=torch.cuda.max_memory_allocated())
     (output / "scores.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(report["means"])
 
@@ -212,8 +215,9 @@ def run():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("pack", "score"))
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     args = parser.parse_args()
     if args.action == "pack":
         pack(sys.stdout.buffer)
     else:
-        run()
+        run(args.device)

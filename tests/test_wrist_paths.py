@@ -187,3 +187,25 @@ def test_matching_requires_identical_prefix_and_later_difference(paths):
     for k in ("jerk", "paths", "blend"):
         assert clips[a]["guides"][k] == [0] * 15
         assert clips[a]["guides"]["swapped_" + k] == [0] * 8 + [1] * 2 + [0] * 5
+
+
+def test_acceleration_penalty_and_eligibility(paths):
+    from wrist_consensus import regularized_path
+    from wrist_dynamics import acceleration_path, estimates
+
+    t = np.arange(-7, 8)
+    q = np.zeros((15, 10))
+    q[:, 0] = 0.1 * np.abs(t)
+    info = 150 * (abs(t) > 2)
+    q[:, 3] = np.where(info, 0.12 + 0.21 * np.sin(2 * np.pi * abs(t) / 14), 0)
+    original = q.copy()
+    baseline = regularized_path(q, info, 7)
+    np.testing.assert_allclose(acceleration_path(q, info, 7, strength=0), baseline)
+    penalized = acceleration_path(q, info, 7)
+    assert np.mean(np.diff(penalized, n=2) ** 2) <= np.mean(np.diff(baseline, n=2) ** 2)
+    for result in estimates(q, info).values():
+        np.testing.assert_array_equal(result[info > 0], original[info > 0])
+        np.testing.assert_array_equal(np.delete(result, 3, axis=1), np.delete(original, 3, axis=1))
+    for result in estimates(q, np.ones(len(q)) * 200).values():
+        np.testing.assert_array_equal(result, original)
+    np.testing.assert_array_equal(q, original)

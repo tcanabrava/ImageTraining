@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from skeleton_fit import Rig, Surface
 from wrist_consensus import variants
+from wrist_dynamics import estimates as dynamics
 from wrist_paths import blend, propose
 
 
@@ -38,6 +39,8 @@ def refine(clip, surface):
     estimates = clip["estimates"].copy()
     paths = dict(paths=selected, blend=mixed, reverse_only=reverse)
     paths.update(variants(q, info, choices))
+    extra = dynamics(q, info)
+    paths.update({key: extra[key] for key in ("acceleration", "selective")})
     for name, value in paths.items():
         estimates[name] = dict(angles=value.tolist(), guides=rig.guide(value).tolist(), decision=decision)
     return clip | {"estimates": estimates}

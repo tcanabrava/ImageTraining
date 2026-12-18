@@ -37,12 +37,38 @@ printf '%s' "$dino" > "$hub/refs/main"
 fetch "https://huggingface.co/facebook/dino-vitb16/resolve/$dino/config.json" "$hub/snapshots/$dino/config.json"
 fetch "https://huggingface.co/stabilityai/TripoSR/resolve/$weights/config.yaml" model/config.yaml
 # Iris 2023b supplies Python 3.11, PyTorch, NumPy, SciPy, Pillow and common Python dependencies.
-python3 -m pip download --dest wheels --no-deps --only-binary=:all: \
-    --python-version 3.11 --implementation cp --abi cp311 --platform manylinux2014_x86_64 \
+# The login host has Python 3.6 and a pip too old to resolve cp311 wheels.
+# Fetch release files without importing or installing them on the login host.
+python3 - \
     PyMCubes==0.1.6 transformers==4.35.0 tokenizers==0.14.1 safetensors==0.4.5 regex==2024.11.6 \
     huggingface-hub==0.17.3 omegaconf==2.3.0 trimesh==4.0.5 imageio==2.34.2 einops==0.7.0 \
-    fsspec==2023.10.0 filelock==3.13.1 tqdm==4.66.5
-fetch https://files.pythonhosted.org/packages/source/a/antlr4-python3-runtime/antlr4-python3-runtime-4.9.3.tar.gz wheels/antlr4-python3-runtime-4.9.3.tar.gz
+    fsspec==2023.10.0 filelock==3.13.1 tqdm==4.66.5 antlr4-python3-runtime==4.9.3 <<'PY'
+import hashlib, json, subprocess, sys
+from pathlib import Path
+
+def fetch(url):
+    return subprocess.check_output(["curl", "-fsSL", "--proto", "=https", "--retry", "3", url])
+
+for spec in sys.argv[1:]:
+    name, version = spec.split("==")
+    release = json.loads(fetch("https://pypi.org/pypi/{}/{}/json".format(name, version)))
+    def compatible(file):
+        if name == "antlr4-python3-runtime":
+            return file.endswith(".tar.gz")
+        return file.endswith("py3-none-any.whl") or (
+            "-cp311-cp311-manylinux" in file and file.endswith("_x86_64.whl")
+        )
+    matches = [r for r in release["urls"] if compatible(r["filename"])]
+    if len(matches) != 1:
+        raise RuntimeError((spec, [r["filename"] for r in matches]))
+    row = matches[0]
+    path = Path("wheels") / Path(row["filename"]).name
+    data = fetch(row["url"])
+    if hashlib.sha256(data).hexdigest() != row["digests"]["sha256"]:
+        raise ValueError(spec)
+    path.write_bytes(data)
+    print(path, flush=True)
+PY
 if [[ ! -f model/model.ckpt ]]; then
     fetch "https://huggingface.co/stabilityai/TripoSR/resolve/$weights/model.ckpt" model/model.ckpt.part
     echo '429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee  model/model.ckpt.part' | sha256sum -c -

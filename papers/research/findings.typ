@@ -9,17 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-18 with the regularized wrist fit.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-18 with garment, mesh and wrist tests.]
 ]
 
 = Summary
 
-*Latest result.* Penalizing large wrist swings raised visible IoU
-from 84.57% to 85.94% on eight new synthetic clips. One oblique
-reversal accounted for 90% of the gain. On 264 earlier
-ambiguous layers it fell from 61.07% to 60.86%. Two curves with almost
-equal errors on visible frames predicted opposite wrist rotations
-inside one gap. See @wrist-consensus for the failure analysis.
+*Latest result.* Combining an estimated 2D skeleton with the garment
+model raised visible IoU from 79.17% to 80.57% on 288 synthetic layers.
+We also tested helmet tracking on public sprite sets, reconstructed
+six weapons on Iris and measured wrist acceleration penalties.
+See @equipment-followup for the controls and limitations.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2306,6 +2305,58 @@ observation in a reflected wave improved overlap at the turn from
 54.94% to 70.79%, yet the mean over the seven weak frames fell from
 60.49% to 55.97%. This is a diagnostic on a selected failure.
 See `docs/WRIST_CONSENSUS.md` for the individual controls.
+
+#pagebreak(weak: true)
+
+== Which equipment benefits from geometry? <equipment-followup>
+
+*Garments.* We supplied 16 projected landmarks on the neutral body
+and estimated their motion by matching the body outlines in both
+directions. Nearby bones carry each garment pixel. The combined
+method averages the warped reference and the existing image-only
+U-Net output in premultiplied RGBA. The new input is a marked
+reference. No target joints enter the fit.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Visible IoU], [Copy], [Skeleton], [U-Net], [Combined],
+  [Boots], [53.00%], [69.77%], [73.63%], [75.87%],
+  [Hats], [49.26%], [74.35%], [73.13%], [75.03%],
+  [Jackets], [68.59%], [77.96%], [81.95%], [82.44%],
+  [Pants], [79.45%], [87.63%], [87.95%], [88.92%],
+  [All 288 layers], [62.57%], [77.43%], [79.17%], [80.57%],
+  [New body and designs, 48 layers], [63.88%], [77.08%], [78.05%], [79.45%],
+)
+
+The expanded clothing replay uses two bodies, two cameras and six
+poses. The last row uses the U-Net training split. Relative to the
+U-Net alone, the combination gained on 199 layers and lost on 89.
+Boundary F1 rose from 55.95% to 59.93%. Replacing the fitted garment
+with the static reference in the same average scored 67.25% IoU.
+Supplying true target joints to the warp raised boot overlap from
+69.77% to 78.08%. Foot placement remains a useful research target.
+
+*Pixel-art helmets.* Integer translation by matching the top of the
+body reached 100% IoU on 84 LPC walk layers. Static copying already
+scored 94.03%. On 72 Mana World layers across four actions, copying
+scored 73.75%, matching alpha 76.05% and matching color and alpha
+82.99%. We added color after seeing the alpha results. These repeated
+drawings assess placement with an aligned reference for each facing.
+
+*Reconstruction on Iris.* TripoSR produced all six meshes. At the same
+true weapon poses over 180 layers, full mask IoU was 13.30% for the
+initial registration, 20.57% with face alignment and 92.97% for the
+parametric model. None of 24 axis rotations improved neutral overlap.
+Removing palm-normal thickness while preserving the original projection
+raised moving IoU to 57.24%. The original and flat versions both scored
+86.15% on the reference. The reference alone concealed the depth error.
+
+*Wrist acceleration.* Penalizing second differences of the fitted wave
+raised IoU on the seven-frame hook failure from 30.53% to 56.83% but
+lowered it on the 264 ambiguous layers from 60.86% to 58.60%. On 360
+new layers, jerk reached 77.39%, the prior blend 76.12%, acceleration
+76.11% and a selective update 76.07%. We retained the original options.
+See `docs/EQUIPMENT_FOLLOWUP.md` for the protocols and reports.
 
 #pagebreak(weak: true)
 

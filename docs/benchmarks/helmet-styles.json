@@ -1,0 +1,197 @@
+{
+  "lpc": {
+    "all": {
+      "layers": 84,
+      "scores": {
+        "color": {
+          "iou": 1.0,
+          "misses": 0,
+          "below10": 0
+        },
+        "copy": {
+          "iou": 0.9402582100015124,
+          "misses": 0,
+          "below10": 0
+        },
+        "patch": {
+          "iou": 1.0,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "changed": {
+      "layers": 48,
+      "scores": {
+        "color": {
+          "iou": 1.0,
+          "misses": 0,
+          "below10": 0
+        },
+        "copy": {
+          "iou": 0.8954518675026467,
+          "misses": 0,
+          "below10": 0
+        },
+        "patch": {
+          "iou": 1.0,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "actions": {
+      "walk": {
+        "layers": 84,
+        "scores": {
+          "color": {
+            "iou": 1.0,
+            "misses": 0,
+            "below10": 0
+          },
+          "copy": {
+            "iou": 0.9402582100015124,
+            "misses": 0,
+            "below10": 0
+          },
+          "patch": {
+            "iou": 1.0,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      }
+    }
+  },
+  "mana": {
+    "all": {
+      "layers": 72,
+      "scores": {
+        "color": {
+          "iou": 0.8299297210097711,
+          "misses": 0,
+          "below10": 0
+        },
+        "copy": {
+          "iou": 0.7375095635725584,
+          "misses": 0,
+          "below10": 0
+        },
+        "patch": {
+          "iou": 0.7604797024124933,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "changed": {
+      "layers": 58,
+      "scores": {
+        "color": {
+          "iou": 0.8015557591439756,
+          "misses": 0,
+          "below10": 0
+        },
+        "copy": {
+          "iou": 0.6741498030555897,
+          "misses": 0,
+          "below10": 0
+        },
+        "patch": {
+          "iou": 0.7417628034079674,
+          "misses": 0,
+          "below10": 0
+        }
+      }
+    },
+    "actions": {
+      "attack": {
+        "layers": 16,
+        "scores": {
+          "color": {
+            "iou": 0.7503774815610302,
+            "misses": 0,
+            "below10": 0
+          },
+          "copy": {
+            "iou": 0.6731212330152904,
+            "misses": 0,
+            "below10": 0
+          },
+          "patch": {
+            "iou": 0.7323351289295696,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "attack_chop": {
+        "layers": 16,
+        "scores": {
+          "color": {
+            "iou": 0.7418223964091041,
+            "misses": 0,
+            "below10": 0
+          },
+          "copy": {
+            "iou": 0.6375502836824379,
+            "misses": 0,
+            "below10": 0
+          },
+          "patch": {
+            "iou": 0.6800842865609759,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "attack_spear": {
+        "layers": 16,
+        "scores": {
+          "color": {
+            "iou": 0.8114176901032476,
+            "misses": 0,
+            "below10": 0
+          },
+          "copy": {
+            "iou": 0.598419359000193,
+            "misses": 0,
+            "below10": 0
+          },
+          "patch": {
+            "iou": 0.7339535445688892,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      },
+      "walk": {
+        "layers": 24,
+        "scores": {
+          "color": {
+            "iou": 0.9540441176470589,
+            "misses": 0,
+            "below10": 0
+          },
+          "copy": {
+            "iou": 0.9398014402523942,
+            "misses": 0,
+            "below10": 0
+          },
+          "patch": {
+            "iou": 0.8505238005311901,
+            "misses": 0,
+            "below10": 0
+          }
+        }
+      }
+    }
+  },
+  "hashes": {
+    "graphics/sprites/model/male.xml": "2afed8dc814310c2b7aef165e32700d5dcfe9c0fcc785ad5ff352346db350669",
+    "graphics/sprites/model/neutral.xml": "e57767ee62f54a8ef62402ceae72ff15786185bc8f15693b123e3401e6bdae80",
+    "graphics/sprites/model/male.png": "d64064fd96c12121533320c0d2df373cec78b7546deb816ccb2454a2c0bd64b4",
+    "graphics/sprites/equipment/head/desert-helmet.xml": "4372cfa96975b0bb34a3a7bd7f3bc673ea196ecfce4da7d0eb3e594236252d28",
+    "graphics/sprites/equipment/head/desert-helmet.png": "b6c39c17258e8d32dca7abacf0632947da521617a9876996716eae19eee5f68f"
+  }
+}
