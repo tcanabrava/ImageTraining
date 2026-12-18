@@ -7,6 +7,10 @@ starting order, and correcting just the ankles can stretch a boot across
 the gap. We tested the ankle estimates, the pixel motion and the choice
 of when to trust the image model separately.
 
+The [next experiment](LEG_TRACK.md) fits two articulated 3D legs,
+compares independent fits with tracking and tests how to separate
+boots that overlap in the reference.
+
 ## Which joints matter?
 
 On the [original 72 layers](benchmarks/boot-fit.json), the

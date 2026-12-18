@@ -60,6 +60,15 @@ three ways to handle footwear, depending on the reference.
   reverses the ankles' horizontal order or brings them within a quarter
   of their original horizontal separation, it uses the aligned U-Net
   layer. Otherwise it uses the corrected projection alone.
+  For a fixed camera and stationary hips, the optional
+  [3D leg fitter](docs/LEG_TRACK.md) estimates the view from the neutral
+  landmarks and projects a generic MakeHuman leg at different bends.
+  It scores the combined outline of both legs against the bare body,
+  allowing the ankles to exchange sides. In `--mode tracked`, it also
+  uses later frames to penalize abrupt changes in angular velocity.
+  For a matching pair of boots, `--overlap` lets both legs use a pixel
+  when the corresponding spot on the other boot is visible. Near a
+  side view, it rotates the shin and foot separately around the ankle.
 - **A centered reference** uses a [footwear checkpoint](src/equipment_fitter/canonical.py).
   We center the visible artwork on the training-sized canvas. With the
   `feet` setting, the model can place pixels only in the lower third of

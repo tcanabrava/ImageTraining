@@ -65,6 +65,8 @@ The [garment, mesh and wrist experiments](docs/EQUIPMENT_FOLLOWUP.md) combine a 
 
 The [boot study](docs/BOOT_FIT.md) corrects ankle positions and moves each boot separately. Switching to the image model for likely crossings raised visible IoU from 43.40% to 57.86% on 72 synthetic layers. It fell from 59.49% to 57.85% on 192 layers with different camera angles. The switch remains optional.
 
+The [3D leg fitter](docs/LEG_TRACK.md) follows the feet through crossings and reuses overlapping reference pixels. On a new 240-layer lifting test, visible IoU rose from 71.49% with the old blend to 79.45%. On a separate walk, looking ahead reduced mean ankle error from 1.41 to 0.35 pixels. The fitter assumes stationary hips and a fixed camera.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

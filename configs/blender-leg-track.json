@@ -1,0 +1,27 @@
+{
+  "bodies": {
+    "lean": {"height":0.55,"weight":0.31,"muscle":0.48,"gender":0.56},
+    "broad": {"height":0.46,"weight":0.72,"muscle":0.62,"gender":0.43}
+  },
+  "views": {
+    "left-42":[-2.68,-2.97,1.24],
+    "right-42":[2.68,-2.97,1.24],
+    "left-84":[-3.98,-0.42,1.24],
+    "right-84":[3.98,-0.42,1.24]
+  },
+  "angles": {
+    "step-00":[26,-22,-9,-18,6,-6],
+    "step-01":[21,-19,-14,-27,4,-10],
+    "step-02":[14,-10,-15,-40,1,-9],
+    "step-03":[6,1,-13,-48,-2,-4],
+    "step-04":[-4,14,-8,-43,-5,2],
+    "step-05":[-14,23,-6,-26,-9,7],
+    "step-06":[-20,28,-14,-12,-12,9],
+    "step-07":[-18,24,-29,-10,-7,7],
+    "step-08":[-10,15,-42,-14,-4,4],
+    "step-09":[2,4,-51,-13,1,1],
+    "step-10":[15,-6,-39,-9,6,-3],
+    "step-11":[24,-16,-21,-6,9,-7]
+  },
+  "protocol":"Freeze code before scoring. Compare the same 3D hypotheses with zero and 0.001 angular acceleration penalty, both projected using the existing independent boot warp. Include original blend, corrected 2D, U-Net, previous switch and a no-crossing control. Primary temporal comparison is tracked minus independent 3D. Report per-leg errors and errors of frame differences, mask IoU, appearance and losses. Score all frames in insertion order, no wrap. Each clip has a fixed view and stationary hips."
+}

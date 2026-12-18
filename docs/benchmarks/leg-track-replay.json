@@ -1,0 +1,2634 @@
+{
+  "layers": 192,
+  "scores": {
+    "corrected": {
+      "iou": 0.5754637879709376,
+      "misses": 0,
+      "below10": 0
+    },
+    "independent_overlap": {
+      "iou": 0.7808694317247596,
+      "misses": 0,
+      "below10": 0
+    },
+    "mixed": {
+      "iou": 0.5948559239657935,
+      "misses": 0,
+      "below10": 0
+    },
+    "ordered": {
+      "iou": 0.6889120966145902,
+      "misses": 0,
+      "below10": 0
+    },
+    "overlap": {
+      "iou": 0.7784317048046572,
+      "misses": 0,
+      "below10": 0
+    },
+    "route": {
+      "iou": 0.5784834117146687,
+      "misses": 0,
+      "below10": 0
+    },
+    "shared": {
+      "iou": 0.7588187129725349,
+      "misses": 0,
+      "below10": 0
+    },
+    "single": {
+      "iou": 0.7430312423059077,
+      "misses": 0,
+      "below10": 0
+    },
+    "tracked": {
+      "iou": 0.7420211069102984,
+      "misses": 0,
+      "below10": 0
+    },
+    "unet": {
+      "iou": 0.5271135425376083,
+      "misses": 0,
+      "below10": 0
+    }
+  },
+  "single_vs_ordered": {
+    "better": 41,
+    "worse": 1,
+    "worst": -0.015140538974210416,
+    "case": "compact/left-70/walk-c/boots-ankle"
+  },
+  "single_vs_corrected": {
+    "better": 187,
+    "worse": 5,
+    "worst": -0.05538626035819305,
+    "case": "long/left-20/walk-b/boots-ankle"
+  },
+  "single_vs_mixed": {
+    "better": 186,
+    "worse": 6,
+    "worst": -0.02601404814125874,
+    "case": "compact/left-70/walk-h/boots-mid"
+  },
+  "single_vs_route": {
+    "better": 187,
+    "worse": 5,
+    "worst": -0.05538626035819305,
+    "case": "long/left-20/walk-b/boots-ankle"
+  },
+  "tracked_vs_single": {
+    "better": 14,
+    "worse": 17,
+    "worst": -0.06033729758785189,
+    "case": "compact/right-20/walk-g/boots-ankle"
+  },
+  "tracked_vs_mixed": {
+    "better": 186,
+    "worse": 6,
+    "worst": -0.029871813337174036,
+    "case": "long/right-20/walk-f/boots-tall"
+  },
+  "overlap_vs_tracked": {
+    "better": 94,
+    "worse": 2,
+    "worst": -0.08245219347581556,
+    "case": "long/right-70/walk-d/boots-ankle"
+  },
+  "overlap_vs_shared": {
+    "better": 84,
+    "worse": 12,
+    "worst": -0.03858725982619793,
+    "case": "compact/right-70/walk-d/boots-ankle"
+  },
+  "overlap_vs_independent_overlap": {
+    "better": 12,
+    "worse": 21,
+    "worst": -0.07851879663960204,
+    "case": "compact/right-70/walk-a/boots-ankle"
+  },
+  "overlap_vs_mixed": {
+    "better": 189,
+    "worse": 3,
+    "worst": -0.029871813337174036,
+    "case": "long/right-20/walk-f/boots-tall"
+  },
+  "independent_overlap_vs_single": {
+    "better": 94,
+    "worse": 2,
+    "worst": -0.08245219347581556,
+    "case": "long/right-70/walk-d/boots-ankle"
+  },
+  "appearance": {
+    "mixed": {
+      "boundary_f1": 0.4312999457142484,
+      "premult_mae": 0.33370171933697174
+    },
+    "single": {
+      "boundary_f1": 0.6359578841094943,
+      "premult_mae": 0.1735420642039706
+    },
+    "tracked": {
+      "boundary_f1": 0.6349435805825293,
+      "premult_mae": 0.17300940609731233
+    },
+    "overlap": {
+      "boundary_f1": 0.6833299345166003,
+      "premult_mae": 0.17264302589783062
+    }
+  },
+  "frames": 64,
+  "predictions": "336f20d546185d799959957c45349d1fc05df5d220f0847a7238936d147b37db",
+  "joints": {
+    "ordered": {
+      "true_crossed": 14,
+      "missed": 14,
+      "false_alarm": 0,
+      "position": {
+        "knee": 0.9749871897499094,
+        "ankle": 2.5562379794932886,
+        "toe": 2.803481021225994
+      },
+      "velocity": {
+        "knee": 1.1868733828585811,
+        "ankle": 2.6329945939919077,
+        "toe": 2.94519085876302
+      },
+      "acceleration": {
+        "knee": 1.8332701155111841,
+        "ankle": 3.447462666697692,
+        "toe": 4.293512982916003
+      }
+    },
+    "single": {
+      "true_crossed": 14,
+      "missed": 0,
+      "false_alarm": 0,
+      "position": {
+        "knee": 0.2622230502735092,
+        "ankle": 0.336726256982748,
+        "toe": 0.4436584401973623
+      },
+      "velocity": {
+        "knee": 0.3449344084163234,
+        "ankle": 0.408380636779523,
+        "toe": 0.5666174939267233
+      },
+      "acceleration": {
+        "knee": 0.5362448923620972,
+        "ankle": 0.6752201842751054,
+        "toe": 1.0408209417904384
+      }
+    },
+    "tracked": {
+      "true_crossed": 14,
+      "missed": 0,
+      "false_alarm": 0,
+      "position": {
+        "knee": 0.26432810777011767,
+        "ankle": 0.33817387750630246,
+        "toe": 0.4675288638398968
+      },
+      "velocity": {
+        "knee": 0.3504062547367443,
+        "ankle": 0.4024588004828798,
+        "toe": 0.5680658886513125
+      },
+      "acceleration": {
+        "knee": 0.5620190281061689,
+        "ankle": 0.6671878797095645,
+        "toe": 0.9778027373499186
+      }
+    },
+    "corrected": {
+      "true_crossed": 14,
+      "missed": 14,
+      "false_alarm": 0,
+      "position": {
+        "knee": 1.5125570287542498,
+        "ankle": 3.6903448586823115,
+        "toe": 4.366740845835015
+      },
+      "velocity": {
+        "knee": 1.6135251523611274,
+        "ankle": 3.192999516291121,
+        "toe": 3.692052118000433
+      },
+      "acceleration": {
+        "knee": 2.3156000832863968,
+        "ankle": 3.841757667504469,
+        "toe": 4.76880804338369
+      }
+    },
+    "original": {
+      "true_crossed": 14,
+      "missed": 14,
+      "false_alarm": 0,
+      "position": {
+        "knee": 1.4552738184679255,
+        "ankle": 3.57707902848487,
+        "toe": 4.366740845835015
+      },
+      "velocity": {
+        "knee": 1.6694494915898292,
+        "ankle": 3.088706166750232,
+        "toe": 3.692052118000433
+      },
+      "acceleration": {
+        "knee": 2.3884759414475747,
+        "ankle": 3.5244552164404066,
+        "toe": 4.76880804338369
+      }
+    }
+  },
+  "style": {
+    "boots-ankle": {
+      "layers": 64,
+      "scores": {
+        "corrected": {
+          "iou": 0.5251799611134633,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7501585588796836,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.5492678557819001,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.6444284603012295,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7462822482238785,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.5307532458909505,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7269694293223552,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.721112751432455,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7184638966154455,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.47295659689479924,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 13,
+        "worse": 1,
+        "worst": -0.015140538974210416,
+        "case": "compact/left-70/walk-c/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 62,
+        "worse": 2,
+        "worst": -0.05538626035819305,
+        "case": "long/left-20/walk-b/boots-ankle"
+      },
+      "single_vs_mixed": {
+        "better": 62,
+        "worse": 2,
+        "worst": -0.02336853037908948,
+        "case": "compact/right-20/walk-d/boots-ankle"
+      },
+      "single_vs_route": {
+        "better": 62,
+        "worse": 2,
+        "worst": -0.05538626035819305,
+        "case": "long/left-20/walk-b/boots-ankle"
+      },
+      "tracked_vs_single": {
+        "better": 2,
+        "worse": 9,
+        "worst": -0.06033729758785189,
+        "case": "compact/right-20/walk-g/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 62,
+        "worse": 2,
+        "worst": -0.02336853037908948,
+        "case": "compact/right-20/walk-d/boots-ankle"
+      },
+      "overlap_vs_tracked": {
+        "better": 30,
+        "worse": 2,
+        "worst": -0.08245219347581556,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 27,
+        "worse": 5,
+        "worst": -0.03858725982619793,
+        "case": "compact/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 2,
+        "worse": 9,
+        "worst": -0.07851879663960204,
+        "case": "compact/right-70/walk-a/boots-ankle"
+      },
+      "overlap_vs_mixed": {
+        "better": 62,
+        "worse": 2,
+        "worst": -0.02336853037908948,
+        "case": "compact/right-20/walk-d/boots-ankle"
+      },
+      "independent_overlap_vs_single": {
+        "better": 30,
+        "worse": 2,
+        "worst": -0.08245219347581556,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.43277217621787956,
+          "premult_mae": 0.37555011133602556
+        },
+        "single": {
+          "boundary_f1": 0.6390800985919474,
+          "premult_mae": 0.17738025010109615
+        },
+        "tracked": {
+          "boundary_f1": 0.6353964431797076,
+          "premult_mae": 0.17684130068744358
+        },
+        "overlap": {
+          "boundary_f1": 0.6783460415693929,
+          "premult_mae": 0.1844197926936902
+        }
+      }
+    },
+    "boots-mid": {
+      "layers": 64,
+      "scores": {
+        "corrected": {
+          "iou": 0.6202956447724487,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.8002105810314365,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.6273565834040711,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.7254477904764952,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7981488089034673,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.6240085866819144,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7795826967952425,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7605703033109581,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7602262481438546,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5660799271564152,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 14,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-mid"
+      },
+      "single_vs_corrected": {
+        "better": 62,
+        "worse": 2,
+        "worst": -0.046979305740987964,
+        "case": "long/right-20/walk-f/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 61,
+        "worse": 3,
+        "worst": -0.02601404814125874,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "single_vs_route": {
+        "better": 62,
+        "worse": 2,
+        "worst": -0.046979305740987964,
+        "case": "long/right-20/walk-f/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 6,
+        "worse": 4,
+        "worst": -0.05273168364871417,
+        "case": "long/left-20/walk-g/boots-mid"
+      },
+      "tracked_vs_mixed": {
+        "better": 61,
+        "worse": 3,
+        "worst": -0.02601404814125874,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "overlap_vs_tracked": {
+        "better": 32,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-mid"
+      },
+      "overlap_vs_shared": {
+        "better": 28,
+        "worse": 4,
+        "worst": -0.02173320244328103,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 5,
+        "worse": 6,
+        "worst": -0.05273168364871417,
+        "case": "long/left-20/walk-g/boots-mid"
+      },
+      "overlap_vs_mixed": {
+        "better": 64,
+        "worse": 0,
+        "worst": 0.01404853128991057,
+        "case": "compact/right-20/walk-f/boots-mid"
+      },
+      "independent_overlap_vs_single": {
+        "better": 32,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-mid"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.43063953453690085,
+          "premult_mae": 0.295168674164723
+        },
+        "single": {
+          "boundary_f1": 0.6206653723767275,
+          "premult_mae": 0.16773595121665974
+        },
+        "tracked": {
+          "boundary_f1": 0.620695052473051,
+          "premult_mae": 0.16719443842688317
+        },
+        "overlap": {
+          "boundary_f1": 0.6684446397804922,
+          "premult_mae": 0.1647580831231879
+        }
+      }
+    },
+    "boots-tall": {
+      "layers": 64,
+      "scores": {
+        "corrected": {
+          "iou": 0.5809157580269007,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7922391552631587,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.6079433327114093,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.6968600390660458,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7908640572866258,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.5806884025711412,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7699040128000069,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7474106721743097,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7473731759715951,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5423041035616104,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 14,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-tall"
+      },
+      "single_vs_corrected": {
+        "better": 63,
+        "worse": 1,
+        "worst": -0.017845742255191088,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "single_vs_mixed": {
+        "better": 63,
+        "worse": 1,
+        "worst": -0.017964595323085808,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "single_vs_route": {
+        "better": 63,
+        "worse": 1,
+        "worst": -0.017845742255191088,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "tracked_vs_single": {
+        "better": 6,
+        "worse": 4,
+        "worst": -0.05336067441330594,
+        "case": "compact/left-20/walk-d/boots-tall"
+      },
+      "tracked_vs_mixed": {
+        "better": 63,
+        "worse": 1,
+        "worst": -0.029871813337174036,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "overlap_vs_tracked": {
+        "better": 32,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-tall"
+      },
+      "overlap_vs_shared": {
+        "better": 29,
+        "worse": 3,
+        "worst": -0.0246079464451745,
+        "case": "compact/right-70/walk-d/boots-tall"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 5,
+        "worse": 6,
+        "worst": -0.05336067441330594,
+        "case": "compact/left-20/walk-d/boots-tall"
+      },
+      "overlap_vs_mixed": {
+        "better": 63,
+        "worse": 1,
+        "worst": -0.029871813337174036,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "independent_overlap_vs_single": {
+        "better": 32,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-tall"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.43048812638796474,
+          "premult_mae": 0.3303863725101666
+        },
+        "single": {
+          "boundary_f1": 0.6481281813598078,
+          "premult_mae": 0.1755099912941559
+        },
+        "tracked": {
+          "boundary_f1": 0.6487392460948296,
+          "premult_mae": 0.1749924791776103
+        },
+        "overlap": {
+          "boundary_f1": 0.703199122199916,
+          "premult_mae": 0.16875120187661374
+        }
+      }
+    }
+  },
+  "view": {
+    "left-20": {
+      "layers": 48,
+      "scores": {
+        "corrected": {
+          "iou": 0.698826393860718,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.789743572732894,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.650696308512593,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.789743572732894,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7858028451746222,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.698826393860718,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7858028451746222,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.789743572732894,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7858028451746222,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.4642377044941223,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 45,
+        "worse": 3,
+        "worst": -0.05538626035819305,
+        "case": "long/left-20/walk-b/boots-ankle"
+      },
+      "single_vs_mixed": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.05222764227642285,
+        "case": "compact/left-20/walk-g/boots-ankle"
+      },
+      "single_vs_route": {
+        "better": 45,
+        "worse": 3,
+        "worst": -0.05538626035819305,
+        "case": "long/left-20/walk-b/boots-ankle"
+      },
+      "tracked_vs_single": {
+        "better": 7,
+        "worse": 8,
+        "worst": -0.05336067441330594,
+        "case": "compact/left-20/walk-d/boots-tall"
+      },
+      "tracked_vs_mixed": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.04109589041095896,
+        "case": "long/left-20/walk-g/boots-ankle"
+      },
+      "overlap_vs_tracked": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 7,
+        "worse": 8,
+        "worst": -0.05336067441330594,
+        "case": "compact/left-20/walk-d/boots-tall"
+      },
+      "overlap_vs_mixed": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.04109589041095896,
+        "case": "long/left-20/walk-g/boots-ankle"
+      },
+      "independent_overlap_vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.4579362148961281,
+          "premult_mae": 0.2780501647541655
+        },
+        "single": {
+          "boundary_f1": 0.6798404089284751,
+          "premult_mae": 0.18091697281224042
+        },
+        "tracked": {
+          "boundary_f1": 0.6746266550015538,
+          "premult_mae": 0.18201334941269307
+        },
+        "overlap": {
+          "boundary_f1": 0.6746266550015538,
+          "premult_mae": 0.18201334941269307
+        }
+      }
+    },
+    "left-70": {
+      "layers": 48,
+      "scores": {
+        "corrected": {
+          "iou": 0.4822217229964784,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7725629663966259,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.5104518228833683,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.588555569907346,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7711360725096403,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.4943002179714031,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7316619447597321,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7039044701883728,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7043202515104419,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.49153683487571825,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.015140538974210416,
+        "case": "compact/left-70/walk-c/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.04068307383224512,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 46,
+        "worse": 2,
+        "worst": -0.02601404814125874,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "single_vs_route": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.00219780219780219,
+        "case": "compact/left-70/walk-c/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 2,
+        "worse": 2,
+        "worst": -0.014861995753715496,
+        "case": "long/left-70/walk-d/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 46,
+        "worse": 2,
+        "worst": -0.02601404814125874,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "overlap_vs_tracked": {
+        "better": 47,
+        "worse": 1,
+        "worst": -0.02401526203568627,
+        "case": "long/left-70/walk-c/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 42,
+        "worse": 6,
+        "worst": -0.03202146690518781,
+        "case": "long/left-70/walk-h/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 2,
+        "worse": 4,
+        "worst": -0.05069866024701697,
+        "case": "long/left-70/walk-d/boots-mid"
+      },
+      "overlap_vs_mixed": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.025204918032786905,
+        "case": "compact/left-70/walk-b/boots-mid"
+      },
+      "independent_overlap_vs_single": {
+        "better": 47,
+        "worse": 1,
+        "worst": -0.02401526203568627,
+        "case": "long/left-70/walk-c/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.3405639597175283,
+          "premult_mae": 0.4073430573260126
+        },
+        "single": {
+          "boundary_f1": 0.5937104798925787,
+          "premult_mae": 0.1697826640159793
+        },
+        "tracked": {
+          "boundary_f1": 0.5949929592506872,
+          "premult_mae": 0.16910499540470414
+        },
+        "overlap": {
+          "boundary_f1": 0.6880467687049064,
+          "premult_mae": 0.16945616864202026
+        }
+      }
+    },
+    "right-20": {
+      "layers": 48,
+      "scores": {
+        "corrected": {
+          "iou": 0.6514959923093305,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7745983451870218,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.6826131771571229,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.7745983451870218,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7738243461457961,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.6514959923093305,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7738243461457961,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7745983451870218,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7738243461457961,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5600350000016872,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-20/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 46,
+        "worse": 2,
+        "worst": -0.046979305740987964,
+        "case": "long/right-20/walk-f/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 45,
+        "worse": 3,
+        "worst": -0.02336853037908948,
+        "case": "compact/right-20/walk-d/boots-ankle"
+      },
+      "single_vs_route": {
+        "better": 46,
+        "worse": 2,
+        "worst": -0.046979305740987964,
+        "case": "long/right-20/walk-f/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 3,
+        "worse": 6,
+        "worst": -0.06033729758785189,
+        "case": "compact/right-20/walk-g/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 45,
+        "worse": 3,
+        "worst": -0.029871813337174036,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "overlap_vs_tracked": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 3,
+        "worse": 6,
+        "worst": -0.06033729758785189,
+        "case": "compact/right-20/walk-g/boots-ankle"
+      },
+      "overlap_vs_mixed": {
+        "better": 45,
+        "worse": 3,
+        "worst": -0.029871813337174036,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "independent_overlap_vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-20/walk-a/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.5199679962395788,
+          "premult_mae": 0.26202031610674686
+        },
+        "single": {
+          "boundary_f1": 0.6688700762427872,
+          "premult_mae": 0.17771378198042323
+        },
+        "tracked": {
+          "boundary_f1": 0.6682282251452124,
+          "premult_mae": 0.17555399119664225
+        },
+        "overlap": {
+          "boundary_f1": 0.6682282251452124,
+          "premult_mae": 0.17555399119664225
+        }
+      }
+    },
+    "right-70": {
+      "layers": 48,
+      "scores": {
+        "corrected": {
+          "iou": 0.4693110427172232,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7865728425824968,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.5356623873100899,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.6027508986310989,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7829635553885702,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.4693110427172232,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7439857158099891,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.703878581115342,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7041369848103336,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5926446307789055,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 18,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-70/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.011336032388663986,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 47,
+        "worse": 1,
+        "worst": -0.0055582882439744186,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "single_vs_route": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.011336032388663986,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 2,
+        "worse": 1,
+        "worst": -0.0023926812104152484,
+        "case": "compact/right-70/walk-a/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 47,
+        "worse": 1,
+        "worst": -0.0055582882439744186,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "overlap_vs_tracked": {
+        "better": 47,
+        "worse": 1,
+        "worst": -0.08245219347581556,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 42,
+        "worse": 6,
+        "worst": -0.03858725982619793,
+        "case": "compact/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 0,
+        "worse": 3,
+        "worst": -0.07851879663960204,
+        "case": "compact/right-70/walk-a/boots-ankle"
+      },
+      "overlap_vs_mixed": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.06798245614035081,
+        "case": "compact/right-70/walk-g/boots-ankle"
+      },
+      "independent_overlap_vs_single": {
+        "better": 47,
+        "worse": 1,
+        "worst": -0.08245219347581556,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.4067316120037583,
+          "premult_mae": 0.38739333916096186
+        },
+        "single": {
+          "boundary_f1": 0.6014105713741357,
+          "premult_mae": 0.16575483800723936
+        },
+        "tracked": {
+          "boundary_f1": 0.6019264829326639,
+          "premult_mae": 0.16536528837520995
+        },
+        "overlap": {
+          "boundary_f1": 0.7024180892147286,
+          "premult_mae": 0.1635485943399669
+        }
+      }
+    }
+  },
+  "body": {
+    "compact": {
+      "layers": 96,
+      "scores": {
+        "corrected": {
+          "iou": 0.5843928352769648,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7856001505184607,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.6096492092784674,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.7069157361123863,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7821029808438621,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.5881561501912813,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7648025662451827,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7500265758281057,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7483662122152483,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5455420670115664,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 20,
+        "worse": 1,
+        "worst": -0.015140538974210416,
+        "case": "compact/left-70/walk-c/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 96,
+        "worse": 0,
+        "worst": 0.011336032388663986,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 92,
+        "worse": 4,
+        "worst": -0.02601404814125874,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "single_vs_route": {
+        "better": 96,
+        "worse": 0,
+        "worst": 0.00219780219780219,
+        "case": "compact/left-70/walk-c/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 5,
+        "worse": 8,
+        "worst": -0.06033729758785189,
+        "case": "compact/right-20/walk-g/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 92,
+        "worse": 4,
+        "worst": -0.02601404814125874,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "overlap_vs_tracked": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 44,
+        "worse": 4,
+        "worst": -0.03858725982619793,
+        "case": "compact/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 5,
+        "worse": 10,
+        "worst": -0.07851879663960204,
+        "case": "compact/right-70/walk-a/boots-ankle"
+      },
+      "overlap_vs_mixed": {
+        "better": 95,
+        "worse": 1,
+        "worst": -0.02336853037908948,
+        "case": "compact/right-20/walk-d/boots-ankle"
+      },
+      "independent_overlap_vs_single": {
+        "better": 48,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.44229792122659956,
+          "premult_mae": 0.3291536070866429
+        },
+        "single": {
+          "boundary_f1": 0.6409670219626268,
+          "premult_mae": 0.17499381361362362
+        },
+        "tracked": {
+          "boundary_f1": 0.6394644363502419,
+          "premult_mae": 0.17437383183999222
+        },
+        "overlap": {
+          "boundary_f1": 0.6840052023291131,
+          "premult_mae": 0.1745325483566291
+        }
+      }
+    },
+    "long": {
+      "layers": 96,
+      "scores": {
+        "corrected": {
+          "iou": 0.5665347406649103,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7761387129310585,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.5800626386531196,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.670908457116794,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7747604287654523,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.5688106732380561,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.752834859699887,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7360359087837095,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7356760016053485,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5086850180636502,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 21,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/left-20/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 91,
+        "worse": 5,
+        "worst": -0.05538626035819305,
+        "case": "long/left-20/walk-b/boots-ankle"
+      },
+      "single_vs_mixed": {
+        "better": 94,
+        "worse": 2,
+        "worst": -0.017964595323085808,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "single_vs_route": {
+        "better": 91,
+        "worse": 5,
+        "worst": -0.05538626035819305,
+        "case": "long/left-20/walk-b/boots-ankle"
+      },
+      "tracked_vs_single": {
+        "better": 9,
+        "worse": 9,
+        "worst": -0.05273168364871417,
+        "case": "long/left-20/walk-g/boots-mid"
+      },
+      "tracked_vs_mixed": {
+        "better": 94,
+        "worse": 2,
+        "worst": -0.029871813337174036,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "overlap_vs_tracked": {
+        "better": 46,
+        "worse": 2,
+        "worst": -0.08245219347581556,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 40,
+        "worse": 8,
+        "worst": -0.0373860182370821,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 7,
+        "worse": 11,
+        "worst": -0.05273168364871417,
+        "case": "long/left-20/walk-g/boots-mid"
+      },
+      "overlap_vs_mixed": {
+        "better": 94,
+        "worse": 2,
+        "worst": -0.029871813337174036,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "independent_overlap_vs_single": {
+        "better": 46,
+        "worse": 2,
+        "worst": -0.08245219347581556,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.4203019702018973,
+          "premult_mae": 0.3382498315873006
+        },
+        "single": {
+          "boundary_f1": 0.6309487462563617,
+          "premult_mae": 0.17209031479431758
+        },
+        "tracked": {
+          "boundary_f1": 0.6304227248148169,
+          "premult_mae": 0.1716449803546325
+        },
+        "overlap": {
+          "boundary_f1": 0.6826546667040875,
+          "premult_mae": 0.17075350343903214
+        }
+      }
+    }
+  },
+  "clip": {
+    "compact/left-20": {
+      "layers": 24,
+      "scores": {
+        "corrected": {
+          "iou": 0.7010668668169978,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7935144241560711,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.6544513109719937,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.7935144241560711,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.787352567280879,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.7010668668169978,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.787352567280879,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7935144241560711,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.787352567280879,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.4808891006268986,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.017236441273726144,
+        "case": "compact/left-20/walk-c/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.05222764227642285,
+        "case": "compact/left-20/walk-g/boots-ankle"
+      },
+      "single_vs_route": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.017236441273726144,
+        "case": "compact/left-20/walk-c/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 0,
+        "worse": 3,
+        "worst": -0.05336067441330594,
+        "case": "compact/left-20/walk-d/boots-tall"
+      },
+      "tracked_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.05222764227642285,
+        "case": "compact/left-20/walk-g/boots-ankle"
+      },
+      "overlap_vs_tracked": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 0,
+        "worse": 3,
+        "worst": -0.05336067441330594,
+        "case": "compact/left-20/walk-d/boots-tall"
+      },
+      "overlap_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.05222764227642285,
+        "case": "compact/left-20/walk-g/boots-ankle"
+      },
+      "independent_overlap_vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/left-20/walk-a/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.4668279401600293,
+          "premult_mae": 0.27773695666348513
+        },
+        "single": {
+          "boundary_f1": 0.6842226914962374,
+          "premult_mae": 0.1842786941496772
+        },
+        "tracked": {
+          "boundary_f1": 0.6765223511222778,
+          "premult_mae": 0.18779977961363745
+        },
+        "overlap": {
+          "boundary_f1": 0.6765223511222778,
+          "premult_mae": 0.18779977961363745
+        }
+      }
+    },
+    "compact/left-70": {
+      "layers": 24,
+      "scores": {
+        "corrected": {
+          "iou": 0.49393894725873233,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7747630875668466,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.5315491330902463,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.6227199307400022,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7748375552396359,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.5089922069159981,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7342836004015272,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7114961947111643,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.711182504853082,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.507357370508028,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 11,
+        "worse": 1,
+        "worst": -0.015140538974210416,
+        "case": "compact/left-70/walk-c/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.04068307383224512,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 22,
+        "worse": 2,
+        "worst": -0.02601404814125874,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "single_vs_route": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.00219780219780219,
+        "case": "compact/left-70/walk-c/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 0,
+        "worse": 1,
+        "worst": -0.007528556593977109,
+        "case": "compact/left-70/walk-h/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 22,
+        "worse": 2,
+        "worst": -0.02601404814125874,
+        "case": "compact/left-70/walk-h/boots-mid"
+      },
+      "overlap_vs_tracked": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.01477406562607153,
+        "case": "compact/left-70/walk-e/boots-mid"
+      },
+      "overlap_vs_shared": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.0014315186728980356,
+        "case": "compact/left-70/walk-e/boots-mid"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 2,
+        "worse": 1,
+        "worst": -0.00815494393476035,
+        "case": "compact/left-70/walk-h/boots-ankle"
+      },
+      "overlap_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.025204918032786905,
+        "case": "compact/left-70/walk-b/boots-mid"
+      },
+      "independent_overlap_vs_single": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.01477406562607153,
+        "case": "compact/left-70/walk-e/boots-mid"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.3513725538425081,
+          "premult_mae": 0.3973340772360072
+        },
+        "single": {
+          "boundary_f1": 0.5960034354751508,
+          "premult_mae": 0.16808771092502628
+        },
+        "tracked": {
+          "boundary_f1": 0.5957285729064351,
+          "premult_mae": 0.16806570472101087
+        },
+        "overlap": {
+          "boundary_f1": 0.6822673824909916,
+          "premult_mae": 0.16825019238218694
+        }
+      }
+    },
+    "compact/right-20": {
+      "layers": 24,
+      "scores": {
+        "corrected": {
+          "iou": 0.6534958364702088,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7836117737425125,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.695751207361868,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.7836117737425125,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.782929058634374,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.6534958364702088,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.782929058634374,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7836117737425125,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.782929058634374,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5800339705579269,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-20/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.047904426165295666,
+        "case": "compact/right-20/walk-f/boots-tall"
+      },
+      "single_vs_mixed": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.02336853037908948,
+        "case": "compact/right-20/walk-d/boots-ankle"
+      },
+      "single_vs_route": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.047904426165295666,
+        "case": "compact/right-20/walk-f/boots-tall"
+      },
+      "tracked_vs_single": {
+        "better": 3,
+        "worse": 3,
+        "worst": -0.06033729758785189,
+        "case": "compact/right-20/walk-g/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.02336853037908948,
+        "case": "compact/right-20/walk-d/boots-ankle"
+      },
+      "overlap_vs_tracked": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 3,
+        "worse": 3,
+        "worst": -0.06033729758785189,
+        "case": "compact/right-20/walk-g/boots-ankle"
+      },
+      "overlap_vs_mixed": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.02336853037908948,
+        "case": "compact/right-20/walk-d/boots-ankle"
+      },
+      "independent_overlap_vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-20/walk-a/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.5483861383175849,
+          "premult_mae": 0.25926253471499644
+        },
+        "single": {
+          "boundary_f1": 0.6814384299911659,
+          "premult_mae": 0.18190293660953075
+        },
+        "tracked": {
+          "boundary_f1": 0.6823714673672452,
+          "premult_mae": 0.17670302951911912
+        },
+        "overlap": {
+          "boundary_f1": 0.6823714673672452,
+          "premult_mae": 0.17670302951911912
+        }
+      }
+    },
+    "compact/right-70": {
+      "layers": 24,
+      "scores": {
+        "corrected": {
+          "iou": 0.4890696905619204,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7905113166084126,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.5568451856897617,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.6278168158109596,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7832927422205593,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.4890696905619204,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7546450386639507,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7114839107026751,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7120007180926584,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.6138878263534119,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 9,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "compact/right-70/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.011336032388663986,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.0055582882439744186,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "single_vs_route": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.011336032388663986,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 2,
+        "worse": 1,
+        "worst": -0.0023926812104152484,
+        "case": "compact/right-70/walk-a/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.0055582882439744186,
+        "case": "compact/right-70/walk-d/boots-mid"
+      },
+      "overlap_vs_tracked": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.021654682205140885,
+        "case": "compact/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 21,
+        "worse": 3,
+        "worst": -0.03858725982619793,
+        "case": "compact/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 0,
+        "worse": 3,
+        "worst": -0.07851879663960204,
+        "case": "compact/right-70/walk-a/boots-ankle"
+      },
+      "overlap_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.06798245614035081,
+        "case": "compact/right-70/walk-g/boots-ankle"
+      },
+      "independent_overlap_vs_single": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.021654682205140885,
+        "case": "compact/right-70/walk-d/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.4026050525862758,
+          "premult_mae": 0.38228085973208276
+        },
+        "single": {
+          "boundary_f1": 0.6022035308879531,
+          "premult_mae": 0.16570591277026026
+        },
+        "tracked": {
+          "boundary_f1": 0.6032353540050095,
+          "premult_mae": 0.1649268135062014
+        },
+        "overlap": {
+          "boundary_f1": 0.6948596083359382,
+          "premult_mae": 0.16537719191157282
+        }
+      }
+    },
+    "long/left-20": {
+      "layers": 24,
+      "scores": {
+        "corrected": {
+          "iou": 0.6965859209044382,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.785972721309717,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.6469413060531923,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.785972721309717,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7842531230683654,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.6965859209044382,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7842531230683654,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.785972721309717,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7842531230683654,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.447586308361346,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/left-20/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 21,
+        "worse": 3,
+        "worst": -0.05538626035819305,
+        "case": "long/left-20/walk-b/boots-ankle"
+      },
+      "single_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.06865916341722789,
+        "case": "long/left-20/walk-c/boots-mid"
+      },
+      "single_vs_route": {
+        "better": 21,
+        "worse": 3,
+        "worst": -0.05538626035819305,
+        "case": "long/left-20/walk-b/boots-ankle"
+      },
+      "tracked_vs_single": {
+        "better": 7,
+        "worse": 5,
+        "worst": -0.05273168364871417,
+        "case": "long/left-20/walk-g/boots-mid"
+      },
+      "tracked_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.04109589041095896,
+        "case": "long/left-20/walk-g/boots-ankle"
+      },
+      "overlap_vs_tracked": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/left-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/left-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 7,
+        "worse": 5,
+        "worst": -0.05273168364871417,
+        "case": "long/left-20/walk-g/boots-mid"
+      },
+      "overlap_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.04109589041095896,
+        "case": "long/left-20/walk-g/boots-ankle"
+      },
+      "independent_overlap_vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/left-20/walk-a/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.449044489632227,
+          "premult_mae": 0.2783633728448459
+        },
+        "single": {
+          "boundary_f1": 0.6754581263607129,
+          "premult_mae": 0.17755525147480367
+        },
+        "tracked": {
+          "boundary_f1": 0.67273095888083,
+          "premult_mae": 0.17622691921174868
+        },
+        "overlap": {
+          "boundary_f1": 0.67273095888083,
+          "premult_mae": 0.17622691921174868
+        }
+      }
+    },
+    "long/left-70": {
+      "layers": 24,
+      "scores": {
+        "corrected": {
+          "iou": 0.4705044987342245,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7703628452264052,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.4893545126764902,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.5543912090746899,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7674345897796447,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.47960822902680816,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7290402891179371,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.6963127456655811,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.6974579981678017,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.4757162992434086,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 12,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/left-70/walk-d/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.07227742061172804,
+        "case": "long/left-70/walk-g/boots-ankle"
+      },
+      "single_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.018887680721678568,
+        "case": "long/left-70/walk-b/boots-mid"
+      },
+      "single_vs_route": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.05936018957345979,
+        "case": "long/left-70/walk-c/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 2,
+        "worse": 1,
+        "worst": -0.014861995753715496,
+        "case": "long/left-70/walk-d/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.018887680721678568,
+        "case": "long/left-70/walk-b/boots-mid"
+      },
+      "overlap_vs_tracked": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.02401526203568627,
+        "case": "long/left-70/walk-c/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 19,
+        "worse": 5,
+        "worst": -0.03202146690518781,
+        "case": "long/left-70/walk-h/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 0,
+        "worse": 3,
+        "worst": -0.05069866024701697,
+        "case": "long/left-70/walk-d/boots-mid"
+      },
+      "overlap_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.0843278585214069,
+        "case": "long/left-70/walk-b/boots-mid"
+      },
+      "independent_overlap_vs_single": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.02401526203568627,
+        "case": "long/left-70/walk-c/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.3297553655925485,
+          "premult_mae": 0.417352037416018
+        },
+        "single": {
+          "boundary_f1": 0.5914175243100068,
+          "premult_mae": 0.1714776171069324
+        },
+        "tracked": {
+          "boundary_f1": 0.5942573455949393,
+          "premult_mae": 0.1701442860883975
+        },
+        "overlap": {
+          "boundary_f1": 0.6938261549188214,
+          "premult_mae": 0.17066214490185358
+        }
+      }
+    },
+    "long/right-20": {
+      "layers": 24,
+      "scores": {
+        "corrected": {
+          "iou": 0.6494961481484522,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.765584916631531,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.6694751469523776,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.765584916631531,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7647196336572182,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.6494961481484522,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7647196336572182,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.765584916631531,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.7647196336572182,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5400360294454473,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/right-20/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 22,
+        "worse": 2,
+        "worst": -0.046979305740987964,
+        "case": "long/right-20/walk-f/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 22,
+        "worse": 2,
+        "worst": -0.017964595323085808,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "single_vs_route": {
+        "better": 22,
+        "worse": 2,
+        "worst": -0.046979305740987964,
+        "case": "long/right-20/walk-f/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 0,
+        "worse": 3,
+        "worst": -0.011907218014088228,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "tracked_vs_mixed": {
+        "better": 22,
+        "worse": 2,
+        "worst": -0.029871813337174036,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "overlap_vs_tracked": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/right-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/right-20/walk-a/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 0,
+        "worse": 3,
+        "worst": -0.011907218014088228,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "overlap_vs_mixed": {
+        "better": 22,
+        "worse": 2,
+        "worst": -0.029871813337174036,
+        "case": "long/right-20/walk-f/boots-tall"
+      },
+      "independent_overlap_vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/right-20/walk-a/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.49154985416157265,
+          "premult_mae": 0.2647780974984973
+        },
+        "single": {
+          "boundary_f1": 0.6563017224944084,
+          "premult_mae": 0.1735246273513158
+        },
+        "tracked": {
+          "boundary_f1": 0.6540849829231798,
+          "premult_mae": 0.17440495287416538
+        },
+        "overlap": {
+          "boundary_f1": 0.6540849829231798,
+          "premult_mae": 0.17440495287416538
+        }
+      }
+    },
+    "long/right-70": {
+      "layers": 24,
+      "scores": {
+        "corrected": {
+          "iou": 0.449552394872526,
+          "misses": 0,
+          "below10": 0
+        },
+        "independent_overlap": {
+          "iou": 0.7826343685565811,
+          "misses": 0,
+          "below10": 0
+        },
+        "mixed": {
+          "iou": 0.514479588930418,
+          "misses": 0,
+          "below10": 0
+        },
+        "ordered": {
+          "iou": 0.5776849814512381,
+          "misses": 0,
+          "below10": 0
+        },
+        "overlap": {
+          "iou": 0.7826343685565811,
+          "misses": 0,
+          "below10": 0
+        },
+        "route": {
+          "iou": 0.449552394872526,
+          "misses": 0,
+          "below10": 0
+        },
+        "shared": {
+          "iou": 0.7333263929560274,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.6962732515280089,
+          "misses": 0,
+          "below10": 0
+        },
+        "tracked": {
+          "iou": 0.6962732515280089,
+          "misses": 0,
+          "below10": 0
+        },
+        "unet": {
+          "iou": 0.5714014352043991,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "single_vs_ordered": {
+        "better": 9,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/right-70/walk-a/boots-ankle"
+      },
+      "single_vs_corrected": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.1432834140299516,
+        "case": "long/right-70/walk-d/boots-mid"
+      },
+      "single_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.05755569906360991,
+        "case": "long/right-70/walk-c/boots-ankle"
+      },
+      "single_vs_route": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.1432834140299516,
+        "case": "long/right-70/walk-d/boots-mid"
+      },
+      "tracked_vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/right-70/walk-a/boots-ankle"
+      },
+      "tracked_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.05755569906360991,
+        "case": "long/right-70/walk-c/boots-ankle"
+      },
+      "overlap_vs_tracked": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.08245219347581556,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_shared": {
+        "better": 21,
+        "worse": 3,
+        "worst": -0.0373860182370821,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "overlap_vs_independent_overlap": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "long/right-70/walk-a/boots-ankle"
+      },
+      "overlap_vs_mixed": {
+        "better": 24,
+        "worse": 0,
+        "worst": 0.1274603174603175,
+        "case": "long/right-70/walk-d/boots-mid"
+      },
+      "independent_overlap_vs_single": {
+        "better": 23,
+        "worse": 1,
+        "worst": -0.08245219347581556,
+        "case": "long/right-70/walk-d/boots-ankle"
+      },
+      "appearance": {
+        "mixed": {
+          "boundary_f1": 0.41085817142124076,
+          "premult_mae": 0.3925058185898409
+        },
+        "single": {
+          "boundary_f1": 0.6006176118603181,
+          "premult_mae": 0.16580376324421847
+        },
+        "tracked": {
+          "boundary_f1": 0.6006176118603181,
+          "premult_mae": 0.16580376324421847
+        },
+        "overlap": {
+          "boundary_f1": 0.7099765700935189,
+          "premult_mae": 0.16171999676836094
+        }
+      }
+    }
+  },
+  "hashes": {
+    "configs/blender-boot-views.json": "8d00192e57e5101c201a5b000ac74e27afdcfc98bff9672d022929de9e1a0686",
+    "runs/mpfb-clothes-expanded/expanded/training/last.pt": "7b9943f7a60b342373935a02995b385d2b8ccd7ab1d6765776b8099b4cf83bf0",
+    "runs/mpfb-clothes-expanded/poses.json": "b9113a0c8d604cd2165597fe713e33f21e84e159481e9f38f6e070a614dcbb86",
+    "scripts/leg_track.py": "5676a2b416754ca6d2123473b4249bf75f8c117b08eefa0e89bcc2ee4c5c302e",
+    "scripts/boot_overlap.py": "b56ca28f7446a3084d45ad00becd02adc73fb03c161aeb60919b86d4a17ed26f",
+    "scripts/export_leg_template.py": "e8412fc05b55398b6b34b11c4ca4cef3e3fdcf18fffeca88d98a4117c8e6d425",
+    "scripts/project_boot_clip.py": "c4895b077c7ff0c9bef6fa565f60812dcad5373db3205a069fcebaaa8331c1f9",
+    "scripts/score_leg_track.py": "8db9edb4e2d1955c9a5fd03fbf172599d5a26e84be4860ee9d02f1628af7b403",
+    "scripts/leg_raster.cpp": "da5cea81f175facb433fbdc000da79b960e2cccbe9a8dfaacf5361d0eb1a1d70",
+    "scripts/boot_fit.py": "0f06132ba4787d77fb108d04674c2ec3cc5528c82bb033ed851a5b772e2b246f",
+    "scripts/boot_crossing.py": "bae3e2bac679e800b6ad0e1e0f4e10122be477516f2391e7fef4c4b06ce50db7",
+    "scripts/garment_skeleton.py": "6825471128e21ac49ad1967a6dc8849ddd93612a0bef0c766e081aca33ef4324",
+    "scripts/project_garment.py": "a5a06c85f51f7ca5cc032e3d6ef7751750f69486eebe969826b7cc999ad88dfa",
+    "scripts/score_garment_skeleton.py": "a000cfc9ec6273e8b1529f993f49683b85e05eac7809a924be57d9e9121ea0e3",
+    "scripts/score_boot_fit.py": "ac751bd22cdf9ea8a2b0eac6f76977984737161c11a7364b92a636f6de7856b9",
+    "scripts/confirm_boot_fit.py": "29633c4833f81e8b18014af3597d15dca40cc2e8ba34486e16f173c8c73e1c91",
+    "scripts/render_mpfb_clothes_expanded.py": "c690e41d7295f4f946efe8004c4abc519254c50df27f885a23e52e15b5b70bd0",
+    "scripts/render_mpfb_clothes.py": "545f8e0727c86a6eb313e8def86c02be53bbecef033e8667115f341b19248f81"
+  }
+}

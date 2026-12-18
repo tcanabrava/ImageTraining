@@ -1,0 +1,25 @@
+{
+  "bodies": {
+    "shorter": {"height":0.41,"weight":0.55,"muscle":0.46,"gender":0.51},
+    "taller": {"height":0.62,"weight":0.43,"muscle":0.58,"gender":0.44}
+  },
+  "views": {
+    "left-25":[-1.69,-3.63,1.24],
+    "right-60":[3.46,-2.0,1.24],
+    "left-78":[-3.91,-0.83,1.24],
+    "right-88":[4.0,-0.14,1.24]
+  },
+  "angles": {
+    "lift-00":[2,1,-3,-4,1,1],
+    "lift-01":[12,0,-18,-5,3,1],
+    "lift-02":[25,-2,-37,-7,7,3],
+    "lift-03":[32,-4,-54,-9,10,5],
+    "lift-04":[29,-6,-37,-8,6,6],
+    "lift-05":[19,-6,-14,-8,0,6],
+    "lift-06":[10,-1,-7,-13,-5,2],
+    "lift-07":[1,6,-6,-25,-2,-4],
+    "lift-08":[-3,10,-7,-32,1,-12],
+    "lift-09":[-2,7,-4,-17,1,-7]
+  },
+  "protocol":"Fix before scoring. A lift and weight shift, stationary hips, two fresh bodies, four new angles, all three familiar boots. Primary test is shared pixels plus conditional rotation against the original split using identical tracked 3D joints. Repeat with independent 3D joints. Show completion alone and report all views. Keep 1.15 times ankle displacement and rotate when horizontal ankle separation is at most the mean projected foot length."
+}

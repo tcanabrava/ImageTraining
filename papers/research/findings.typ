@@ -14,11 +14,11 @@
 
 = Summary
 
-*Latest result.* Switching from fitted boots to an image model when
-ankles appeared to cross raised visible IoU from 43.40% to 57.86% on
-paired steps. On a wider camera test it fell from 59.49% to 57.85%.
-See @boot-fit for the failed cases and @equipment-followup for the
-original garment, mesh and wrist comparisons.
+*Latest result.* Fitting articulated 3D legs and reusing overlapping
+boot pixels raised visible IoU from 71.49% to 79.45% on a new
+240-layer lifting test. On a separate walk, looking ahead reduced mean
+ankle error from 1.41 to 0.35 pixels. See @leg-track for comparisons
+with independent fits and @boot-fit for the earlier 2D results.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2406,6 +2406,57 @@ true order to the switch across all four views gives only 59.45%,
 essentially equal to the old blend. Keep switching optional. Each
 frame contributes three familiar boot designs. All tests are
 synthetic. See `docs/BOOT_FIT.md` for the protocols and reports.
+
+#pagebreak(weak: true)
+
+== Does looking ahead keep the feet on the right legs? <leg-track>
+
+We exported a generic neutral MakeHuman leg and mirrored it. Eight
+neutral landmarks estimate the orthographic view and adjust the
+projected joints. For each leg we rendered 685 bends, retained 48
+plus rest and compared the 2,401 paired silhouettes with each bare
+body. We kept alternatives for either ankle order. A dynamic program
+penalized angular acceleration over the whole clip. The independent
+fit used the same candidates without a motion penalty.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Visible IoU], [Old blend], [Fixed order], [Free order], [Tracked],
+  [Camera replay, 192 layers], [59.49%], [68.89%], [74.30%], [74.20%],
+  [New walk, 288 layers], [51.33%], [56.22%], [61.78%], [62.20%],
+)
+
+*Tracking.* The three 3D columns use the same boot projection. On
+the new walk, tracking improved 22 layers, hurt 20 and tied 246
+relative to independent fitting. It corrected two missed crossings
+and one false alarm in 96 body frames. Mean ankle error fell from
+1.408 to 0.352 pixels. Error in ankle displacement fell from 1.652
+to 0.496 pixels per frame, retaining anatomical labels. On the replay
+both methods identified all 14 crossings and ankle error was almost
+unchanged. A pair of boots can cover the right pixels even if the
+ankles trade identities.
+
+*Revealing the other boot.* In a near side view the reference can
+contain far fewer boot pixels than a stride. We let both legs reuse
+pixels supported by the corresponding region of the opposite boot.
+When ankle spacing is at most the projected foot length, we also
+rotate shin and foot separately. The walking views at 84° motivated
+this rule. All 144 layers there improved, while the 144 at 42° were
+unchanged. Overall walk IoU reached 71.71%.
+
+*Fresh test.* We fixed the transfer rule, then tested a knee lift on
+two new bodies at four new angles. Each view has ten frames and
+three familiar designs. Using identical tracked joints on 240 layers,
+sharing pixels raised IoU from 73.18% to 79.35%. Rotation raised
+it to 79.45%. At 88°, the view with the most overlap, the corresponding
+scores were 59.69%, 73.99% and 74.01%.
+
+Against the old blend at 71.49%, the final method gained on 212 layers
+and lost on 28. Boundary F1 rose from 53.43% to 70.69%. The same
+transfer without tracking scored 79.47%. These clips have stationary
+hips, fixed cameras and forward and backward bending. They test
+synthetic pose transfer with similar left and right boots. See
+`docs/LEG_TRACK.md` for the motion measures and limitations.
 
 #pagebreak(weak: true)
 
