@@ -8,6 +8,9 @@ penalizing wrist acceleration consistently improved those results.
 
 ## A projected skeleton for clothing
 
+The [boot follow-up](BOOT_FIT.md) tests ankle correction, independent
+motion for each foot and a fallback when the feet cross in projection.
+
 The [garment projector](../scripts/project_garment.py) starts with 16
 normalized joint positions on the **neutral** body, an aligned equipment
 layer and an unmarked target body. It adds a crown and pelvis, assigns

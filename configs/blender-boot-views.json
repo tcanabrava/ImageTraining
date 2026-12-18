@@ -1,0 +1,23 @@
+{
+  "bodies": {
+    "compact": {"height":0.44,"weight":0.48,"muscle":0.55,"gender":0.38},
+    "long": {"height":0.59,"weight":0.58,"muscle":0.41,"gender":0.62}
+  },
+  "views": {
+    "left-20":[-1.37,-3.76,1.24],
+    "right-20":[1.37,-3.76,1.24],
+    "left-70":[-3.76,-1.37,1.24],
+    "right-70":[3.76,-1.37,1.24]
+  },
+  "angles": {
+    "walk-a":[21,-17,-10,-14,3,-7],
+    "walk-b":[12,-7,-13,-28,3,-11],
+    "walk-c":[3,4,-10,-37,4,-5],
+    "walk-d":[-10,23,-6,-32,7,9],
+    "walk-e":[-21,17,-20,-9,-11,4],
+    "walk-f":[-9,6,-36,-8,-4,2],
+    "walk-g":[6,-3,-42,-10,-3,6],
+    "walk-h":[19,-12,-29,-6,9,3]
+  },
+  "protocol":"Before scoring, keep the same routing rule and boot assets. Include all frames of two eight-pose sequences projected at +/-20 and +/-70 degrees. Compare route to old mix, corrected mix, U-Net and independent projection. Report the two near-profile views separately to test the limits of signed horizontal separation."
+}

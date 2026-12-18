@@ -1,0 +1,16 @@
+{
+  "bodies": {
+    "light": {"height":0.56,"weight":0.39,"muscle":0.44,"gender":0.48},
+    "heavy": {"height":0.48,"weight":0.65,"muscle":0.51,"gender":0.52}
+  },
+  "views": {"left-oblique":[-3.15,-3,1.24],"right-oblique":[3.15,-3,1.24]},
+  "angles": {
+    "wide-left":[26,-30,-12,-36,8,-12],
+    "wide-right":[-30,26,-36,-12,-12,8],
+    "short-left":[13,-12,-9,-22,5,-4],
+    "short-right":[-12,13,-22,-9,-4,5],
+    "lift-left":[-14,13,-39,-9,10,-8],
+    "lift-right":[13,-14,-9,-39,-8,10]
+  },
+  "protocol":"Fix before scoring. When corrected ankles reverse horizontal order or approach within 25 percent of the original separation in either calibration, use U-Net only. Else keep the corrected split without mixing. Compare vs always using the corrected split, prior mix, corrected mix and U-Net. Separately test swapping toe positions by nearest ankle assignment. Stratify by true crossings only after prediction."
+}

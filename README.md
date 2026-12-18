@@ -63,6 +63,8 @@ The [regularized wrist fit](docs/WRIST_CONSENSUS.md) raised mean visible IoU fro
 
 The [garment, mesh and wrist experiments](docs/EQUIPMENT_FOLLOWUP.md) combine a projected skeleton with the garment model, raising visible IoU from 79.17% to 80.57% on 288 layers. The report also tests rigid helmet motion in two sprite sets, audits six TripoSR meshes on Iris and compares wrist acceleration penalties.
 
+The [boot study](docs/BOOT_FIT.md) corrects ankle positions and moves each boot separately. Switching to the image model for likely crossings raised visible IoU from 43.40% to 57.86% on 72 synthetic layers. It fell from 59.49% to 57.85% on 192 layers with different camera angles. The switch remains optional.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

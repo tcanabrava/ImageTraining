@@ -9,16 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-18 with garment, mesh and wrist tests.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-18 with boot placement tests.]
 ]
 
 = Summary
 
-*Latest result.* Combining an estimated 2D skeleton with the garment
-model raised visible IoU from 79.17% to 80.57% on 288 synthetic layers.
-We also tested helmet tracking on public sprite sets, reconstructed
-six weapons on Iris and measured wrist acceleration penalties.
-See @equipment-followup for the controls and limitations.
+*Latest result.* Switching from fitted boots to an image model when
+ankles appeared to cross raised visible IoU from 43.40% to 57.86% on
+paired steps. On a wider camera test it fell from 59.49% to 57.85%.
+See @boot-fit for the failed cases and @equipment-followup for the
+original garment, mesh and wrist comparisons.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2357,6 +2357,55 @@ lowered it on the 264 ambiguous layers from 60.86% to 58.60%. On 360
 new layers, jerk reached 77.39%, the prior blend 76.12%, acceleration
 76.11% and a selective update 76.07%. We retained the original options.
 See `docs/EQUIPMENT_FOLLOWUP.md` for the protocols and reports.
+
+#pagebreak(weak: true)
+
+== What happens when boots change sides? <boot-fit>
+
+*Location and shape.* On the original 72 boot layers, replacing only
+the estimated ankles with the true positions raised projection IoU
+from 69.77% to 76.27%. Replacing only the toes gave 70.13%. We trained
+a kernel ridge regression on 152 leg examples from the original
+training bodies. It corrects knees and ankles from local body outlines
+and estimated motion. Mean ankle error fell from 1.145 to 0.556 pixels
+at 96 × 96. Correcting joints alone scored 73.51%, projecting the boots
+separately scored 73.79% and combining the two scored 77.60%.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Visible IoU], [Old blend], [U-Net], [Corrected], [New blend], [Routed],
+  [Replay, 72 layers], [75.87%], [73.63%], [77.60%], [79.28%], [77.60%],
+  [New poses, 108], [60.28%], [61.26%], [66.91%], [65.60%], [70.04%],
+  [Mirror check, 24], [56.23%], [53.39%], [57.71%], [57.62%], [59.63%],
+  [Paired steps, 72], [43.40%], [52.79%], [45.78%], [49.74%], [57.86%],
+  [Camera test, 192], [59.49%], [52.71%], [57.55%], [59.03%], [57.85%],
+)
+
+The blends average the original or corrected projection with the
+U-Net. The 108-layer experiment tested the new blend against the old
+one. It gained on 79 layers and lost on 29. We then saw an important
+difference. When the true ankles kept their horizontal order, the
+corrected projection beat the U-Net 73.80% to 61.54%. When they
+exchanged sides, it lost 42.79% to 60.26%.
+
+*Switching methods.* We chose the U-Net when either of two estimates,
+with and without camera reflection, reversed ankle order or reduced
+horizontal spacing to a quarter of its reference value or less. We
+used the corrected projection elsewhere. The first three routing
+scores are retrospective. We fixed the rule before the last two tests.
+
+On paired steps, it found all 12 crossings in 24 frames with no
+false alarms. Relative to the old blend, 67 layers improved and five
+worsened. Layers below 10% fell from four to zero. Both had zero
+misses. Boundary F1 rose from 33.39% to 42.04%.
+
+*Camera sensitivity.* At 20° and 70° either side of the front, the
+same rule found only two of 14 crossings in 64 frames. On the right
+at 70° it scored 46.93% against 59.26% for the U-Net. Even supplying
+true order to the switch across all four views gives only 59.45%,
+essentially equal to the old blend. Keep switching optional. Each
+frame contributes three familiar boot designs. All tests are
+synthetic. See `docs/BOOT_FIT.md` for the protocols and reports.
 
 #pagebreak(weak: true)
 

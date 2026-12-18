@@ -52,6 +52,14 @@ three ways to handle footwear, depending on the reference.
 
 - **Aligned boots** use the garment method below. The model predicts both
   boots together in each pose, so their spacing and visible shapes can change.
+  The optional [boot projector](docs/BOOT_FIT.md) assigns each reference
+  pixel to one leg and moves each boot separately. It can correct the fitted
+  knees and ankles from small patches of the bare body outlines. In
+  `--boot-fit route` mode it checks the ankle positions twice, including
+  a check with the camera direction normalized. If either estimate
+  reverses the ankles' horizontal order or brings them within a quarter
+  of their original horizontal separation, it uses the aligned U-Net
+  layer. Otherwise it uses the corrected projection alone.
 - **A centered reference** uses a [footwear checkpoint](src/equipment_fitter/canonical.py).
   We center the visible artwork on the training-sized canvas. With the
   `feet` setting, the model can place pixels only in the lower third of
@@ -86,8 +94,8 @@ movement against the target outline in both directions. Each clothing
 pixel follows nearby bones, with boots tied to shins and feet, pants
 to hips and legs, jackets to the torso and arms, and hats to the head.
 The projector samples the reference garment at the corresponding
-source coordinates. With `--learned` it averages that layer with
-the aligned model prediction in premultiplied RGBA.
+source coordinates. Except in boot routing mode, `--learned` averages
+that layer with the aligned model prediction in premultiplied RGBA.
 
 ### Shields and multi-part armor
 

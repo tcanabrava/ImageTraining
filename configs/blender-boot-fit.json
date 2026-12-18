@@ -1,0 +1,16 @@
+{
+  "bodies": {
+    "short": {"height":0.45,"weight":0.57,"muscle":0.38,"gender":0.44},
+    "tall": {"height":0.57,"weight":0.45,"muscle":0.62,"gender":0.59}
+  },
+  "views": {"front":[0,-4,1.24],"three-quarter":[3,-3,1.24],"opposite":[-3,-3,1.24]},
+  "angles": {
+    "left-step":[24,-25,-7,-32,-9,12],
+    "right-step":[-27,26,-30,-9,13,-8],
+    "heel-lift":[-8,7,-34,-6,-12,6],
+    "high-knee":[35,-3,-56,-4,10,0],
+    "stride":[-20,25,-24,-17,-5,9],
+    "squat":[26,26,-52,-52,8,8]
+  },
+  "protocol":"Fix before scoring. Angles in degrees about world X, left and right thigh, shin and foot in order. Primary comparison corrected split boots with the same U-Net average vs prior mixed. Include split only, correction only and true joint diagnostics. Score all layers and report the opposite view separately. Same three boot designs as before."
+}
