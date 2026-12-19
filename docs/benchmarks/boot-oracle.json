@@ -1,0 +1,2504 @@
+{
+  "studies": {
+    "hop": {
+      "layers": 180,
+      "clips": 5,
+      "foot": 0.46806616475879537,
+      "max_projection_error": 0.012686328184934507,
+      "scores": {
+        "base": {
+          "iou": 0.7627841514735667,
+          "isolated_iou": 0.7420321517476232,
+          "hidden": 11.694444444444445,
+          "outside": 13.022222222222222,
+          "missed": 24.183333333333334,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "moving": {
+          "iou": 0.6974829428855159,
+          "isolated_iou": 0.6784640799698165,
+          "hidden": 11.222222222222221,
+          "outside": 17.022222222222222,
+          "missed": 35.93333333333333,
+          "better_layers": 17,
+          "worse_layers": 163,
+          "better_clips": 0,
+          "worse_clips": 5
+        },
+        "joint_warp": {
+          "iou": 0.7542919890976527,
+          "isolated_iou": 0.7086335290349239,
+          "hidden": 8.094444444444445,
+          "outside": 16.233333333333334,
+          "missed": 26.755555555555556,
+          "better_layers": 79,
+          "worse_layers": 99,
+          "better_clips": 1,
+          "worse_clips": 4
+        },
+        "surface": {
+          "iou": 0.7505830661083431,
+          "isolated_iou": 0.7362598982244465,
+          "hidden": 12.305555555555555,
+          "outside": 17.177777777777777,
+          "missed": 23.316666666666666,
+          "better_layers": 74,
+          "worse_layers": 106,
+          "better_clips": 0,
+          "worse_clips": 5
+        },
+        "joint_only": {
+          "iou": 0.7752000506353725,
+          "isolated_iou": 0.7452492377035435,
+          "hidden": 10.527777777777779,
+          "outside": 13.494444444444444,
+          "missed": 22.283333333333335,
+          "better_layers": 130,
+          "worse_layers": 48,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "anchored_surface": {
+          "iou": 0.7603591772196725,
+          "isolated_iou": 0.7381533160332945,
+          "hidden": 11.55,
+          "outside": 17.427777777777777,
+          "missed": 22.266666666666666,
+          "better_layers": 91,
+          "worse_layers": 89,
+          "better_clips": 3,
+          "worse_clips": 2
+        },
+        "anchored": {
+          "iou": 0.7754619897002826,
+          "isolated_iou": 0.7413947453231688,
+          "hidden": 10.027777777777779,
+          "outside": 14.533333333333333,
+          "missed": 22.083333333333332,
+          "better_layers": 117,
+          "worse_layers": 62,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "rig_surface": {
+          "iou": 0.7853131979313434,
+          "isolated_iou": 0.7636516817782437,
+          "hidden": 12.027777777777779,
+          "outside": 14.583333333333334,
+          "missed": 19.266666666666666,
+          "better_layers": 129,
+          "worse_layers": 48,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "rig": {
+          "iou": 0.7928172469131746,
+          "isolated_iou": 0.759403060198077,
+          "hidden": 10.416666666666666,
+          "outside": 12.6,
+          "missed": 19.877777777777776,
+          "better_layers": 151,
+          "worse_layers": 28,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "mesh_flow": {
+          "iou": 0.8074249680367304,
+          "isolated_iou": 0.7873420098247389,
+          "hidden": 12.3,
+          "outside": 13.35,
+          "missed": 15.205555555555556,
+          "better_layers": 159,
+          "worse_layers": 21,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.8022494931434655,
+          "isolated_iou": 0.7692293977486,
+          "hidden": 10.544444444444444,
+          "outside": 12.15,
+          "missed": 18.38888888888889,
+          "better_layers": 165,
+          "worse_layers": 15,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "fitted_mask": {
+          "iou": 0.6874285657287788,
+          "isolated_iou": 0.7648691535322547,
+          "hidden": 23.266666666666666,
+          "outside": 10.933333333333334,
+          "missed": 33.15555555555556,
+          "better_layers": 33,
+          "worse_layers": 147,
+          "better_clips": 0,
+          "worse_clips": 5
+        },
+        "rig_mask": {
+          "iou": 0.7117825563040246,
+          "isolated_iou": 0.790353392884155,
+          "hidden": 23.461111111111112,
+          "outside": 8.055555555555555,
+          "missed": 30.072222222222223,
+          "better_layers": 48,
+          "worse_layers": 131,
+          "better_clips": 1,
+          "worse_clips": 4
+        },
+        "mesh_mask": {
+          "iou": 0.8347909310838001,
+          "isolated_iou": 0.9811001472066636,
+          "hidden": 30.627777777777776,
+          "outside": 0.36666666666666664,
+          "missed": 2.9444444444444446,
+          "better_layers": 152,
+          "worse_layers": 28,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "depth": {
+          "iou": 0.6784377942256593,
+          "isolated_iou": 0.6371329018201612,
+          "hidden": 7.122222222222222,
+          "outside": 10.261111111111111,
+          "missed": 47.46111111111111,
+          "better_layers": 37,
+          "worse_layers": 143,
+          "better_clips": 0,
+          "worse_clips": 5
+        },
+        "depth_fit": {
+          "iou": 0.7198012553249302,
+          "isolated_iou": 0.6590373408901458,
+          "hidden": 5.522222222222222,
+          "outside": 14.144444444444444,
+          "missed": 36.794444444444444,
+          "better_layers": 49,
+          "worse_layers": 131,
+          "better_clips": 1,
+          "worse_clips": 4
+        },
+        "depth_shift": {
+          "iou": 0.758295288903914,
+          "isolated_iou": 0.6914906269030472,
+          "hidden": 5.894444444444445,
+          "outside": 13.722222222222221,
+          "missed": 28.516666666666666,
+          "better_layers": 80,
+          "worse_layers": 100,
+          "better_clips": 2,
+          "worse_clips": 3
+        },
+        "hybrid": {
+          "iou": 0.7857728812368729,
+          "isolated_iou": 0.7238881039586371,
+          "hidden": 6.905555555555556,
+          "outside": 10.644444444444444,
+          "missed": 24.7,
+          "better_layers": 101,
+          "worse_layers": 77,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "shell_blend": {
+          "iou": 0.7223157413818405,
+          "isolated_iou": 0.7854806538027328,
+          "hidden": 21.716666666666665,
+          "outside": 8.922222222222222,
+          "missed": 28.38888888888889,
+          "better_layers": 49,
+          "worse_layers": 131,
+          "better_clips": 1,
+          "worse_clips": 4
+        },
+        "shift_blend": {
+          "iou": 0.7437975595958155,
+          "isolated_iou": 0.8131200704692121,
+          "hidden": 22.42222222222222,
+          "outside": 7.783333333333333,
+          "missed": 23.355555555555554,
+          "better_layers": 66,
+          "worse_layers": 113,
+          "better_clips": 1,
+          "worse_clips": 4
+        },
+        "depth_blend": {
+          "iou": 0.7565030647113152,
+          "isolated_iou": 0.7025343245077988,
+          "hidden": 7.211111111111111,
+          "outside": 10.727777777777778,
+          "missed": 30.683333333333334,
+          "better_layers": 75,
+          "worse_layers": 101,
+          "better_clips": 2,
+          "worse_clips": 3
+        },
+        "isolated": {
+          "iou": 0.8477982533834383,
+          "isolated_iou": 1.0,
+          "hidden": 31.216666666666665,
+          "outside": 0.0,
+          "missed": 0.0,
+          "better_layers": 156,
+          "worse_layers": 24,
+          "better_clips": 5,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.7169682974718218,
+        "anchored": 0.7267465761609692,
+        "rig": 0.7420109970049465,
+        "hybrid": 0.7388985582509138,
+        "relabel": 0.7153500418964319
+      },
+      "sha256": "fe818d3d2af0fce443f60d7c718db61eead187f3d39d5d72cb3eaccccbefafdd"
+    },
+    "planted": {
+      "layers": 360,
+      "clips": 10,
+      "foot": 0.5294403290916926,
+      "max_projection_error": 0.20710337554957653,
+      "scores": {
+        "base": {
+          "iou": 0.743125745458243,
+          "isolated_iou": 0.7180404305662503,
+          "hidden": 9.669444444444444,
+          "outside": 17.772222222222222,
+          "missed": 24.880555555555556,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "moving": {
+          "iou": 0.692314973295663,
+          "isolated_iou": 0.6619987038802045,
+          "hidden": 8.152777777777779,
+          "outside": 20.32777777777778,
+          "missed": 34.233333333333334,
+          "better_layers": 58,
+          "worse_layers": 302,
+          "better_clips": 0,
+          "worse_clips": 10
+        },
+        "joint_warp": {
+          "iou": 0.7297934034182051,
+          "isolated_iou": 0.6875097471141468,
+          "hidden": 7.036111111111111,
+          "outside": 19.88888888888889,
+          "missed": 28.108333333333334,
+          "better_layers": 147,
+          "worse_layers": 209,
+          "better_clips": 4,
+          "worse_clips": 6
+        },
+        "surface": {
+          "iou": 0.7282842528580474,
+          "isolated_iou": 0.7156817235900825,
+          "hidden": 11.325,
+          "outside": 22.272222222222222,
+          "missed": 23.67222222222222,
+          "better_layers": 126,
+          "worse_layers": 231,
+          "better_clips": 0,
+          "worse_clips": 10
+        },
+        "joint_only": {
+          "iou": 0.7501943103560852,
+          "isolated_iou": 0.721357877775626,
+          "hidden": 9.297222222222222,
+          "outside": 18.583333333333332,
+          "missed": 23.288888888888888,
+          "better_layers": 212,
+          "worse_layers": 147,
+          "better_clips": 9,
+          "worse_clips": 1
+        },
+        "anchored_surface": {
+          "iou": 0.732995093564607,
+          "isolated_iou": 0.7142245328139967,
+          "hidden": 10.633333333333333,
+          "outside": 23.355555555555554,
+          "missed": 22.683333333333334,
+          "better_layers": 153,
+          "worse_layers": 207,
+          "better_clips": 3,
+          "worse_clips": 7
+        },
+        "anchored": {
+          "iou": 0.7511850336910426,
+          "isolated_iou": 0.7181568545134042,
+          "hidden": 8.802777777777777,
+          "outside": 19.602777777777778,
+          "missed": 22.96388888888889,
+          "better_layers": 210,
+          "worse_layers": 147,
+          "better_clips": 7,
+          "worse_clips": 3
+        },
+        "rig_surface": {
+          "iou": 0.7664800573095042,
+          "isolated_iou": 0.7486700625574296,
+          "hidden": 11.083333333333334,
+          "outside": 19.225,
+          "missed": 18.516666666666666,
+          "better_layers": 254,
+          "worse_layers": 103,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "rig": {
+          "iou": 0.7729043879856689,
+          "isolated_iou": 0.7410279102412786,
+          "hidden": 9.230555555555556,
+          "outside": 16.791666666666668,
+          "missed": 20.283333333333335,
+          "better_layers": 290,
+          "worse_layers": 69,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "mesh_flow": {
+          "iou": 0.7863624723236828,
+          "isolated_iou": 0.7682201830811846,
+          "hidden": 11.33611111111111,
+          "outside": 17.675,
+          "missed": 15.669444444444444,
+          "better_layers": 299,
+          "worse_layers": 61,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.7839638687976073,
+          "isolated_iou": 0.7513172298604691,
+          "hidden": 9.333333333333334,
+          "outside": 16.019444444444446,
+          "missed": 18.7,
+          "better_layers": 313,
+          "worse_layers": 47,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "fitted_mask": {
+          "iou": 0.6846521092020096,
+          "isolated_iou": 0.752105666224798,
+          "hidden": 21.708333333333332,
+          "outside": 13.397222222222222,
+          "missed": 32.38333333333333,
+          "better_layers": 81,
+          "worse_layers": 279,
+          "better_clips": 1,
+          "worse_clips": 9
+        },
+        "rig_mask": {
+          "iou": 0.717693312516235,
+          "isolated_iou": 0.7830107748796483,
+          "hidden": 21.566666666666666,
+          "outside": 10.227777777777778,
+          "missed": 28.136111111111113,
+          "better_layers": 117,
+          "worse_layers": 243,
+          "better_clips": 3,
+          "worse_clips": 7
+        },
+        "mesh_mask": {
+          "iou": 0.8422191901443135,
+          "isolated_iou": 0.9796633950932814,
+          "hidden": 29.25,
+          "outside": 0.4388888888888889,
+          "missed": 3.091666666666667,
+          "better_layers": 330,
+          "worse_layers": 30,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "depth": {
+          "iou": 0.6752169396889554,
+          "isolated_iou": 0.6357587534526606,
+          "hidden": 7.430555555555555,
+          "outside": 13.016666666666667,
+          "missed": 44.71944444444444,
+          "better_layers": 77,
+          "worse_layers": 283,
+          "better_clips": 3,
+          "worse_clips": 7
+        },
+        "depth_fit": {
+          "iou": 0.7006983997512279,
+          "isolated_iou": 0.6397911500630582,
+          "hidden": 4.377777777777778,
+          "outside": 14.791666666666666,
+          "missed": 40.733333333333334,
+          "better_layers": 105,
+          "worse_layers": 255,
+          "better_clips": 4,
+          "worse_clips": 6
+        },
+        "depth_shift": {
+          "iou": 0.759828640224731,
+          "isolated_iou": 0.6791573416240808,
+          "hidden": 2.4583333333333335,
+          "outside": 16.866666666666667,
+          "missed": 27.93611111111111,
+          "better_layers": 186,
+          "worse_layers": 174,
+          "better_clips": 7,
+          "worse_clips": 3
+        },
+        "hybrid": {
+          "iou": 0.7849553512068673,
+          "isolated_iou": 0.7106336894873113,
+          "hidden": 3.75,
+          "outside": 14.033333333333333,
+          "missed": 24.280555555555555,
+          "better_layers": 245,
+          "worse_layers": 115,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "shell_blend": {
+          "iou": 0.716969678942425,
+          "isolated_iou": 0.772594160592237,
+          "hidden": 20.397222222222222,
+          "outside": 11.53888888888889,
+          "missed": 27.86111111111111,
+          "better_layers": 118,
+          "worse_layers": 240,
+          "better_clips": 3,
+          "worse_clips": 7
+        },
+        "shift_blend": {
+          "iou": 0.7349869975845571,
+          "isolated_iou": 0.7979348780008517,
+          "hidden": 21.283333333333335,
+          "outside": 10.46111111111111,
+          "missed": 24.13888888888889,
+          "better_layers": 144,
+          "worse_layers": 213,
+          "better_clips": 5,
+          "worse_clips": 5
+        },
+        "depth_blend": {
+          "iou": 0.7441332584752965,
+          "isolated_iou": 0.6841322157889962,
+          "hidden": 5.127777777777778,
+          "outside": 12.155555555555555,
+          "missed": 33.25555555555555,
+          "better_layers": 152,
+          "worse_layers": 208,
+          "better_clips": 4,
+          "worse_clips": 6
+        },
+        "isolated": {
+          "iou": 0.8555171904245357,
+          "isolated_iou": 1.0,
+          "hidden": 29.947222222222223,
+          "outside": 0.0,
+          "missed": 0.0,
+          "better_layers": 336,
+          "worse_layers": 24,
+          "better_clips": 10,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.6990209567417431,
+        "anchored": 0.7042129886406748,
+        "rig": 0.7236780568216292,
+        "hybrid": 0.7392322586755206,
+        "relabel": 0.69591175075705
+      },
+      "sha256": "f05d3a535758e3059ec7c23da4aa4264a101b4afff7ca090fc1603700262c4f9"
+    },
+    "push": {
+      "layers": 360,
+      "clips": 10,
+      "foot": 0.6559674280457387,
+      "max_projection_error": 0.20950005773689856,
+      "scores": {
+        "base": {
+          "iou": 0.7278715817669996,
+          "isolated_iou": 0.7126979970753479,
+          "hidden": 12.397222222222222,
+          "outside": 18.216666666666665,
+          "missed": 26.34722222222222,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "moving": {
+          "iou": 0.6698704351286973,
+          "isolated_iou": 0.6520483953299745,
+          "hidden": 11.325,
+          "outside": 22.5,
+          "missed": 36.93333333333333,
+          "better_layers": 58,
+          "worse_layers": 302,
+          "better_clips": 0,
+          "worse_clips": 10
+        },
+        "joint_warp": {
+          "iou": 0.7205023237865041,
+          "isolated_iou": 0.6751132918373586,
+          "hidden": 7.872222222222222,
+          "outside": 21.06111111111111,
+          "missed": 29.333333333333332,
+          "better_layers": 140,
+          "worse_layers": 220,
+          "better_clips": 3,
+          "worse_clips": 7
+        },
+        "surface": {
+          "iou": 0.7150479584126439,
+          "isolated_iou": 0.7082108231295816,
+          "hidden": 13.327777777777778,
+          "outside": 21.772222222222222,
+          "missed": 26.163888888888888,
+          "better_layers": 139,
+          "worse_layers": 220,
+          "better_clips": 2,
+          "worse_clips": 8
+        },
+        "joint_only": {
+          "iou": 0.7412800499011899,
+          "isolated_iou": 0.7168940641154189,
+          "hidden": 11.366666666666667,
+          "outside": 18.16111111111111,
+          "missed": 24.669444444444444,
+          "better_layers": 237,
+          "worse_layers": 117,
+          "better_clips": 8,
+          "worse_clips": 2
+        },
+        "anchored_surface": {
+          "iou": 0.7396206926049669,
+          "isolated_iou": 0.7205596056343503,
+          "hidden": 11.936111111111112,
+          "outside": 19.78611111111111,
+          "missed": 23.391666666666666,
+          "better_layers": 214,
+          "worse_layers": 146,
+          "better_clips": 8,
+          "worse_clips": 2
+        },
+        "anchored": {
+          "iou": 0.7526154197946522,
+          "isolated_iou": 0.7201680748528301,
+          "hidden": 10.291666666666666,
+          "outside": 17.43888888888889,
+          "missed": 23.727777777777778,
+          "better_layers": 252,
+          "worse_layers": 106,
+          "better_clips": 9,
+          "worse_clips": 1
+        },
+        "rig_surface": {
+          "iou": 0.7610227989520897,
+          "isolated_iou": 0.7450720224643467,
+          "hidden": 12.58611111111111,
+          "outside": 17.491666666666667,
+          "missed": 19.997222222222224,
+          "better_layers": 282,
+          "worse_layers": 77,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "rig": {
+          "iou": 0.7704248063056773,
+          "isolated_iou": 0.7376273043900151,
+          "hidden": 10.55,
+          "outside": 15.216666666666667,
+          "missed": 21.42222222222222,
+          "better_layers": 303,
+          "worse_layers": 56,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "mesh_flow": {
+          "iou": 0.7867016132069475,
+          "isolated_iou": 0.768110125604972,
+          "hidden": 12.65,
+          "outside": 16.02777777777778,
+          "missed": 16.22222222222222,
+          "better_layers": 328,
+          "worse_layers": 32,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.7771776079314264,
+          "isolated_iou": 0.7440946867017718,
+          "hidden": 10.605555555555556,
+          "outside": 15.575,
+          "missed": 19.91111111111111,
+          "better_layers": 319,
+          "worse_layers": 40,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "fitted_mask": {
+          "iou": 0.6681215888881396,
+          "isolated_iou": 0.7462211083387538,
+          "hidden": 24.502777777777776,
+          "outside": 14.572222222222223,
+          "missed": 33.96944444444444,
+          "better_layers": 82,
+          "worse_layers": 278,
+          "better_clips": 1,
+          "worse_clips": 9
+        },
+        "rig_mask": {
+          "iou": 0.703489061081611,
+          "isolated_iou": 0.7794236092179694,
+          "hidden": 24.325,
+          "outside": 9.905555555555555,
+          "missed": 29.93611111111111,
+          "better_layers": 118,
+          "worse_layers": 242,
+          "better_clips": 3,
+          "worse_clips": 7
+        },
+        "mesh_mask": {
+          "iou": 0.8313988316127652,
+          "isolated_iou": 0.9807711668970782,
+          "hidden": 32.202777777777776,
+          "outside": 0.3638888888888889,
+          "missed": 3.0722222222222224,
+          "better_layers": 329,
+          "worse_layers": 31,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "depth": {
+          "iou": 0.6678890232892075,
+          "isolated_iou": 0.6224291905739063,
+          "hidden": 7.591666666666667,
+          "outside": 13.525,
+          "missed": 47.044444444444444,
+          "better_layers": 93,
+          "worse_layers": 267,
+          "better_clips": 3,
+          "worse_clips": 7
+        },
+        "depth_fit": {
+          "iou": 0.6957357491198941,
+          "isolated_iou": 0.6376671763913532,
+          "hidden": 5.933333333333334,
+          "outside": 17.469444444444445,
+          "missed": 40.230555555555554,
+          "better_layers": 116,
+          "worse_layers": 243,
+          "better_clips": 4,
+          "worse_clips": 6
+        },
+        "depth_shift": {
+          "iou": 0.7472798565383316,
+          "isolated_iou": 0.6789515847584612,
+          "hidden": 5.444444444444445,
+          "outside": 17.969444444444445,
+          "missed": 28.602777777777778,
+          "better_layers": 193,
+          "worse_layers": 167,
+          "better_clips": 7,
+          "worse_clips": 3
+        },
+        "hybrid": {
+          "iou": 0.7698044932058398,
+          "isolated_iou": 0.7078405350632946,
+          "hidden": 6.761111111111111,
+          "outside": 14.436111111111112,
+          "missed": 25.36111111111111,
+          "better_layers": 253,
+          "worse_layers": 106,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "shell_blend": {
+          "iou": 0.6993237560973015,
+          "isolated_iou": 0.7653429302628976,
+          "hidden": 23.072222222222223,
+          "outside": 12.55,
+          "missed": 29.519444444444446,
+          "better_layers": 103,
+          "worse_layers": 257,
+          "better_clips": 3,
+          "worse_clips": 7
+        },
+        "shift_blend": {
+          "iou": 0.7226615976609423,
+          "isolated_iou": 0.7973509171983056,
+          "hidden": 23.944444444444443,
+          "outside": 11.472222222222221,
+          "missed": 23.733333333333334,
+          "better_layers": 140,
+          "worse_layers": 220,
+          "better_clips": 4,
+          "worse_clips": 6
+        },
+        "depth_blend": {
+          "iou": 0.7337859784317724,
+          "isolated_iou": 0.6782947092546651,
+          "hidden": 7.069444444444445,
+          "outside": 13.975,
+          "missed": 33.58611111111111,
+          "better_layers": 163,
+          "worse_layers": 197,
+          "better_clips": 5,
+          "worse_clips": 5
+        },
+        "isolated": {
+          "iou": 0.8445202510449694,
+          "isolated_iou": 1.0,
+          "hidden": 32.84444444444444,
+          "outside": 0.0,
+          "missed": 0.0,
+          "better_layers": 335,
+          "worse_layers": 25,
+          "better_clips": 10,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.6945806669009275,
+        "anchored": 0.7223331840066188,
+        "rig": 0.7383244640499407,
+        "hybrid": 0.7337570608146872,
+        "relabel": 0.6966999240575064
+      },
+      "sha256": "51675a690ffda3b7684ef3cae2931f1099d43f6439e42a395c29d15473c2a93e"
+    },
+    "shadow": {
+      "layers": 360,
+      "clips": 10,
+      "foot": 0.9682623680143877,
+      "max_projection_error": 0.23072078814256086,
+      "scores": {
+        "base": {
+          "iou": 0.6987617844261383,
+          "isolated_iou": 0.711535484926205,
+          "hidden": 17.002777777777776,
+          "outside": 22.755555555555556,
+          "missed": 30.663888888888888,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "moving": {
+          "iou": 0.6354839418414862,
+          "isolated_iou": 0.6289428064880479,
+          "hidden": 13.027777777777779,
+          "outside": 30.147222222222222,
+          "missed": 43.477777777777774,
+          "better_layers": 50,
+          "worse_layers": 309,
+          "better_clips": 0,
+          "worse_clips": 10
+        },
+        "joint_warp": {
+          "iou": 0.666643760131396,
+          "isolated_iou": 0.6526043826291188,
+          "hidden": 12.094444444444445,
+          "outside": 27.95277777777778,
+          "missed": 38.455555555555556,
+          "better_layers": 102,
+          "worse_layers": 256,
+          "better_clips": 0,
+          "worse_clips": 10
+        },
+        "surface": {
+          "iou": 0.6660267061148443,
+          "isolated_iou": 0.6901482942426624,
+          "hidden": 18.52777777777778,
+          "outside": 31.825,
+          "missed": 31.79722222222222,
+          "better_layers": 91,
+          "worse_layers": 268,
+          "better_clips": 0,
+          "worse_clips": 10
+        },
+        "joint_only": {
+          "iou": 0.7012101556651607,
+          "isolated_iou": 0.7118898782725491,
+          "hidden": 16.716666666666665,
+          "outside": 23.25,
+          "missed": 30.197222222222223,
+          "better_layers": 201,
+          "worse_layers": 152,
+          "better_clips": 6,
+          "worse_clips": 4
+        },
+        "anchored_surface": {
+          "iou": 0.6641580143349964,
+          "isolated_iou": 0.6815288361766814,
+          "hidden": 17.43888888888889,
+          "outside": 33.90833333333333,
+          "missed": 32.27777777777778,
+          "better_layers": 128,
+          "worse_layers": 232,
+          "better_clips": 2,
+          "worse_clips": 8
+        },
+        "anchored": {
+          "iou": 0.6973014658723796,
+          "isolated_iou": 0.6984537632677716,
+          "hidden": 15.169444444444444,
+          "outside": 25.21388888888889,
+          "missed": 31.427777777777777,
+          "better_layers": 210,
+          "worse_layers": 149,
+          "better_clips": 4,
+          "worse_clips": 6
+        },
+        "rig_surface": {
+          "iou": 0.7135087906902091,
+          "isolated_iou": 0.7229395944885665,
+          "hidden": 16.719444444444445,
+          "outside": 28.316666666666666,
+          "missed": 24.197222222222223,
+          "better_layers": 237,
+          "worse_layers": 122,
+          "better_clips": 8,
+          "worse_clips": 2
+        },
+        "rig": {
+          "iou": 0.7275120692921644,
+          "isolated_iou": 0.7223957979293472,
+          "hidden": 14.672222222222222,
+          "outside": 22.31111111111111,
+          "missed": 26.583333333333332,
+          "better_layers": 280,
+          "worse_layers": 78,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "mesh_flow": {
+          "iou": 0.7436302126142721,
+          "isolated_iou": 0.7511967216030023,
+          "hidden": 16.825,
+          "outside": 25.205555555555556,
+          "missed": 19.56388888888889,
+          "better_layers": 301,
+          "worse_layers": 58,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.742705371681912,
+          "isolated_iou": 0.7370754432341633,
+          "hidden": 14.722222222222221,
+          "outside": 20.958333333333332,
+          "missed": 23.91111111111111,
+          "better_layers": 310,
+          "worse_layers": 48,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "fitted_mask": {
+          "iou": 0.6560119767183067,
+          "isolated_iou": 0.7429634301625896,
+          "hidden": 27.31388888888889,
+          "outside": 16.766666666666666,
+          "missed": 37.666666666666664,
+          "better_layers": 95,
+          "worse_layers": 265,
+          "better_clips": 2,
+          "worse_clips": 8
+        },
+        "rig_mask": {
+          "iou": 0.6852703590557186,
+          "isolated_iou": 0.7741987220878173,
+          "hidden": 27.788888888888888,
+          "outside": 13.997222222222222,
+          "missed": 32.65555555555556,
+          "better_layers": 137,
+          "worse_layers": 223,
+          "better_clips": 4,
+          "worse_clips": 6
+        },
+        "mesh_mask": {
+          "iou": 0.8295431218466895,
+          "isolated_iou": 0.9796928612760265,
+          "hidden": 34.825,
+          "outside": 0.4777777777777778,
+          "missed": 3.5083333333333333,
+          "better_layers": 350,
+          "worse_layers": 10,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "depth": {
+          "iou": 0.6416307066107706,
+          "isolated_iou": 0.6227054616021228,
+          "hidden": 11.988888888888889,
+          "outside": 16.127777777777776,
+          "missed": 52.21111111111111,
+          "better_layers": 96,
+          "worse_layers": 264,
+          "better_clips": 2,
+          "worse_clips": 8
+        },
+        "depth_fit": {
+          "iou": 0.6704922086671827,
+          "isolated_iou": 0.6337496496572261,
+          "hidden": 9.944444444444445,
+          "outside": 17.683333333333334,
+          "missed": 46.61944444444445,
+          "better_layers": 134,
+          "worse_layers": 226,
+          "better_clips": 4,
+          "worse_clips": 6
+        },
+        "depth_shift": {
+          "iou": 0.734643725402878,
+          "isolated_iou": 0.6875859096381021,
+          "hidden": 9.261111111111111,
+          "outside": 16.833333333333332,
+          "missed": 32.71111111111111,
+          "better_layers": 249,
+          "worse_layers": 110,
+          "better_clips": 8,
+          "worse_clips": 2
+        },
+        "hybrid": {
+          "iou": 0.755104237192131,
+          "isolated_iou": 0.7161990192375097,
+          "hidden": 10.647222222222222,
+          "outside": 14.136111111111111,
+          "missed": 29.127777777777776,
+          "better_layers": 310,
+          "worse_layers": 49,
+          "better_clips": 10,
+          "worse_clips": 0
+        },
+        "shell_blend": {
+          "iou": 0.6824153846550457,
+          "isolated_iou": 0.7608014930227818,
+          "hidden": 26.230555555555554,
+          "outside": 14.25,
+          "missed": 33.891666666666666,
+          "better_layers": 131,
+          "worse_layers": 229,
+          "better_clips": 5,
+          "worse_clips": 5
+        },
+        "shift_blend": {
+          "iou": 0.7195221179307383,
+          "isolated_iou": 0.7995449437352846,
+          "hidden": 26.330555555555556,
+          "outside": 10.897222222222222,
+          "missed": 27.341666666666665,
+          "better_layers": 222,
+          "worse_layers": 138,
+          "better_clips": 8,
+          "worse_clips": 2
+        },
+        "depth_blend": {
+          "iou": 0.7091896840595846,
+          "isolated_iou": 0.6766300842929763,
+          "hidden": 11.002777777777778,
+          "outside": 14.641666666666667,
+          "missed": 39.13333333333333,
+          "better_layers": 197,
+          "worse_layers": 163,
+          "better_clips": 6,
+          "worse_clips": 4
+        },
+        "isolated": {
+          "iou": 0.844130811027487,
+          "isolated_iou": 1.0,
+          "hidden": 35.452777777777776,
+          "outside": 0.0,
+          "missed": 0.0,
+          "better_layers": 356,
+          "worse_layers": 4,
+          "better_clips": 10,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.6618063995783585,
+        "anchored": 0.6743636835096892,
+        "rig": 0.7035025611323417,
+        "hybrid": 0.7197028610623336,
+        "relabel": 0.6765846071275495
+      },
+      "sha256": "bd8a10b06cc8ffdb5677ae9356539fdd6777b372cb9f3ef9fe8eebb30b3e5280"
+    },
+    "bank": {
+      "layers": 180,
+      "clips": 5,
+      "foot": 0.7379686222747138,
+      "max_projection_error": 0.37048454688295224,
+      "scores": {
+        "base": {
+          "iou": 0.7186497960215923,
+          "isolated_iou": 0.7257952105096406,
+          "hidden": 12.622222222222222,
+          "outside": 17.68888888888889,
+          "missed": 25.655555555555555,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "moving": {
+          "iou": 0.6419408014109665,
+          "isolated_iou": 0.6454753417638833,
+          "hidden": 11.505555555555556,
+          "outside": 21.433333333333334,
+          "missed": 39.611111111111114,
+          "better_layers": 10,
+          "worse_layers": 170,
+          "better_clips": 0,
+          "worse_clips": 5
+        },
+        "joint_warp": {
+          "iou": 0.7032262551565478,
+          "isolated_iou": 0.6740197187849296,
+          "hidden": 7.772222222222222,
+          "outside": 22.0,
+          "missed": 30.22222222222222,
+          "better_layers": 59,
+          "worse_layers": 121,
+          "better_clips": 0,
+          "worse_clips": 5
+        },
+        "surface": {
+          "iou": 0.7087273396913556,
+          "isolated_iou": 0.7206778246893758,
+          "hidden": 13.177777777777777,
+          "outside": 22.594444444444445,
+          "missed": 23.744444444444444,
+          "better_layers": 80,
+          "worse_layers": 99,
+          "better_clips": 1,
+          "worse_clips": 4
+        },
+        "joint_only": {
+          "iou": 0.732618366310828,
+          "isolated_iou": 0.727556746957499,
+          "hidden": 11.233333333333333,
+          "outside": 18.233333333333334,
+          "missed": 23.65,
+          "better_layers": 118,
+          "worse_layers": 59,
+          "better_clips": 4,
+          "worse_clips": 1
+        },
+        "anchored_surface": {
+          "iou": 0.7352385950600895,
+          "isolated_iou": 0.7346175520233724,
+          "hidden": 11.922222222222222,
+          "outside": 20.694444444444443,
+          "missed": 21.211111111111112,
+          "better_layers": 116,
+          "worse_layers": 64,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "anchored": {
+          "iou": 0.7443710329229422,
+          "isolated_iou": 0.7304355197795138,
+          "hidden": 10.25,
+          "outside": 18.155555555555555,
+          "missed": 22.42222222222222,
+          "better_layers": 132,
+          "worse_layers": 47,
+          "better_clips": 4,
+          "worse_clips": 1
+        },
+        "rig_surface": {
+          "iou": 0.753098750029124,
+          "isolated_iou": 0.7536773412408716,
+          "hidden": 12.28888888888889,
+          "outside": 19.427777777777777,
+          "missed": 18.316666666666666,
+          "better_layers": 143,
+          "worse_layers": 37,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "rig": {
+          "iou": 0.7571971258643265,
+          "isolated_iou": 0.7441494139321521,
+          "hidden": 10.527777777777779,
+          "outside": 17.07777777777778,
+          "missed": 20.63888888888889,
+          "better_layers": 145,
+          "worse_layers": 34,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "mesh_flow": {
+          "iou": 0.780683982528713,
+          "isolated_iou": 0.7788606267979616,
+          "hidden": 12.244444444444444,
+          "outside": 16.95,
+          "missed": 15.338888888888889,
+          "better_layers": 167,
+          "worse_layers": 13,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.7714873625457624,
+          "isolated_iou": 0.7566179519617615,
+          "hidden": 10.477777777777778,
+          "outside": 15.761111111111111,
+          "missed": 19.17222222222222,
+          "better_layers": 157,
+          "worse_layers": 23,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "fitted_mask": {
+          "iou": 0.6866973372100746,
+          "isolated_iou": 0.7569022319500943,
+          "hidden": 20.43888888888889,
+          "outside": 13.36111111111111,
+          "missed": 29.738888888888887,
+          "better_layers": 46,
+          "worse_layers": 133,
+          "better_clips": 0,
+          "worse_clips": 5
+        },
+        "rig_mask": {
+          "iou": 0.7037660799618555,
+          "isolated_iou": 0.770918977009374,
+          "hidden": 20.266666666666666,
+          "outside": 12.233333333333333,
+          "missed": 27.93888888888889,
+          "better_layers": 70,
+          "worse_layers": 110,
+          "better_clips": 2,
+          "worse_clips": 3
+        },
+        "mesh_mask": {
+          "iou": 0.8454540121638457,
+          "isolated_iou": 0.9808532335583591,
+          "hidden": 26.833333333333332,
+          "outside": 0.37222222222222223,
+          "missed": 2.738888888888889,
+          "better_layers": 172,
+          "worse_layers": 8,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "depth": {
+          "iou": 0.6844952151264391,
+          "isolated_iou": 0.6668156044634407,
+          "hidden": 9.183333333333334,
+          "outside": 12.844444444444445,
+          "missed": 38.666666666666664,
+          "better_layers": 56,
+          "worse_layers": 124,
+          "better_clips": 1,
+          "worse_clips": 4
+        },
+        "depth_fit": {
+          "iou": 0.7101373797685426,
+          "isolated_iou": 0.673947672283031,
+          "hidden": 7.3277777777777775,
+          "outside": 15.327777777777778,
+          "missed": 33.43333333333333,
+          "better_layers": 76,
+          "worse_layers": 104,
+          "better_clips": 2,
+          "worse_clips": 3
+        },
+        "depth_shift": {
+          "iou": 0.7707735461189233,
+          "isolated_iou": 0.716151403669329,
+          "hidden": 5.872222222222222,
+          "outside": 14.633333333333333,
+          "missed": 24.266666666666666,
+          "better_layers": 123,
+          "worse_layers": 57,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "hybrid": {
+          "iou": 0.7824410594118749,
+          "isolated_iou": 0.7388619051638323,
+          "hidden": 7.261111111111111,
+          "outside": 12.755555555555556,
+          "missed": 21.86111111111111,
+          "better_layers": 148,
+          "worse_layers": 32,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "shell_blend": {
+          "iou": 0.7139739736304784,
+          "isolated_iou": 0.7747136096603507,
+          "hidden": 19.455555555555556,
+          "outside": 11.805555555555555,
+          "missed": 25.994444444444444,
+          "better_layers": 68,
+          "worse_layers": 111,
+          "better_clips": 2,
+          "worse_clips": 3
+        },
+        "shift_blend": {
+          "iou": 0.7288550633600636,
+          "isolated_iou": 0.7929969937711412,
+          "hidden": 19.666666666666668,
+          "outside": 11.122222222222222,
+          "missed": 23.005555555555556,
+          "better_layers": 96,
+          "worse_layers": 84,
+          "better_clips": 5,
+          "worse_clips": 0
+        },
+        "depth_blend": {
+          "iou": 0.7414424945734056,
+          "isolated_iou": 0.7135863069525181,
+          "hidden": 8.927777777777777,
+          "outside": 12.777777777777779,
+          "missed": 28.144444444444446,
+          "better_layers": 100,
+          "worse_layers": 79,
+          "better_clips": 4,
+          "worse_clips": 1
+        },
+        "isolated": {
+          "iou": 0.8586112151825912,
+          "isolated_iou": 1.0,
+          "hidden": 27.416666666666668,
+          "outside": 0.0,
+          "missed": 0.0,
+          "better_layers": 174,
+          "worse_layers": 6,
+          "better_clips": 5,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.6584527778210976,
+        "anchored": 0.6881982941180312,
+        "rig": 0.698964122378911,
+        "hybrid": 0.7134644740026507,
+        "relabel": 0.6602109168143793
+      },
+      "sha256": "737d729d2c1ebef59b6f02844354d2cc84643a2eb25e3a3234478be3010b82da"
+    },
+    "grounded": {
+      "layers": 720,
+      "clips": 20,
+      "foot": 0.5927038785687156,
+      "max_projection_error": 0.20950005773689856,
+      "scores": {
+        "base": {
+          "iou": 0.7354986636126213,
+          "isolated_iou": 0.715369213820799,
+          "hidden": 11.033333333333333,
+          "outside": 17.994444444444444,
+          "missed": 25.613888888888887,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "moving": {
+          "iou": 0.6810927042121802,
+          "isolated_iou": 0.6570235496050896,
+          "hidden": 9.738888888888889,
+          "outside": 21.413888888888888,
+          "missed": 35.583333333333336,
+          "better_layers": 116,
+          "worse_layers": 604,
+          "better_clips": 0,
+          "worse_clips": 20
+        },
+        "joint_warp": {
+          "iou": 0.7251478636023546,
+          "isolated_iou": 0.6813115194757527,
+          "hidden": 7.454166666666667,
+          "outside": 20.475,
+          "missed": 28.720833333333335,
+          "better_layers": 287,
+          "worse_layers": 429,
+          "better_clips": 7,
+          "worse_clips": 13
+        },
+        "surface": {
+          "iou": 0.7216661056353457,
+          "isolated_iou": 0.7119462733598321,
+          "hidden": 12.32638888888889,
+          "outside": 22.022222222222222,
+          "missed": 24.918055555555554,
+          "better_layers": 265,
+          "worse_layers": 451,
+          "better_clips": 2,
+          "worse_clips": 18
+        },
+        "joint_only": {
+          "iou": 0.7457371801286375,
+          "isolated_iou": 0.7191259709455226,
+          "hidden": 10.331944444444444,
+          "outside": 18.372222222222224,
+          "missed": 23.979166666666668,
+          "better_layers": 449,
+          "worse_layers": 264,
+          "better_clips": 17,
+          "worse_clips": 3
+        },
+        "anchored_surface": {
+          "iou": 0.7363078930847871,
+          "isolated_iou": 0.7173920692241735,
+          "hidden": 11.284722222222221,
+          "outside": 21.570833333333333,
+          "missed": 23.0375,
+          "better_layers": 367,
+          "worse_layers": 353,
+          "better_clips": 11,
+          "worse_clips": 9
+        },
+        "anchored": {
+          "iou": 0.7519002267428473,
+          "isolated_iou": 0.7191624646831171,
+          "hidden": 9.547222222222222,
+          "outside": 18.520833333333332,
+          "missed": 23.345833333333335,
+          "better_layers": 462,
+          "worse_layers": 253,
+          "better_clips": 16,
+          "worse_clips": 4
+        },
+        "rig_surface": {
+          "iou": 0.7637514281307969,
+          "isolated_iou": 0.7468710425108881,
+          "hidden": 11.834722222222222,
+          "outside": 18.358333333333334,
+          "missed": 19.256944444444443,
+          "better_layers": 536,
+          "worse_layers": 180,
+          "better_clips": 20,
+          "worse_clips": 0
+        },
+        "rig": {
+          "iou": 0.7716645971456731,
+          "isolated_iou": 0.7393276073156468,
+          "hidden": 9.890277777777778,
+          "outside": 16.004166666666666,
+          "missed": 20.852777777777778,
+          "better_layers": 593,
+          "worse_layers": 125,
+          "better_clips": 20,
+          "worse_clips": 0
+        },
+        "mesh_flow": {
+          "iou": 0.7865320427653152,
+          "isolated_iou": 0.7681651543430784,
+          "hidden": 11.993055555555555,
+          "outside": 16.851388888888888,
+          "missed": 15.945833333333333,
+          "better_layers": 627,
+          "worse_layers": 93,
+          "better_clips": 20,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.7805707383645167,
+          "isolated_iou": 0.7477059582811205,
+          "hidden": 9.969444444444445,
+          "outside": 15.797222222222222,
+          "missed": 19.305555555555557,
+          "better_layers": 632,
+          "worse_layers": 87,
+          "better_clips": 20,
+          "worse_clips": 0
+        },
+        "fitted_mask": {
+          "iou": 0.6763868490450745,
+          "isolated_iou": 0.7491633872817759,
+          "hidden": 23.105555555555554,
+          "outside": 13.984722222222222,
+          "missed": 33.17638888888889,
+          "better_layers": 163,
+          "worse_layers": 557,
+          "better_clips": 2,
+          "worse_clips": 18
+        },
+        "rig_mask": {
+          "iou": 0.7105911867989231,
+          "isolated_iou": 0.7812171920488089,
+          "hidden": 22.945833333333333,
+          "outside": 10.066666666666666,
+          "missed": 29.03611111111111,
+          "better_layers": 235,
+          "worse_layers": 485,
+          "better_clips": 6,
+          "worse_clips": 14
+        },
+        "mesh_mask": {
+          "iou": 0.8368090108785392,
+          "isolated_iou": 0.9802172809951799,
+          "hidden": 30.726388888888888,
+          "outside": 0.4013888888888889,
+          "missed": 3.0819444444444444,
+          "better_layers": 659,
+          "worse_layers": 61,
+          "better_clips": 20,
+          "worse_clips": 0
+        },
+        "depth": {
+          "iou": 0.6715529814890815,
+          "isolated_iou": 0.6290939720132834,
+          "hidden": 7.511111111111111,
+          "outside": 13.270833333333334,
+          "missed": 45.88194444444444,
+          "better_layers": 170,
+          "worse_layers": 550,
+          "better_clips": 6,
+          "worse_clips": 14
+        },
+        "depth_fit": {
+          "iou": 0.698217074435561,
+          "isolated_iou": 0.6387291632272056,
+          "hidden": 5.155555555555556,
+          "outside": 16.130555555555556,
+          "missed": 40.481944444444444,
+          "better_layers": 221,
+          "worse_layers": 498,
+          "better_clips": 8,
+          "worse_clips": 12
+        },
+        "depth_shift": {
+          "iou": 0.7535542483815312,
+          "isolated_iou": 0.679054463191271,
+          "hidden": 3.951388888888889,
+          "outside": 17.418055555555554,
+          "missed": 28.269444444444446,
+          "better_layers": 379,
+          "worse_layers": 341,
+          "better_clips": 14,
+          "worse_clips": 6
+        },
+        "hybrid": {
+          "iou": 0.7773799222063535,
+          "isolated_iou": 0.709237112275303,
+          "hidden": 5.2555555555555555,
+          "outside": 14.234722222222222,
+          "missed": 24.820833333333333,
+          "better_layers": 498,
+          "worse_layers": 221,
+          "better_clips": 20,
+          "worse_clips": 0
+        },
+        "shell_blend": {
+          "iou": 0.7081467175198632,
+          "isolated_iou": 0.7689685454275672,
+          "hidden": 21.73472222222222,
+          "outside": 12.044444444444444,
+          "missed": 28.690277777777776,
+          "better_layers": 221,
+          "worse_layers": 497,
+          "better_clips": 6,
+          "worse_clips": 14
+        },
+        "shift_blend": {
+          "iou": 0.7288242976227497,
+          "isolated_iou": 0.7976428975995787,
+          "hidden": 22.613888888888887,
+          "outside": 10.966666666666667,
+          "missed": 23.93611111111111,
+          "better_layers": 284,
+          "worse_layers": 433,
+          "better_clips": 9,
+          "worse_clips": 11
+        },
+        "depth_blend": {
+          "iou": 0.7389596184535345,
+          "isolated_iou": 0.6812134625218306,
+          "hidden": 6.098611111111111,
+          "outside": 13.065277777777778,
+          "missed": 33.420833333333334,
+          "better_layers": 315,
+          "worse_layers": 405,
+          "better_clips": 9,
+          "worse_clips": 11
+        },
+        "isolated": {
+          "iou": 0.8500187207347526,
+          "isolated_iou": 1.0,
+          "hidden": 31.395833333333332,
+          "outside": 0.0,
+          "missed": 0.0,
+          "better_layers": 671,
+          "worse_layers": 49,
+          "better_clips": 20,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.6968008118213352,
+        "anchored": 0.7132730863236468,
+        "rig": 0.731001260435785,
+        "hybrid": 0.736494659745104,
+        "relabel": 0.6963058374072781
+      }
+    },
+    "replays": {
+      "layers": 1260,
+      "clips": 35,
+      "foot": 0.6822009164374905,
+      "max_projection_error": 0.23072078814256086,
+      "scores": {
+        "base": {
+          "iou": 0.7289003392537613,
+          "isolated_iou": 0.7180828538404614,
+          "hidden": 12.833333333333334,
+          "outside": 18.644444444444446,
+          "missed": 26.85238095238095,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "moving": {
+          "iou": 0.6704030919167441,
+          "isolated_iou": 0.6520634130523244,
+          "hidden": 10.89047619047619,
+          "outside": 23.28174603174603,
+          "missed": 37.888888888888886,
+          "better_layers": 183,
+          "worse_layers": 1076,
+          "better_clips": 0,
+          "worse_clips": 35
+        },
+        "joint_warp": {
+          "iou": 0.7125958519671233,
+          "isolated_iou": 0.6770126245994532,
+          "hidden": 8.871428571428572,
+          "outside": 22.005555555555556,
+          "missed": 31.22142857142857,
+          "better_layers": 468,
+          "worse_layers": 784,
+          "better_clips": 8,
+          "worse_clips": 27
+        },
+        "surface": {
+          "iou": 0.7099001286970592,
+          "isolated_iou": 0.7091916543070143,
+          "hidden": 14.095238095238095,
+          "outside": 24.13095238095238,
+          "missed": 26.654761904761905,
+          "better_layers": 430,
+          "worse_layers": 825,
+          "better_clips": 2,
+          "worse_clips": 33
+        },
+        "joint_only": {
+          "iou": 0.7372241546400349,
+          "isolated_iou": 0.7207904111472475,
+          "hidden": 12.184126984126983,
+          "outside": 19.06904761904762,
+          "missed": 25.513492063492063,
+          "better_layers": 780,
+          "worse_layers": 464,
+          "better_clips": 28,
+          "worse_clips": 7
+        },
+        "anchored_surface": {
+          "iou": 0.7191295397469734,
+          "isolated_iou": 0.7101113236119073,
+          "hidden": 13.08095238095238,
+          "outside": 24.503968253968253,
+          "missed": 25.567460317460316,
+          "better_layers": 586,
+          "worse_layers": 674,
+          "better_clips": 16,
+          "worse_clips": 19
+        },
+        "anchored": {
+          "iou": 0.739666546916633,
+          "isolated_iou": 0.7164217329415972,
+          "hidden": 11.222222222222221,
+          "outside": 19.863492063492064,
+          "missed": 25.474603174603175,
+          "better_layers": 789,
+          "worse_layers": 464,
+          "better_clips": 25,
+          "worse_clips": 10
+        },
+        "rig_surface": {
+          "iou": 0.752476641690707,
+          "isolated_iou": 0.7424307201141328,
+          "hidden": 13.257936507936508,
+          "outside": 20.664285714285715,
+          "missed": 20.66984126984127,
+          "better_layers": 902,
+          "worse_layers": 350,
+          "better_clips": 33,
+          "worse_clips": 2
+        },
+        "rig": {
+          "iou": 0.7620713962971708,
+          "isolated_iou": 0.7373578693313368,
+          "hidden": 11.331746031746032,
+          "outside": 17.31984126984127,
+          "missed": 22.35079365079365,
+          "better_layers": 1024,
+          "worse_layers": 231,
+          "better_clips": 35,
+          "worse_clips": 0
+        },
+        "mesh_flow": {
+          "iou": 0.7772590806180765,
+          "isolated_iou": 0.766056581486151,
+          "hidden": 13.417460317460318,
+          "outside": 18.738095238095237,
+          "missed": 16.873809523809523,
+          "better_layers": 1087,
+          "worse_layers": 172,
+          "better_clips": 35,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.772849027137908,
+          "isolated_iou": 0.7477434453344869,
+          "hidden": 11.40952380952381,
+          "outside": 16.75079365079365,
+          "missed": 20.49047619047619,
+          "better_layers": 1107,
+          "worse_layers": 150,
+          "better_clips": 35,
+          "worse_clips": 0
+        },
+        "fitted_mask": {
+          "iou": 0.6721428450493843,
+          "isolated_iou": 0.749635651854934,
+          "hidden": 24.330952380952382,
+          "outside": 14.343650793650793,
+          "missed": 34.45634920634921,
+          "better_layers": 291,
+          "worse_layers": 969,
+          "better_clips": 4,
+          "worse_clips": 31
+        },
+        "rig_mask": {
+          "iou": 0.7035268602301648,
+          "isolated_iou": 0.7805170864650036,
+          "hidden": 24.4031746031746,
+          "outside": 10.902380952380952,
+          "missed": 30.21825396825397,
+          "better_layers": 420,
+          "worse_layers": 839,
+          "better_clips": 11,
+          "worse_clips": 24
+        },
+        "mesh_mask": {
+          "iou": 0.8344447454701909,
+          "isolated_iou": 0.9801935705342051,
+          "hidden": 31.883333333333333,
+          "outside": 0.41825396825396827,
+          "missed": 3.184126984126984,
+          "better_layers": 1161,
+          "worse_layers": 99,
+          "better_clips": 35,
+          "worse_clips": 0
+        },
+        "depth": {
+          "iou": 0.6639873047719324,
+          "isolated_iou": 0.6284171018682201,
+          "hidden": 8.734920634920634,
+          "outside": 13.657142857142857,
+          "missed": 47.91587301587302,
+          "better_layers": 303,
+          "worse_layers": 957,
+          "better_clips": 8,
+          "worse_clips": 27
+        },
+        "depth_fit": {
+          "iou": 0.6933791386287915,
+          "isolated_iou": 0.6402076133019173,
+          "hidden": 6.576190476190476,
+          "outside": 16.29047619047619,
+          "missed": 41.708730158730155,
+          "better_layers": 404,
+          "worse_layers": 855,
+          "better_clips": 13,
+          "worse_clips": 22
+        },
+        "depth_shift": {
+          "iou": 0.7488285333193994,
+          "isolated_iou": 0.683268614134905,
+          "hidden": 5.746031746031746,
+          "outside": 16.72301587301587,
+          "missed": 29.573809523809523,
+          "better_layers": 708,
+          "worse_layers": 551,
+          "better_clips": 24,
+          "worse_clips": 11
+        },
+        "hybrid": {
+          "iou": 0.7722144349209357,
+          "isolated_iou": 0.7133192273621242,
+          "hidden": 7.031746031746032,
+          "outside": 13.693650793650793,
+          "missed": 26.034126984126985,
+          "better_layers": 909,
+          "worse_layers": 347,
+          "better_clips": 35,
+          "worse_clips": 0
+        },
+        "shell_blend": {
+          "iou": 0.7028190543959122,
+          "isolated_iou": 0.7689939745083665,
+          "hidden": 23.016666666666666,
+          "outside": 12.228571428571428,
+          "missed": 30.133333333333333,
+          "better_layers": 401,
+          "worse_layers": 857,
+          "better_clips": 12,
+          "worse_clips": 23
+        },
+        "shift_blend": {
+          "iou": 0.7283055694211844,
+          "isolated_iou": 0.8003973640482994,
+          "hidden": 23.6484126984127,
+          "outside": 10.492063492063492,
+          "missed": 24.826190476190476,
+          "better_layers": 572,
+          "worse_layers": 684,
+          "better_clips": 18,
+          "worse_clips": 17
+        },
+        "depth_blend": {
+          "iou": 0.7329601295206604,
+          "isolated_iou": 0.682949763311582,
+          "hidden": 7.658730158730159,
+          "outside": 13.181746031746032,
+          "missed": 34.661904761904765,
+          "better_layers": 587,
+          "worse_layers": 669,
+          "better_clips": 17,
+          "worse_clips": 18
+        },
+        "isolated": {
+          "iou": 0.8480192511967747,
+          "isolated_iou": 1.0,
+          "hidden": 32.52936507936508,
+          "outside": 0.0,
+          "missed": 0.0,
+          "better_layers": 1183,
+          "worse_layers": 77,
+          "better_clips": 35,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.6896834777019828,
+        "anchored": 0.7040808983535621,
+        "rig": 0.7247173087161101,
+        "hybrid": 0.7320404170508567,
+        "relabel": 0.6933918008258063
+      }
+    },
+    "all": {
+      "layers": 1440,
+      "clips": 40,
+      "foot": 0.6891718796671433,
+      "max_projection_error": 0.37048454688295224,
+      "scores": {
+        "base": {
+          "iou": 0.7276190213497402,
+          "isolated_iou": 0.7190468984241088,
+          "hidden": 12.806944444444444,
+          "outside": 18.525,
+          "missed": 26.70277777777778,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "moving": {
+          "iou": 0.6668453056035218,
+          "isolated_iou": 0.6512399041412692,
+          "hidden": 10.967361111111112,
+          "outside": 23.050694444444446,
+          "missed": 38.104166666666664,
+          "better_layers": 193,
+          "worse_layers": 1246,
+          "better_clips": 0,
+          "worse_clips": 40
+        },
+        "joint_warp": {
+          "iou": 0.7114246523658014,
+          "isolated_iou": 0.6766385113726378,
+          "hidden": 8.734027777777778,
+          "outside": 22.00486111111111,
+          "missed": 31.096527777777776,
+          "better_layers": 527,
+          "worse_layers": 905,
+          "better_clips": 8,
+          "worse_clips": 32
+        },
+        "surface": {
+          "iou": 0.7097535300713462,
+          "isolated_iou": 0.7106274256048094,
+          "hidden": 13.980555555555556,
+          "outside": 23.93888888888889,
+          "missed": 26.290972222222223,
+          "better_layers": 510,
+          "worse_layers": 924,
+          "better_clips": 3,
+          "worse_clips": 37
+        },
+        "joint_only": {
+          "iou": 0.736648431098884,
+          "isolated_iou": 0.7216362031235288,
+          "hidden": 12.065277777777778,
+          "outside": 18.964583333333334,
+          "missed": 25.280555555555555,
+          "better_layers": 898,
+          "worse_layers": 523,
+          "better_clips": 32,
+          "worse_clips": 8
+        },
+        "anchored_surface": {
+          "iou": 0.7211431716611129,
+          "isolated_iou": 0.7131746021633406,
+          "hidden": 12.936111111111112,
+          "outside": 24.02777777777778,
+          "missed": 25.022916666666667,
+          "better_layers": 702,
+          "worse_layers": 738,
+          "better_clips": 21,
+          "worse_clips": 19
+        },
+        "anchored": {
+          "iou": 0.7402546076674216,
+          "isolated_iou": 0.7181734562963369,
+          "hidden": 11.100694444444445,
+          "outside": 19.65,
+          "missed": 25.093055555555555,
+          "better_layers": 921,
+          "worse_layers": 511,
+          "better_clips": 29,
+          "worse_clips": 11
+        },
+        "rig_surface": {
+          "iou": 0.7525544052330092,
+          "isolated_iou": 0.7438365477549752,
+          "hidden": 13.136805555555556,
+          "outside": 20.509722222222223,
+          "missed": 20.375694444444445,
+          "better_layers": 1045,
+          "worse_layers": 387,
+          "better_clips": 38,
+          "worse_clips": 2
+        },
+        "rig": {
+          "iou": 0.7614621124930652,
+          "isolated_iou": 0.7382068124064388,
+          "hidden": 11.23125,
+          "outside": 17.289583333333333,
+          "missed": 22.136805555555554,
+          "better_layers": 1169,
+          "worse_layers": 265,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "mesh_flow": {
+          "iou": 0.7776871933569061,
+          "isolated_iou": 0.7676570871501273,
+          "hidden": 13.270833333333334,
+          "outside": 18.514583333333334,
+          "missed": 16.681944444444444,
+          "better_layers": 1254,
+          "worse_layers": 185,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.7726788190638899,
+          "isolated_iou": 0.7488527586628964,
+          "hidden": 11.293055555555556,
+          "outside": 16.627083333333335,
+          "missed": 20.325694444444444,
+          "better_layers": 1264,
+          "worse_layers": 173,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "fitted_mask": {
+          "iou": 0.6739621565694707,
+          "isolated_iou": 0.7505439743668291,
+          "hidden": 23.844444444444445,
+          "outside": 14.220833333333333,
+          "missed": 33.86666666666667,
+          "better_layers": 337,
+          "worse_layers": 1102,
+          "better_clips": 4,
+          "worse_clips": 36
+        },
+        "rig_mask": {
+          "iou": 0.7035567626966261,
+          "isolated_iou": 0.7793173227830498,
+          "hidden": 23.886111111111113,
+          "outside": 11.06875,
+          "missed": 29.933333333333334,
+          "better_layers": 490,
+          "worse_layers": 949,
+          "better_clips": 13,
+          "worse_clips": 27
+        },
+        "mesh_mask": {
+          "iou": 0.8358209038068978,
+          "isolated_iou": 0.9802760284122245,
+          "hidden": 31.252083333333335,
+          "outside": 0.4125,
+          "missed": 3.1284722222222223,
+          "better_layers": 1333,
+          "worse_layers": 107,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "depth": {
+          "iou": 0.6665507935662457,
+          "isolated_iou": 0.6332169146926228,
+          "hidden": 8.790972222222223,
+          "outside": 13.555555555555555,
+          "missed": 46.75972222222222,
+          "better_layers": 359,
+          "worse_layers": 1081,
+          "better_clips": 9,
+          "worse_clips": 31
+        },
+        "depth_fit": {
+          "iou": 0.6954739187712604,
+          "isolated_iou": 0.6444251206745565,
+          "hidden": 6.670138888888889,
+          "outside": 16.17013888888889,
+          "missed": 40.674305555555556,
+          "better_layers": 480,
+          "worse_layers": 959,
+          "better_clips": 15,
+          "worse_clips": 25
+        },
+        "depth_shift": {
+          "iou": 0.7515716599193398,
+          "isolated_iou": 0.687378962826708,
+          "hidden": 5.761805555555555,
+          "outside": 16.461805555555557,
+          "missed": 28.910416666666666,
+          "better_layers": 831,
+          "worse_layers": 608,
+          "better_clips": 29,
+          "worse_clips": 11
+        },
+        "hybrid": {
+          "iou": 0.7734927629823031,
+          "isolated_iou": 0.7165120620873375,
+          "hidden": 7.060416666666667,
+          "outside": 13.57638888888889,
+          "missed": 25.5125,
+          "better_layers": 1057,
+          "worse_layers": 379,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "shell_blend": {
+          "iou": 0.704213419300233,
+          "isolated_iou": 0.7697089289023646,
+          "hidden": 22.571527777777778,
+          "outside": 12.175694444444444,
+          "missed": 29.615972222222222,
+          "better_layers": 469,
+          "worse_layers": 968,
+          "better_clips": 14,
+          "worse_clips": 26
+        },
+        "shift_blend": {
+          "iou": 0.7283742561635443,
+          "isolated_iou": 0.7994723177636546,
+          "hidden": 23.150694444444444,
+          "outside": 10.570833333333333,
+          "missed": 24.59861111111111,
+          "better_layers": 668,
+          "worse_layers": 768,
+          "better_clips": 23,
+          "worse_clips": 17
+        },
+        "depth_blend": {
+          "iou": 0.7340204251522534,
+          "isolated_iou": 0.686779331266699,
+          "hidden": 7.817361111111111,
+          "outside": 13.13125,
+          "missed": 33.84722222222222,
+          "better_layers": 687,
+          "worse_layers": 748,
+          "better_clips": 21,
+          "worse_clips": 19
+        },
+        "isolated": {
+          "iou": 0.8493432466950017,
+          "isolated_iou": 1.0,
+          "hidden": 31.89027777777778,
+          "outside": 0.0,
+          "missed": 0.0,
+          "better_layers": 1357,
+          "worse_layers": 83,
+          "better_clips": 40,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.6857796402168721,
+        "anchored": 0.7020955728241207,
+        "rig": 0.7214981604239602,
+        "hybrid": 0.7297184241698308,
+        "relabel": 0.6892441903243778
+      }
+    }
+  },
+  "groups": {
+    "boots-ankle": {
+      "layers": 480,
+      "clips": 40,
+      "foot": 0.6891718796671433,
+      "max_projection_error": 0.37048454688295224,
+      "scores": {
+        "base": {
+          "iou": 0.6775177746731804,
+          "isolated_iou": 0.6647614054509706,
+          "hidden": 11.685416666666667,
+          "outside": 13.43125,
+          "missed": 22.754166666666666,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "anchored": {
+          "iou": 0.700058686108912,
+          "isolated_iou": 0.6676229086630047,
+          "hidden": 9.845833333333333,
+          "outside": 13.958333333333334,
+          "missed": 20.560416666666665,
+          "better_layers": 326,
+          "worse_layers": 151,
+          "better_clips": 32,
+          "worse_clips": 8
+        },
+        "rig": {
+          "iou": 0.7234288824739693,
+          "isolated_iou": 0.6884115867301788,
+          "hidden": 9.96875,
+          "outside": 12.01875,
+          "missed": 18.339583333333334,
+          "better_layers": 395,
+          "worse_layers": 82,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.7388082158334094,
+          "isolated_iou": 0.7013304658065933,
+          "hidden": 9.8625,
+          "outside": 11.595833333333333,
+          "missed": 16.560416666666665,
+          "better_layers": 430,
+          "worse_layers": 49,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "mesh_mask": {
+          "iou": 0.7889005029294484,
+          "isolated_iou": 0.9788923724380392,
+          "hidden": 29.966666666666665,
+          "outside": 0.29583333333333334,
+          "missed": 2.3125,
+          "better_layers": 409,
+          "worse_layers": 71,
+          "better_clips": 39,
+          "worse_clips": 1
+        },
+        "hybrid": {
+          "iou": 0.7488998876566331,
+          "isolated_iou": 0.6631250312628768,
+          "hidden": 5.34375,
+          "outside": 7.797916666666667,
+          "missed": 21.002083333333335,
+          "better_layers": 385,
+          "worse_layers": 93,
+          "better_clips": 39,
+          "worse_clips": 1
+        }
+      },
+      "side_iou": {
+        "base": 0.6452755905668873,
+        "anchored": 0.6704852364807016,
+        "rig": 0.6920985727840052,
+        "hybrid": 0.7143563180316451,
+        "relabel": 0.6481237946610671
+      }
+    },
+    "boots-mid": {
+      "layers": 480,
+      "clips": 40,
+      "foot": 0.6891718796671433,
+      "max_projection_error": 0.37048454688295224,
+      "scores": {
+        "base": {
+          "iou": 0.7729289389831443,
+          "isolated_iou": 0.7630978155910729,
+          "hidden": 8.527083333333334,
+          "outside": 20.3125,
+          "missed": 24.35625,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "anchored": {
+          "iou": 0.7796300374122928,
+          "isolated_iou": 0.762170840207451,
+          "hidden": 7.497916666666667,
+          "outside": 21.704166666666666,
+          "missed": 23.089583333333334,
+          "better_layers": 287,
+          "worse_layers": 189,
+          "better_clips": 27,
+          "worse_clips": 13
+        },
+        "rig": {
+          "iou": 0.8027933776515785,
+          "isolated_iou": 0.7845710572125476,
+          "hidden": 7.585416666666666,
+          "outside": 18.8875,
+          "missed": 19.604166666666668,
+          "better_layers": 389,
+          "worse_layers": 89,
+          "better_clips": 38,
+          "worse_clips": 2
+        },
+        "mesh": {
+          "iou": 0.8104664042313473,
+          "isolated_iou": 0.7921626119228005,
+          "hidden": 7.597916666666666,
+          "outside": 18.652083333333334,
+          "missed": 17.964583333333334,
+          "better_layers": 415,
+          "worse_layers": 63,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "mesh_mask": {
+          "iou": 0.8889410966653751,
+          "isolated_iou": 0.9808975385262911,
+          "hidden": 21.54375,
+          "outside": 0.42291666666666666,
+          "missed": 3.2375,
+          "better_layers": 474,
+          "worse_layers": 6,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "hybrid": {
+          "iou": 0.8103124516850057,
+          "isolated_iou": 0.7820819439183038,
+          "hidden": 6.247916666666667,
+          "outside": 18.189583333333335,
+          "missed": 18.891666666666666,
+          "better_layers": 346,
+          "worse_layers": 132,
+          "better_clips": 37,
+          "worse_clips": 3
+        }
+      },
+      "side_iou": {
+        "base": 0.7255833539465278,
+        "anchored": 0.7364701033753889,
+        "rig": 0.7577276083002165,
+        "hybrid": 0.7604640116178587,
+        "relabel": 0.7298478471178974
+      }
+    },
+    "boots-tall": {
+      "layers": 480,
+      "clips": 40,
+      "foot": 0.6891718796671433,
+      "max_projection_error": 0.37048454688295224,
+      "scores": {
+        "base": {
+          "iou": 0.732410350392896,
+          "isolated_iou": 0.729281474230283,
+          "hidden": 18.208333333333332,
+          "outside": 21.83125,
+          "missed": 32.99791666666667,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "anchored": {
+          "iou": 0.7410750994810603,
+          "isolated_iou": 0.7247266200185547,
+          "hidden": 15.958333333333334,
+          "outside": 23.2875,
+          "missed": 31.629166666666666,
+          "better_layers": 308,
+          "worse_layers": 171,
+          "better_clips": 28,
+          "worse_clips": 12
+        },
+        "rig": {
+          "iou": 0.758164077353648,
+          "isolated_iou": 0.7416377932765902,
+          "hidden": 16.139583333333334,
+          "outside": 20.9625,
+          "missed": 28.466666666666665,
+          "better_layers": 385,
+          "worse_layers": 94,
+          "better_clips": 39,
+          "worse_clips": 1
+        },
+        "mesh": {
+          "iou": 0.7687618371269129,
+          "isolated_iou": 0.7530651982592952,
+          "hidden": 16.41875,
+          "outside": 19.633333333333333,
+          "missed": 26.452083333333334,
+          "better_layers": 419,
+          "worse_layers": 61,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "mesh_mask": {
+          "iou": 0.82962111182587,
+          "isolated_iou": 0.9810381742723427,
+          "hidden": 42.24583333333333,
+          "outside": 0.51875,
+          "missed": 3.8354166666666667,
+          "better_layers": 450,
+          "worse_layers": 30,
+          "better_clips": 40,
+          "worse_clips": 0
+        },
+        "hybrid": {
+          "iou": 0.7612659496052705,
+          "isolated_iou": 0.7043292110808324,
+          "hidden": 9.589583333333334,
+          "outside": 14.741666666666667,
+          "missed": 36.64375,
+          "better_layers": 326,
+          "worse_layers": 154,
+          "better_clips": 37,
+          "worse_clips": 3
+        }
+      },
+      "side_iou": {
+        "base": 0.6864799761372012,
+        "anchored": 0.6993313786162718,
+        "rig": 0.7146683001876587,
+        "hybrid": 0.714334942859989,
+        "relabel": 0.6897609291941691
+      }
+    },
+    "other_views": {
+      "layers": 864,
+      "clips": 24,
+      "foot": 0.6366619693895017,
+      "max_projection_error": 0.3568061593139534,
+      "scores": {
+        "base": {
+          "iou": 0.7202267264393933,
+          "isolated_iou": 0.6968595776162687,
+          "hidden": 9.689814814814815,
+          "outside": 21.136574074074073,
+          "missed": 27.86226851851852,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "anchored": {
+          "iou": 0.7394373218236497,
+          "isolated_iou": 0.6985162419579564,
+          "hidden": 7.4780092592592595,
+          "outside": 22.984953703703702,
+          "missed": 24.943287037037038,
+          "better_layers": 638,
+          "worse_layers": 221,
+          "better_clips": 22,
+          "worse_clips": 2
+        },
+        "rig": {
+          "iou": 0.7540847482320474,
+          "isolated_iou": 0.7134391391353108,
+          "hidden": 7.731481481481482,
+          "outside": 21.792824074074073,
+          "missed": 22.408564814814813,
+          "better_layers": 722,
+          "worse_layers": 139,
+          "better_clips": 24,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.7615338655733858,
+          "isolated_iou": 0.7189663531642247,
+          "hidden": 7.581018518518518,
+          "outside": 21.34837962962963,
+          "missed": 21.50347222222222,
+          "better_layers": 743,
+          "worse_layers": 119,
+          "better_clips": 24,
+          "worse_clips": 0
+        },
+        "mesh_mask": {
+          "iou": 0.8455252173882347,
+          "isolated_iou": 0.9797914046594569,
+          "hidden": 28.26273148148148,
+          "outside": 0.4097222222222222,
+          "missed": 2.9930555555555554,
+          "better_layers": 805,
+          "worse_layers": 59,
+          "better_clips": 24,
+          "worse_clips": 0
+        },
+        "hybrid": {
+          "iou": 0.7700792046677655,
+          "isolated_iou": 0.7068938925931654,
+          "hidden": 4.958333333333333,
+          "outside": 13.395833333333334,
+          "missed": 27.03125,
+          "better_layers": 616,
+          "worse_layers": 245,
+          "better_clips": 24,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.6911217150500283,
+        "anchored": 0.7079346203800537,
+        "rig": 0.7213270106900005,
+        "hybrid": 0.7397751545295267,
+        "relabel": 0.6887363876736949
+      }
+    },
+    "profile": {
+      "layers": 576,
+      "clips": 16,
+      "foot": 0.7679367450836059,
+      "max_projection_error": 0.37048454688295224,
+      "scores": {
+        "base": {
+          "iou": 0.7387074637152605,
+          "isolated_iou": 0.7523278796358692,
+          "hidden": 17.48263888888889,
+          "outside": 14.60763888888889,
+          "missed": 24.963541666666668,
+          "better_layers": 0,
+          "worse_layers": 0,
+          "better_clips": 0,
+          "worse_clips": 0
+        },
+        "anchored": {
+          "iou": 0.7414805364330795,
+          "isolated_iou": 0.7476592778039074,
+          "hidden": 16.53472222222222,
+          "outside": 14.647569444444445,
+          "missed": 25.317708333333332,
+          "better_layers": 283,
+          "worse_layers": 290,
+          "better_clips": 7,
+          "worse_clips": 9
+        },
+        "rig": {
+          "iou": 0.7725281588845921,
+          "isolated_iou": 0.7753583223131307,
+          "hidden": 16.48090277777778,
+          "outside": 10.534722222222221,
+          "missed": 21.729166666666668,
+          "better_layers": 447,
+          "worse_layers": 126,
+          "better_clips": 16,
+          "worse_clips": 0
+        },
+        "mesh": {
+          "iou": 0.7893962492996462,
+          "isolated_iou": 0.7936823669109037,
+          "hidden": 16.86111111111111,
+          "outside": 9.54513888888889,
+          "missed": 18.55902777777778,
+          "better_layers": 521,
+          "worse_layers": 54,
+          "better_clips": 16,
+          "worse_clips": 0
+        },
+        "mesh_mask": {
+          "iou": 0.8212644334348922,
+          "isolated_iou": 0.9810029640413757,
+          "hidden": 35.736111111111114,
+          "outside": 0.4166666666666667,
+          "missed": 3.3315972222222223,
+          "better_layers": 528,
+          "worse_layers": 48,
+          "better_clips": 16,
+          "worse_clips": 0
+        },
+        "hybrid": {
+          "iou": 0.7786131004541094,
+          "isolated_iou": 0.730939316328596,
+          "hidden": 10.213541666666666,
+          "outside": 13.847222222222221,
+          "missed": 23.234375,
+          "better_layers": 441,
+          "worse_layers": 134,
+          "better_clips": 16,
+          "worse_clips": 0
+        }
+      },
+      "side_iou": {
+        "base": 0.677766527967138,
+        "anchored": 0.6933370014902214,
+        "rig": 0.7217548850248995,
+        "hybrid": 0.7146333286302872,
+        "relabel": 0.6900058943004024
+      }
+    }
+  },
+  "changes": {
+    "anchored": {
+      "best": {
+        "case": "push/stroller/left-12/push-03/boots-ankle",
+        "delta": 0.30402930402930406
+      },
+      "worst": {
+        "case": "shadow/ranger/left-67/arc-05/boots-mid",
+        "delta": -0.27057801353576
+      }
+    },
+    "rig": {
+      "best": {
+        "case": "push/dancer2/right-49/push-06/boots-ankle",
+        "delta": 0.3135242100055655
+      },
+      "worst": {
+        "case": "planted/pace/right-17/walk-07/boots-ankle",
+        "delta": -0.08703125994779404
+      }
+    },
+    "hybrid": {
+      "best": {
+        "case": "bank/skater/left-36/bank-07/boots-ankle",
+        "delta": 0.32185742789769634
+      },
+      "worst": {
+        "case": "shadow/traveler/left-89/arc-02/boots-ankle",
+        "delta": -0.20344693074222486
+      }
+    }
+  }
+}

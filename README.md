@@ -77,6 +77,8 @@ The [shading and overlap study](docs/LEG_SHADING.md) tests two more motions unde
 
 The [foot refinement study](docs/FOOT_REFINEMENT.md) keeps several possible leg poses through fine adjustment. On two new grounded motions, it reduced mean ankle and toe error from 0.859 to 0.593 pixels and raised pair IoU from 71.37% to 73.55% across 720 synthetic layers. Use `--refine-feet` with the one-view turn fitter.
 
+The [boot geometry and visibility study](docs/BOOT_ORACLE.md) tests exact joints, rotations and garment motion separately. On a new bank and reversal, supplying exact 2D joints raised pair IoU from 71.86% to 74.44%. The experimental `--boot-depth` option reached 78.24% using estimated poses.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

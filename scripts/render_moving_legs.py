@@ -63,4 +63,6 @@ if __name__ == "__main__":
             label_boot_sides=data.get("label_boot_sides", False),
             lights=data.get("lights"),
             ground_contact=data.get("ground_contact", False),
+            export_geometry=data.get("export_geometry", False),
+            isolated="--isolated" in sys.argv,
         )

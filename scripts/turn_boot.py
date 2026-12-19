@@ -94,7 +94,7 @@ def transport(part, mesh, neutral, pose, mask, weight):
     return result
 
 
-def predict(template, body, draw, q, source, targets, artwork, *, refine_feet=False):
+def predict(template, body, draw, q, source, targets, artwork, *, refine_feet=False, coverage=None):
     """Return all ablations. The fitted pose is shared by all designs."""
     if (
         targets.ndim != 3
@@ -119,7 +119,12 @@ def predict(template, body, draw, q, source, targets, artwork, *, refine_feet=Fa
         return yaw, poses, results
     if refine_feet:
         frames = refine_clip(frames, targets)
-    return yaw, np.stack([f[-1] for f in frames]), transfer_frames(template, draw, q, frames, artwork)
+    results = transfer_frames(template, draw, q, frames, artwork)
+    if coverage is not None:
+        rest = oriented_legs(template, draw, q, rotations(template, q, [0])[0])
+        for name, art in artwork.items():
+            results[name]["coverage"] = coverage(rest, frames, art[..., 3])
+    return yaw, np.stack([f[-1] for f in frames]), results
 
 
 def transfer_frames(template, draw, q, frames, artwork):

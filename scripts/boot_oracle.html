@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do boot pixels go?</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1180px;margin:32px auto;padding:0 20px;font:16px/1.45 system-ui;color:#e5edf6;background:#0d141c}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.03em;margin:4px 0}h2{font-size:17px;margin:0}
+small{letter-spacing:.14em;color:#95adc3}p,label{color:#bbcad6}button,select{font:inherit;background:#20313f;border:1px solid #546477;color:inherit;padding:.35em .6em;border-radius:6px;cursor:pointer}
+nav,header,aside{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+input{accent-color:#70dbce;flex:1;min-width:120px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:16px}
+section{padding:10px 12px;border:1px solid #2b3c4c;background:#131f2a;border-radius:9px}
+section:nth-child(3){border-color:#57bdb0}
+header{margin:0 0 6px;justify-content:space-between}
+canvas{display:block;width:100%;background:#070c12;border-radius:5px;image-rendering:pixelated}
+output{color:#9fe2d9;font-variant-numeric:tabular-nums}footer{margin-top:5px;font-size:14px;color:#b9c9d6}
+</style>
+<small>MAKEHUMAN &nbsp; / &nbsp; VISIBLE BOOT MASKS</small>
+<h1>Where do boot pixels go?</h1>
+<p>Compare two predictions with three controls that use Blender data. Each panel shows the same 96 × 96 frame cropped around the feet. Scores use the full image.</p>
+<nav>
+<label>Motion <select id="study"></select></label><label>Body and camera <select id="clip"></select></label>
+<label>Boots <select id="cut"></select></label>
+<button id="gain">Best gain</button><button id="loss">Worst loss</button>
+</nav>
+<nav><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+<input id="frame" type="range" min="0" value="0" aria-label="Frame"><output id="caption"></output></nav>
+<aside><b style="color:#67d8c6">Match</b><b style="color:#f6cb73">Missing</b><b style="color:#c19bff">Hidden by body</b><b style="color:#ff826c">Outside boot</b>
+<label><input id="errors" type="checkbox" checked style="min-width:auto"> Show errors</label></aside>
+<main id="panels"></main>
+<p id="info"></p>
+<p>The bottom row uses exact landmarks, then exact joint rotations as well, then a projection of the actual garment with the body removed. Best gain and worst loss compare the depth blend with the frozen fitter across this motion.</p>
+<script>
+const data=PAYLOAD;
+const $=id=>document.getElementById(id);
+const study=$('study'),clip=$('clip'),cut=$('cut'),frame=$('frame');
+const methods={target:'Blender target',base:'Frozen fitter',hybrid:'Depth blend',anchored:'Exact 2D joints',rig:'Exact joints + rotations',mesh_mask:'Actual mesh alone'};
+const cards=Object.entries(methods).map(([key,title])=>{
+ const box=document.createElement('section');
+ box.innerHTML='<header><h2>'+title+'</h2><output></output></header><canvas width="96" height="42"></canvas><footer></footer>';
+ $('panels').appendChild(box);
+ return {key,box};
+});
+function unpack(text){
+ const raw=atob(text),a=new Uint8Array(96*96);
+ for(let i=0;i<raw.length;i+=3){
+  const n=96*raw.charCodeAt(i);
+  a.fill(1,n+raw.charCodeAt(i+1),n+raw.charCodeAt(i+2));
+ }
+ return a;
+}
+function compare(item,key,ctx){
+ const target=unpack(item.target),p=unpack(item[key]),alone=unpack(item.isolated);
+ let match=0,miss=0,hidden=0,spill=0;
+ if(ctx)ctx.clearRect(0,0,96,42);
+ for(let i=0;i<target.length;i++){
+  if(!p[i]&&!target[i])continue;
+  let color='#67d8c6';
+  if(!p[i]){miss++;color='#f6cb73';}
+  else if(target[i])match++;
+  else if(alone[i]){hidden++;color='#c19bff';}
+  else{spill++;color='#ff826c';}
+  if(ctx&&($('errors').checked||p[i])){
+   ctx.fillStyle=$('errors').checked?color:'#67d8c6';
+   ctx.fillRect(i%96,Math.floor(i/96)-54,1,1);
+  }
+ }
+ return {iou:100*match/(match+miss+hidden+spill),match,miss,hidden,spill};
+}
+function options(el,values){el.replaceChildren(...Array.from(new Set(values),x=>new Option(x,x)));}
+const motion=()=>data.filter(r=>r.case.split('/')[0]===study.value);
+function show(){
+ const seq=motion().filter(r=>r.case.split('/').slice(1,3).join('/')===clip.value&&r.case.endsWith('/'+cut.value));
+ frame.max=seq.length-1;
+ const item=seq[+frame.value];
+ $('caption').textContent=item.case.split('/')[3]+' · '+(+frame.value+1)+' / '+seq.length;
+ for(const {key,box} of cards){
+  const s=compare(item,key,box.querySelector('canvas').getContext('2d'));
+  box.querySelector('output').textContent=key==='target'?s.match+' px':s.iou.toFixed(2)+'%';
+  box.querySelector('footer').textContent=key==='target'?'Visible pixels only':s.miss+' missing · '+s.hidden+' hidden · '+s.spill+' outside';
+ }
+ const delta=compare(item,'hybrid').iou-compare(item,'base').iou;
+ $('info').textContent='Depth blend change '+(delta>=0?'+':'')+delta.toFixed(2)+' points · Estimated foot error '+item.foot.toFixed(2)+' pixels';
+}
+function selectMotion(){
+ const rows=motion();
+ options(clip,rows.map(r=>r.case.split('/').slice(1,3).join('/')));
+ options(cut,rows.map(r=>r.case.split('/')[4]));
+ frame.value=0;show();
+}
+function extreme(direction){
+ let best=-Infinity,choice;
+ for(const item of motion()){
+  const change=direction*(compare(item,'hybrid').iou-compare(item,'base').iou);
+  if(change>best){best=change;choice=item;}
+ }
+ const [,body,view,step,design]=choice.case.split('/');
+ clip.value=body+'/'+view;cut.value=design;frame.value=Number(step.split('-').pop());show();
+}
+$('prev').onclick=()=>{frame.stepDown();show();};
+$('next').onclick=()=>{frame.stepUp();show();};
+$('gain').onclick=()=>extreme(1);$('loss').onclick=()=>extreme(-1);
+for(const node of [clip,cut,frame,$('errors')])node.oninput=show;
+options(study,data.map(item=>item.case.split('/')[0]));study.value='bank';study.onchange=selectMotion;selectMotion();
+</script></html>

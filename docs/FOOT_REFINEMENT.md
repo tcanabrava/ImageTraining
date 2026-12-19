@@ -5,6 +5,9 @@ both boot IoUs in all 20 clips. Mean foot error fell 31%. The main
 gain came from refining several competing poses. A floor constraint
 and extra smoothing made little difference on these motions.
 
+The [visibility follow-up](BOOT_ORACLE.md) holds this fitter fixed
+and measures how much IoU remains sensitive to skeleton errors.
+
 ## What went wrong
 
 In the [overlap study](LEG_SHADING.md), the three worst losses came

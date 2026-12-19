@@ -90,6 +90,11 @@ three ways to handle footwear, depending on the reference.
   It mixes this result with the moving fitter in premultiplied RGBA
   at 60% and 40% respectively. If the estimated turn stays within
   8° of neutral throughout, it uses the moving fitter alone.
+  The experimental [boot depth pass](docs/BOOT_ORACLE.md) includes
+  foot refinement. It fits the boot shells against the neutral
+  outline with the legs in the depth buffer and tests three offsets
+  along the foot. For each pose it averages the visible shell coverage
+  with the existing alpha. It extends nearby colors into new pixels.
   The optional [leg identity check](docs/LEG_IDENTITY.md) writes
   separate tracks and side masks. It keeps knees, ankles and toes
   together, choosing the path with low acceleration and charging

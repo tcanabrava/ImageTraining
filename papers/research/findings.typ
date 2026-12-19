@@ -9,15 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with foot refinement tests.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with boot visibility tests.]
 ]
 
 = Summary
 
-*Latest result.* Refining several leg poses reduced mean foot error
-from 0.859 to 0.593 pixels on two new synthetic motions. Pair IoU rose
-from 71.37% to 73.55% over 720 boot layers. See @foot-refinement for
-the controls, @leg-shading for overlap and @leg-identity for side swaps.
+*Latest result.* On a new synthetic bank and reversal, supplying
+exact projected joints raised boot IoU from 71.86% to 74.44%.
+Changing the shell fit and testing visibility with estimated joints
+reached 78.24%. See @boot-oracle for the experiment and
+@foot-refinement for the frozen baseline.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2722,6 +2723,59 @@ with side IoU of 69.67% and 71.70%. The retry gave 0.455 pixels
 and 71.65%. No method had a large miss on the hop. The floor penalty
 increased error from 0.418 to 0.475 pixels in 25 airborne frames.
 See `docs/FOOT_REFINEMENT.md` for the viewer and limitations.
+
+#pagebreak(weak: true)
+
+== How much does a perfect skeleton buy us? <boot-oracle>
+
+We replayed Hop, Planted, Push and Shadow with the refined fitter
+from @foot-refinement. All four reproduced the previous foot error,
+pair IoU and side IoU. We used Hop for exploration and then fixed
+the new depth blend before testing a bank and reversal on another
+body. Bank has 12 poses, five views and the same three cuts of boots.
+Views and designs share the same underlying motion.
+
+*Interventions.* The frozen model combines a joint warp at 40% and
+a surface transfer at 60%. First we supplied Blender landmarks to
+the joint warp and moved the shell vertices with their bone
+endpoints. This preserves the fitted orientation around each bone.
+Next we also supplied yaw, thigh, knee and foot rotations. Finally
+we used the actual posed garment vertices to transfer the same
+neutral drawing. These controls use privileged inputs. They measure
+how this transfer responds to better pose and geometry.
+
+#tbl(
+  columns: (1fr, auto, auto),
+  [Visible pair IoU], [Replays, 1,260 layers], [Bank, 180 layers],
+  [Frozen fitter], [72.89%], [71.86%],
+  [Exact 2D joints], [73.97%], [74.44%],
+  [Also supply rig angles], [76.21%], [75.72%],
+  [Actual garment motion and joints], [77.28%], [77.15%],
+  [New depth blend, estimated pose], [77.22%], [78.24%],
+)
+
+*Visibility.* Projecting the actual boot triangles alone reached
+83.44% IoU on the replays. Hiding the body in Blender while keeping
+the pose fixed raised agreement with this projection to 98.02%.
+Of the 32.30 extra pixels per layer in the projection, 31.88 lay
+behind the body.
+
+*Practical test.* We put the legs and boot shells in a depth buffer
+at three samples per pixel axis. During neutral fitting we also
+tested shifting both boots by 2 cm towards the toes or heels. We
+averaged the resulting visible coverage with the original predicted
+alpha, using no target joints. On the replays, adding an extra shell
+without either change scored 70.28%, shift alone scored 72.83%,
+depth alone scored 73.30% and both scored 77.22%.
+
+All five Bank views improved on average. Side IoU rose from 65.85%
+to 71.35%. Of 180 layers, 148 improved in pair IoU and 32 regressed.
+On the replays the main gain came from removing excess foreground.
+False positives fell from 31.48 to 20.73 pixels per layer, while
+misses changed from 26.85 to 26.03. These boots were made from the
+same body family as the generic shell. Results on other art and
+texture quality remain open. See `docs/BOOT_ORACLE.md` for the
+inspection tool and error breakdown.
 
 #pagebreak(weak: true)
 

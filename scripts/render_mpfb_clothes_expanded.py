@@ -113,8 +113,33 @@ def projected_joints(scene, camera, rig):
     return result
 
 
+def save_geometry(dest, camera, garments, selected):
+    """Optional scoring data. Preserve vertex correspondence and bind-pose side labels."""
+    import numpy as np
+
+    graph = bpy.context.evaluated_depsgraph_get()
+    view = camera.matrix_world.inverted()
+    scale = pilot.SIZE / camera.data.ortho_scale
+    data = {}
+    for name in selected:
+        obj = garments[name].evaluated_get(graph)
+        mesh = obj.data
+        xyz = np.empty(3 * len(mesh.vertices), np.float32)
+        mesh.vertices.foreach_get("co", xyz)
+        transform = np.array(view @ obj.matrix_world)
+        xy = xyz.reshape(-1, 3) @ transform[:2, :3].T + transform[:2, 3]
+        data[name] = xy * [scale, -scale] + pilot.SIZE / 2
+        if dest.parent.name == "neutral":
+            mesh.calc_loop_triangles()
+            for side in (0, 1):
+                data[name + str(side)] = np.array(
+                    [list(t.vertices) for t in mesh.loop_triangles if t.material_index == side], np.int32
+                )
+    np.savez(dest / "geometry.npz", **data)
+
+
 def render_body(HumanService, TargetService, body_name, styles, poses, *, label_boot_sides=False, lights=None,
-                ground_contact=False):
+                ground_contact=False, export_geometry=False, isolated=False):
     clear_objects()
     macro = TargetService.get_default_macro_info_dict()
     macro.update(BODIES[body_name])
@@ -166,9 +191,23 @@ def render_body(HumanService, TargetService, body_name, styles, poses, *, label_
             dest.mkdir(parents=True, exist_ok=True)
             if ground_contact:
                 contact = place(body, rig, feet)
-                (dest / "sole.json").write_text(json.dumps(contact) + "\n")
+                if not isolated:
+                    (dest / "sole.json").write_text(json.dumps(contact) + "\n")
             joints = projected_joints(scene, camera, rig)
+            if isolated:
+                if joints != json.loads((dest / "joints.json").read_text()):
+                    raise ValueError(f"Different pose for isolated render at {dest}")
+                body.hide_render = True
+                for name in selected:
+                    garments[name].hide_render = False
+                    scene.render.filepath = str(dest / f"isolated-{name}.png")
+                    bpy.ops.render.render(write_still=True)
+                    garments[name].hide_render = True
+                body.hide_render = False
+                continue
             (dest / "joints.json").write_text(json.dumps(joints) + "\n")
+            if export_geometry:
+                save_geometry(dest, camera, garments, selected)
             pilot.render_layers(scene, dest, body, clay, holdout, garments, selected)
 
 

@@ -23,13 +23,15 @@ from boot_fit import ROOT
 from project_boot_clip import build
 
 
-def render(root, path):
+def render(root, path, *, export_geometry=False):
     build(root)
     assets = root / "makeclothes"
     assets.mkdir()
     for f in (ROOT / "makeclothes").glob("boots-*"):
         shutil.copyfile(f, assets / f.name)
     config = json.loads(path.read_text())
+    if export_geometry:
+        config["export_geometry"] = True
     training = json.loads((ROOT / "poses.json").read_text())
     config["styles"] = {k: v for k, v in training["styles"].items() if v["category"] == "boots"}
     (root / "poses.json").write_text(json.dumps(config))
