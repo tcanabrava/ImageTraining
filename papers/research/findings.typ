@@ -9,16 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with ankle binding tests.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with boot projection tests.]
 ]
 
 = Summary
 
-*Latest result.* We held the boot meshes from @boot-shape fixed
-and varied their attachment to the skeleton. Supplying the correct
-binding raised pair IoU from 84.626% to 84.697% across 2,880 synthetic
-layers. A separate ankle sweep exposed a limit in the pose search.
-See @boot-binding for the controls.
+*Latest result.* Supplying the exact neutral mesh raised boot pair
+IoU from 84.66% to 88.08% on 960 synthetic replays. With ordinary
+inputs, refining boot dimensions and searching both ankle poses
+together raised IoU from 83.79% to 85.38% on a new lunge. See
+@boot-projection for the controlled comparisons.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2883,6 +2883,54 @@ and fresh motions are needed to validate it.
 
 These synthetic bindings omit material mechanics. See
 `docs/BOOT_BINDING.md` for the viewer, controls and limitations.
+
+#pagebreak(weak: true)
+
+== Which part of the boot projection needs work? <boot-projection>
+
+On the 960 rigid layers from @boot-binding we replaced four
+estimates in all 16 combinations. The mesh supplies actual
+ankle-relative vertices, faces and rigid assignments. Camera
+calibration sets orientation and scale for the local boot offsets.
+Rotation includes body turn and the two bone orientations per leg.
+Placement sets both ankle positions and their relative depth,
+translating the estimated occluding legs with them. We froze the
+earlier transfer in the equal blend with depth coverage.
+
+#tbl(
+  columns: (1fr, auto, auto),
+  [Supplied Blender inputs], [Blended pair IoU], [Depth mask alone],
+  [None], [84.66%], [83.81%],
+  [Camera], [84.82%], [83.82%],
+  [Rotation], [84.28%], [82.59%],
+  [Ankle placement], [84.92%], [83.72%],
+  [Rotation and placement], [86.49%], [85.55%],
+  [Neutral mesh], [88.08%], [88.35%],
+  [Neutral mesh and camera], [88.85%], [89.41%],
+  [All four], [93.66%], [97.28%],
+)
+
+*Interactions.* Averaging incremental gains over all 24 replacement
+orders attributed 4.91 points to the mesh, 1.90 to ankle placement,
+1.50 to rotation and 0.68 to camera calibration. With all four
+supplied the largest projected coordinate error was below 0.000011
+pixels. Occlusion still used estimated legs.
+
+*Automatic test.* We kept the neutral selector and refined the
+rounded solids with three finer passes. Each foot could shift by
+0.65 pixels per axis and change pitch by 7°. We scored all 729
+pairs against each bare frame, penalizing larger changes. This
+raised replay IoU from 84.66% to 85.62%. We fixed the method before
+scoring a new lunge, body and riding boot alongside four earlier
+designs. All 25 new references selected solids.
+
+On the 300 lunge layers the previous selector gave 83.79%, finer
+dimensions alone 83.98%, ankle search alone 85.11% and both 85.38%.
+Also adjusting camera settings gave 85.08%. The fixed-camera
+version improved 230 layers, lost 65 and tied five. Misses fell
+from 37.36 to 34.28 pixels per layer. Five views share 12 poses.
+Texture stability and artist drawings remain open. See
+`docs/BOOT_PROJECTION.md` for the viewer and full results.
 
 #pagebreak(weak: true)
 

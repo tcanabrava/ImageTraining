@@ -83,6 +83,8 @@ The [boot shape study](docs/BOOT_SHAPE.md) tests four new synthetic designs with
 
 The [ankle binding study](docs/BOOT_BINDING.md) changes only the weights attaching the same boot meshes to the skeleton. Across 2,880 synthetic layers, knowing the binding raised IoU from 84.626% to 84.697%. A separate ankle sweep exposed a 25° limit in the pose search.
 
+The [boot projection study](docs/BOOT_PROJECTION.md) separates errors from mesh shape, camera calibration, rotation and ankle placement. The experimental `--boot-joint` option refines dimensions and scores both ankles together. On 300 layers of a new synthetic lunge it raised IoU from 83.79% to 85.38%.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

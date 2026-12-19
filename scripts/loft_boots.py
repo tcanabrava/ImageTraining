@@ -36,7 +36,7 @@ def binding(vertices, joints, groups, mode):
 
 def pair(design, joints, outward=0.0):
     """Build a toe box and sole on the foot, and a separate shaft on the shin."""
-    if design not in (*DESIGNS, CONFIRM):
+    if design not in (*DESIGNS, CONFIRM, "rider"):
         raise ValueError(f"Unknown design {design}")
     vertices, faces, groups = [], [], {}
     n = 20
@@ -143,6 +143,29 @@ def pair(design, joints, outward=0.0):
                 (0.325, 0.007, 0.066, 0.094),
             ]
             tube = [(-0.035, 0.075, 0.082), (0.08, 0.069, 0.077), (0.218, 0.094, 0.1), (0.26, 0.096, 0.105)]
+        elif design == "rider":
+            # Rounded toe, raised heel and tall, close-fitting shaft.
+            upper += [
+                (0.171, 0.083, -0.084, 0.017),
+                (0.214, 0.056, -0.076, -0.005),
+                (0.235, 0.019, -0.059, -0.022),
+            ]
+            loft(
+                foot,
+                [
+                    (-0.085, 0.045, -0.109, -0.045),
+                    (-0.055, 0.068, -0.109, -0.045),
+                    (0.009, 0.071, -0.109, -0.045),
+                ],
+                shoe,
+            )
+            tube = [
+                (-0.035, 0.08, 0.084),
+                (0.078, 0.063, 0.07),
+                (0.195, 0.079, 0.089),
+                (0.298, 0.086, 0.092),
+                (0.324, 0.094, 0.102),
+            ]
         else:
             upper += [(0.174, 0.080, -0.071, 0.009), (0.207, 0.045, -0.061, -0.013)]
             tube = [

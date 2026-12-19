@@ -101,6 +101,12 @@ three ways to handle footwear, depending on the reference.
   penalizing large changes to the solids' starting dimensions. It uses
   the better fit for the depth pass throughout the clip. Ties keep the
   shell.
+  The experimental [joint ankle search](docs/BOOT_PROJECTION.md)
+  keeps this choice. For rounded boots it takes three finer passes
+  over the dimensions, then tests small changes in position and pitch
+  for both feet together against each bare frame. Each translation
+  fades to zero at the knee. It applies the changes to the depth
+  pass and keeps the camera and original leg tracks fixed.
   The optional [leg identity check](docs/LEG_IDENTITY.md) writes
   separate tracks and side masks. It keeps knees, ankles and toes
   together, choosing the path with low acceleration and charging

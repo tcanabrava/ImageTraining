@@ -113,7 +113,7 @@ def projected_joints(scene, camera, rig):
     return result
 
 
-def save_geometry(dest, camera, garments, selected):
+def save_geometry(dest, camera, garments, selected, rig=None):
     """Optional scoring data. Preserve vertex correspondence and bind-pose side labels."""
     import numpy as np
 
@@ -121,6 +121,14 @@ def save_geometry(dest, camera, garments, selected):
     view = camera.matrix_world.inverted()
     scale = pilot.SIZE / camera.data.ortho_scale
     data = {}
+    if rig is not None:
+        # Rigid test boots only. Project rig-local metres to pixel x, y and forward depth.
+        projection = np.array(view @ rig.matrix_world)[:3] * np.array([scale, -scale, -scale])[:, None]
+        projection[:2, 3] += pilot.SIZE / 2
+        bones = [rig.pose.bones[b + "." + s] for s in "LR" for b in ("lowerleg01", "foot")]
+        data["camera"] = projection
+        data["bones"] = np.stack([np.array(b.matrix @ b.bone.matrix_local.inverted()) for b in bones])
+        data["ankles"] = np.array([b.bone.head_local for b in bones[1::2]])
     for name in selected:
         obj = garments[name].evaluated_get(graph)
         mesh = obj.data
@@ -131,6 +139,13 @@ def save_geometry(dest, camera, garments, selected):
         data[name] = xy * [scale, -scale] + pilot.SIZE / 2
         if dest.parent.name == "neutral":
             mesh.calc_loop_triangles()
+            if rig is not None:
+                indices = {b.name: i for i, b in enumerate(bones)}
+                groups = [indices[g.name] for g in obj.vertex_groups]
+                if any(len(v.groups) != 1 or v.groups[0].weight != 1 for v in mesh.vertices):
+                    raise ValueError("Expected rigid vertices")
+                data[name + "_bone"] = np.array([groups[v.groups[0].group] for v in mesh.vertices])
+                data[name + "_rest"] = np.array([v.co for v in garments[name].data.vertices])
             for side in (0, 1):
                 data[name + str(side)] = np.array(
                     [list(t.vertices) for t in mesh.loop_triangles if t.material_index == side], np.int32
@@ -211,7 +226,9 @@ def render_body(HumanService, TargetService, body_name, styles, poses, *, label_
                 continue
             (dest / "joints.json").write_text(json.dumps(joints) + "\n")
             if export_geometry:
-                save_geometry(dest, camera, garments, selected)
+                rigid = all("loft" in styles[k] and styles[k].get("binding", "rigid") == "rigid"
+                            for k in selected)
+                save_geometry(dest, camera, garments, selected, rig if rigid else None)
             pilot.render_layers(scene, dest, body, clay, holdout, garments, selected)
 
 

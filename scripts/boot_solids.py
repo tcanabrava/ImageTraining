@@ -78,7 +78,7 @@ def cover(rest, pose, p, paint, *, flex_width=None):
     return paint(chunks)
 
 
-def fit(rest, alpha, paint):
+def bounds(rest, alpha):
     rows = np.flatnonzero(alpha.max(1) >= 0.5)
     if not len(rows):
         raise ValueError("Empty boot artwork")
@@ -89,6 +89,11 @@ def fit(rest, alpha, paint):
     lower = np.array([0.14, 0.045, 0.04, 0.055, -0.05, 0.05, 0.05, -0.03, -0.01, 2.0])
     upper = np.array([0.34, 0.12, 0.12, 0.13, 0.16, 0.4, 0.14, 0.08, 0.055, 10.0])
     step = np.array([0.06, 0.02, 0.02, 0.02, 0.055, 0.03, 0.02, 0.03, 0.025, 2.0])
+    return start, lower, upper, step
+
+
+def fit(rest, alpha, paint):
+    start, lower, upper, step = bounds(rest, alpha)
     neutral = bodies(rest, np.zeros((2, 4)), 0)
 
     # The penalty on changes from the initial dimensions also enters the model comparison.

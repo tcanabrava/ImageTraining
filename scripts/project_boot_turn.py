@@ -11,6 +11,7 @@ import tempfile
 import numpy as np
 from PIL import Image
 
+import boot_joint
 import boot_solids
 import boot_visibility
 from garment_skeleton import rig
@@ -81,6 +82,11 @@ if __name__ == "__main__":
     parser.add_argument("poses", nargs="+", type=Path, help="Bare body tiles in playback order")
     geometry = parser.add_mutually_exclusive_group()
     geometry.add_argument(
+        "--boot-joint",
+        action="store_true",
+        help="Refine rounded boot dimensions and both ankle poses together (experimental, includes --boot-shape)",
+    )
+    geometry.add_argument(
         "--boot-shape",
         action="store_true",
         help="Choose between depth-tested shells and rounded solids from the neutral drawing (includes --refine-feet)",
@@ -122,7 +128,8 @@ if __name__ == "__main__":
         help="Orient the leg tracks using the left ankle on the anchor_frame from legs.json",
     )
     args = parser.parse_args()
-    depth = args.boot_depth or args.boot_shape
+    shape = args.boot_shape or args.boot_joint
+    depth = args.boot_depth or shape
     if depth and args.surface_only:
         parser.error("Depth fitting uses the full blended transfer and excludes --surface-only")
     if args.left_ankle is not None and not np.isfinite(args.left_ankle).all():
@@ -139,6 +146,8 @@ if __name__ == "__main__":
         if depth:
             boot_visibility.build(root)
             method = boot_solids.coverage if args.boot_shape else boot_visibility.coverage
+            if args.boot_joint:
+                method = partial(boot_joint.coverage, source=source, targets=y)
             coverage = partial(method, paint=boot_visibility.painter(root / "depth.so"))
         yaw, points, results = predict(
             dict(np.load(root / "template.npz")),
@@ -158,10 +167,10 @@ if __name__ == "__main__":
             )["refined"]
             output = [blend(a, b) for a, b in zip(layers(art, q, original), output, strict=True)]
             if depth:
-                masks = results["boots"]["coverage"]["selected" if args.boot_shape else "depth_shift"]
+                masks = results["boots"]["coverage"]["selected" if shape else "depth_shift"]
                 output = [boot_visibility.composite(im, mask) for im, mask in zip(output, masks, strict=True)]
     args.output.mkdir()
-    if args.boot_shape and yaw.any():
+    if shape and yaw.any():
         decision = results["boots"]["coverage"]["decision"]
         (args.output / "shape.json").write_text(json.dumps(decision, indent=2) + "\n")
     (args.output / "yaw.json").write_text(json.dumps(yaw.tolist()) + "\n")

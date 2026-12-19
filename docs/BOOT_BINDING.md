@@ -144,6 +144,10 @@ The results cannot establish how real boots crease or whether a painted
 detail would stretch. The tests use known synthetic motions and clean
 masks. They do not measure performance on artist-drawn characters.
 
+The [projection study](BOOT_PROJECTION.md) isolates the effect of
+shape, camera, rotation and ankle placement, then tests simultaneous
+adjustments to both ankles on a new motion.
+
 ## Reproduce and inspect
 
 Use the [boot shape setup](BOOT_SHAPE.md#reproduce). The

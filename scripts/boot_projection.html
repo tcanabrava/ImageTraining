@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boot fit · Lunge and replays</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1180px;margin:32px auto;padding:0 20px;font:16px/1.5 system-ui;background:#10171e;color:#eef6fa}
+h1{font-size:clamp(24px,4vw,36px);margin:.1em 0;letter-spacing:-.03em}h2{font-size:16px;margin:0}
+p,label{color:#c0ced8}
+button,select{background:#1b2b35;color:inherit;font:inherit;border:1px solid #536571;border-radius:6px;padding:.4em .65em;cursor:pointer}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px}
+section{padding:10px;border:1px solid #344655;border-radius:10px}
+section:last-child{border-color:#69e0d1;background:#163132}
+canvas{display:block;width:100%;margin:8px 0;border-radius:5px;background:#070e14;image-rendering:pixelated}
+input{accent-color:#69e0d1}input[type=range]{flex:1}small{color:#9baebb;letter-spacing:.1em}
+output{font-variant-numeric:tabular-nums;color:#bbcfdb}#summary{color:#89ddd1}#caption{min-width:145px}
+</style>
+<small>BOOT FITTING &nbsp; / &nbsp; SYNTHETIC TESTS</small>
+<h1>What changed at the ankle?</h1>
+<p>Each panel compares a prediction with the same Blender target. Lunge uses a new body and motion. The other three motions repeat earlier tests. The camera stays fixed across all four fits.</p>
+<nav>
+<label>Motion <select id="motion"></select></label>
+<label>Body and camera <select id="clip"></select></label>
+<label>Design <select id="style"></select></label>
+</nav>
+<main id="panels"></main>
+<nav>
+<button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+<input id="frame" aria-label="Frame" min="0" value="0" type="range"><output id="caption"></output>
+<button id="loss">Worst loss</button><button id="gain">Best gain</button>
+</nav>
+<p><b style="color:#67d8c6">Correct</b> · <b style="color:#f6cb73">Missing</b> · <b style="color:#ff826c">Extra</b> · Pair IoU treats both boots as one silhouette.</p>
+<output id="summary"></output>
+<p>Best and worst compare the combined refinement with the previous selector across all cameras and designs in the selected motion. The middle panels always use the rounded solids. The first and last panels retain the shell if it wins the neutral comparison.</p>
+<script>
+const data=PAYLOAD;
+const $=id=>document.getElementById(id);
+const motion=$('motion'),clip=$('clip'),style=$('style'),frame=$('frame');
+const methods={previous:'Previous selector',dimensions:'Finer dimensions',pose_fit:'Ankle pose search',selected:'Combined refinement'};
+const cards=Object.entries(methods).map(([key,title])=>{
+ const box=document.createElement('section');
+ box.innerHTML='<h2>'+title+'</h2><canvas width="96" height="48"></canvas><output></output>';
+ $('panels').appendChild(box);return {key,box};
+});
+function unpack(text){
+ const raw=atob(text),a=new Uint8Array(96*96);
+ for(let i=0;i<raw.length;i+=3){
+  const row=raw.charCodeAt(i)%96*96;
+  a.fill(1,row+raw.charCodeAt(i+1),row+raw.charCodeAt(i+2));
+ }
+ return a;
+}
+function compare(item,key,ctx){
+ const t=unpack(item.target),p=unpack(item[key]);
+ let shared=0,miss=0,extra=0;
+ ctx?.clearRect(0,0,96,48);
+ for(let i=0;i<t.length;i++){
+  if(!p[i]&&!t[i])continue;
+  let color='#67d8c6';
+  if(!p[i]){miss++;color='#f6cb73';}
+  else if(!t[i]){extra++;color='#ff826c';}
+  else shared++;
+  if(ctx){ctx.fillStyle=color;ctx.fillRect(i%96,Math.floor(i/96)-48,1,1);}
+ }
+ return {pair:100*shared/(shared+miss+extra),miss,extra};
+}
+const group=()=>data.filter(r=>r.case.split('/')[0]===motion.value);
+const label=r=>r.case.split('/').slice(1,3).join('/');
+const design=r=>r.case.split('/').at(-1).slice(6);
+const gain=r=>compare(r,'selected').pair-compare(r,'previous').pair;
+function show(){
+ const seq=group().filter(r=>label(r)===clip.value&&design(r)===style.value);
+ frame.max=seq.length-1;
+ const item=seq[+frame.value];
+ $('caption').textContent=item.frame+' · '+(+frame.value+1)+' / '+seq.length;
+ for(const {key,box} of cards){
+  const s=compare(item,key,box.querySelector('canvas').getContext('2d'));
+  box.querySelector('output').innerHTML=s.pair.toFixed(2)+'% pair IoU<br>'+s.miss+' missing · '+s.extra+' extra';
+ }
+ $('summary').textContent='Change from previous selector · '+gain(item).toFixed(2)+' points this frame · '+(seq.reduce((v,r)=>v+gain(r),0)/seq.length).toFixed(2)+' points over this clip';
+}
+function options(el,values){el.replaceChildren(...Array.from(new Set(values),x=>new Option(x,x)));}
+function selectMotion(){
+ const rows=group();
+ options(clip,rows.map(label));options(style,rows.map(design));
+ frame.value=0;show();
+}
+function extreme(direction){
+ const pick=group().reduce((a,b)=>direction*gain(a)>=direction*gain(b)?a:b);
+ clip.value=label(pick);style.value=design(pick);frame.value=Number(pick.frame.split('-').pop());show();
+}
+$('prev').onclick=()=>{frame.stepDown();show();};
+$('next').onclick=()=>{frame.stepUp();show();};
+$('gain').onclick=()=>extreme(1);$('loss').onclick=()=>extreme(-1);
+for(const node of [clip,style,frame])node.oninput=show;
+options(motion,data.map(item=>item.case.split('/')[0]));motion.value='lunge';motion.onchange=selectMotion;selectMotion();extreme(1);
+</script></html>
