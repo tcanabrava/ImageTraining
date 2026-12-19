@@ -1,9 +1,9 @@
 # Grip Studio
 
 Grip Studio is a local editor for fitting a transparent equipment PNG
-across a 2D character animation. It uses CoTracker3 to propose grip
-tracks from marked frames and gives the artist a separate brush for
-equipment occlusion.
+across a 2D character animation. It can fit the right hand from
+silhouettes, track marked grips with CoTracker3 or interpolate manual
+marks. A separate brush controls equipment occlusion.
 
 ## Open the editor
 
@@ -18,6 +18,85 @@ separate PNG. Use **100%**, **200%**, or **400%** in the preview footer
 to inspect the grip at a chosen scale. Zooming preserves the original
 pixel coordinates of marks and strokes. Turn on **Pan** or drag with the
 middle mouse button to move around a zoomed frame.
+
+## Fit and review the right hand
+
+This experimental mode assumes a full body with MakeHuman-like proportions,
+the same neutral pose as the examples and a fixed, nearly frontal camera.
+It fits the character's right arm. Side views, stylized proportions,
+hidden hands and wrist turns can give plausible-looking wrong answers.
+
+1. In **Handheld**, open **Diagonal swing** or **Return cut**. The examples
+   include a neutral body and reference marks. For your own clip, load
+   2–120 bare character frames or sheet cells in motion order. Use **Load
+   neutral body PNG** for a bare reference on the same canvas. All body
+   images need a transparent background. Load a separate equipment PNG
+   and set its grip and tip at the intended neutral scale.
+2. Choose **Fit grip & direction**. Only the neutral and moving alpha
+   channels reach the solver. It pads rectangular frames to a square,
+   fits at 576 px and returns positions in original pixels. It needs no
+   character marks. Existing marks override the fit in preview and export.
+3. Use **Marks** and **Show arm skeleton** to see the raw shoulder, elbow,
+   wrist and grip in blue. The grip circle and dashed line show the
+   placement after corrections. Turn **Use fitted motion** off to compare
+   with the original interpolation and any supplied blade guides.
+   Previewing a CoTracker track also turns the fit off.
+4. Choose **Review next** to cycle through amber frames. The editor
+   selects **Mark grip** or **Mark blade tip** and explains the flag.
+   Click to correct that component. A frame can need both corrections.
+   Watch the full clip too. The two fits can agree on a misplaced grip.
+5. Use **Adjust overlay** for small changes and **Hide** for occlusion.
+   **Export layers** saves transparent equipment layers without the
+   skeleton. **Save marks** stores the estimates, corrections, strokes and
+   active mode. Reload the same frames and equipment before **Load marks**.
+   A custom neutral PNG is needed again only to rerun the solver.
+6. To reuse the motion, load another equipment PNG after fitting or
+   reopening the marks. Set the new item's grip and tip. The editor keeps
+   the grip and direction corrections, resets the item-specific brush
+   strokes and scales the new artwork by its own reference length.
+
+The editor keeps the original prediction separate from the edits. Between
+grip marks up to four frames apart it uses the usual cubic interpolation.
+Elsewhere it adds local offsets to the fitted grip. Tip edits change the
+angle along the shorter arc and adjust length on a logarithmic scale.
+An isolated correction fades over the next three frames in each direction.
+Offsets between marks up to seven frames apart interpolate continuously.
+
+### Setup and checks
+
+The optional CPU solver needs SciPy, the 81 files in
+`runs/blender-skeleton/model/` and `runs/blender-skeleton/edges.so`.
+Follow the [template setup](SKELETON.md#reproduction) through the
+`g++` command, then restart Grip Studio. Existing templates can be reused.
+The editor keeps only the last fit in memory. The other workflows work
+without these files. Fitting is disabled during annotation trials.
+
+Run `python3 scripts/measure_editor_skeleton.py` with both 384 px examples
+to score the unedited predictions against Blender landmarks. Each clip
+has 21 frames. Grip error is Euclidean distance. Direction error is the
+absolute angle between projected axes, wrapped at 180°.
+
+| Clip | Mean grip error | Mean direction error | Grip errors >7.68 px flagged | Direction errors >30° flagged |
+|---|---:|---:|---:|---:|
+| Diagonal | 24.36 px | 30.13° | 1 of 10 | 8 of 8 |
+| Return cut | 10.10 px | 14.17° | 3 of 10 | 2 of 2 |
+
+The grip flag checks for an off-canvas grip or disagreement exceeding
+2% of the longer canvas side between the joint refit and the regularized
+fit. It fired on five frames and missed 16 of 20 large grip errors.
+The direction flag checks for disagreement above 15° or a wrist
+information score below 100. It fired on 20 frames and caught all ten
+large direction errors. These thresholds were explored on the same two
+examples. The flags have no calibrated confidence level. The editor
+suppresses a flag when its component has a mark or the grip comes from
+short-gap interpolation.
+
+With the six supplied grip marks per example, applying fitted offsets
+between them gave mean errors of 7.88 and 10.91 px on the 15 unmarked
+frames of each clip. Preserving cubic interpolation gave 3.36 and
+4.17 px respectively, matching the original editor. These checks cover
+synthetic poses and give no evidence of improved equipment IoU or
+accuracy on artist-drawn sprites.
 
 ## Apply and edit a rigid motion profile
 

@@ -59,6 +59,19 @@
             <button type="button" class="button compact" data-tool="reference-tip">Set tip</button>
           </div>
         </section>
+        <section id="arm-fit" class="track-tools" hidden>
+          <div class="section-title"><h3>Right hand</h3><span>Experimental</span></div>
+          <label class="button compact file">Load neutral body PNG<input type="file" id="neutral-body" accept="image/png"></label>
+          <p id="neutral-info" class="secondary-copy"></p>
+          <button type="button" class="button primary" id="fit-arm">Fit grip &amp; direction</button>
+          <div id="arm-options" hidden>
+            <label class="fit-option"><input id="use-arm" type="checkbox"> Use fitted motion</label>
+            <label class="fit-option"><input id="draw-arm" type="checkbox" checked> Show arm skeleton</label>
+            <button type="button" class="button compact" id="review-arm">Review next frame →</button>
+            <p class="secondary-copy" id="arm-info" aria-live="polite"></p>
+            <p class="secondary-copy" id="arm-warning">Check unmarked grips even on unflagged frames. Both fits can miss the hand.</p>
+          </div>
+        </section>
         <div class="footer-tools">
           <button class="text-button" type="button" id="save-marks">Save marks</button>
           <label class="text-button file">Load marks<input type="file" id="marks-file" accept=".json,application/json"></label>

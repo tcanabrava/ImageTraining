@@ -1,4 +1,4 @@
-"""Serve the local sprite attachment editor and its CoTracker3 endpoint."""
+"""Serve the local sprite attachment editor, skeleton fitter and point trackers."""
 import argparse
 import base64
 from binascii import Error as Base64Error
@@ -10,15 +10,19 @@ import io
 import json
 from pathlib import Path
 import math
+import os
 import sys
 import threading
 from urllib.parse import urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
 
+if __name__ == "__main__":
+    os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
 from headwear_fit import estimate_tracks, model_instance
+from editor_skeleton import Skeleton
 
 WORKSPACE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORKSPACE / "src"))
@@ -123,10 +127,12 @@ def prepared_demos(*, prefer_high_resolution=True, annotation_trial=None):
                 frame["target"] = f"/demo/{demo_id}/{index}-target.png"
         result[demo_id] = {
             "paths": list(paths.values()), "reference_path": reference,
+            "neutral_path": neutral / "base.png",
             "review_marks": review_marks if review else None,
             "review_targets": review_targets if review else [],
             "manifest": {
                 "id": demo_id, "name": f"{title} · {source_size[0]} px", "frames": frames,
+                "hasNeutral": (neutral / "base.png").is_file() and not annotation_trial,
                 "reference": {"url": f"/demo/{demo_id}/reference.png", "grip": src_grip, "tip": src_tip},
                 "review": review,
             },
@@ -309,10 +315,11 @@ class HeadwearEstimator:
 
 
 class EditorHandler(BaseHTTPRequestHandler):
-    def __init__(self, *args, demos, tracker, headwear, **kwargs):
+    def __init__(self, *args, demos, tracker, headwear, skeleton=None, **kwargs):
         self.demos = demos
         self.tracker = tracker
         self.headwear = headwear
+        self.skeleton = skeleton
         super().__init__(*args, **kwargs)
 
     def send_data(self, body, content_type, status=200, *, attachment=None):
@@ -354,6 +361,7 @@ class EditorHandler(BaseHTTPRequestHandler):
                 self.send_data(asset.read_bytes(), "application/json" if asset.suffix == ".json" else "image/png")
         elif path == "/api/demos":
             self.send_json({"demos": [demo["manifest"] for demo in self.demos.values()],
+                            "skeleton_available": bool(self.skeleton and self.skeleton.available),
                             "tracker_available": self.tracker.available,
                             "learned_head_available": self.headwear.learned_available})
         elif path.startswith("/demo/"):
@@ -383,7 +391,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             self.send_json({"error": "Page not found."}, 404)
 
     def do_POST(self):
-        if self.path not in ("/api/track", "/api/headwear", "/api/export", "/api/motion-preview", "/api/motion-export", "/api/motion-align"):
+        if self.path not in ("/api/track", "/api/headwear", "/api/skeleton", "/api/export", "/api/motion-preview", "/api/motion-export", "/api/motion-align"):
             self.send_json({"error": "Unknown operation."}, 404)
             return
         try:
@@ -398,8 +406,8 @@ class EditorHandler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError("Invalid request.")
-            if self.path in ("/api/track", "/api/headwear"):
-                self.track_request(payload, headwear=self.path == "/api/headwear")
+            if self.path in ("/api/track", "/api/headwear", "/api/skeleton"):
+                self.track_request(payload, headwear=self.path == "/api/headwear", skeleton=self.path == "/api/skeleton")
             elif self.path in ("/api/motion-preview", "/api/motion-export"):
                 self.motion_request(payload, preview=self.path == "/api/motion-preview")
             elif self.path == "/api/motion-align":
@@ -412,7 +420,7 @@ class EditorHandler(BaseHTTPRequestHandler):
         except (RuntimeError, ImportError) as error:
             self.send_json({"error": str(error)}, 503)
 
-    def track_request(self, payload, headwear=False):
+    def track_request(self, payload, headwear=False, skeleton=False):
         if payload.get("demo") in self.demos:
             images = []
             for path in self.demos[payload["demo"]]["paths"]:
@@ -425,6 +433,23 @@ class EditorHandler(BaseHTTPRequestHandler):
             images = [read_png(frame)[1] for frame in frames]
         if len({image.size for image in images}) != 1:
             raise ValueError("All base frames must share a canvas size.")
+        if skeleton:
+            if not self.skeleton:
+                raise RuntimeError("Skeleton fitting is disabled in this session.")
+            if not 2 <= len(images) <= MAX_FRAMES:
+                raise ValueError(f"Load between 2 and {MAX_FRAMES} frames to fit.")
+            demo = self.demos.get(payload.get("demo"))
+            if payload.get("neutral"):
+                reference = read_png(payload["neutral"])[1]
+            elif demo and demo["manifest"]["hasNeutral"]:
+                with Image.open(demo["neutral_path"]) as image:
+                    reference = image.convert("RGBA")
+            else:
+                raise ValueError("Load a neutral bare body PNG first.")
+            if reference.size != images[0].size:
+                raise ValueError("The neutral body and animation must share a canvas size.")
+            self.send_json({"poses": self.skeleton.track(reference, images)})
+            return
         marks = tracking_queries(payload.get("marks"), len(images), images[0].size, MAX_FRAMES if headwear else 24)
         if headwear:
             learned = payload.get("learned", False)
@@ -483,7 +508,9 @@ def main():
                         help="Serve unmarked trial clips without review targets.")
     args = parser.parse_args()
     demos = prepared_demos(annotation_trial=args.annotation_trial)
-    handler = partial(EditorHandler, demos=demos, tracker=Tracker(args.device), headwear=HeadwearEstimator(args.headwear_checkpoint))
+    handler = partial(EditorHandler, demos=demos, tracker=Tracker(args.device),
+                      skeleton=None if args.annotation_trial else Skeleton(),
+                      headwear=HeadwearEstimator(args.headwear_checkpoint))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         print(f"Grip editor running at http://127.0.0.1:{server.server_port}/", flush=True)
         server.serve_forever()

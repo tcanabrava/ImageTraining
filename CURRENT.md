@@ -185,6 +185,16 @@ from an existing equipment animation](scripts/measure_mana_world_chop_transfer.p
 by finding the rotations and shifts that best overlap its silhouettes,
 then applying that motion to another item.
 
+For compatible bodies, Grip Studio can [fit the right hand](docs/GRIP-EDITOR.md#fit-and-review-the-right-hand)
+from neutral and moving silhouettes. It searches elbow and shoulder
+poses and refits the skeleton across the clip, smoothing changes in
+wrist acceleration where the outline gives weak evidence. The editor
+uses the projected grip, direction, length and width. It flags weak
+wrist evidence and disagreements with a second fit. Grip marks up to
+four frames apart retain the editor's interpolation between them.
+Elsewhere, corrections adjust the fitted motion locally. Tip edits
+correct angle and length independently of grip edits.
+
 The [automatic palm fitter](scripts/fit_temporal_palm.py) starts with
 a grip and endpoint marked on the neutral artwork. It compares the
 neutral body with each frame of an ordered clip to estimate the
@@ -270,8 +280,9 @@ A second pass fits all frames together, penalizing sudden changes in
 angular velocity. A variant also favors a relaxed wrist when its outline
 is ambiguous. The moving palm carries the grip and three attachment
 axes. Projecting them into the image gives the direction, length, width
-and shear for the two-mark equipment fit. This runs as a separate
-experiment on compatible Blender characters.
+and shear for the two-mark equipment fit. The full projection is a
+separate experiment on compatible Blender characters. The editor
+omits shear and uses positive projected widths.
 
 The optional [elbow search](docs/ELBOW.md) keeps the first solution and
 tries five more starting bends with a relaxed wrist. It refits the arm to

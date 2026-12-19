@@ -12,7 +12,8 @@ equipment fitting through a website.
 See [the project plan](docs/PLAN.md) and [research notes](papers/README.md).
 The [local Grip Studio editor](docs/GRIP-EDITOR.md) provides grip and
 headwear placement, reusable head marks, spritesheet import, and
-aligned equipment-only PNG export.
+aligned equipment-only PNG export. An experimental [right-hand fit](docs/GRIP-EDITOR.md#fit-and-review-the-right-hand)
+estimates grip and direction from body silhouettes and flags frames for review.
 The [literature review](docs/LITERATURE_REVIEW.md) records reading coverage, limitations,
 and the experiments required before selecting the research architecture.
 Research PDFs remain in `papers/` locally; Git tracks their index and download

@@ -141,6 +141,10 @@ select {
   border-top: 1px solid var(--line); padding-top: 13px; margin-top: 13px;
 }
 .track-tools > .button { display: flex; width: 100%; margin-top: 8px; }
+#arm-fit { margin-bottom: 12px; }
+#arm-options .fit-option { margin: 8px 0; }
+#arm-options button { width: 100%; }
+#arm-info[data-review="true"] { color: #854f07; }
 .secondary-copy { color: var(--muted); font-size: 11px; line-height: 1.5; margin-top: 8px; }
 .occlusion .pair { margin-top: 9px; }
 .range-label {

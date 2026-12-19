@@ -13,6 +13,7 @@ const state = {
   tool: "grip", view: "composite", zoom: "fit", brush: 4, activeStroke: null, playback: null,
   showGuides: true, panMode: false, pan: null, undo: [], redo: [],
   adjustment: null, learnedHeadAvailable: false,
+  armAvailable: false, neutral: null, arm: null, useArm: false, fitting: false, armRevision: 0,
 };
 const toolHints = {
   grip: headwear ? "Click where the headwear should attach." : "Click the hand where the equipment should attach.",
@@ -128,10 +129,12 @@ function invalidateTrack() {
   state.trackRevision++;
 }
 function editSnapshot() {
-  return structuredClone({
+  const edits = structuredClone({
     marks: state.marks, bladeMarks: state.bladeMarks, strokes: state.strokes,
     referenceGrip: state.reference?.grip, referenceTip: state.reference?.tip,
   });
+  // Fitting replaces the entire track. Share it and the neutral image across edits.
+  return {...edits, neutral: state.neutral, arm: state.arm, useArm: state.useArm};
 }
 function rememberEdit() {
   state.undo.push(editSnapshot());
@@ -148,6 +151,11 @@ function stepHistory(redo) {
   state.marks = previous.marks;
   state.bladeMarks = previous.bladeMarks;
   state.strokes = previous.strokes;
+  state.armRevision++;
+  state.neutral = previous.neutral;
+  state.arm = previous.arm;
+  state.useArm = previous.useArm;
+  if (state.useArm) state.trackPreview = false;
   if (state.reference) {
     state.reference.grip = previous.referenceGrip ?? null;
     state.reference.tip = previous.referenceTip ?? null;
@@ -159,6 +167,10 @@ function stepHistory(redo) {
 function replaceFrames(frames, name, demoId, {sheet = null, baseKey = null} = {}) {
   stopPlayback();
   invalidateTrack();
+  state.neutral = null;
+  state.armRevision++;
+  state.arm = null;
+  state.useArm = false;
   state.frames = frames;
   state.name = name;
   state.demoId = demoId;
@@ -250,6 +262,13 @@ function interpolateGrip(frame) {
 }
 function gripAt(index) {
   if (state.marks.has(index)) return state.marks.get(index);
+  if (state.useArm) {
+    // A bad elbow fit can displace an entire stretch of the swing. Preserve
+    // the artist's short marked segments while still fitting wrist rotation.
+    if (bracketedGrip(index)) return interpolateGrip(index);
+    const delta = armCorrection(index, state.marks, (pose, mark) => mark.map((x, i) => x - pose.point[i]));
+    return state.arm[index].point.map((x, i) => x + delta[i]);
+  }
   const tracked = state.tracked?.[index];
   // For a missed or disputed track, keep the marked-keyframe interpolation.
   return state.trackPreview && tracked?.point && !tracked.needs_review ? tracked.point : interpolateGrip(index);
@@ -264,6 +283,12 @@ function sourceGuide() {
 function guideAt(index) {
   const source = sourceGuide();
   if (!source) return null;
+  if (state.useArm) {
+    const pose = state.arm[index];
+    const [turn, stretch] = armCorrection(index, state.bladeMarks, (p, mark) =>
+      [angleDelta(p.angle, mark.angle), Math.log(mark.length / p.length)], true);
+    return {angle: pose.angle + turn, length: pose.length * Math.exp(stretch), width: pose.width};
+  }
   const fallback = {angle: source.angle, length: 1, width: 1};
   const base = (!headwear && state.frames[index]?.guide) || fallback;
   const marks = entries(state.bladeMarks);
@@ -467,6 +492,7 @@ function drawScene() {
   }
   if (state.view !== "base") sceneContext.drawImage(equipmentFor(state.frame, state.adjustment), 0, 0);
   if (state.view === "layer" || state.playback !== null || !state.showGuides) return;
+  if (state.useArm && byId("draw-arm").checked) drawArm(sceneContext, state.frame);
   const grip = state.adjustment?.grip ?? gripAt(state.frame);
   const guide = state.adjustment?.guide ?? guideAt(state.frame);
   const source = sourceGuide();
@@ -524,6 +550,7 @@ function makeTimeline() {
   });
 }
 function updateButtons() {
+  updateArm();
   const frame = currentFrame();
   const grip = gripAt(state.frame);
   const adjusting = Boolean(state.adjustment);
@@ -538,7 +565,7 @@ function updateButtons() {
   byId("undo-edit").disabled = adjusting || !state.undo.length;
   byId("redo-edit").disabled = adjusting || !state.redo.length;
   byId("adjust-fit").hidden = adjusting;
-  byId("adjust-fit").disabled = !grip || !sourceGuide() || Boolean(state.activeStroke);
+  byId("adjust-fit").disabled = state.fitting || !grip || !sourceGuide() || Boolean(state.activeStroke);
   byId("fit-controls").hidden = !adjusting;
   byId("inspector").classList.toggle("adjusting", adjusting);
   byId("shift-other-grips").disabled = state.marks.size <= Number(state.marks.has(state.frame));
@@ -556,7 +583,7 @@ function updateButtons() {
   byId("clear-mark").disabled = adjusting || (!state.marks.has(state.frame) && !state.bladeMarks.has(state.frame));
   byId("undo-stroke").disabled = adjusting || !state.strokes.get(state.frame)?.length;
   byId("export-frame").disabled = adjusting || !grip || !sourceGuide() || Boolean(state.activeStroke);
-  byId("export-zip").disabled = adjusting || !frame || !sourceGuide() || state.marks.size === 0 ||
+  byId("export-zip").disabled = adjusting || !frame || !sourceGuide() || (!state.useArm && state.marks.size === 0) ||
     Boolean(state.activeStroke) || state.exporting;
   byId("save-marks").disabled = adjusting || !frame || !state.reference;
   byId("marks-file").disabled = adjusting || !frame || !state.reference;
@@ -601,14 +628,16 @@ function refresh() {
   byId("resolution").textContent = image ? `${image.width} × ${image.height}` : "";
   const tracked = state.tracked?.[state.frame];
   const manual = state.marks.has(state.frame);
-  const review = tracked?.needs_review && !manual;
+  const review = state.useArm ? armReview(state.frame) : tracked?.needs_review && !manual;
   const anchorName = headwear ? "head anchor" : "grip";
-  byId("frame-state").textContent = manual ? "Marked" : review ? `Review ${anchorName}` :
+  byId("frame-state").textContent = review ? (review.tool === "direction" ? "Review tip" : `Review ${anchorName}`) :
+    manual || state.bladeMarks.has(state.frame) ? "Marked" : state.useArm ? "Fitted" :
     state.trackPreview && tracked?.point ? "Tracked preview" : gripAt(state.frame) ? "Interpolated" : `No ${anchorName}`;
   byId("frame-state").classList.toggle("review", Boolean(review));
   byId("tracker-state").textContent = state.trackerAvailable ? "Local" : "Unavailable";
   const reviewCount = state.tracked?.filter((item) => item.needs_review).length || 0;
-  byId("track-info").textContent = state.tracking ? "Comparing tracks from nearby marks…" :
+  byId("track-info").textContent = state.useArm ? "Fitted motion is active. Previewing a CoTracker track switches it off." :
+    state.tracking ? "Comparing tracks from nearby marks…" :
     state.tracked ? `${reviewCount} frames flagged for review.` :
       frame && state.marks.size === state.frames.length ? "Every frame has an anchor mark." :
         state.marks.size ? `${state.marks.size} marked frames. Interpolation is active.` : `Mark a ${anchorName} to start a track.`;
@@ -619,8 +648,9 @@ function refresh() {
     button.setAttribute("aria-current", String(state.frame === index));
     const flag = button.lastElementChild;
     flag.className = "thumb-indicator";
-    if (state.marks.has(index)) flag.classList.add("marked");
-    else if (state.tracked?.[index]?.needs_review) flag.classList.add("review");
+    if (armReview(index)) flag.classList.add("review");
+    else if (state.marks.has(index) || state.bladeMarks.has(index)) flag.classList.add("marked");
+    else if (!state.useArm && state.tracked?.[index]?.needs_review) flag.classList.add("review");
   }
   drawScene();
   drawReferencePreview();
@@ -693,10 +723,12 @@ function animationIdentity() {
 }
 function validateAnimation(project) {
   const size = [state.frames[0].image.width, state.frames[0].image.height];
+  // Older handheld PNG sequences stored only filenames and dimensions.
+  const legacy = !headwear && !state.sheet && !project?.arm && project?.baseKey == null;
   if (project?.version !== 1 || project.names?.length !== state.frames.length ||
       !state.frames.every((frame, index) => frame.name === project.names[index]) ||
       project.size?.[0] !== size[0] || project.size?.[1] !== size[1] ||
-      (project.baseKey !== undefined && project.baseKey !== state.baseKey)) {
+      (!legacy && project.baseKey !== state.baseKey)) {
     throw new Error("Load the same base frames before reopening this marks file.");
   }
   return size;
@@ -713,10 +745,14 @@ function restoreMarks(project) {
   const marks = validateMap(project.marks, (point) => matchesPoint(point, ...size));
   const blades = validateMap(project.bladeMarks, (guide) => Number.isFinite(guide?.angle) &&
     Number.isFinite(guide?.length) && guide.length > 0);
+  const arm = !headwear && project.arm ? validateArm(project.arm) : null;
   const strokes = validateMap(project.strokes, (items) => Array.isArray(items) && items.every((stroke) =>
     typeof stroke?.erase === "boolean" && Number.isFinite(stroke.width) && stroke.width > 0 &&
     stroke.width <= 18 && Array.isArray(stroke.points) && stroke.points.every((point) => matchesPoint(point, ...size))));
   rememberEdit();
+  state.armRevision++;
+  state.arm = arm;
+  state.useArm = Boolean(arm && project.useArm === true);
   state.marks = marks;
   state.bladeMarks = blades;
   state.strokes = strokes;
@@ -755,7 +791,8 @@ scene.addEventListener("pointerdown", (event) => {
     rememberEdit();
     state.marks.set(state.frame, point);
     invalidateTrack();
-    setStatus(headwear ? "Head anchor marked." : "Grip marked. Track again to update the surrounding frames.");
+    setStatus(headwear ? "Head anchor marked." : state.useArm ? "Grip corrected. Nearby fits updated." :
+      "Grip marked. Track again to update the surrounding frames.");
   } else if (state.tool === "direction" && gripAt(state.frame) && sourceGuide()) {
     const guide = direction(gripAt(state.frame), point);
     if (guide.length < 1) return;
@@ -891,7 +928,7 @@ byId("base-files").addEventListener("change", async (event) => {
       throw new Error("Load at most 120 PNG frames and 32 MB of images.");
     }
     const frames = await Promise.all(files.map(fromFile));
-    const baseKey = headwear ? await fingerprint(new TextEncoder().encode(frames.map((frame) => frame.url).join("\n"))) : null;
+    const baseKey = await fingerprint(new TextEncoder().encode(frames.map((frame) => frame.url).join("\n")));
     if (revision !== state.loadRevision) return;
     if (frames.some((frame) => frame.image.width !== frames[0].image.width ||
         frame.image.height !== frames[0].image.height)) throw new Error("All base frames must share a canvas size.");
@@ -913,9 +950,10 @@ byId("reference-file").addEventListener("change", async (event) => {
     const reference = await fromFile(file);
     if (revision !== state.loadRevision) return;
     stopPlayback();
+    state.armRevision++;
     state.reference = {...reference, grip: null, tip: null};
-    if (headwear) state.strokes.clear();
-    else state.bladeMarks.clear();
+    if (headwear || state.arm) state.strokes.clear();
+    if (!headwear && !state.arm) state.bladeMarks.clear();
     state.undo = [];
     state.redo = [];
     state.frames.forEach((frame) => { delete frame.guide; });
@@ -924,6 +962,7 @@ byId("reference-file").addEventListener("change", async (event) => {
     state.showGuides = true;
     state.panMode = false;
     setStatus(headwear ? "Set the new item’s anchor. Existing head marks are ready to reuse." :
+      state.arm ? "Fitted motion retained. Set the new grip and tip. Item-specific brush strokes were cleared." :
       "Mark the grip and tip on the equipment image.");
     refresh();
   } catch (error) {
@@ -1009,6 +1048,7 @@ byId("approve-head-track").addEventListener("click", () => {
 });
 byId("preview-track").addEventListener("click", () => {
   state.trackPreview = !state.trackPreview;
+  if (state.trackPreview) state.useArm = false;
   setStatus(state.trackPreview ? "Showing visible tracked grips. Flagged frames use interpolation." :
     "Showing marked-keyframe interpolation.");
   refresh();
@@ -1047,6 +1087,7 @@ byId("save-marks").addEventListener("click", () => {
   const reference = state.reference;
   const project = {
     version: 1, ...animationIdentity(), workflow: headwear ? "headwear" : "handheld",
+    ...(state.arm ? {arm: state.arm, useArm: state.useArm} : {}),
     reference: {size: [reference.image.width, reference.image.height], grip: reference.grip, tip: reference.tip},
     marks: entries(state.marks), bladeMarks: entries(state.bladeMarks), strokes: entries(state.strokes),
   };
@@ -1086,7 +1127,7 @@ byId("marks-file").addEventListener("change", async (event) => {
   if (!file) return;
   try {
     restoreMarks(JSON.parse(await file.text()));
-    setStatus("Marks loaded. Run tracking to recompute the grip track.");
+    setStatus(state.arm ? "Fitted motion and marks loaded." : "Marks loaded. Run tracking to recompute the grip track.");
   } catch (error) {
     setStatus(error.message, true);
   } finally {
@@ -1138,10 +1179,11 @@ if (headwear) {
   scene.setAttribute("aria-label", "Sprite preview. Click to mark the selected headwear attachment point.");
 }
 refresh();
-request("/api/demos").then((response) => response.json()).then(async ({demos, tracker_available, learned_head_available}) => {
+request("/api/demos").then((response) => response.json()).then(async ({demos, tracker_available, learned_head_available, skeleton_available}) => {
   state.demos = demos;
   state.trackerAvailable = headwear || tracker_available;
   state.learnedHeadAvailable = learned_head_available;
+  state.armAvailable = skeleton_available;
   if (headwear) {
     refresh();
     return;
@@ -1156,3 +1198,190 @@ request("/api/demos").then((response) => response.json()).then(async ({demos, tr
     refresh();
   }
 }).catch((error) => setStatus(error.message, true));
+
+function bracketedGrip(index) {
+  let left = 1, right = 1;
+  while (left < 4 && !state.marks.has(index - left)) left++;
+  while (right < 4 && !state.marks.has(index + right)) right++;
+  return left + right <= 4;
+}
+
+// Keep the estimated motion immutable. Interpolate edits as local residuals
+// so a correction doesn't flatten a swing or rotate the entire clip.
+function armCorrection(index, marks, residual, angular = false) {
+  const keys = entries(marks);
+  const segment = enclosing(keys, index);
+  if (!segment) return [0, 0];
+  const [left, right, t] = segment;
+  const offset = ([i, value]) => residual(state.arm[i], value);
+  const a = offset(keys[left]);
+  const b = offset(keys[right]);
+  const distance = Math.min(Math.abs(index - keys[left][0]), Math.abs(index - keys[right][0]));
+  const weight = 1 - Math.min(1, distance / 4);
+  if (left === right || keys[right][0] - keys[left][0] > 7) {
+    return (t > 0.5 ? b : a).map(x => x * weight);
+  }
+  return [a[0] + t * (angular ? angleDelta(a[0], b[0]) : b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+}
+
+function validateArm(poses) {
+  const pair = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+  if (!Array.isArray(poses) || poses.length !== state.frames.length || !poses.every(p =>
+    pair(p?.point) && Array.isArray(p.arm) && p.arm.length === 3 && p.arm.every(pair) &&
+    [p.angle, p.length, p.width, p.gripGap, p.angleGap].every(Number.isFinite) &&
+    p.length > 0 && p.width > 0 && p.gripGap >= 0 && p.angleGap >= 0 &&
+    typeof p.weak === "boolean" && typeof p.outside === "boolean")) {
+    throw new Error("The fitted motion does not match these frames.");
+  }
+  return poses;
+}
+
+function armReview(index) {
+  if (!state.useArm) return null;
+  const p = state.arm[index];
+  const image = state.frames[index].image;
+  if (!state.marks.has(index) && !bracketedGrip(index)) {
+    if (p.outside) return {tool: "grip", message: "Fitted grip is outside the frame."};
+    if (p.gripGap > Math.max(image.width, image.height) * 0.02) {
+      return {tool: "grip", message: `Grip estimates differ by ${p.gripGap.toFixed(1)} px.`};
+    }
+  }
+  if (!state.bladeMarks.has(index)) {
+    if (p.angleGap > 15) return {tool: "direction", message: `Direction estimates differ by ${Math.round(p.angleGap)}°.`};
+    if (p.weak) return {tool: "direction", message: "The silhouette gives little evidence of wrist rotation."};
+  }
+  return null;
+}
+
+function drawArm(context, index) {
+  const pose = state.arm[index];
+  const scale = Math.max(scene.width, scene.height) / 96;
+  context.save();
+  context.lineJoin = "round";
+  context.lineCap = "round";
+  context.beginPath();
+  const points = [...pose.arm, pose.point];
+  points.forEach(([x, y], i) => i ? context.lineTo(x, y) : context.moveTo(x, y));
+  for (const [width, color] of [[1.15, "#102e35"], [0.55, "#72e0ff"]]) {
+    context.lineWidth = scale * width;
+    context.strokeStyle = color;
+    context.stroke();
+  }
+  for (const [x, y] of pose.arm) {
+    context.beginPath();
+    context.arc(x, y, scale * 1.15, 0, Math.PI * 2);
+    context.fillStyle = "#72e0ff";
+    context.fill();
+    context.strokeStyle = "#102e35";
+    context.stroke();
+  }
+  context.restore();
+}
+
+function updateArm() {
+  if (headwear) return;
+  const demo = state.demos.find(d => d.id === state.demoId);
+  const ready = state.neutral || demo?.hasNeutral;
+  const locked = Boolean(state.adjustment || state.fitting);
+  byId("arm-fit").hidden = false;
+  byId("neutral-body").disabled = locked || !state.frames.length || !state.armAvailable;
+  byId("neutral-info").textContent = !state.armAvailable ? "Local solver unavailable. See the Grip Studio setup guide." :
+    !ready ? "Load a bare body in the neutral pose on the same canvas as the animation." :
+    (state.neutral?.name || "Example neutral body") + (sourceGuide() ? "" : " · Set the equipment grip and tip.");
+  byId("fit-arm").disabled = locked || !state.armAvailable || !ready || !sourceGuide() || state.frames.length < 2;
+  byId("fit-arm").textContent = state.fitting ? "Fitting skeleton…" : "Fit grip & direction";
+  byId("arm-options").hidden = !state.arm;
+  byId("arm-warning").hidden = !state.useArm || state.marks.size === state.frames.length;
+  byId("use-arm").checked = state.useArm;
+  byId("use-arm").disabled = locked || !sourceGuide();
+  byId("draw-arm").disabled = !state.useArm;
+  const issues = state.frames.filter((_, i) => armReview(i)).length;
+  const issue = armReview(state.frame);
+  byId("review-arm").disabled = locked || !issues || !sourceGuide();
+  byId("review-arm").textContent = !state.useArm ? "Review next" :
+    issues ? `Review next · ${issues} flagged` : "No pending flags";
+  byId("arm-info").dataset.review = String(Boolean(issue));
+  const interpolated = state.useArm && !state.marks.has(state.frame) && bracketedGrip(state.frame);
+  byId("arm-info").textContent = issue?.message || (interpolated ? "Grip interpolated between nearby marks. Direction follows the fit and tip edits." :
+    state.useArm ? "Fitted motion is active. Hand edits take priority." : "Fitted motion is off.");
+}
+
+byId("neutral-body").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const revision = ++state.armRevision;
+  try {
+    const neutral = await fromFile(file);
+    if (revision !== state.armRevision) return;
+    const image = state.frames[0].image;
+    if (image.width !== neutral.image.width || image.height !== neutral.image.height) {
+      throw new Error("The neutral body and animation must share a canvas size.");
+    }
+    rememberEdit();
+    state.neutral = neutral;
+    state.useArm = false;
+    state.arm = null;
+    setStatus("Neutral body loaded. Fit the right hand when the equipment is marked.");
+    refresh();
+  } catch (error) {
+    setStatus(error.message, true);
+  } finally { event.target.value = ""; }
+});
+
+byId("fit-arm").addEventListener("click", async () => {
+  stopPlayback();
+  const revision = ++state.armRevision;
+  const payload = state.demoId ? {demo: state.demoId} : {frames: state.frames.map(f => f.url)};
+  if (state.neutral) payload.neutral = state.neutral.url;
+  state.fitting = true;
+  setStatus("Fitting the right arm locally. This can take a minute. You can still add marks.");
+  refresh();
+  try {
+    const result = await (await request("/api/skeleton", payload)).json();
+    if (revision !== state.armRevision) return;
+    const poses = validateArm(result.poses);
+    rememberEdit();
+    state.arm = poses;
+    state.useArm = true;
+    state.trackPreview = false;
+    state.showGuides = true;
+    state.view = "composite";
+    state.tool = "grip";
+    state.panMode = false;
+    setStatus(`Fitted ${poses.length} frames. Kept ${state.marks.size} grip marks and ${state.bladeMarks.size} direction marks. Review amber frames before export.`);
+  } catch (error) {
+    if (revision === state.armRevision) setStatus(error.message, true);
+  } finally {
+    state.fitting = false;
+    refresh();
+  }
+});
+
+byId("use-arm").addEventListener("change", event => {
+  state.useArm = event.target.checked;
+  state.trackPreview = false;
+  if (!gripAt(state.frame) && !referenceTool()) state.tool = "grip";
+  setStatus(state.useArm ? "Preview and export use the fitted motion and your corrections." :
+    "Fitted motion off. Preview and export use the original marks and guides.");
+  refresh();
+});
+byId("draw-arm").addEventListener("change", () => {
+  if (byId("draw-arm").checked) state.showGuides = true;
+  refresh();
+});
+byId("review-arm").addEventListener("click", () => {
+  stopPlayback();
+  for (let step = 1; step <= state.frames.length; step++) {
+    const index = (state.frame + step) % state.frames.length;
+    const issue = armReview(index);
+    if (!issue) continue;
+    selectFrame(index);
+    state.view = "composite";
+    state.panMode = false;
+    state.showGuides = true;
+    state.tool = issue.tool;
+    setStatus(issue.message + " " + toolHints[issue.tool]);
+    refresh();
+    break;
+  }
+});
