@@ -76,6 +76,15 @@ three ways to handle footwear, depending on the reference.
   the fitted legs back into the target frame. For turns, an optional
   selector compares the aligned upper-body outline to several neutral
   views and uses the closest one with its own landmarks and artwork.
+  With one drawing, the optional [turn fitter](docs/BOOT_TURN.md)
+  matches the upper body to rotated silhouettes of a generic body
+  across the clip. It turns the hips and fits both legs in that view.
+  It fits a thin surface around each foot and shin to the neutral
+  artwork, then moves the drawing's pixels with the surface. Near a
+  side view it extends nearby colors into newly exposed areas.
+  It mixes this result with the moving fitter in premultiplied RGBA
+  at 60% and 40% respectively. If the estimated turn stays within
+  8° of neutral throughout, it uses the moving fitter alone.
 - **A centered reference** uses a [footwear checkpoint](src/equipment_fitter/canonical.py).
   We center the visible artwork on the training-sized canvas. With the
   `feet` setting, the model can place pixels only in the lower third of

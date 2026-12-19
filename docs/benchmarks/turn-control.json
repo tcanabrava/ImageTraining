@@ -1,0 +1,1314 @@
+{
+  "layers": 48,
+  "scores": {
+    "blend": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    },
+    "combined": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    },
+    "flow": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    },
+    "joints": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    },
+    "single": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    },
+    "three": {
+      "iou": 0.7716832621835116,
+      "misses": 0,
+      "below10": 0
+    }
+  },
+  "vs_single": {
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0,
+    "case": "dancer/left-30/pivot-00/boots-ankle"
+  },
+  "vs_three": {
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0,
+    "case": "dancer/left-30/pivot-00/boots-ankle"
+  },
+  "vs_joints": {
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0,
+    "case": "dancer/left-30/pivot-00/boots-ankle"
+  },
+  "vs_flow": {
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0,
+    "case": "dancer/left-30/pivot-00/boots-ankle"
+  },
+  "vs_combined": {
+    "better": 0,
+    "worse": 0,
+    "worst": 0.0,
+    "case": "dancer/left-30/pivot-00/boots-ankle"
+  },
+  "appearance": {
+    "blend": {
+      "boundary_f1": 0.6849121383184813,
+      "premult_mae": 0.16049597591050857,
+      "soft_iou": 0.7577001649138747
+    },
+    "combined": {
+      "boundary_f1": 0.6849121383184813,
+      "premult_mae": 0.16049597591050857,
+      "soft_iou": 0.7577001649138747
+    },
+    "flow": {
+      "boundary_f1": 0.6849121383184813,
+      "premult_mae": 0.16049597591050857,
+      "soft_iou": 0.7577001649138747
+    },
+    "joints": {
+      "boundary_f1": 0.6849121383184813,
+      "premult_mae": 0.16049597591050857,
+      "soft_iou": 0.7577001649138747
+    },
+    "single": {
+      "boundary_f1": 0.6849121383184813,
+      "premult_mae": 0.16049597591050857,
+      "soft_iou": 0.7577001649138747
+    },
+    "three": {
+      "boundary_f1": 0.6849121383184813,
+      "premult_mae": 0.16049597591050857,
+      "soft_iou": 0.7577001649138747
+    }
+  },
+  "motion": {
+    "blend": {
+      "alpha_change": 0.45299494908022436,
+      "velocity": 0.5669812615467484,
+      "acceleration": 0.7473676148362695
+    },
+    "combined": {
+      "alpha_change": 0.45299494908022436,
+      "velocity": 0.5669812615467484,
+      "acceleration": 0.7473676148362695
+    },
+    "flow": {
+      "alpha_change": 0.45299494908022436,
+      "velocity": 0.5669812615467484,
+      "acceleration": 0.7473676148362695
+    },
+    "joints": {
+      "alpha_change": 0.45299494908022436,
+      "velocity": 0.5669812615467484,
+      "acceleration": 0.7473676148362695
+    },
+    "single": {
+      "alpha_change": 0.45299494908022436,
+      "velocity": 0.5669812615467484,
+      "acceleration": 0.7473676148362695
+    },
+    "three": {
+      "alpha_change": 0.45299494908022436,
+      "velocity": 0.5669812615467484,
+      "acceleration": 0.7473676148362695
+    }
+  },
+  "frames": 16,
+  "predictions": "1b6b8b2962c79d928f4ba7b79143d03beb8a2484a0b92fbba009b6e9c5cc5d62",
+  "pose": {
+    "dancer/left-30": {
+      "true": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "estimated": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "yaw_mae": 0.0,
+      "single": {
+        "hip": 0.3590557289778469,
+        "knee": 0.39337551859195474,
+        "ankle": 0.38375440023239693,
+        "toe": 0.28721994258248806
+      },
+      "predicted": {
+        "hip": 0.3590557289778469,
+        "knee": 0.39337551859195474,
+        "ankle": 0.38375440023239693,
+        "toe": 0.28721994258248806
+      },
+      "feet": {
+        "single": {
+          "labeled": 0.33548717140744255,
+          "unordered": 0.33548717140744255,
+          "prefer_swap": []
+        },
+        "turn": {
+          "labeled": 0.33548717140744255,
+          "unordered": 0.33548717140744255,
+          "prefer_swap": []
+        },
+        "smooth": {
+          "labeled": 0.33548717140744255,
+          "unordered": 0.33548717140744255,
+          "prefer_swap": []
+        },
+        "agreed": {
+          "labeled": 0.33548717140744255,
+          "unordered": 0.33548717140744255,
+          "prefer_swap": []
+        }
+      }
+    },
+    "dancer/right-68": {
+      "true": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "estimated": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "yaw_mae": 0.0,
+      "single": {
+        "hip": 0.4599179839082674,
+        "knee": 0.3360567192972308,
+        "ankle": 0.4917450205566286,
+        "toe": 0.4481369140053236
+      },
+      "predicted": {
+        "hip": 0.4599179839082674,
+        "knee": 0.3360567192972308,
+        "ankle": 0.4917450205566286,
+        "toe": 0.4481369140053236
+      },
+      "feet": {
+        "single": {
+          "labeled": 0.4699409672809762,
+          "unordered": 0.4699409672809762,
+          "prefer_swap": []
+        },
+        "turn": {
+          "labeled": 0.4699409672809762,
+          "unordered": 0.4699409672809762,
+          "prefer_swap": []
+        },
+        "smooth": {
+          "labeled": 1.1995627903873172,
+          "unordered": 0.4699409672809762,
+          "prefer_swap": [
+            7
+          ]
+        },
+        "agreed": {
+          "labeled": 0.4699409672809762,
+          "unordered": 0.4699409672809762,
+          "prefer_swap": []
+        }
+      }
+    }
+  },
+  "style": {
+    "boots-ankle": {
+      "layers": 16,
+      "scores": {
+        "blend": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        },
+        "combined": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        },
+        "flow": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        },
+        "joints": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        },
+        "three": {
+          "iou": 0.7379544655485402,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_three": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_joints": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_flow": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_combined": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "appearance": {
+        "blend": {
+          "boundary_f1": 0.6742865982660959,
+          "premult_mae": 0.1706805273851159,
+          "soft_iou": 0.7276984356079037
+        },
+        "combined": {
+          "boundary_f1": 0.6742865982660959,
+          "premult_mae": 0.1706805273851159,
+          "soft_iou": 0.7276984356079037
+        },
+        "flow": {
+          "boundary_f1": 0.6742865982660959,
+          "premult_mae": 0.1706805273851159,
+          "soft_iou": 0.7276984356079037
+        },
+        "joints": {
+          "boundary_f1": 0.6742865982660959,
+          "premult_mae": 0.1706805273851159,
+          "soft_iou": 0.7276984356079037
+        },
+        "single": {
+          "boundary_f1": 0.6742865982660959,
+          "premult_mae": 0.1706805273851159,
+          "soft_iou": 0.7276984356079037
+        },
+        "three": {
+          "boundary_f1": 0.6742865982660959,
+          "premult_mae": 0.1706805273851159,
+          "soft_iou": 0.7276984356079037
+        }
+      },
+      "motion": {
+        "blend": {
+          "alpha_change": 0.520859787910698,
+          "velocity": 0.6499017227502051,
+          "acceleration": 0.7919513438651024
+        },
+        "combined": {
+          "alpha_change": 0.520859787910698,
+          "velocity": 0.6499017227502051,
+          "acceleration": 0.7919513438651024
+        },
+        "flow": {
+          "alpha_change": 0.520859787910698,
+          "velocity": 0.6499017227502051,
+          "acceleration": 0.7919513438651024
+        },
+        "joints": {
+          "alpha_change": 0.520859787910698,
+          "velocity": 0.6499017227502051,
+          "acceleration": 0.7919513438651024
+        },
+        "single": {
+          "alpha_change": 0.520859787910698,
+          "velocity": 0.6499017227502051,
+          "acceleration": 0.7919513438651024
+        },
+        "three": {
+          "alpha_change": 0.520859787910698,
+          "velocity": 0.6499017227502051,
+          "acceleration": 0.7919513438651024
+        }
+      }
+    },
+    "boots-mid": {
+      "layers": 16,
+      "scores": {
+        "blend": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        },
+        "combined": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        },
+        "flow": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        },
+        "joints": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        },
+        "three": {
+          "iou": 0.7950872641544489,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-mid"
+      },
+      "vs_three": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-mid"
+      },
+      "vs_joints": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-mid"
+      },
+      "vs_flow": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-mid"
+      },
+      "vs_combined": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-mid"
+      },
+      "appearance": {
+        "blend": {
+          "boundary_f1": 0.6759138320838889,
+          "premult_mae": 0.1524691303764088,
+          "soft_iou": 0.7761830762592864
+        },
+        "combined": {
+          "boundary_f1": 0.6759138320838889,
+          "premult_mae": 0.1524691303764088,
+          "soft_iou": 0.7761830762592864
+        },
+        "flow": {
+          "boundary_f1": 0.6759138320838889,
+          "premult_mae": 0.1524691303764088,
+          "soft_iou": 0.7761830762592864
+        },
+        "joints": {
+          "boundary_f1": 0.6759138320838889,
+          "premult_mae": 0.1524691303764088,
+          "soft_iou": 0.7761830762592864
+        },
+        "single": {
+          "boundary_f1": 0.6759138320838889,
+          "premult_mae": 0.1524691303764088,
+          "soft_iou": 0.7761830762592864
+        },
+        "three": {
+          "boundary_f1": 0.6759138320838889,
+          "premult_mae": 0.1524691303764088,
+          "soft_iou": 0.7761830762592864
+        }
+      },
+      "motion": {
+        "blend": {
+          "alpha_change": 0.41612174647323086,
+          "velocity": 0.5313934735814607,
+          "acceleration": 0.6970043482096111
+        },
+        "combined": {
+          "alpha_change": 0.41612174647323086,
+          "velocity": 0.5313934735814607,
+          "acceleration": 0.6970043482096111
+        },
+        "flow": {
+          "alpha_change": 0.41612174647323086,
+          "velocity": 0.5313934735814607,
+          "acceleration": 0.6970043482096111
+        },
+        "joints": {
+          "alpha_change": 0.41612174647323086,
+          "velocity": 0.5313934735814607,
+          "acceleration": 0.6970043482096111
+        },
+        "single": {
+          "alpha_change": 0.41612174647323086,
+          "velocity": 0.5313934735814607,
+          "acceleration": 0.6970043482096111
+        },
+        "three": {
+          "alpha_change": 0.41612174647323086,
+          "velocity": 0.5313934735814607,
+          "acceleration": 0.6970043482096111
+        }
+      }
+    },
+    "boots-tall": {
+      "layers": 16,
+      "scores": {
+        "blend": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        },
+        "combined": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        },
+        "flow": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        },
+        "joints": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        },
+        "three": {
+          "iou": 0.7820080568475456,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-tall"
+      },
+      "vs_three": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-tall"
+      },
+      "vs_joints": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-tall"
+      },
+      "vs_flow": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-tall"
+      },
+      "vs_combined": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-tall"
+      },
+      "appearance": {
+        "blend": {
+          "boundary_f1": 0.7045359846054593,
+          "premult_mae": 0.15833826997000097,
+          "soft_iou": 0.7692189828744342
+        },
+        "combined": {
+          "boundary_f1": 0.7045359846054593,
+          "premult_mae": 0.15833826997000097,
+          "soft_iou": 0.7692189828744342
+        },
+        "flow": {
+          "boundary_f1": 0.7045359846054593,
+          "premult_mae": 0.15833826997000097,
+          "soft_iou": 0.7692189828744342
+        },
+        "joints": {
+          "boundary_f1": 0.7045359846054593,
+          "premult_mae": 0.15833826997000097,
+          "soft_iou": 0.7692189828744342
+        },
+        "single": {
+          "boundary_f1": 0.7045359846054593,
+          "premult_mae": 0.15833826997000097,
+          "soft_iou": 0.7692189828744342
+        },
+        "three": {
+          "boundary_f1": 0.7045359846054593,
+          "premult_mae": 0.15833826997000097,
+          "soft_iou": 0.7692189828744342
+        }
+      },
+      "motion": {
+        "blend": {
+          "alpha_change": 0.42200331285674425,
+          "velocity": 0.5196485883085795,
+          "acceleration": 0.7531471524340949
+        },
+        "combined": {
+          "alpha_change": 0.42200331285674425,
+          "velocity": 0.5196485883085795,
+          "acceleration": 0.7531471524340949
+        },
+        "flow": {
+          "alpha_change": 0.42200331285674425,
+          "velocity": 0.5196485883085795,
+          "acceleration": 0.7531471524340949
+        },
+        "joints": {
+          "alpha_change": 0.42200331285674425,
+          "velocity": 0.5196485883085795,
+          "acceleration": 0.7531471524340949
+        },
+        "single": {
+          "alpha_change": 0.42200331285674425,
+          "velocity": 0.5196485883085795,
+          "acceleration": 0.7531471524340949
+        },
+        "three": {
+          "alpha_change": 0.42200331285674425,
+          "velocity": 0.5196485883085795,
+          "acceleration": 0.7531471524340949
+        }
+      }
+    }
+  },
+  "view": {
+    "left-30": {
+      "layers": 24,
+      "scores": {
+        "blend": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "combined": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "flow": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "joints": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "three": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_three": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_joints": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_flow": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_combined": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "appearance": {
+        "blend": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "combined": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "flow": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "joints": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "single": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "three": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        }
+      },
+      "motion": {
+        "blend": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "combined": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "flow": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "joints": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "single": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "three": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        }
+      }
+    },
+    "right-68": {
+      "layers": 24,
+      "scores": {
+        "blend": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "combined": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "flow": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "joints": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "three": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "vs_three": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "vs_joints": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "vs_flow": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "vs_combined": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "appearance": {
+        "blend": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "combined": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "flow": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "joints": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "single": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "three": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        }
+      },
+      "motion": {
+        "blend": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "combined": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "flow": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "joints": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "single": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "three": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        }
+      }
+    }
+  },
+  "body": {
+    "dancer": {
+      "layers": 48,
+      "scores": {
+        "blend": {
+          "iou": 0.7716832621835116,
+          "misses": 0,
+          "below10": 0
+        },
+        "combined": {
+          "iou": 0.7716832621835116,
+          "misses": 0,
+          "below10": 0
+        },
+        "flow": {
+          "iou": 0.7716832621835116,
+          "misses": 0,
+          "below10": 0
+        },
+        "joints": {
+          "iou": 0.7716832621835116,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7716832621835116,
+          "misses": 0,
+          "below10": 0
+        },
+        "three": {
+          "iou": 0.7716832621835116,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_three": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_joints": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_flow": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_combined": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "appearance": {
+        "blend": {
+          "boundary_f1": 0.6849121383184813,
+          "premult_mae": 0.16049597591050857,
+          "soft_iou": 0.7577001649138747
+        },
+        "combined": {
+          "boundary_f1": 0.6849121383184813,
+          "premult_mae": 0.16049597591050857,
+          "soft_iou": 0.7577001649138747
+        },
+        "flow": {
+          "boundary_f1": 0.6849121383184813,
+          "premult_mae": 0.16049597591050857,
+          "soft_iou": 0.7577001649138747
+        },
+        "joints": {
+          "boundary_f1": 0.6849121383184813,
+          "premult_mae": 0.16049597591050857,
+          "soft_iou": 0.7577001649138747
+        },
+        "single": {
+          "boundary_f1": 0.6849121383184813,
+          "premult_mae": 0.16049597591050857,
+          "soft_iou": 0.7577001649138747
+        },
+        "three": {
+          "boundary_f1": 0.6849121383184813,
+          "premult_mae": 0.16049597591050857,
+          "soft_iou": 0.7577001649138747
+        }
+      },
+      "motion": {
+        "blend": {
+          "alpha_change": 0.45299494908022436,
+          "velocity": 0.5669812615467484,
+          "acceleration": 0.7473676148362695
+        },
+        "combined": {
+          "alpha_change": 0.45299494908022436,
+          "velocity": 0.5669812615467484,
+          "acceleration": 0.7473676148362695
+        },
+        "flow": {
+          "alpha_change": 0.45299494908022436,
+          "velocity": 0.5669812615467484,
+          "acceleration": 0.7473676148362695
+        },
+        "joints": {
+          "alpha_change": 0.45299494908022436,
+          "velocity": 0.5669812615467484,
+          "acceleration": 0.7473676148362695
+        },
+        "single": {
+          "alpha_change": 0.45299494908022436,
+          "velocity": 0.5669812615467484,
+          "acceleration": 0.7473676148362695
+        },
+        "three": {
+          "alpha_change": 0.45299494908022436,
+          "velocity": 0.5669812615467484,
+          "acceleration": 0.7473676148362695
+        }
+      }
+    }
+  },
+  "clip": {
+    "dancer/left-30": {
+      "layers": 24,
+      "scores": {
+        "blend": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "combined": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "flow": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "joints": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        },
+        "three": {
+          "iou": 0.7739635720139872,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_three": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_joints": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_flow": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "vs_combined": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/left-30/pivot-00/boots-ankle"
+      },
+      "appearance": {
+        "blend": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "combined": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "flow": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "joints": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "single": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        },
+        "three": {
+          "boundary_f1": 0.6899522010487601,
+          "premult_mae": 0.15438251501996544,
+          "soft_iou": 0.7630207620618213
+        }
+      },
+      "motion": {
+        "blend": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "combined": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "flow": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "joints": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "single": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        },
+        "three": {
+          "alpha_change": 0.44256182968097024,
+          "velocity": 0.5541249173637315,
+          "acceleration": 0.6231554475000569
+        }
+      }
+    },
+    "dancer/right-68": {
+      "layers": 24,
+      "scores": {
+        "blend": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "combined": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "flow": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "joints": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "single": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        },
+        "three": {
+          "iou": 0.7694029523530359,
+          "misses": 0,
+          "below10": 0
+        }
+      },
+      "vs_single": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "vs_three": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "vs_joints": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "vs_flow": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "vs_combined": {
+        "better": 0,
+        "worse": 0,
+        "worst": 0.0,
+        "case": "dancer/right-68/pivot-00/boots-ankle"
+      },
+      "appearance": {
+        "blend": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "combined": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "flow": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "joints": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "single": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        },
+        "three": {
+          "boundary_f1": 0.6798720755882027,
+          "premult_mae": 0.1666094368010517,
+          "soft_iou": 0.7523795677659283
+        }
+      },
+      "motion": {
+        "blend": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "combined": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "flow": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "joints": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "single": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        },
+        "three": {
+          "alpha_change": 0.46342806847947837,
+          "velocity": 0.5798376057297654,
+          "acceleration": 0.8715797821724821
+        }
+      }
+    }
+  },
+  "hashes": {
+    "configs/blender-moving-control.json": "38020087a35b119efd796869d6b821069fd773ae7c271bea980c2433281738b5",
+    "configs/blender-moving-facing.json": "9550322b3aeffbf94e31144bc30e04bc13fc1f857d61e4da0de5753463bf09e5",
+    "scripts/turn_pose.py": "c5144d493234880d76be13234035414d274070cf370d3ede79feb30ee9e4d81d",
+    "scripts/foot_identity.py": "03f7c356cdfefb2ded8c555b0d4b10201244d1a4ce467d1fa7a545c824394f60",
+    "scripts/turn_boot.py": "8c14919a1e78743fa3721a3688e7806225905813a36ecfc84819bd0feeef45c0",
+    "scripts/export_turn_body.py": "c5c77bd9c0613d345c6a60ad75c12157f7f4371c133fc327072336f9d5430b5a",
+    "scripts/score_boot_turn.py": "45981f799e00222a213dd6a328ea2a4081baa36233949509a0bfd6b1c06bdf82",
+    "scripts/project_boot_turn.py": "e5912b4b0dc45bacf6d1525e353d21be4d91e4c033d40775bc1ec01e884519ee",
+    "scripts/moving_legs.py": "6744a41c8fca54b4465104fbe48367a416e1aee3ee5b667794fb5fa8fd44698f",
+    "scripts/project_moving_boots.py": "2839c831f104ce6a56dfddf131cbad694a93b66109825b73dc0715ecfd71da3e",
+    "scripts/project_boot_facings.py": "d7414c7b6e242286d0362fd0bff2d2a023d5d083e405fc5363870de87db6385a",
+    "scripts/boot_overlap.py": "b56ca28f7446a3084d45ad00becd02adc73fb03c161aeb60919b86d4a17ed26f",
+    "scripts/render_moving_legs.py": "c7a86bca95f8b515862a04d27a7445f779343fc33d0f4faea5e5dff561cb5a0e",
+    "scripts/score_moving_legs.py": "89895f1e41780fc808381b14db3988f6b4d7b159c413efe793a531b81d829c92",
+    "scripts/render_mpfb_clothes_expanded.py": "c690e41d7295f4f946efe8004c4abc519254c50df27f885a23e52e15b5b70bd0",
+    "scripts/render_mpfb_clothes.py": "545f8e0727c86a6eb313e8def86c02be53bbecef033e8667115f341b19248f81",
+    "scripts/leg_track.py": "5676a2b416754ca6d2123473b4249bf75f8c117b08eefa0e89bcc2ee4c5c302e",
+    "scripts/export_leg_template.py": "e8412fc05b55398b6b34b11c4ca4cef3e3fdcf18fffeca88d98a4117c8e6d425",
+    "scripts/project_boot_clip.py": "c4895b077c7ff0c9bef6fa565f60812dcad5373db3205a069fcebaaa8331c1f9",
+    "scripts/leg_raster.cpp": "da5cea81f175facb433fbdc000da79b960e2cccbe9a8dfaacf5361d0eb1a1d70",
+    "scripts/garment_skeleton.py": "6825471128e21ac49ad1967a6dc8849ddd93612a0bef0c766e081aca33ef4324",
+    "scripts/project_garment.py": "a5a06c85f51f7ca5cc032e3d6ef7751750f69486eebe969826b7cc999ad88dfa",
+    "scripts/score_garment_skeleton.py": "a000cfc9ec6273e8b1529f993f49683b85e05eac7809a924be57d9e9121ea0e3"
+  }
+}

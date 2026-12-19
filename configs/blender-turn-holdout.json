@@ -1,0 +1,19 @@
+{
+  "bodies":{"compact":{"height":0.44,"weight":0.61,"muscle":0.56,"gender":0.54},"long":{"height":0.57,"weight":0.38,"muscle":0.48,"gender":0.48}},
+  "views":{"left-45":[-2.83,-2.83,1.24],"right-18":[1.24,-3.80,1.24],"right-82":[3.96,-0.56,1.24]},
+  "poses":{
+    "plus15":[0,0,0,0,0,0,0,0,0,0,0,0,0,15],
+    "plus30":[0,0,0,0,0,0,0,0,0,0,0,0,0,30],
+    "stride-00":[-11,4,0, -9,13,-21,-8,-6,5,0,5,7,-10,2],
+    "stride-01":[-8,3,-2, 0,10,-29,-14,-4,4,-3,8,10,-6,6],
+    "stride-02":[-6,1,-1, 13,4,-37,-16,3,1,-7,11,8,1,13],
+    "stride-03":[-3,0,1, 23,-5,-26,-9,6,-5,-12,8,2,7,23],
+    "stride-04":[0,-1,2, 17,-11,-10,-14,5,-8,-9,3,-5,13,35],
+    "stride-05":[2,-3,1, 8,-9,-5,-28,3,-5,-4,-1,-8,15,39],
+    "stride-06":[4,-6,-2, 3,1,-7,-37,-1,3,0,-6,-4,11,34],
+    "stride-07":[7,-7,-2, -3,14,-10,-30,-7,7,3,-8,2,4,25],
+    "stride-08":[9,-8,-1, -6,21,-14,-18,-8,5,5,-5,7,-6,14],
+    "stride-09":[10,-9,0, 3,17,-23,-10,-2,2,1,-2,6,-13,4]
+  },
+  "protocol":"Freeze the one-view method before scoring. Separate plus15 and plus30 reference rows for the three-view comparator only. Evaluate all ten strides per body and camera. Condition only on one neutral body, its marked joints, matching boot art and unmarked bare target bodies. Estimate yaw from the upper body, move pixels using the fitted shell, mix 25 percent shell opacity only for near-profile references. Keep the prior single-view fit when all estimated turns are at most 8 degrees. Compare per-layer IoU and errors of successive alpha differences including bad cases."
+}

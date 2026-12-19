@@ -1,0 +1,288 @@
+{
+  "frames": 96,
+  "scores": {
+    "single": {
+      "mean": 1.9452100878643197,
+      "better": 33,
+      "worse": 63,
+      "worst": 1.7407398495165711
+    },
+    "turn": {
+      "mean": 3.3269884264622847,
+      "better": 0,
+      "worse": 0,
+      "worst": 0.0
+    },
+    "smooth": {
+      "mean": 0.5203073994803855,
+      "better": 13,
+      "worse": 0,
+      "worst": 0.0
+    },
+    "agreed": {
+      "mean": 1.610622811146323,
+      "better": 8,
+      "worse": 0,
+      "worst": 0.0
+    }
+  },
+  "clips": {
+    "runner/right-75": {
+      "single": {
+        "labeled": 0.7104859118725432,
+        "unordered": 0.7104859118725432,
+        "prefer_swap": []
+      },
+      "turn": {
+        "labeled": 0.4977938488371693,
+        "unordered": 0.4977938488371693,
+        "prefer_swap": []
+      },
+      "smooth": {
+        "labeled": 0.4977938488371693,
+        "unordered": 0.4977938488371693,
+        "prefer_swap": [],
+        "changed": []
+      },
+      "agreed": {
+        "labeled": 0.4977938488371693,
+        "unordered": 0.4977938488371693,
+        "prefer_swap": [],
+        "changed": []
+      }
+    },
+    "runner/left-84": {
+      "single": {
+        "labeled": 9.26530262713806,
+        "unordered": 0.5960173342072892,
+        "prefer_swap": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "turn": {
+        "labeled": 9.253190578225942,
+        "unordered": 0.5306672848984431,
+        "prefer_swap": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "smooth": {
+        "labeled": 0.5306672848984431,
+        "unordered": 0.5306672848984431,
+        "prefer_swap": [],
+        "changed": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "agreed": {
+        "labeled": 9.253190578225942,
+        "unordered": 0.5306672848984431,
+        "prefer_swap": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "changed": []
+      }
+    },
+    "runner/left-25": {
+      "single": {
+        "labeled": 1.1352729675333293,
+        "unordered": 1.1352729675333293,
+        "prefer_swap": []
+      },
+      "turn": {
+        "labeled": 0.5598431702069478,
+        "unordered": 0.5598431702069478,
+        "prefer_swap": []
+      },
+      "smooth": {
+        "labeled": 0.5598431702069478,
+        "unordered": 0.5598431702069478,
+        "prefer_swap": [],
+        "changed": []
+      },
+      "agreed": {
+        "labeled": 0.5598431702069478,
+        "unordered": 0.5598431702069478,
+        "prefer_swap": [],
+        "changed": []
+      }
+    },
+    "runner/right-54": {
+      "single": {
+        "labeled": 0.9998863593218155,
+        "unordered": 0.9998863593218155,
+        "prefer_swap": []
+      },
+      "turn": {
+        "labeled": 0.5128514100901828,
+        "unordered": 0.5128514100901828,
+        "prefer_swap": []
+      },
+      "smooth": {
+        "labeled": 0.5128514100901828,
+        "unordered": 0.5128514100901828,
+        "prefer_swap": [],
+        "changed": []
+      },
+      "agreed": {
+        "labeled": 0.5128514100901828,
+        "unordered": 0.5128514100901828,
+        "prefer_swap": [],
+        "changed": []
+      }
+    },
+    "hiker/right-75": {
+      "single": {
+        "labeled": 0.673903659759172,
+        "unordered": 0.673903659759172,
+        "prefer_swap": []
+      },
+      "turn": {
+        "labeled": 5.843815416002446,
+        "unordered": 0.5457771288017522,
+        "prefer_swap": [
+          9,
+          10,
+          11
+        ]
+      },
+      "smooth": {
+        "labeled": 0.5457771288017522,
+        "unordered": 0.5457771288017522,
+        "prefer_swap": [],
+        "changed": [
+          9,
+          10,
+          11
+        ]
+      },
+      "agreed": {
+        "labeled": 0.5457771288017522,
+        "unordered": 0.5457771288017522,
+        "prefer_swap": [],
+        "changed": [
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    "hiker/left-84": {
+      "single": {
+        "labeled": 0.6924526409161841,
+        "unordered": 0.6924526409161841,
+        "prefer_swap": []
+      },
+      "turn": {
+        "labeled": 8.989399172124589,
+        "unordered": 0.5565125367975878,
+        "prefer_swap": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "smooth": {
+        "labeled": 0.5565125367975878,
+        "unordered": 0.5565125367975878,
+        "prefer_swap": [],
+        "changed": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "agreed": {
+        "labeled": 0.5565125367975878,
+        "unordered": 0.5565125367975878,
+        "prefer_swap": [],
+        "changed": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "hiker/left-25": {
+      "single": {
+        "labeled": 1.0819905247803485,
+        "unordered": 1.0819905247803485,
+        "prefer_swap": []
+      },
+      "turn": {
+        "labeled": 0.5738257263958059,
+        "unordered": 0.5738257263958059,
+        "prefer_swap": []
+      },
+      "smooth": {
+        "labeled": 0.5738257263958059,
+        "unordered": 0.5738257263958059,
+        "prefer_swap": [],
+        "changed": []
+      },
+      "agreed": {
+        "labeled": 0.5738257263958059,
+        "unordered": 0.5738257263958059,
+        "prefer_swap": [],
+        "changed": []
+      }
+    },
+    "hiker/right-54": {
+      "single": {
+        "labeled": 1.002386011593104,
+        "unordered": 1.002386011593104,
+        "prefer_swap": []
+      },
+      "turn": {
+        "labeled": 0.38518808981519564,
+        "unordered": 0.38518808981519564,
+        "prefer_swap": []
+      },
+      "smooth": {
+        "labeled": 0.38518808981519564,
+        "unordered": 0.38518808981519564,
+        "prefer_swap": [],
+        "changed": []
+      },
+      "agreed": {
+        "labeled": 0.38518808981519564,
+        "unordered": 0.38518808981519564,
+        "prefer_swap": [],
+        "changed": []
+      }
+    }
+  },
+  "predictions": "560d75c8af7b815d78133c15c5a050c6a86c783ab91862793a80daeec63a2d5c",
+  "hashes": {
+    "configs/blender-turn-identity.json": "fbe115bfdcef1f87ea7dc7b593d6bf2838887be1589912492b450498dd57cf01",
+    "scripts/foot_identity.py": "03f7c356cdfefb2ded8c555b0d4b10201244d1a4ce467d1fa7a545c824394f60",
+    "scripts/score_foot_identity.py": "a7e5b3d9d92c95c1ce1636c596a064b2d0c5545250734890bb1d4c7ae847484b",
+    "scripts/score_boot_turn.py": "45981f799e00222a213dd6a328ea2a4081baa36233949509a0bfd6b1c06bdf82",
+    "scripts/turn_pose.py": "c5144d493234880d76be13234035414d274070cf370d3ede79feb30ee9e4d81d",
+    "scripts/turn_boot.py": "8c14919a1e78743fa3721a3688e7806225905813a36ecfc84819bd0feeef45c0",
+    "scripts/moving_legs.py": "6744a41c8fca54b4465104fbe48367a416e1aee3ee5b667794fb5fa8fd44698f",
+    "scripts/leg_track.py": "5676a2b416754ca6d2123473b4249bf75f8c117b08eefa0e89bcc2ee4c5c302e"
+  }
+}

@@ -89,7 +89,9 @@ art. Each frame uses the view with the least squared difference in
 upper-body alpha after waist alignment. We fit the full sequence
 for each selected reference to preserve temporal context. No target
 joint or angle is supplied. The chosen reference can change on each
-frame. We have not measured visible flicker at those switches.
+frame. The [one-view turn study](BOOT_TURN.md) compares motion errors
+for this selector and two ways to transfer a single drawing. Perceived
+flicker at a switch remains untested.
 
 | Study | Layers | One view | Automatic | Nearest true yaw | Best IoU per layer |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -9,16 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-18 with boot placement tests.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with boot rotation and foot identity tests.]
 ]
 
 = Summary
 
-*Latest result.* Following the pelvis and allowing lateral steps
-raised visible boot IoU from 40.72% to 75.49% on 180 synthetic
-layers. Complete misses fell from 38 to zero. See @moving-legs for
-turns with multiple references, @leg-track for the stationary
-comparison and @boot-fit for the earlier 2D results.
+*Latest result.* On 216 synthetic layers, two ways of transferring
+one drawing together raised turning boot IoU from 66.36% to 70.67%.
+Three drawings scored 73.16%. See @boot-turn for the effect of
+exchanging left and right, @moving-legs for moving hips, @leg-track
+for stationary hips and @boot-fit for the earlier 2D results.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2505,6 +2505,60 @@ There were 43 gains, two losses and nine ties. These are 18 body
 frames from nine poses. All tests use a fixed camera, synthetic
 bodies and three familiar boot designs. The effect of changing
 reference on flicker remains unmeasured. See `docs/MOVING_LEGS.md`.
+
+#pagebreak(weak: true)
+
+== How far can one boot drawing turn? <boot-turn>
+
+We matched a generic upper body to bare silhouettes at 25 rotations,
+penalizing abrupt changes of angular velocity. We rotated the hips
+and fitted both legs together. A surface around each foot and shin
+approximated the height, thickness and spacing of the boots in the
+neutral drawing. Its projected motion told us where to sample that
+drawing. Near profile we also extended the closest visible colors
+into newly exposed parts of the surface.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto, auto),
+  [Visible IoU], [Moving], [New pose], [Surface], [Blend], [Three views],
+  [No turn, 48], [77.17%], [77.17%], [77.17%], [77.17%], [77.17%],
+  [Turn, 48], [69.21%], [70.80%], [72.09%], [75.01%], [74.69%],
+  [Reverse, 54], [63.99%], [67.70%], [73.97%], [73.46%], [76.02%],
+  [Development, 180], [66.66%], [67.62%], [67.52%], [70.71%], [73.47%],
+  [Confirmation, 216], [66.36%], [64.86%], [67.49%], [70.67%], [73.16%],
+)
+
+*Choosing the blend.* The second column of scores keeps the moving
+fitter's warp but changes the pose solver. Surface uses the new poses
+and transfers the drawing with the mesh. On 180 layers it improved
+IoU by less than a point and increased frame difference error. We
+used that clip to choose 60% Surface and 40% Moving in premultiplied
+RGBA. Both see the same single reference.
+
+*Fresh turn.* We fixed the blend and reversed the turn on two new
+bodies at three camera angles. Twelve steps gave 72 frames with
+three familiar designs each. The blend improved 161 layers over
+Moving and lost on 55. The worst loss was 30.50 points. Soft IoU
+rose from 66.37% to 68.24% and exact boundary F1 from 51.83% to
+56.46%. Error in consecutive alpha differences, normalized by
+foreground mass, fell from 0.663 to 0.621. Centroid acceleration
+error barely changed. Three supplied views still gave better overall
+overlap and alpha differences. No artist rated these sequences.
+
+*Which foot?* At left 76° the blend gained 5.96 points even though
+the new solver exchanged the feet in four frames. Mean labeled
+ankle and toe error in that view rose from 0.85 to 2.74 pixels.
+Allowing the evaluator to swap the labels reduced it to 0.68.
+
+We tested choosing the assignment that minimizes projected foot
+acceleration across the clip. This fixed the four exchanges but
+introduced six others. Requiring agreement with the moving fitter
+prevented that failure. On a fresh 96 frames from 12 steps, two
+bodies and four cameras, acceleration alone improved 13 frames
+and worsened none. Mean error fell from 3.33 to 0.52 pixels.
+Requiring agreement gave 1.61 because both fitters made the same
+five errors in one profile. These are separate joint diagnostics.
+Neither alters the rendered images. See `docs/BOOT_TURN.md`.
 
 #pagebreak(weak: true)
 

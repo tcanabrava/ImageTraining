@@ -69,6 +69,8 @@ The [3D leg fitter](docs/LEG_TRACK.md) follows the feet through crossings and re
 
 The [moving leg fitter](docs/MOVING_LEGS.md) follows the pelvis and allows sideways steps. On 180 synthetic layers, IoU rose from 40.72% with stationary hips to 75.49%, and complete misses fell from 38 to zero. Supplying two more neutral views raised IoU from 63.99% to 76.02% on a separate turning clip.
 
+The [one-view turn fitter](docs/BOOT_TURN.md) estimates body rotation and moves pixels from one drawing along a fitted boot surface. Combining this with the moving leg fitter raised visible IoU from 66.36% to 70.67% on 216 new synthetic layers. Three supplied views scored 73.16%. The pair can overlap well even when the tracker exchanges left and right.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.
