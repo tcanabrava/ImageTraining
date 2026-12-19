@@ -8,8 +8,10 @@ import subprocess
 import tempfile
 
 import numpy as np
+from PIL import Image
 
 from garment_skeleton import rig
+from leg_identity import anchor_frame, link_legs, side_mask
 from leg_track import rasterizer
 from project_boot_clip import build, tile
 from turn_boot import predict, blend
@@ -39,6 +41,25 @@ def build_body(root):
     )
 
 
+def save_identity(root, points, output, left_ankle=None):
+    corrected, changed = link_legs(points, guard_ends=True, left_ankle=left_ankle)
+    frame = anchor_frame(points)
+    labels = {
+        "anchor_frame": frame,
+        "anchor_candidates": points[frame, 12:14].tolist(),
+        "left_ankle_input": left_ankle,
+        "order": ["left_knee", "right_knee", "left_ankle", "right_ankle", "left_toe", "right_toe"],
+        "exchanged_frames": np.flatnonzero(changed).tolist(),
+        "xy": corrected[:, 10:16].tolist(),
+    }
+    (root / "legs.json").write_text(json.dumps(labels, indent=2) + "\n")
+    (root / "sides").mkdir()
+    colors = np.array([[0, 0, 0, 0], [255, 0, 0, 255], [0, 0, 255, 255]], np.uint8)
+    for i, (frame, pose) in enumerate(zip(output, corrected, strict=True)):
+        mask = side_mask(np.asarray(frame)[..., 3], pose)
+        Image.fromarray(colors[mask]).save(root / "sides" / f"{i:04d}.png")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True, help="Neutral bare body")
@@ -49,7 +70,21 @@ if __name__ == "__main__":
     parser.add_argument(
         "--surface-only", action="store_true", help="Skip blending with the previous one-view fit"
     )
+    parser.add_argument(
+        "--leg-identity",
+        action="store_true",
+        help="Also write experimental leg tracks and red/blue side masks",
+    )
+    parser.add_argument(
+        "--left-ankle",
+        type=float,
+        nargs=2,
+        metavar=("X", "Y"),
+        help="Orient the leg tracks using the left ankle on the anchor_frame from legs.json",
+    )
     args = parser.parse_args()
+    if args.left_ankle is not None and not np.isfinite(args.left_ankle).all():
+        parser.error("--left-ankle requires finite coordinates")
     q = rig(json.loads(args.joints.read_text()), 96)
     source = tile(args.source)[..., 3]
     art = tile(args.art)
@@ -77,3 +112,5 @@ if __name__ == "__main__":
     (args.output / "yaw.json").write_text(json.dumps(yaw.tolist()) + "\n")
     for i, im in enumerate(output):
         im.save(args.output / f"{i:04d}.png")
+    if args.leg_identity or args.left_ankle is not None:
+        save_identity(args.output, points, output, args.left_ankle)

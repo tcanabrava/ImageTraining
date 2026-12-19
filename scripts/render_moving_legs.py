@@ -49,4 +49,7 @@ if __name__ == "__main__":
     render.pilot.set_pose = move
     poses = {"reference": {"neutral": {}}, "holdout": data["poses"]}
     for name in data["bodies"]:
-        render.render_body(HumanService, TargetService, name, data["styles"], poses)
+        render.render_body(
+            HumanService, TargetService, name, data["styles"], poses,
+            label_boot_sides=data.get("label_boot_sides", False),
+        )

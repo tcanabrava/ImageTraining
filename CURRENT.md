@@ -85,6 +85,14 @@ three ways to handle footwear, depending on the reference.
   It mixes this result with the moving fitter in premultiplied RGBA
   at 60% and 40% respectively. If the estimated turn stays within
   8° of neutral throughout, it uses the moving fitter alone.
+  The optional [leg identity check](docs/LEG_IDENTITY.md) writes
+  separate tracks and side masks. It keeps knees, ankles and toes
+  together, choosing the path with low acceleration and charging
+  more for exchanging sides when the hips are far apart. An isolated
+  exchange at either end needs support from the next or previous
+  frame. An optional left ankle mark on the frame with the widest
+  ankle separation names the two paths. The original boot images
+  stay unchanged.
 - **A centered reference** uses a [footwear checkpoint](src/equipment_fitter/canonical.py).
   We center the visible artwork on the training-sized canvas. With the
   `feet` setting, the model can place pixels only in the lower third of

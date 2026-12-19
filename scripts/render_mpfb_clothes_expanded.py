@@ -113,7 +113,7 @@ def projected_joints(scene, camera, rig):
     return result
 
 
-def render_body(HumanService, TargetService, body_name, styles, poses):
+def render_body(HumanService, TargetService, body_name, styles, poses, *, label_boot_sides=False):
     clear_objects()
     macro = TargetService.get_default_macro_info_dict()
     macro.update(BODIES[body_name])
@@ -129,7 +129,14 @@ def render_body(HumanService, TargetService, body_name, styles, poses):
         offset.mid_level = 0.0
         offset.strength = spec["clearance"]
         obj.hide_render = True
-        pilot.assign_material(obj, pilot.material(name, spec["color"]))
+        if label_boot_sides and spec["category"] == "boots":
+            # Color the unposed mesh once. The material travels with the foot even at crossings.
+            pilot.assign_material(obj, pilot.material(name + ".L", (0.8, 0.01, 0.01)))
+            obj.data.materials.append(pilot.material(name + ".R", (0.01, 0.01, 0.8)))
+            for polygon in obj.data.polygons:
+                polygon.material_index = int(polygon.center.x < 0)
+        else:
+            pilot.assign_material(obj, pilot.material(name, spec["color"]))
         garments[name] = obj
 
     clay, holdout, scene, camera = pilot.configure_scene(body)

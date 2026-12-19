@@ -149,6 +149,10 @@ of motion. The different winners across clips are why the assignment
 rules remain diagnostic. Neither establishes that we can place different
 left and right designs reliably.
 
+The [leg identity follow-up](LEG_IDENTITY.md) tracks whole legs,
+tests boots with a different color on each side and measures what
+one known ankle can resolve.
+
 ## Running the fitter
 
 Use the repository root, Blender with cached MPFB 2.0.18, g++, NumPy,

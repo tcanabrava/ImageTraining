@@ -71,6 +71,8 @@ The [moving leg fitter](docs/MOVING_LEGS.md) follows the pelvis and allows sidew
 
 The [one-view turn fitter](docs/BOOT_TURN.md) estimates body rotation and moves pixels from one drawing along a fitted boot surface. Combining this with the moving leg fitter raised visible IoU from 66.36% to 70.67% on 216 new synthetic layers. Three supplied views scored 73.16%. The pair can overlap well even when the tracker exchanges left and right.
 
+The [leg identity study](docs/LEG_IDENTITY.md) scores each boot on its anatomical side. On the final two synthetic motions, optional whole-leg tracking with an endpoint check raised side IoU from 61.41% to 63.12%. Pair IoU stayed at 71.48%. A profile clip exposed a failure where both tracks were smooth but reversed.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

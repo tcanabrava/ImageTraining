@@ -14,11 +14,11 @@
 
 = Summary
 
-*Latest result.* On 216 synthetic layers, two ways of transferring
-one drawing together raised turning boot IoU from 66.36% to 70.67%.
-Three drawings scored 73.16%. See @boot-turn for the effect of
-exchanging left and right, @moving-legs for moving hips, @leg-track
-for stationary hips and @boot-fit for the earlier 2D results.
+*Latest result.* On two new synthetic motions, tracking whole legs
+with an endpoint check raised side IoU from 61.41% to 63.12% over
+720 layers. Pair IoU stayed at 71.48%. See @leg-identity for
+reversed labels, @boot-turn for turning with one drawing and
+@moving-legs for moving hips.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2559,6 +2559,62 @@ and worsened none. Mean error fell from 3.33 to 0.52 pixels.
 Requiring agreement gave 1.61 because both fitters made the same
 five errors in one profile. These are separate joint diagnostics.
 Neither alters the rendered images. See `docs/BOOT_TURN.md`.
+
+#pagebreak(weak: true)
+
+== Does each boot follow the correct leg? <leg-identity>
+
+We colored one boot red and the other blue in Blender before
+posing the character. The fitter used bare silhouettes and the
+neutral boot alpha. We held the predicted boot outline fixed and
+labeled the visible pixels from the closest shins and feet using
+the existing skinning weights. Side IoU sums the intersections
+across the two anatomical classes and divides by the sum of their
+unions per layer. An exchange costs both a miss and a spill.
+
+*Tracking.* At each frame we may exchange both knees, ankles
+and toes as a group. We minimize summed squared accelerations
+of these joints plus four times squared projected hip separation
+on each exchanged frame. On 278 replay frames this reduced labeled
+foot error from 1.818 to 0.669 pixels. We chose the penalty on
+these replays. On the first 280 new frames foot error fell only
+from 2.575 to 2.433 and side IoU fell from 59.83% to 58.69%.
+
+*Failure cases.* At the end of one crossing the solver made a
+wrong exchange in the last frame for both bodies. We added an
+endpoint check requiring the neighboring frame to agree. On a
+different motion with a stop and reversal, a camera at left 88°
+produced entirely reversed tracks for both bodies before the
+endpoint check. Side IoU was below 1% on both clips. Exchanging
+all the labels preserves the acceleration cost exactly.
+
+*Follow-up.* We fixed the methods and tested a longer stride and
+a sustained knee lift. Each had 12 poses, two bodies and five views.
+The 240 body frames each supplied three familiar boot designs.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Projected error], [Foot, px], [Knee, px], [Foot over 4 px], [Side IoU],
+  [Turning solver], [1.205], [0.979], [13], [61.41%],
+  [Feet only, acceleration], [0.774], [0.979], [5], [63.11%],
+  [Whole legs with hip cost], [0.709], [0.738], [3], [63.67%],
+  [With endpoint check], [0.795], [0.755], [5], [63.12%],
+)
+
+The endpoint check blocked two useful corrections. With it, eight
+frames improved and 232 stayed unchanged. Side IoU rose on 24 layers
+and tied on 696. Pair IoU remained 71.48%. We also tried orienting
+the tracks by mean hip and knee heights, or by identifying one
+left ankle when the projected ankles were farthest apart. Neither
+changed the guarded result on these two motions.
+
+*Injected reversals.* We deliberately reversed every lower-leg
+label on the stride. Excluding the annotation frame from each clip,
+mean foot error was 16.13 pixels. The height cue gave 4.31. One
+simulated correct left ankle gave 0.59. Giving the wrong ankle on
+the original stride raised error from 0.77 to 16.32. This measures
+sensitivity to one label. We have no artist annotations. See
+`docs/LEG_IDENTITY.md`.
 
 #pagebreak(weak: true)
 
