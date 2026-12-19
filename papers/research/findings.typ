@@ -9,16 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with boot shape tests.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with ankle binding tests.]
 ]
 
 = Summary
 
-*Latest result.* On four new synthetic boot designs the depth shell
-from @boot-oracle lowered pair IoU from 81.09% to 73.90%. Choosing
-between a shell and two rounded solids from the neutral drawing
-reached 84.54% using the same estimated poses. The selector kept the
-shell for every clean reference in the original family. See @boot-shape.
+*Latest result.* We held the boot meshes from @boot-shape fixed
+and varied their attachment to the skeleton. Supplying the correct
+binding raised pair IoU from 84.626% to 84.697% across 2,880 synthetic
+layers. A separate ankle sweep exposed a limit in the pose search.
+See @boot-binding for the controls.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2824,6 +2824,65 @@ reference masks, six original choices switched and IoU fell from
 The new meshes and solids share rigid foot and shin attachments.
 Shape and deformation changed together. Transfer to flexible boots
 and artist drawings remains open. See `docs/BOOT_SHAPE.md`.
+
+#pagebreak(weak: true)
+
+== Does knowing the ankle binding help? <boot-binding>
+
+The shape study in @boot-shape changed both the mesh and the way
+it followed the body. We rendered each of the four designs with
+three bindings on Bank, Planted and Hop. The rigid construction
+attaches the shoe to the foot and the shaft to the shin. The
+flexible versions blend the two bone transforms over an 8 cm or
+24 cm band for a 40 cm shin. Each triple shares the mesh, pose,
+camera and lighting. The 960 triples include repeated views and
+poses. The earlier 600 rigid layers are a subset.
+
+*Can we identify the binding?* All 80 neutral alpha images
+were identical across bindings. The fitter sees a single
+neutral silhouette and bare motion for each triple. We fit the
+same rounded solids once and vary only the vertex weights used for
+depth coverage. Both the estimated skeleton and the earlier
+transfer in the 50/50 blend stay fixed.
+
+#tbl(
+  columns: (1fr, auto, auto, auto),
+  [Visible pair IoU], [Rigid fit], [Narrow fit], [Broad fit],
+  [Rigid targets], [84.662%], [84.696%], [84.695%],
+  [Narrow targets], [84.650%], [84.695%], [84.712%],
+  [Broad targets], [84.566%], [84.632%], [84.734%],
+)
+
+*Value of the label.* Supplying the binding gave 84.697% IoU on 2,880
+layers, compared with 84.626% for the rigid fit and 84.714% for
+fixed broad flex. On flexible layers 680 improved, 323 regressed
+and 917 tied. Of the rigid fit's 51.37 pixel errors per layer,
+96.35% were errors against all three targets. Picking the best
+candidate with hindsight for each design and camera clip gave
+84.746%. Permitting a separate choice per binding gave 84.757%.
+
+*Second reference.* Choose the frame with the most disagreement
+among the three predicted masks. Use its rendered target to pick
+a binding. On the other 11 frames this scored 84.672%, compared with 84.690% for
+fixed broad flex. This tests only selection among three bindings.
+
+*Stress test.* A separate sweep on another body held the rest of
+the pose fixed. At zero pitch all three binary silhouettes agreed.
+At peak pitch broad flex moved 13.21 pixels per layer relative to
+rigid. Across all 432 layers, supplying the binding raised IoU
+from 85.08% to 85.16%. Always using narrow flex gave 85.19%.
+
+The pose search starts at zero pitch and can move only 6°, 6°,
+9° and 4° through its refinements. All six instances of +45°
+stopped at +25°. Retrying saturated feet up to 50° using the bare
+silhouette raised rigid IoU to 85.91% on this sweep. Giving just
+the true pitch to the depth pass gave 85.49%. On the main motions
+the retry changed only three foot estimates out of 480. Mean pitch
+error increased from 6.36° to 6.44°. The sweep informed the retry
+and fresh motions are needed to validate it.
+
+These synthetic bindings omit material mechanics. See
+`docs/BOOT_BINDING.md` for the viewer, controls and limitations.
 
 #pagebreak(weak: true)
 

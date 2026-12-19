@@ -81,6 +81,8 @@ The [boot geometry and visibility study](docs/BOOT_ORACLE.md) tests exact joints
 
 The [boot shape study](docs/BOOT_SHAPE.md) tests four new synthetic designs with rigid shoes and shafts. On 600 layers, the previous depth shell scored 73.90% pair IoU, below the earlier transfer at 81.09%. The experimental `--boot-shape` option chooses a model from the neutral drawing and reached 84.54%. It kept the shell on all 60 clean references for the original designs.
 
+The [ankle binding study](docs/BOOT_BINDING.md) changes only the weights attaching the same boot meshes to the skeleton. Across 2,880 synthetic layers, knowing the binding raised IoU from 84.626% to 84.697%. A separate ankle sweep exposed a 25° limit in the pose search.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

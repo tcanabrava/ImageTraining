@@ -4,6 +4,7 @@ from functools import lru_cache
 import numpy as np
 from scipy.spatial.transform import Rotation
 from boot_visibility import bare, visible, fit as fit_shells
+from loft_boots import shin_weight
 
 
 @lru_cache
@@ -56,7 +57,7 @@ def blocks(p):
     return toe, shin
 
 
-def cover(rest, pose, p, paint):
+def cover(rest, pose, p, paint, *, flex_width=None):
     body, frames = pose
     toe, shin = blocks(p)
     _, faces = box()
@@ -66,8 +67,14 @@ def cover(rest, pose, p, paint):
         axis = rest[i].rest[1] - rest[i].rest[2]
         aligned = shin.copy()
         aligned[:, :2] += shin[:, 2:] * axis[:2] / axis[2]
-        chunks.append(((toe + offset) @ fm + ankle, faces, 1))
-        chunks.append(((aligned + offset) @ sm + ankle, faces, 1))
+        for points, transform in ((toe + offset, fm), (aligned + offset, sm)):
+            if flex_width is None:
+                xyz = points @ transform
+            else:
+                scale = axis[2] / 0.40
+                w = shin_weight(points[:, 1:2] / scale, points[:, 2:3] / scale, flex_width)
+                xyz = points @ fm + w * (points @ (sm - fm))
+            chunks.append((xyz + ankle, faces, 1))
     return paint(chunks)
 
 
@@ -123,4 +130,5 @@ def coverage(rest, frames, alpha, paint, *, controls=False):
     result["decision"] = dict(chosen=chosen, shell_cost=shell_loss, solid_cost=float(solid_loss))
     if controls:
         result["losses"] = np.array([shell_loss, solid_loss])
+        result["params"] = params
     return result

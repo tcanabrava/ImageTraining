@@ -114,6 +114,9 @@ meshes. We have no evidence yet for soft boots, mismatched pairs,
 artist-drawn silhouettes or texture fidelity. Binary downsampling
 only tests sensitivity to edge resolution.
 
+The [ankle binding follow-up](BOOT_BINDING.md) holds geometry fixed
+and varies the weights attaching each boot to the foot and shin.
+
 ## Reproduce
 
 Use the [turn fitter setup](BOOT_TURN.md). The optional `--boot-shape`

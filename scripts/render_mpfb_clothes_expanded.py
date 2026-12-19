@@ -149,7 +149,7 @@ def render_body(HumanService, TargetService, body_name, styles, poses, *, label_
     for name, spec in styles.items():
         if "loft" in spec:
             from loft_boots import bind
-            obj = bind(rig, name, spec["loft"], spec["outward"])
+            obj = bind(rig, name, spec["loft"], spec["outward"], spec.get("binding", "rigid"))
         else:
             obj = HumanService.add_mhclo_asset(str(ROOT / "makeclothes" / f"{name}.mhclo"), body, subdiv_levels=0)
             if not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much does the ankle bend matter?</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1060px;margin:26px auto;padding:0 20px;font:16px/1.45 system-ui;color:#ecf0f3;background:#10171e}
+h1{font-size:clamp(22px,4vw,36px);margin:0}h2{font-size:17px;margin:0}
+small{letter-spacing:.1em;color:#9eb0bd}p,label{color:#c0ced8}
+select,button{background:#1b2b35;color:inherit;font:inherit;border:1px solid #536571;border-radius:6px;padding:.4em;cursor:pointer}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+section{padding:10px;border:1px solid #344655;border-radius:10px;min-width:0}
+.active{border-color:#69e0d1;background:#163132}
+canvas{display:block;width:100%;margin:8px 0;border-radius:5px;background:#070e14;image-rendering:pixelated}
+input{accent-color:#69e0d1;flex:1}
+output{font-variant-numeric:tabular-nums;color:#bbcfdb}#summary{color:#89ddd1}
+@media(max-width:600px){body{padding:0 8px;font-size:13px}section{padding:4px}main{gap:4px}h2{font-size:14px}}
+</style>
+<small>ANKLE BINDING &nbsp; / &nbsp; PAIRED EXPERIMENT</small>
+<h1>How much does the ankle bend matter?</h1>
+<p>Each frame uses the same body, camera and boot geometry. Only the weights attaching the boot to the foot and shin change. The ankle sweep is a separate stress test.</p>
+<nav>
+<label>Motion <select id="motion"></select></label>
+<label>View <select id="view"></select></label>
+<label>Design <select id="design"></select></label>
+<button id="most">Largest change in this motion</button>
+</nav>
+<nav>
+<button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+<input id="frame" aria-label="Frame" min="0" value="0" type="range"><output id="caption"></output>
+</nav>
+<h2>Blender targets</h2>
+<p>Relative to rigid, <b style="color:#f6cb73">yellow pixels disappear</b> and <b style="color:#ff826c">coral pixels appear</b>.</p>
+<main id="targets"></main>
+<nav><h2>Fitted boots</h2>
+<label>Vary <select id="mode"><option value="fit">Ankle binding</option><option value="pitch">Foot angle</option></select></label>
+<label>Compare with <select id="binding"></select> target</label></nav>
+<p id="method"></p>
+<p><b style="color:#67d8c6">Correct</b> · <b style="color:#f6cb73">Missing</b> · <b style="color:#ff826c">Extra</b> · Both feet count as one silhouette.</p>
+<main id="fits"></main>
+<p><output id="summary"></output></p>
+<script>
+const data=PAYLOAD;
+const $=id=>document.getElementById(id);
+const motion=$('motion'),view=$('view'),design=$('design'),binding=$('binding'),frame=$('frame');
+const names=['Rigid','Narrow flex','Broad flex'];
+const namesOf=r=>r.case.split('/');
+const group=()=>data.filter(r=>namesOf(r)[0]===motion.value);
+const label=r=>namesOf(r).slice(1,3).join('/');
+const style=r=>namesOf(r)[3].slice(6);
+function options(el,values){el.replaceChildren(...Array.from(new Set(values),x=>new Option(x,x)));}
+function cards(id){
+ return names.map(name=>{
+  const card=document.createElement('section');
+  card.innerHTML='<h2>'+name+'</h2><canvas width="96" height="48"></canvas><output></output>';
+  $(id).appendChild(card);
+  return card;
+ });
+}
+const targets=cards('targets'),fits=cards('fits');
+function unpack(text){
+ const raw=atob(text),a=new Uint8Array(96*96);
+ for(let i=0;i<raw.length;i+=3){
+  const row=raw.charCodeAt(i)%96*96;
+  a.fill(1,row+raw.charCodeAt(i+1),row+raw.charCodeAt(i+2));
+ }
+ return a;
+}
+function compare(t,p,card,reference=false){
+ let miss=0,extra=0,shared=0;
+ const ctx=card?.querySelector('canvas').getContext('2d');
+ ctx?.clearRect(0,0,96,48);
+ for(let i=0;i<t.length;i++){
+  if(!t[i]&&!p[i])continue;
+  let color;
+  if(!p[i]){miss++;color='#f6cb73';}
+  else if(!t[i]){extra++;color='#ff826c';}
+  else{shared++;color=reference?'#9cb9d0':'#67d8c6';}
+  if(ctx){ctx.fillStyle=color;ctx.fillRect(i%96,Math.floor(i/96)-48,1,1);}
+ }
+ const pair=100*shared/(shared+extra+miss);
+ if(card)card.querySelector('output').textContent=reference?
+  (miss+extra)+' changed pixels':pair.toFixed(2)+'% IoU · '+miss+' missing · '+extra+' extra';
+ return {change:miss+extra,pair};
+}
+function show(){
+ const seq=group().find(r=>label(r)===view.value&&style(r)===design.value).frames;
+ frame.max=seq.length-1;
+ const item=seq[+frame.value],t=item.truth.map(unpack),b=names.indexOf(binding.value);
+ $('caption').textContent=item.frame+' · '+(+frame.value+1)+' / '+seq.length;
+ targets.forEach((card,i)=>{compare(t[0],t[i],card,true);card.className=i===b?'active':'';});
+ const pitch=$('mode').value==='pitch';
+ const labels=pitch?['Original','Wider search','Blender angles']:names;
+ $('method').textContent=pitch?'All three fits use rigid solids. The wider search uses only the bare body. Blender angles are a diagnostic control.':'All three fits use the same predicted skeleton and the same rounded solids.';
+ const variants=pitch?[item.fit[0],...item.pitch]:item.fit;
+ const results=variants.map((p,i)=>{
+  fits[i].querySelector('h2').textContent=labels[i];
+  return compare(t[b],unpack(p),fits[i]);
+ });
+ const delta=results[pitch?1:b].pair-results[0].pair;
+ $('summary').textContent=(pitch?'Widening the search':'Knowing the binding')+' changes pair IoU by '+delta.toFixed(2)+' points compared with the first fit on this frame.';
+}
+function selectMotion(){
+ const rows=group();
+ options(view,rows.map(label));options(design,rows.map(style));frame.value=0;show();
+}
+function most(){
+ let best=-1;
+ for(const r of group())r.frames.forEach((item,i)=>{
+  const t=item.truth.map(unpack);
+  for(const j of [1,2]){
+   const change=compare(t[0],t[j]).change;
+   if(change>best){best=change;view.value=label(r);design.value=style(r);frame.value=i;binding.value=names[j];}
+  }
+ });
+ show();
+}
+$('most').onclick=most;
+$('prev').onclick=()=>{frame.stepDown();show();};
+$('next').onclick=()=>{frame.stepUp();show();};
+for(const node of [view,design,binding,frame,$('mode')])node.oninput=show;
+options(motion,data.map(r=>namesOf(r)[0]));options(binding,names);binding.value=names[2];
+motion.onchange=selectMotion;selectMotion();most();
+</script></html>

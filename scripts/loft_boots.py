@@ -2,8 +2,36 @@
 
 from math import cos, sin, tau, copysign
 
+import numpy as np
+
 DESIGNS = ("block", "point", "flare")
 CONFIRM = "armor"
+FLEX = {"narrow": 0.04, "broad": 0.12}
+
+
+def shin_weight(y, z, width):
+    """Linear ankle band in local metres for a 40 cm shin. Keep the toe on the foot."""
+    height = z - np.maximum(-y - 0.045, 0)
+    return np.clip(0.5 + (height - 0.02) / (2 * width), 0.0, 1.0)
+
+
+def binding(vertices, joints, groups, mode):
+    """Keep the original rigid partition or vary only weights on the same vertices."""
+    for bone, indices in groups.items():
+        if mode == "rigid":
+            yield bone, indices, 1.0
+            continue
+        side = bone[-1]
+        foot, shin = "foot." + side, "lowerleg01." + side
+        _, y, z = joints[foot]
+        scale = (joints[shin][2] - z) / 0.40
+        for i in indices:
+            _, vy, vz = vertices[i]
+            weight = float(shin_weight((vy - y) / scale, (vz - z) / scale, FLEX[mode]))
+            if weight < 1:
+                yield foot, [i], 1 - weight
+            if weight > 0:
+                yield shin, [i], weight
 
 
 def pair(design, joints, outward=0.0):
@@ -131,7 +159,7 @@ def pair(design, joints, outward=0.0):
     return vertices, faces, groups
 
 
-def bind(rig, name, design, outward=0.0):
+def bind(rig, name, design, outward=0.0, mode="rigid"):
     import bpy
 
     joints = {b.name: tuple(b.head_local) for b in rig.data.bones}
@@ -142,7 +170,8 @@ def bind(rig, name, design, outward=0.0):
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     obj.matrix_world = rig.matrix_world
-    for bone, indices in groups.items():
-        obj.vertex_groups.new(name=bone).add(indices, 1.0, "REPLACE")
+    weights = {bone: obj.vertex_groups.new(name=bone) for bone in groups}
+    for bone, indices, weight in binding(vertices, joints, groups, mode):
+        weights[bone].add(indices, weight, "REPLACE")
     obj.modifiers.new("Rig", "ARMATURE").object = rig
     return obj
