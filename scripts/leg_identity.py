@@ -10,7 +10,7 @@ def anchor_frame(points):
     return int(np.square(points[:, 12] - points[:, 13]).sum(1).argmax())
 
 
-def link_legs(points, hip_weight=4.0, *, guard_ends=False, depth=False, left_ankle=None):
+def link_legs(points, hip_weight=4.0, *, guard_ends=False, depth=False, left_ankle=None, reverse=False):
     """Choose one of two assignments per frame, keeping knees, ankles and toes together."""
     if points.ndim != 3 or points.shape[1:] != (18, 2) or not len(points) or not np.isfinite(points).all():
         raise ValueError("Expected a nonempty sequence of finite 18 by 2 projected joints")
@@ -31,6 +31,8 @@ def link_legs(points, hip_weight=4.0, *, guard_ends=False, depth=False, left_ank
         ankle = options[frame, indices[frame], 1]
         if np.square(ankle[1] - left_ankle).sum() < np.square(ankle[0] - left_ankle).sum():
             indices = 1 - indices
+    elif reverse:
+        indices = 1 - indices
     elif depth and len(points) >= 3:
         # A downward view puts the near hip lower on the canvas. A sustained
         # asymmetric pose can reverse this relation at the knees.
@@ -51,11 +53,11 @@ def link_legs(points, hip_weight=4.0, *, guard_ends=False, depth=False, left_ank
     return result, indices.astype(bool)
 
 
-def side_mask(alpha, points):
+def side_mask(alpha, points, *, left_threshold=0.5):
     """Label foreground pixels using shin and foot weights. Zero is background, 1 left, 2 right."""
     y, x = np.where(alpha >= 128)
     result = np.zeros(alpha.shape, dtype=np.uint8)
     if len(x):
         weights = skin(np.column_stack((x, y)) + 0.5, points, len(alpha), "boots")
-        result[y, x] = np.where(weights[:, 10:16:2].sum(1) > 0.5, 1, 2)
+        result[y, x] = np.where(weights[:, 10:16:2].sum(1) > left_threshold, 1, 2)
     return result

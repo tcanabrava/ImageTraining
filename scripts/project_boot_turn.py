@@ -12,6 +12,7 @@ from PIL import Image
 
 from garment_skeleton import rig
 from leg_identity import anchor_frame, link_legs, side_mask
+from leg_shading import shaded_legs, visible_side
 from leg_track import rasterizer
 from project_boot_clip import build, tile
 from turn_boot import predict, blend
@@ -41,8 +42,12 @@ def build_body(root):
     )
 
 
-def save_identity(root, points, output, left_ankle=None):
-    corrected, changed = link_legs(points, guard_ends=True, left_ankle=left_ankle)
+def save_identity(root, points, output, left_ankle=None, bare=None, occlusion=False):
+    evidence = None
+    if bare is None:
+        corrected, changed = link_legs(points, guard_ends=True, left_ankle=left_ankle)
+    else:
+        corrected, changed, evidence = shaded_legs(points, bare)
     frame = anchor_frame(points)
     labels = {
         "anchor_frame": frame,
@@ -52,11 +57,15 @@ def save_identity(root, points, output, left_ankle=None):
         "exchanged_frames": np.flatnonzero(changed).tolist(),
         "xy": corrected[:, 10:16].tolist(),
     }
+    if evidence is not None:
+        labels["shading"] = evidence
+    labels["occlusion"] = occlusion or bare is not None
     (root / "legs.json").write_text(json.dumps(labels, indent=2) + "\n")
     (root / "sides").mkdir()
     colors = np.array([[0, 0, 0, 0], [255, 0, 0, 255], [0, 0, 255, 255]], np.uint8)
-    for i, (frame, pose) in enumerate(zip(output, corrected, strict=True)):
-        mask = side_mask(np.asarray(frame)[..., 3], pose)
+    classify = visible_side if labels["occlusion"] else side_mask
+    for i, (layer, pose) in enumerate(zip(output, corrected, strict=True)):
+        mask = classify(np.asarray(layer)[..., 3], pose)
         Image.fromarray(colors[mask]).save(root / "sides" / f"{i:04d}.png")
 
 
@@ -76,6 +85,17 @@ if __name__ == "__main__":
         help="Also write experimental leg tracks and red/blue side masks",
     )
     parser.add_argument(
+        "--leg-occlusion",
+        action="store_true",
+        help="Write leg tracks and give the nearer leg priority on overlapping boot pixels",
+    )
+    direction = parser.add_mutually_exclusive_group()
+    direction.add_argument(
+        "--leg-shading",
+        action="store_true",
+        help="Use bare RGB to orient tracks and favor the near leg in overlapping boot regions",
+    )
+    direction.add_argument(
         "--left-ankle",
         type=float,
         nargs=2,
@@ -112,5 +132,12 @@ if __name__ == "__main__":
     (args.output / "yaw.json").write_text(json.dumps(yaw.tolist()) + "\n")
     for i, im in enumerate(output):
         im.save(args.output / f"{i:04d}.png")
-    if args.leg_identity or args.left_ankle is not None:
-        save_identity(args.output, points, output, args.left_ankle)
+    if args.leg_identity or args.leg_shading or args.leg_occlusion or args.left_ankle is not None:
+        bare = None
+        if args.leg_shading:
+            frames = []
+            for path in args.poses:
+                with Image.open(path) as image:
+                    frames.append(np.asarray(image.convert("RGBA")))
+            bare = np.stack(frames)
+        save_identity(args.output, points, output, args.left_ankle, bare, args.leg_occlusion)

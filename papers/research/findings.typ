@@ -14,11 +14,11 @@
 
 = Summary
 
-*Latest result.* On two new synthetic motions, tracking whole legs
-with an endpoint check raised side IoU from 61.41% to 63.12% over
-720 layers. Pair IoU stayed at 71.48%. See @leg-identity for
-reversed labels, @boot-turn for turning with one drawing and
-@moving-legs for moving hips.
+*Latest result.* On two new synthetic motions, giving shared
+boot pixels to the nearer leg raised side IoU from 63.98% to
+66.13% over 720 layers. Pair IoU stayed at 69.92%. See
+@leg-shading for lighting and overlap, @leg-identity for
+reversed labels and @boot-turn for turning with one drawing.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2615,6 +2615,59 @@ simulated correct left ankle gave 0.59. Giving the wrong ankle on
 the original stride raised error from 0.77 to 16.32. This measures
 sensitivity to one label. We have no artist annotations. See
 `docs/LEG_IDENTITY.md`.
+
+#pagebreak(weak: true)
+
+== Can lighting identify the nearer leg? <leg-shading>
+
+We tested two decisions separately. A whole track can carry the
+wrong anatomical label. Even when both labels are right, the
+fitter can assign overlapping pixels to the wrong boot.
+
+*Shading.* In a downward view, the hip lower on the canvas is
+usually nearer. We sampled corresponding positions along the
+thighs and shins of the bare target, keeping pairs between two
+and nine pixels apart. In near profile, if the presumed nearer
+leg averaged more than five intensity levels darker, we reversed
+both paths before checking their endpoints. We repeated this with
+a lower key light on the opposite side and weaker fill and rim
+lights. We held alpha and projected geometry fixed.
+
+*Overlap.* We previously gave a pixel to the leg with more than
+half the weight from the shins and feet. We let the nearer leg
+take priority with a quarter of that weight when the vertical hip
+difference reaches 4% of projected hip separation. Each method
+uses the same predicted foreground and the same colored target.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [Side IoU], [Guarded], [Shading], [Overlap], [Both],
+  [Four replays, 1,560 layers], [61.30%], [64.41%], [63.63%], [66.69%],
+  [Shadow, 360 layers], [62.61%], [62.61%], [65.38%], [65.38%],
+  [Glare, 360 layers], [65.35%], [65.35%], [66.87%], [66.87%],
+  [Two new motions, 720], [63.98%], [63.98%], [66.13%], [66.13%],
+)
+
+*New motions.* Each had 12 poses, two bodies and five camera
+views. We reused three boot designs per frame. Overlap alone
+improved 150 layers and worsened 42. The other 528 tied.
+Wrong-side pixels fell from 6,569 to 4,268 out of 115,667 shared
+foreground pixels. Pair IoU stayed at 69.92%. Shading changed no
+tracks under either light. On the four development replays it
+fixed both reversals at left 88°, matching the earlier height cue.
+
+*Injected errors.* Exchanging all lower-leg labels on the new
+motions raised guarded foot error to 17.87 pixels after excluding
+one annotation frame per clip. The hip and knee height cue gave
+6.30, shading gave 8.68 and relit shading gave 10.71. One simulated
+left ankle gave 0.82. Shading was sensitive to the lights here.
+
+*Largest loss.* All three worst losses came from a single frame
+at left 39°. The right toe missed by 5.12 pixels. On the mid boots,
+wrong-side pixels rose from 17 to 45. Replacing just that toe with
+its true position reduced the count to 29. Replacing its ankle as
+well restored 17. This diagnosis used labels after scoring.
+See `docs/LEG_SHADING.md` for the offline frame viewer.
 
 #pagebreak(weak: true)
 

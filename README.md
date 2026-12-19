@@ -73,6 +73,8 @@ The [one-view turn fitter](docs/BOOT_TURN.md) estimates body rotation and moves 
 
 The [leg identity study](docs/LEG_IDENTITY.md) scores each boot on its anatomical side. On the final two synthetic motions, optional whole-leg tracking with an endpoint check raised side IoU from 61.41% to 63.12%. Pair IoU stayed at 71.48%. A profile clip exposed a failure where both tracks were smooth but reversed.
 
+The [shading and overlap study](docs/LEG_SHADING.md) tests two more motions under two lighting setups. Giving the nearer leg priority on overlapping pixels raised side IoU from 63.98% to 66.13% on 720 synthetic layers. Shading changed no tracks on those motions.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

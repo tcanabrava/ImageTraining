@@ -52,4 +52,5 @@ if __name__ == "__main__":
         render.render_body(
             HumanService, TargetService, name, data["styles"], poses,
             label_boot_sides=data.get("label_boot_sides", False),
+            lights=data.get("lights"),
         )

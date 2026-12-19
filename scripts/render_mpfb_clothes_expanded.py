@@ -113,7 +113,7 @@ def projected_joints(scene, camera, rig):
     return result
 
 
-def render_body(HumanService, TargetService, body_name, styles, poses, *, label_boot_sides=False):
+def render_body(HumanService, TargetService, body_name, styles, poses, *, label_boot_sides=False, lights=None):
     clear_objects()
     macro = TargetService.get_default_macro_info_dict()
     macro.update(BODIES[body_name])
@@ -140,6 +140,14 @@ def render_body(HumanService, TargetService, body_name, styles, poses, *, label_
         garments[name] = obj
 
     clay, holdout, scene, camera = pilot.configure_scene(body)
+    if lights is not None:
+        for lamp in scene.objects:
+            if lamp.type == "LIGHT":
+                location, energy, size = lights[lamp.name]
+                lamp.location = location
+                lamp.data.energy = energy
+                lamp.data.size = size
+                pilot.aim(lamp, (0, 0, 0.9))
     for subset, entries in poses.items():
         if (body_name == "slender" and subset == "train") or (body_name == "stocky" and subset == "holdout"):
             continue

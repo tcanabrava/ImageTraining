@@ -188,3 +188,7 @@ Guarded, Height and One label. Gains and losses compare each method
 with Turn. Results cover synthetic fixed-camera clips and three
 familiar boot shapes. The side masks are diagnostics for the tracks.
 They do not change the main equipment renderer.
+
+The [shading and overlap follow-up](LEG_SHADING.md) tests whether
+bare body brightness helps orient the tracks, then measures which
+boot should own pixels shared by both projected legs.

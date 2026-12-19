@@ -93,6 +93,12 @@ three ways to handle footwear, depending on the reference.
   frame. An optional left ankle mark on the frame with the widest
   ankle separation names the two paths. The original boot images
   stay unchanged.
+  The [overlap option](docs/LEG_SHADING.md) gives ambiguous boot
+  pixels to the leg whose hip appears lower in the downward camera
+  view. An experimental shading option also compares the brightness
+  of the bare thighs and shins where the projected legs are close.
+  It can reverse the labels across the clip if the presumed nearer
+  leg is consistently darker.
 - **A centered reference** uses a [footwear checkpoint](src/equipment_fitter/canonical.py).
   We center the visible artwork on the training-sized canvas. With the
   `feet` setting, the model can place pixels only in the lower third of
