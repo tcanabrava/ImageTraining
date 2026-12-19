@@ -9,16 +9,15 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with boot rotation and foot identity tests.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with foot refinement tests.]
 ]
 
 = Summary
 
-*Latest result.* On two new synthetic motions, giving shared
-boot pixels to the nearer leg raised side IoU from 63.98% to
-66.13% over 720 layers. Pair IoU stayed at 69.92%. See
-@leg-shading for lighting and overlap, @leg-identity for
-reversed labels and @boot-turn for turning with one drawing.
+*Latest result.* Refining several leg poses reduced mean foot error
+from 0.859 to 0.593 pixels on two new synthetic motions. Pair IoU rose
+from 71.37% to 73.55% over 720 boot layers. See @foot-refinement for
+the controls, @leg-shading for overlap and @leg-identity for side swaps.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2668,6 +2667,61 @@ wrong-side pixels rose from 17 to 45. Replacing just that toe with
 its true position reduced the count to 29. Replacing its ankle as
 well restored 17. This diagnosis used labels after scoring.
 See `docs/LEG_SHADING.md` for the offline frame viewer.
+
+#pagebreak(weak: true)
+
+== Which foot poses survive fitting? <foot-refinement>
+
+The right toe failure in @leg-shading came from a leg bent at the
+wrong angles. A plausible right leg appeared in the tenth coarse
+pair. Choosing one trajectory before fine adjustment discarded it.
+Giving the fitted foot another 24° of pitch in either direction
+left the toe error at 5.12 pixels. Refining several bends reduced
+it to 0.05 pixels. On the mid boots, pair IoU rose from 83.59% to
+88.94% and wrong-side pixels fell from 45 to 18.
+
+*Method.* We keep the original yaw and translation and project each
+leg directly into the target image. We score unions of the two leg
+silhouettes, refine six distinct poses per leg, then three at higher
+sampling resolution. Independent chooses the best pair per frame.
+Refined keeps 24 pairs and penalizes angular acceleration across the
+clip. Both retain the original turn estimate, boot transfer and
+guarded anatomical tracking with overlap. Foot error averages both
+ankles and both big-toe bases in pixels at 96 × 96.
+
+*Ground control.* In 36 of 48 body poses from the two previous
+motions, the lowest bare foot was more than 1 cm above or below the
+nominal floor. For two new strides we moved the root vertically
+until the lowest bare foot touched the floor. We used two bodies,
+five cameras and 12 frames per motion, with three cuts of boots.
+Views and designs share poses. Floor penalizes the estimated
+height of the lower sole, using no contact labels.
+
+#tbl(
+  columns: (1fr, auto, auto, auto, auto),
+  [240 frames, 720 layers], [Foot px], [Over 4 px], [Pair IoU], [Side IoU],
+  [Original with overlap], [0.859], [3], [71.37%], [67.45%],
+  [Wider pitch], [0.802], [3], [71.96%], [68.11%],
+  [Local adjustment], [0.762], [3], [72.24%], [68.35%],
+  [Independent], [0.589], [1], [73.56%], [69.72%],
+  [Refined], [0.593], [1], [73.55%], [69.68%],
+  [Refined with floor], [0.593], [1], [73.60%], [69.73%],
+)
+
+Both IoUs improved with refinement on all 20 new clips. On one
+older Shadow frame, however, swapped feet reduced side IoU from
+75.26% to zero. A separate probe found that bending the toes by
+25° could change the boots while leaving all tracked joints fixed.
+The toe landmark lies on the hinge.
+
+*Follow-up.* After inspecting the remaining large miss we tried
+seeding difficult frames from adjacent poses. This reduced the miss
+from 4.84 to 0.42 pixels. We then froze the methods for a new hop
+with 60 frames. Original and Refined gave 0.742 and 0.468 pixels,
+with side IoU of 69.67% and 71.70%. The retry gave 0.455 pixels
+and 71.65%. No method had a large miss on the hop. The floor penalty
+increased error from 0.418 to 0.475 pixels in 25 airborne frames.
+See `docs/FOOT_REFINEMENT.md` for the viewer and limitations.
 
 #pagebreak(weak: true)
 

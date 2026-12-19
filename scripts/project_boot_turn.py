@@ -77,6 +77,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True, help="New directory for numbered RGBA layers")
     parser.add_argument("poses", nargs="+", type=Path, help="Bare body tiles in playback order")
     parser.add_argument(
+        "--refine-feet",
+        action="store_true",
+        help="Revisit competing leg and foot poses before transferring turning boots (slower)",
+    )
+    parser.add_argument(
         "--surface-only", action="store_true", help="Skip blending with the previous one-view fit"
     )
     parser.add_argument(
@@ -121,6 +126,7 @@ if __name__ == "__main__":
             source,
             y,
             {"boots": art},
+            refine_feet=args.refine_feet,
         )
         output = results["boots"]["combined"]
         if yaw.any() and not args.surface_only:

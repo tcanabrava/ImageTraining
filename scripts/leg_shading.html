@@ -31,12 +31,17 @@ output{font-variant-numeric:tabular-nums}section output{color:#9cbacb}#plot{curs
 <header><h2>Change in side IoU by frame</h2><output id="summary"></output></header>
 <canvas id="plot" width="1150" height="130"></canvas>
 <p id="status"></p>
-<p>The chart compares shading plus overlap with the original tracker. Select a bar to inspect a frame. Best gain and worst loss search all views and designs in this motion. Relighting changes the bare body input while keeping the fitted outline fixed.</p>
+<p id="guide">The chart compares shading plus overlap with the original tracker. Select a bar to inspect a frame. Best gain and worst loss search all views and designs in this motion. Relighting changes the bare body input while keeping the fitted outline fixed.</p>
 <script>
 const data=PAYLOAD;
 const $=id=>document.getElementById(id);
 const study=$('study'),clip=$('clip'),style=$('style'),frame=$('frame'),plot=$('plot');
-const panels=['Blender target','Original tracker','Shading + overlap','Relit input'];
+const refinement=REFINEMENT;
+if(refinement){
+ document.querySelector('h1').textContent='When does a better foot pose improve the boot?';
+ $('guide').textContent='The chart compares refined and original fits. The last panel shows an exploratory retry from nearby frames. Select a bar to inspect a frame. Best gain and worst loss search all views and designs in this motion.';
+}
+const panels=refinement?['Blender target','Original fit','Refined fit','Neighbor retry']:['Blender target','Original tracker','Shading + overlap','Relit input'];
 for(const name of panels){
  const box=document.createElement('section');
  box.innerHTML='<h2>'+name+'</h2><canvas width="576" height="360"></canvas><output></output>';
@@ -98,7 +103,7 @@ function show(){
   ctx.fillText((v>0?'+':'')+v.toFixed(1),w*(j+.5),v<0?122:16);
  });
  $('summary').textContent='Clip mean '+(scores.reduce((a,b)=>a+b)/scores.length).toFixed(2)+' points';
- $('status').textContent='Pair IoU is '+(metrics(masks[0],masks[1]).pair*100).toFixed(2)+'% for every prediction in this frame. Side IoU counts a mislabeled pixel against both boots.';
+ $('status').textContent=refinement?'Pair IoU for original, refined and retry fits is '+masks.slice(1).map(a=>(100*metrics(masks[0],a).pair).toFixed(2)+'%').join(', ')+'. Panels show side IoU and wrong-side pixels.':'Pair IoU is '+(metrics(masks[0],masks[1]).pair*100).toFixed(2)+'% for every prediction in this frame. Side IoU counts a mislabeled pixel against both boots.';
 }
 function selectStudy(){
  options(clip,Object.keys(data[study.value]));

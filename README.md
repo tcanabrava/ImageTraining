@@ -75,6 +75,8 @@ The [leg identity study](docs/LEG_IDENTITY.md) scores each boot on its anatomica
 
 The [shading and overlap study](docs/LEG_SHADING.md) tests two more motions under two lighting setups. Giving the nearer leg priority on overlapping pixels raised side IoU from 63.98% to 66.13% on 720 synthetic layers. Shading changed no tracks on those motions.
 
+The [foot refinement study](docs/FOOT_REFINEMENT.md) keeps several possible leg poses through fine adjustment. On two new grounded motions, it reduced mean ankle and toe error from 0.859 to 0.593 pixels and raised pair IoU from 71.37% to 73.55% across 720 synthetic layers. Use `--refine-feet` with the one-view turn fitter.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

@@ -113,7 +113,8 @@ def projected_joints(scene, camera, rig):
     return result
 
 
-def render_body(HumanService, TargetService, body_name, styles, poses, *, label_boot_sides=False, lights=None):
+def render_body(HumanService, TargetService, body_name, styles, poses, *, label_boot_sides=False, lights=None,
+                ground_contact=False):
     clear_objects()
     macro = TargetService.get_default_macro_info_dict()
     macro.update(BODIES[body_name])
@@ -140,6 +141,9 @@ def render_body(HumanService, TargetService, body_name, styles, poses, *, label_
         garments[name] = obj
 
     clay, holdout, scene, camera = pilot.configure_scene(body)
+    if ground_contact:
+        from sole_height import foot_indices, place
+        feet = foot_indices(body)
     if lights is not None:
         for lamp in scene.objects:
             if lamp.type == "LIGHT":
@@ -160,6 +164,9 @@ def render_body(HumanService, TargetService, body_name, styles, poses, *, label_
             bpy.context.view_layer.update()
             dest = ROOT / "renders" / body_name / subset / pose_name / view
             dest.mkdir(parents=True, exist_ok=True)
+            if ground_contact:
+                contact = place(body, rig, feet)
+                (dest / "sole.json").write_text(json.dumps(contact) + "\n")
             joints = projected_joints(scene, camera, rig)
             (dest / "joints.json").write_text(json.dumps(joints) + "\n")
             pilot.render_layers(scene, dest, body, clay, holdout, garments, selected)

@@ -79,6 +79,11 @@ three ways to handle footwear, depending on the reference.
   With one drawing, the optional [turn fitter](docs/BOOT_TURN.md)
   matches the upper body to rotated silhouettes of a generic body
   across the clip. It turns the hips and fits both legs in that view.
+  The optional [foot refinement](docs/FOOT_REFINEMENT.md) pass
+  keeps several bends per leg through two rounds of fine adjustment.
+  It projects them directly onto the target pixel grid, scores the
+  combined leg silhouettes and chooses a sequence of poses that
+  balances outline fit against changes in angular velocity.
   It fits a thin surface around each foot and shin to the neutral
   artwork, then moves the drawing's pixels with the surface. Near a
   side view it extends nearby colors into newly exposed areas.

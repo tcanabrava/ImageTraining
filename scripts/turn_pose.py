@@ -49,9 +49,13 @@ def oriented_legs(template, draw, q, proj):
     return legs
 
 
+def coarse_angles():
+    return np.array(list(product(range(-32, 33, 8), range(-54, 1, 9), [0], range(-16, 17, 8))), float)
+
+
 def proposals(legs, target, start):
     """Search both legs and keep alternatives for the temporal pass."""
-    angles = np.array(list(product(range(-32, 33, 8), range(-54, 1, 9), [0], range(-16, 17, 8))), float)
+    angles = coarse_angles()
     y = target[start:].astype(np.float32)
     masks = []
     choices = []

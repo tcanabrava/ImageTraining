@@ -8,6 +8,7 @@ from scipy.ndimage import map_coordinates, distance_transform_edt
 from scipy.spatial import cKDTree
 
 from boot_overlap import reference_parts, near_profile
+from foot_refinement import refine_clip
 from moving_legs import estimate
 from project_garment import premult, straight
 from project_moving_boots import layers
@@ -93,7 +94,7 @@ def transport(part, mesh, neutral, pose, mask, weight):
     return result
 
 
-def predict(template, body, draw, q, source, targets, artwork):
+def predict(template, body, draw, q, source, targets, artwork, *, refine_feet=False):
     """Return all ablations. The fitted pose is shared by all designs."""
     if (
         targets.ndim != 3
@@ -116,6 +117,13 @@ def predict(template, body, draw, q, source, targets, artwork):
             output = list(layers(art, q, poses))
             results[name] = dict(joints=output, flow=output, combined=output)
         return yaw, poses, results
+    if refine_feet:
+        frames = refine_clip(frames, targets)
+    return yaw, np.stack([f[-1] for f in frames]), transfer_frames(template, draw, q, frames, artwork)
+
+
+def transfer_frames(template, draw, q, frames, artwork):
+    results = {}
     rest = oriented_legs(template, draw, q, rotations(template, q, [0])[0])
     poses = np.stack([f[-1] for f in frames])
     for name, art in artwork.items():
@@ -135,7 +143,7 @@ def predict(template, body, draw, q, source, targets, artwork):
                 merged = np.where(tiles[0][..., 3:] >= tiles[1][..., 3:], *tiles)
                 output[method].append(straight(merged))
         results[name] = output
-    return yaw, poses, results
+    return results
 
 
 def blend(original, surface):

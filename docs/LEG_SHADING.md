@@ -131,6 +131,11 @@ Replacing both right ankle and toe reduced them to 17. This isolates
 a dependence on the projected foot pose. The substitution uses labels
 after scoring and never runs in the fitter.
 
+The [foot refinement follow-up](FOOT_REFINEMENT.md) revisits this
+frame using only the bare silhouettes and the neutral reference.
+It brings the toe error to 0.05 pixels and leaves 18 wrong-side
+pixels on the mid boots.
+
 ## Usage and review
 
 Use the [turn fitter setup](BOOT_TURN.md). For the change supported

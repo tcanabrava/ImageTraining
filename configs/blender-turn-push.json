@@ -1,0 +1,21 @@
+{
+  "bodies":{"dancer2":{"height":0.55,"weight":0.49,"muscle":0.60,"gender":0.55},"stroller":{"height":0.45,"weight":0.52,"muscle":0.39,"gender":0.40}},
+  "views":{"right-85":[3.98,-0.35,1.24],"left-69":[-3.73,-1.43,1.24],"right-49":[3.02,-2.62,1.24],"left-31":[-2.06,-3.43,1.24],"left-12":[-0.83,-3.91,1.24]},
+  "label_boot_sides":true,
+  "ground_contact":true,
+  "poses":{
+    "push-00":[9,-2,0, -11,16,-14,-13,22,-3,-5,7,-4,-12,12,-7,0],
+    "push-01":[8,-1,0, -8,12,-29,-12,13,0,-3,4,-7,-9,4,-15,0],
+    "push-02":[6,0,0, 4,6,-45,-11,-4,5,2,1,-9,-3,-8,12,0],
+    "push-03":[4,2,0, 19,1,-32,-10,-15,9,7,-3,-5,11,-22,17,0],
+    "push-04":[2,3,0, 26,-9,-15,-12,-11,21,10,-8,1,19,-34,3,-4],
+    "push-05":[0,3,0, 19,-16,-13,-18,-6,25,9,-11,6,14,-37,0,-10],
+    "push-06":[-2,2,0, 13,-12,-12,-30,-1,15,4,-7,11,7,-31,0,-18],
+    "push-07":[-4,0,0, 6,-1,-10,-46,4,0,1,-2,10,-3,-21,0,8],
+    "push-08":[-6,-1,0, 0,14,-9,-37,9,-17,-4,4,5,-11,-9,0,18],
+    "push-09":[-7,-3,0, -7,24,-11,-23,18,-15,-7,9,0,-17,2,0,9],
+    "push-10":[-8,-4,0, -14,20,-13,-13,24,-7,-10,8,-4,-15,10,-8,0],
+    "push-11":[-10,-3,0, -10,14,-25,-12,16,-2,-6,4,-8,-10,16,-14,0]
+  },
+  "protocol":"Grounded stride in the opposite direction with extra toe rotation. Report all frames. Freeze the same multi-candidate search and 0.0005 acceleration weight before scoring. The estimator receives no toe angles, target joints, grounded frame flags or floor metadata."
+}

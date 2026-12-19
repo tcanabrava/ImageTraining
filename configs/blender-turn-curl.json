@@ -1,0 +1,12 @@
+{
+  "bodies":{"probe":{"height":0.50,"weight":0.52,"muscle":0.48,"gender":0.50}},
+  "views":{"left-80":[-3.94,-0.69,1.24],"right-45":[2.83,-2.83,1.24],"right-15":[1.04,-3.86,1.24]},
+  "label_boot_sides":true,
+  "poses":{
+    "rest":[0,0,0, 12,-7,-13,-35,1,6,5,-4,4,10,8,0,0],
+    "curl":[0,0,0, 12,-7,-13,-35,1,6,5,-4,4,10,8,25,-25],
+    "extend":[0,0,0, 12,-7,-13,-35,1,6,5,-4,4,10,8,-25,25],
+    "ankle":[0,0,0, 12,-7,-13,-35,26,-19,5,-4,4,10,8,0,0]
+  },
+  "protocol":"Paired geometry probe. Hold root, hip and knee constant. Rotate only the five toe bases or only the feet by 25 degrees in opposite directions and measure landmark and visible layer changes against rest. No ground adjustment."
+}

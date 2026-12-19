@@ -21,16 +21,14 @@ def spans(mask):
     return base64.b64encode(np.concatenate(runs).astype(np.uint8).tobytes()).decode()
 
 
-def clips(frozen):
+def clips(frozen, *, points=("guarded", "shade", "relit"), labels=("guarded", "both", "relit_both")):
     results = {}
     for name, dest, models, masks in frozen:
         items = []
         for i, d in enumerate(dest):
-            points = [
+            tracks = [
                 rig(read(d / "joints.json"), 96),
-                models["guarded"][i],
-                models["shade"][i],
-                models["relit"][i],
+                *[models[k][i] for k in points],
             ]
             layers = {}
             for style, group in masks.items():
@@ -39,19 +37,20 @@ def clips(frozen):
                 actual = np.where(a[..., 3] < 128, 0, np.where(a[..., 0] > a[..., 2], 1, 2))
                 layers[style] = [
                     spans(actual),
-                    *[spans(group[k][i]) for k in ("guarded", "both", "relit_both")],
+                    *[spans(group[k][i]) for k in labels],
                 ]
             items.append(
-                dict(name=d.parent.name, legs=[p[10:16].round(2).tolist() for p in points], layers=layers)
+                dict(name=d.parent.name, legs=[p[10:16].round(2).tolist() for p in tracks], layers=layers)
             )
         results[name] = items
     return results
 
 
-def write(studies):
-    output = Path("runs/leg-shading/review.html")
+def write(studies, *, refinement=False):
+    output = Path("runs") / ("foot-refinement" if refinement else "leg-shading") / "review.html"
     output.parent.mkdir(exist_ok=True, parents=True)
     page = Path("scripts/leg_shading.html").read_text()
+    page = page.replace("REFINEMENT", json.dumps(refinement))
     output.write_text(
         page.replace("PAYLOAD", json.dumps(studies, separators=(",", ":")).replace("<", "\\u003c"))
     )
