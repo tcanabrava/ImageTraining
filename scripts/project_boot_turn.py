@@ -11,6 +11,7 @@ import tempfile
 import numpy as np
 from PIL import Image
 
+import boot_solids
 import boot_visibility
 from garment_skeleton import rig
 from leg_identity import anchor_frame, link_legs, side_mask
@@ -78,7 +79,13 @@ if __name__ == "__main__":
     parser.add_argument("--art", type=Path, required=True, help="Aligned neutral pair of matching boots")
     parser.add_argument("--output", type=Path, required=True, help="New directory for numbered RGBA layers")
     parser.add_argument("poses", nargs="+", type=Path, help="Bare body tiles in playback order")
-    parser.add_argument(
+    geometry = parser.add_mutually_exclusive_group()
+    geometry.add_argument(
+        "--boot-shape",
+        action="store_true",
+        help="Choose between depth-tested shells and rounded solids from the neutral drawing (includes --refine-feet)",
+    )
+    geometry.add_argument(
         "--boot-depth",
         action="store_true",
         help="Blend the refined turn fit with depth-tested boot coverage (experimental, includes --refine-feet)",
@@ -115,8 +122,9 @@ if __name__ == "__main__":
         help="Orient the leg tracks using the left ankle on the anchor_frame from legs.json",
     )
     args = parser.parse_args()
-    if args.boot_depth and args.surface_only:
-        parser.error("--boot-depth uses the full blended transfer and excludes --surface-only")
+    depth = args.boot_depth or args.boot_shape
+    if depth and args.surface_only:
+        parser.error("Depth fitting uses the full blended transfer and excludes --surface-only")
     if args.left_ankle is not None and not np.isfinite(args.left_ankle).all():
         parser.error("--left-ankle requires finite coordinates")
     q = rig(json.loads(args.joints.read_text()), 96)
@@ -128,9 +136,10 @@ if __name__ == "__main__":
         build(root)
         build_body(root)
         coverage = None
-        if args.boot_depth:
+        if depth:
             boot_visibility.build(root)
-            coverage = partial(boot_visibility.coverage, paint=boot_visibility.painter(root / "depth.so"))
+            method = boot_solids.coverage if args.boot_shape else boot_visibility.coverage
+            coverage = partial(method, paint=boot_visibility.painter(root / "depth.so"))
         yaw, points, results = predict(
             dict(np.load(root / "template.npz")),
             dict(np.load(root / "body.npz")),
@@ -139,7 +148,7 @@ if __name__ == "__main__":
             source,
             y,
             {"boots": art},
-            refine_feet=args.refine_feet or args.boot_depth,
+            refine_feet=args.refine_feet or depth,
             coverage=coverage,
         )
         output = results["boots"]["combined"]
@@ -148,10 +157,13 @@ if __name__ == "__main__":
                 dict(np.load(root / "template.npz")), rasterizer(root / "leg.so"), q, source, y
             )["refined"]
             output = [blend(a, b) for a, b in zip(layers(art, q, original), output, strict=True)]
-            if args.boot_depth:
-                masks = results["boots"]["coverage"]["depth_shift"]
+            if depth:
+                masks = results["boots"]["coverage"]["selected" if args.boot_shape else "depth_shift"]
                 output = [boot_visibility.composite(im, mask) for im, mask in zip(output, masks, strict=True)]
     args.output.mkdir()
+    if args.boot_shape and yaw.any():
+        decision = results["boots"]["coverage"]["decision"]
+        (args.output / "shape.json").write_text(json.dumps(decision, indent=2) + "\n")
     (args.output / "yaw.json").write_text(json.dumps(yaw.tolist()) + "\n")
     for i, im in enumerate(output):
         im.save(args.output / f"{i:04d}.png")

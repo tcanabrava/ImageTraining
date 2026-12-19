@@ -23,7 +23,7 @@ from boot_fit import ROOT
 from project_boot_clip import build
 
 
-def render(root, path, *, export_geometry=False):
+def render(root, path, *, export_geometry=False, lofts=(), outward=0.0):
     build(root)
     assets = root / "makeclothes"
     assets.mkdir()
@@ -34,6 +34,10 @@ def render(root, path, *, export_geometry=False):
         config["export_geometry"] = True
     training = json.loads((ROOT / "poses.json").read_text())
     config["styles"] = {k: v for k, v in training["styles"].items() if v["category"] == "boots"}
+    for design in lofts:
+        config["styles"]["boots-" + design] = dict(
+            category="boots", split="holdout", loft=design, outward=outward
+        )
     (root / "poses.json").write_text(json.dumps(config))
     proc = subprocess.run(
         [

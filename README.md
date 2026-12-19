@@ -79,6 +79,8 @@ The [foot refinement study](docs/FOOT_REFINEMENT.md) keeps several possible leg 
 
 The [boot geometry and visibility study](docs/BOOT_ORACLE.md) tests exact joints, rotations and garment motion separately. On a new bank and reversal, supplying exact 2D joints raised pair IoU from 71.86% to 74.44%. The experimental `--boot-depth` option reached 78.24% using estimated poses.
 
+The [boot shape study](docs/BOOT_SHAPE.md) tests four new synthetic designs with rigid shoes and shafts. On 600 layers, the previous depth shell scored 73.90% pair IoU, below the earlier transfer at 81.09%. The experimental `--boot-shape` option chooses a model from the neutral drawing and reached 84.54%. It kept the shell on all 60 clean references for the original designs.
+
 ## First runnable experiment
 
 The data importer, validator, preview tool, and PyTorch baseline are implemented.

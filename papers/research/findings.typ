@@ -9,16 +9,16 @@
 #align(center)[
   #text(size: 17pt, weight: "bold")[Equipment fitting: audit findings and data plan]
 
-  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with boot visibility tests.]
+  #text(fill: luma(90))[Initial audit at `b474d0f` on 2026-11-11. Updated 2026-12-19 with boot shape tests.]
 ]
 
 = Summary
 
-*Latest result.* On a new synthetic bank and reversal, supplying
-exact projected joints raised boot IoU from 71.86% to 74.44%.
-Changing the shell fit and testing visibility with estimated joints
-reached 78.24%. See @boot-oracle for the experiment and
-@foot-refinement for the frozen baseline.
+*Latest result.* On four new synthetic boot designs the depth shell
+from @boot-oracle lowered pair IoU from 81.09% to 73.90%. Choosing
+between a shell and two rounded solids from the neutral drawing
+reached 84.54% using the same estimated poses. The selector kept the
+shell for every clean reference in the original family. See @boot-shape.
 
 *Initial audit.* The following findings describe the original footwear study.
 
@@ -2776,6 +2776,54 @@ misses changed from 26.85 to 26.03. These boots were made from the
 same body family as the generic shell. Results on other art and
 texture quality remain open. See `docs/BOOT_ORACLE.md` for the
 inspection tool and error breakdown.
+
+#pagebreak(weak: true)
+
+== Which boot shape fits the drawing? <boot-shape>
+
+The boots in @boot-oracle were built from the body surface, much
+like the fitted shell. We constructed three new meshes from cross
+sections with a thick sole and square toe, an upturned point or a
+flared cuff. We used Bank for development and replayed the designs
+on Planted. We fixed the rule before scoring a fourth design built
+from rigid armor plates on Hop. All motions were previously studied.
+The five camera views and multiple designs share the same poses.
+
+*Selection.* Fit the previous shell and a second model with a rounded
+shoe and shaft per boot. The shoe follows the foot and the shaft
+follows the shin. Adjust ten shared parameters on the neutral drawing.
+Compare squared alpha errors after depth testing, adding a penalty
+for changes to the solids' initial parameters. Keep the winning model
+throughout the clip. Both use the same predicted joints and blend
+visible coverage equally with the earlier transfer from @foot-refinement.
+
+#tbl(
+  columns: (1fr, auto, auto, auto),
+  [Visible pair IoU], [Before depth], [Shell], [Selected],
+  [Original boots, 720 layers], [74.19%], [78.45%], [78.45%],
+  [Bank, 180 new layers], [80.07%], [73.78%], [84.01%],
+  [Planted, 360 new layers], [81.09%], [73.57%], [84.61%],
+  [Hop, 60 armor layers], [84.17%], [76.24%], [85.68%],
+  [All 600 new layers], [81.09%], [73.90%], [84.54%],
+)
+
+*Errors.* The selector chose shells for all 60 original references
+and solids for all 50 new ones. On the new designs the shell missed
+67.09 visible pixels per layer. The earlier transfer missed 39.26
+and the selected fit missed 34.18. Against that transfer, 466 layers
+improved and 134 regressed. Side IoU rose from 76.27% to 79.48%.
+Fitting solids alone on the original designs scored only 71.52%.
+
+*Controls.* Allowing zero lateral offset raised the shell to 75.42%
+on the new designs. Adding five shape adjustments reached 81.96%.
+Moving the three new Bank designs outward by 4 cm still favored the
+selector, 82.68% against 80.55% before depth. With binary 48 by 48
+reference masks, six original choices switched and IoU fell from
+74.34% with the shell to 74.06% with selection.
+
+The new meshes and solids share rigid foot and shin attachments.
+Shape and deformation changed together. Transfer to flexible boots
+and artist drawings remains open. See `docs/BOOT_SHAPE.md`.
 
 #pagebreak(weak: true)
 

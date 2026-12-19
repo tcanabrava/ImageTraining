@@ -147,13 +147,17 @@ def render_body(HumanService, TargetService, body_name, styles, poses, *, label_
     rig = HumanService.add_builtin_rig(body, "default")
     garments = {}
     for name, spec in styles.items():
-        obj = HumanService.add_mhclo_asset(str(ROOT / "makeclothes" / f"{name}.mhclo"), body, subdiv_levels=0)
-        if not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):
-            raise ValueError(f"Garment is missing its rig binding: {name}")
-        offset = obj.modifiers.new("Clearance after posing", "DISPLACE")
-        offset.direction = "NORMAL"
-        offset.mid_level = 0.0
-        offset.strength = spec["clearance"]
+        if "loft" in spec:
+            from loft_boots import bind
+            obj = bind(rig, name, spec["loft"], spec["outward"])
+        else:
+            obj = HumanService.add_mhclo_asset(str(ROOT / "makeclothes" / f"{name}.mhclo"), body, subdiv_levels=0)
+            if not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):
+                raise ValueError(f"Garment is missing its rig binding: {name}")
+            offset = obj.modifiers.new("Clearance after posing", "DISPLACE")
+            offset.direction = "NORMAL"
+            offset.mid_level = 0.0
+            offset.strength = spec["clearance"]
         obj.hide_render = True
         if label_boot_sides and spec["category"] == "boots":
             # Color the unposed mesh once. The material travels with the foot even at crossings.

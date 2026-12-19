@@ -95,6 +95,12 @@ three ways to handle footwear, depending on the reference.
   outline with the legs in the depth buffer and tests three offsets
   along the foot. For each pose it averages the visible shell coverage
   with the existing alpha. It extends nearby colors into new pixels.
+  The experimental [boot shape option](docs/BOOT_SHAPE.md) also fits
+  two rounded solids per boot. The shoe follows the foot and the shaft
+  follows the shin. It compares both models against the neutral drawing,
+  penalizing large changes to the solids' starting dimensions. It uses
+  the better fit for the depth pass throughout the clip. Ties keep the
+  shell.
   The optional [leg identity check](docs/LEG_IDENTITY.md) writes
   separate tracks and side masks. It keeps knees, ankles and toes
   together, choosing the path with low acceleration and charging

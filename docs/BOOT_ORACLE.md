@@ -129,8 +129,8 @@ These boots were authored from the MakeHuman body surface. Its geometry
 is unusually favorable to a shell model. The same three cuts occur in
 every motion. This evidence does not establish transfer to different
 illustration styles, asymmetric boots, or artist-drawn characters.
-The next useful test is whether the fit can recover missing visible
-toe and shaft pixels on designs with different geometry.
+The [follow-up study](BOOT_SHAPE.md) measures missed pixels on four
+new designs and tests fitting a separate shoe and shaft to the drawing.
 
 ## Run it
 
